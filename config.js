@@ -2,6 +2,7 @@
 export const firebaseConfig = {
   apiKey: "AIzaSyCXrcsMKpmv9v68w6wVD0slLoqcmPzgROU",
   authDomain: "fiesta-grupito.firebaseapp.com",
+  databaseURL: "https://fiesta-grupito-default-rtdb.firebaseio.com",
   projectId: "fiesta-grupito",
   storageBucket: "fiesta-grupito.firebasestorage.app",
   messagingSenderId: "778412389722",
