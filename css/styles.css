@@ -1,0 +1,55 @@
+/* Estilos base de Fiesta Party. Los colores viven en variables para poder cambiar el tema sin tocar nada más. */
+:root {
+  --fondo: #231b4e;
+  --fondo-2: #3a2c7a;
+  --tarjeta: #2e2466;
+  --texto: #fff6e8;
+  --texto-suave: #cfc6f5;
+  --acento: #ffc83d;
+  --acento-texto: #2a1f00;
+  --ok: #5be3a1;
+  --error: #ff7a8a;
+  --radio: 18px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: radial-gradient(circle at 50% 0%, var(--fondo-2), var(--fondo) 60%);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#app { min-height: 100%; display: grid; place-items: center; padding: 1rem; }
+
+.tarjeta {
+  width: min(100%, 440px);
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+.tarjeta h1 { margin: .25rem 0 .5rem; font-size: 1.5rem; line-height: 1.2; }
+.tarjeta p { margin: .5rem 0; color: var(--texto-suave); line-height: 1.45; }
+.tarjeta.ok h1 { color: var(--ok); }
+.tarjeta.error h1 { color: var(--error); }
+
+.boton {
+  margin-top: 1rem; width: 100%; min-height: 48px;
+  border: 0; border-radius: 14px; cursor: pointer;
+  font: inherit; font-weight: 700;
+  background: var(--acento); color: var(--acento-texto);
+}
+.boton:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.spinner {
+  width: 44px; height: 44px; margin: .5rem auto;
+  border: 5px solid var(--fondo-2); border-top-color: var(--acento);
+  border-radius: 50%; animation: girar 1s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+details { margin-top: 1rem; text-align: left; font-size: .85rem; color: var(--texto-suave); }
+summary { cursor: pointer; }
+details code { display: block; margin-top: .5rem; word-break: break-all; }
