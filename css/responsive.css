@@ -1,2 +1,12 @@
-/* ETAPA 2-3 · Ajustes para tablet y computadora
-   (Vacío a propósito: se llena en esa etapa.) */
+/* Ajustes para pantallas más grandes (tablet y computadora). El diseño base ya es para celular. */
+@media (min-width: 720px) {
+  #app { padding-top: 84px; }
+  .tarjeta, .perfil { width: min(100%, 560px); padding: 1.6rem; }
+  .escena { width: 250px; height: 262px; }
+  .grande { width: 226px; height: 242px; }
+  .opciones { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .op { font-size: .74rem; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #app { padding-top: 56px; }
+}
