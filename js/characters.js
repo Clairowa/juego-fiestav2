@@ -1,4 +1,5 @@
-
+// Personajes (Etapa 2): carga del catálogo (data/characters.json) y dibujo de un personaje armado por piezas.
+// Un personaje ("sel") es { cuerpo, color, ropa, sombrero, cara, objeto }: ids del catálogo, o null para "sin pieza".
 const CAMPOS = ["cuerpo", "color", "ropa", "sombrero", "cara", "objeto"];
 const OPCIONALES = { ropa: "ropas", sombrero: "sombreros", cara: "caras", objeto: "objetos" };
 let datos = null;

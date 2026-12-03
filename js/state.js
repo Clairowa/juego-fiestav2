@@ -1,2 +1,28 @@
-// ETAPA 2 · Estado compartido de la app (perfil, pantalla actual, partida)
-// (Vacío a propósito: se llena en esa etapa. Nada de esto vive en index.html.)
+// Estado compartido de la app (Etapa 2): perfil del jugador y su guardado en localStorage.
+const CLAVE = "fiestaParty.perfil";
+
+export const estado = { perfil: null, guardadoOk: true };
+
+export function cargarPerfil() {
+  try {
+    const crudo = localStorage.getItem(CLAVE);
+    if (crudo) {
+      const p = JSON.parse(crudo);
+      if (p && p.v === 1 && typeof p.nombre === "string" && p.personaje && typeof p.personaje === "object") {
+        estado.perfil = { nombre: p.nombre, personaje: p.personaje };
+      }
+    }
+  } catch { /* datos dañados o almacenamiento bloqueado: se empieza de cero */ }
+  return estado.perfil;
+}
+
+export function guardarPerfil(perfil) {
+  estado.perfil = perfil;
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify({ v: 1, ...perfil }));
+    estado.guardadoOk = true;
+  } catch {
+    estado.guardadoOk = false; // modo privado o almacenamiento bloqueado: se juega igual, pero no se recuerda
+  }
+  return estado.guardadoOk;
+}
