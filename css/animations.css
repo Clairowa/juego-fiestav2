@@ -29,3 +29,15 @@
   #app { transition: none; }
   .barra i { animation-duration: 1ms !important; width: 100%; }
 }
+
+/* Menú y catálogo (Etapa 3): los botones y tarjetas entran en escalera y responden al toque. */
+.tile, .modo, .modalidad { animation: escalon .4s ease-out both; animation-delay: calc(var(--i, 0) * 70ms); }
+.tile, .modalidad, .btn { transition: transform .12s ease, filter .12s ease; }
+.tile:active, .modalidad:active, .btn:active { transform: scale(.97); }
+@media (hover: hover) { .tile:hover, .modalidad:hover { filter: brightness(1.12); transform: translateY(-2px); } }
+@keyframes escalon { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tile, .modo, .modalidad { animation: none !important; }
+  .tile, .modalidad, .btn { transition: none; }
+  .tile:hover, .modalidad:hover, .tile:active, .modalidad:active, .btn:active { transform: none; }
+}

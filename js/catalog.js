@@ -1,2 +1,91 @@
-// ETAPA 3 · Catálogo de modos (disponible / próximamente) leído de data/games.json
-// (Vacío a propósito: se llena en esa etapa. Nada de esto vive en index.html.)
+// Catálogo de modos de juego (Etapa 3). Lee data/games.json: agregar un modo es agregar una entrada ahí,
+// su archivo en games/ y su contenido en data/content/. Este archivo y el menú no se tocan.
+import { el, conSvg } from "./dom.js";
+import { ir } from "./navigation.js";
+import { estado } from "./state.js";
+
+const ESTADOS = { disponible: "Disponible", proximamente: "Próximamente" };
+const MODALIDADES = { online: "En línea", local: "Un solo celular" };
+let modos = null;
+
+export async function cargarModos() {
+  if (modos) return modos;
+  let json;
+  try {
+    const r = await fetch("data/games.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    json = await r.json();
+  } catch (err) {
+    throw new Error(`No se pudo leer data/games.json (${err.message}).`);
+  }
+  const fallos = validar(json);
+  if (fallos.length) throw new Error(`data/games.json tiene errores: ${fallos.slice(0, 4).join(" · ")}${fallos.length > 4 ? ` · (y ${fallos.length - 4} más)` : ""}`);
+  modos = json.modos;
+  return modos;
+}
+
+export function validar(json) {
+  if (!json || !Array.isArray(json.modos) || !json.modos.length) return ["falta la lista 'modos' o está vacía"];
+  const fallos = [], vistos = new Set();
+  json.modos.forEach((m, i) => {
+    const quien = m && m.id ? `modo "${m.id}"` : `modo n.º ${i + 1}`;
+    if (!m || typeof m !== "object") { fallos.push(`${quien}: no es un objeto`); return; }
+    if (typeof m.id !== "string" || !/^[a-z0-9-]+$/.test(m.id)) fallos.push(`${quien}: 'id' debe ser texto con letras minúsculas, números y guiones`);
+    else if (vistos.has(m.id)) fallos.push(`${quien}: 'id' repetido`); else vistos.add(m.id);
+    for (const c of ["nombre", "descripcion"]) if (typeof m[c] !== "string" || !m[c].trim()) fallos.push(`${quien}: falta '${c}'`);
+    if (!ESTADOS[m.estado]) fallos.push(`${quien}: 'estado' debe ser "disponible" o "proximamente" (tiene ${JSON.stringify(m.estado)})`);
+    if (!Array.isArray(m.modalidades) || !m.modalidades.length || m.modalidades.some(x => !MODALIDADES[x])) fallos.push(`${quien}: 'modalidades' debe usar "online" y/o "local"`);
+    if (typeof m.modulo !== "string" || !/^games\/[a-z0-9-]+\.js$/.test(m.modulo)) fallos.push(`${quien}: 'modulo' debe verse como "games/mi-modo.js"`);
+    if (typeof m.color !== "string" || !/^#[0-9a-fA-F]{6}$/.test(m.color)) fallos.push(`${quien}: 'color' debe ser un color como "#FF5DA2"`);
+    if (typeof m.ilustracion !== "string" || !m.ilustracion.trim().startsWith("<svg")) fallos.push(`${quien}: 'ilustracion' debe ser un SVG`);
+  });
+  return fallos;
+}
+
+// datos: { modalidad: "online" | "local" } para elegir un modo, o { consulta: true } para solo mirarlos.
+export async function pintarCatalogo(app, datos = {}) {
+  const consulta = !!datos.consulta, modalidad = datos.modalidad || estado.modalidad;
+  const volver = el("button", { type: "button", class: "volver" }, "← Volver");
+  volver.addEventListener("click", () => ir(consulta ? "menu" : "modalidad"));
+  const caja = el("section", { class: "tarjeta ancho" }, volver);
+  app.append(caja);
+
+  let lista;
+  try { lista = await cargarModos(); }
+  catch (err) {
+    console.error("[Fiesta Party] Catálogo:", err);
+    caja.append(el("h1", {}, "No se pudieron cargar los modos"), el("p", { role: "alert" }, err.message));
+    return;
+  }
+
+  caja.append(el("h1", {}, consulta ? "Modos de juego" : "Elige un modo"));
+  if (!consulta) caja.append(el("p", {}, "Se juega: ", el("strong", {}, MODALIDADES[modalidad] || "—")));
+  const rejilla = el("div", { class: "catalogo" });
+  lista.forEach((m, i) => rejilla.append(tarjetaModo(m, i, { consulta, modalidad })));
+  caja.append(rejilla);
+}
+
+function tarjetaModo(m, i, { consulta, modalidad }) {
+  const soportado = consulta || m.modalidades.includes(modalidad);
+  const disponible = m.estado === "disponible" && soportado;
+  const carta = el("article", { class: "modo", style: `--m:${m.color};--i:${i}` });
+  carta.append(
+    conSvg("div", { class: "ilus" }, m.ilustracion),
+    el("h2", {}, m.nombre),
+    el("p", {}, m.descripcion),
+    el("div", { class: "etiquetas" },
+      el("span", { class: "chip " + (m.estado === "disponible" ? "ok" : "pronto") }, ESTADOS[m.estado]),
+      ...m.modalidades.map(x => el("span", { class: "chip suave" }, MODALIDADES[x]))));
+  if (!consulta) {
+    const b = el("button", { type: "button", class: "btn " + (disponible ? "play" : "sec") });
+    if (disponible) { b.textContent = "Elegir"; b.addEventListener("click", () => elegirModo(m)); }
+    else { b.textContent = soportado ? "Próximamente" : "No disponible en esta modalidad"; b.setAttribute("aria-disabled", "true"); }
+    carta.append(b);
+  }
+  return carta;
+}
+
+// Punto de enlace: las etapas 4, 5 y 7 continuarán desde aquí (sala o partida local, categoría e intensidad).
+function elegirModo(m) {
+  ir("pronto", { titulo: m.nombre, texto: "Lo siguiente es elegir categoría e intensidad y empezar la partida. Está en camino." });
+}

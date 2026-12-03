@@ -1,7 +1,7 @@
 // Estado compartido de la app (Etapa 2): perfil del jugador y su guardado en localStorage.
 const CLAVE = "fiestaParty.perfil";
 
-export const estado = { perfil: null, guardadoOk: true };
+export const estado = { perfil: null, guardadoOk: true, modalidad: null }; // modalidad: "online" | "local" | null
 
 export function cargarPerfil() {
   try {

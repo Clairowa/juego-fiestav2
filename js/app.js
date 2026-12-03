@@ -4,11 +4,16 @@ import { cargarCatalogo } from "./characters.js";
 import { cargarPerfil } from "./state.js";
 import { registrar, ir } from "./navigation.js";
 import { pintarPerfil } from "./profile.js";
-import { pintarMenu } from "./menu.js";
+import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js";
+import { pintarCatalogo } from "./catalog.js";
 import { iniciarDecoracion } from "./decoration.js";
 
 registrar("perfil", pintarPerfil);
 registrar("menu", pintarMenu);
+registrar("modalidad", pintarModalidad);
+registrar("catalogo", pintarCatalogo);
+registrar("pronto", pintarPronto);
+registrar("ajustes", pintarAjustes);
 iniciarDecoracion();
 
 async function iniciar() {

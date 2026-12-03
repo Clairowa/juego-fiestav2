@@ -9,7 +9,8 @@ const TABS = [["listos", "Listos"], ["cuerpo", "Cuerpo"], ["color", "Color"], ["
 const COLECCION = { cuerpo: "cuerpos", ropa: "ropas", sombrero: "sombreros", cara: "caras", objeto: "objetos" };
 const miniatura = sel => `<svg viewBox="0 0 120 130" aria-hidden="true" focusable="false">${P.dibujo(sel)}</svg>`;
 
-export function pintarPerfil(app) {
+export function pintarPerfil(app, datos = {}) {
+  const editando = !!datos.volver; // viene del menú ("Mi personaje")
   const cat = P.catalogo();
   let sel = P.normalizar(estado.perfil && estado.perfil.personaje) || P.azarListo();
   let tab = "listos";
@@ -82,7 +83,8 @@ export function pintarPerfil(app) {
       return;
     }
     guardarPerfil({ nombre, personaje: sel });
-    ir("carga", { svg: P.svg(sel, "Tu personaje"), texto: `¡Listo, ${nombre}!`, destino: "menu" });
+    if (editando) ir("menu");
+    else ir("carga", { svg: P.svg(sel, "Tu personaje"), texto: `¡Listo, ${nombre}!`, destino: "menu" });
   }
 
   const azar = el("button", { type: "button", class: "btn sec" });
@@ -90,13 +92,16 @@ export function pintarPerfil(app) {
   azar.append("Al azar");
   azar.addEventListener("click", () => { sel = P.azarSel(); refrescar(true); });
 
-  const play = el("button", { type: "button", class: "btn play" }, "PLAY");
+  const play = el("button", { type: "button", class: "btn play" }, editando ? "Guardar y volver" : "PLAY");
   play.addEventListener("click", jugar);
   entrada.addEventListener("input", () => { error.textContent = ""; entrada.removeAttribute("aria-invalid"); });
   entrada.addEventListener("keydown", e => { if (e.key === "Enter") jugar(); });
 
+  const atras = el("button", { type: "button", class: "volver" }, "← Volver sin guardar");
+  atras.addEventListener("click", () => ir("menu"));
   app.append(el("section", { class: "perfil", "aria-label": "Tu perfil" },
-    el("h1", {}, "Crea tu personaje"),
+    editando ? atras : "",
+    el("h1", {}, editando ? "Tu personaje" : "Crea tu personaje"),
     el("div", { class: "escena" }, el("div", { class: "rayos", "aria-hidden": "true" }), grande),
     nombrePj, rasgo, resumen, azar, tabs, panel,
     el("label", { for: "nombre" }, "Tu nombre"), entrada, error, play));

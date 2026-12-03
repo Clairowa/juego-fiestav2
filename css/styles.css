@@ -95,3 +95,40 @@ input[aria-invalid="true"] { border-color: var(--error); }
 details { margin-top: .8rem; font-size: .85rem; color: var(--suave); }
 summary { cursor: pointer; }
 details code { display: block; margin-top: .4rem; word-break: break-all; }
+
+/* ---------- Menú, modalidad y catálogo (Etapa 3) ---------- */
+.volver { display: block; min-height: 44px; margin: 0 0 .3rem -.2rem; padding: .4rem .5rem; background: none; border: 0; color: var(--suave); font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.volver:focus-visible, .enlace:focus-visible, .tile:focus-visible, .modalidad:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+.enlace { display: block; margin: 1rem auto 0; min-height: 44px; padding: .4rem 1rem; background: none; border: 0; color: var(--suave); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+.tiles { display: grid; gap: .6rem; margin-top: 1rem; }
+.tile { display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 64px; padding: .7rem .9rem; border: 2px solid transparent; border-radius: 16px; background: var(--panel); color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.tile .ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.tile .ico svg { width: 22px; height: 22px; }
+.tile .txt { flex: 1; min-width: 0; }
+.tile strong { display: block; font-size: 1.05rem; }
+.tile small { display: block; margin-top: .1rem; color: var(--suave); font-size: .8rem; }
+.tile.principal { background: var(--acento); color: var(--acento-texto); min-height: 76px; }
+.tile.principal .ico { background: rgba(0, 0, 0, .12); }
+.tile.principal small { color: rgba(42, 31, 0, .75); }
+.tile.principal strong { font-size: 1.25rem; }
+
+.chip { display: inline-block; padding: .15rem .6rem; border-radius: 99px; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+.chip.pronto { background: rgba(255, 200, 61, .18); color: var(--acento); }
+.chip.ok { background: rgba(91, 227, 161, .18); color: var(--ok); }
+.chip.suave { background: rgba(255, 255, 255, .1); color: var(--suave); }
+
+.modalidad { display: block; width: 100%; margin-top: .7rem; padding: 1rem 1rem 1rem 1.1rem; border: 0; border-left: 8px solid var(--m); border-radius: 18px; background: var(--panel); color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.modalidad strong { display: block; font-size: 1.15rem; }
+.modalidad span { display: block; margin-top: .25rem; color: var(--suave); font-size: .88rem; line-height: 1.4; }
+
+.tarjeta.ancho { width: min(100%, 880px); }
+.catalogo { display: grid; grid-template-columns: 1fr; gap: .8rem; margin-top: 1rem; }
+.modo { display: flex; flex-direction: column; padding: .8rem; border-top: 6px solid var(--m); border-radius: 18px; background: var(--panel); text-align: left; }
+.modo .ilus { padding: .3rem; border-radius: 12px; background: rgba(0, 0, 0, .18); }
+.modo .ilus svg { display: block; width: 100%; height: auto; max-height: 150px; }
+.modo h2 { margin: .7rem 0 .2rem; font-size: 1.15rem; }
+.modo p { margin: .2rem 0 .6rem; font-size: .9rem; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; }
+.modo .btn { margin-top: .8rem; }
+.btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
