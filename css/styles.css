@@ -29,6 +29,7 @@ body {
 #app {
   position: relative; z-index: 2; min-height: 100%;
   display: grid; place-items: start center;
+  grid-template-columns: minmax(0, 1fr); /* la columna nunca es más ancha que la pantalla, aunque algo dentro (como las pestañas) lo sea */
   padding: calc(64px + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) calc(2rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
 }
 h1 { font-size: 1.5rem; line-height: 1.2; margin: .4rem 0 .5rem; }
@@ -41,6 +42,7 @@ p { color: var(--suave); line-height: 1.45; margin: .5rem 0; }
   padding: 1.25rem; text-align: center;
   box-shadow: 0 12px 34px rgba(0, 0, 0, .35);
 }
+.tarjeta, .perfil { min-width: 0; }
 .tarjeta.error h1 { color: var(--error); }
 .avatar-menu, .avatar-carga { width: 150px; height: 162px; margin: 0 auto; display: grid; place-items: center; background: var(--panel); border-radius: 50%; overflow: hidden; }
 .avatar-menu svg, .avatar-carga svg { width: 92%; height: 92%; }
@@ -68,7 +70,7 @@ p { color: var(--suave); line-height: 1.45; margin: .5rem 0; }
 .rasgo { font-size: .9rem; margin: .1rem 0 .3rem; }
 .resumen { font-size: .74rem; margin: .1rem 0 .6rem; }
 
-.tabs { display: flex; gap: .4rem; overflow-x: auto; padding: .7rem 0 .3rem; scrollbar-width: thin; }
+.tabs { display: flex; max-width: 100%; gap: .4rem; overflow-x: auto; padding: .7rem 0 .3rem; scrollbar-width: thin; }
 .tab { flex: none; border: 2px solid var(--borde); background: transparent; color: var(--texto); border-radius: 99px; padding: .4rem .85rem; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; }
 .tab[aria-selected="true"] { background: var(--activo); border-color: var(--activo); color: var(--acento-texto); }
 
