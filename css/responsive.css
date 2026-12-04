@@ -15,3 +15,10 @@
 @media (min-width: 720px) {
   .catalogo { grid-template-columns: 1fr 1fr; gap: 1rem; }
 }
+
+/* Lobby en dos columnas en pantallas anchas */
+@media (min-width: 720px) {
+  .jugadores { grid-template-columns: 1fr 1fr; }
+  .mini-modos { grid-template-columns: 1fr 1fr; }
+  .mini-modo { flex-wrap: wrap; }
+}

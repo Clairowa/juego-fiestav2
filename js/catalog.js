@@ -78,14 +78,15 @@ function tarjetaModo(m, i, { consulta, modalidad }) {
       ...m.modalidades.map(x => el("span", { class: "chip suave" }, MODALIDADES[x]))));
   if (!consulta) {
     const b = el("button", { type: "button", class: "btn " + (disponible ? "play" : "sec") });
-    if (disponible) { b.textContent = "Elegir"; b.addEventListener("click", () => elegirModo(m)); }
+    if (disponible) { b.textContent = "Elegir"; b.addEventListener("click", () => elegirModo(m, modalidad)); }
     else { b.textContent = soportado ? "Próximamente" : "No disponible en esta modalidad"; b.setAttribute("aria-disabled", "true"); }
     carta.append(b);
   }
   return carta;
 }
 
-// Punto de enlace: las etapas 4, 5 y 7 continuarán desde aquí (sala o partida local, categoría e intensidad).
-function elegirModo(m) {
-  ir("pronto", { titulo: m.nombre, texto: "Lo siguiente es elegir categoría e intensidad y empezar la partida. Está en camino." });
+// En línea: se crea la sala con ese modo ya elegido. Un solo celular llega en la Etapa 5.
+function elegirModo(m, modalidad) {
+  if (modalidad === "online") { ir("sala-nueva", { juego: m.id }); return; }
+  ir("pronto", { titulo: m.nombre, texto: "Jugar con un solo celular llega pronto. Está en camino." });
 }

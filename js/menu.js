@@ -1,24 +1,23 @@
 // Menú principal y pantallas de paso (Etapa 3): menú, modalidad, ajustes y avisos de "próximamente".
 import { el, conSvg } from "./dom.js";
 import { ir } from "./navigation.js";
-import { estado } from "./state.js";
+import { estado, salaGuardada } from "./state.js";
 import { svg } from "./characters.js";
 
 const icono = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ICONOS = {
   jugar: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>`,
+  sala: icono(`<path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/>`),
   crear: icono(`<path d="M12 5v14M5 12h14"/>`),
   unirse: icono(`<path d="M14 4h5v16h-5M4 12h11M11 8l4 4-4 4"/>`),
   modos: icono(`<rect x="3" y="7" width="11" height="14" rx="2"/><path d="M8 4h9a3 3 0 0 1 3 3v10"/>`),
   personaje: icono(`<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6"/>`)
 };
-const pronto = (titulo, texto) => () => ir("pronto", { titulo, texto });
-
 // Para sumar otra sección al menú basta con agregar una línea aquí.
 const SECCIONES = [
   { id: "jugar", titulo: "Jugar", sub: "Elige cómo y a qué jugar", principal: true, abrir: () => ir("modalidad") },
-  { id: "crear", titulo: "Crear partida", sub: "Arma una sala y comparte el código", pronto: true, abrir: pronto("Crear partida", "Aquí armarás tu sala y compartirás el código con tus amigos. Está en camino.") },
-  { id: "unirse", titulo: "Unirse a una partida", sub: "Entra con el código de una sala", pronto: true, abrir: pronto("Unirse a una partida", "Aquí escribirás el código de la sala para entrar con tus amigos. Está en camino.") },
+  { id: "crear", titulo: "Crear partida", sub: "Arma una sala y comparte el código", abrir: () => ir("sala-nueva") },
+  { id: "unirse", titulo: "Unirse a una partida", sub: "Entra con el código de una sala", abrir: () => ir("unirse") },
   { id: "modos", titulo: "Modos de juego", sub: "Mira todos los juegos", abrir: () => ir("catalogo", { consulta: true }) },
   { id: "personaje", titulo: "Mi personaje", sub: "Cambia tu nombre o tus piezas", abrir: () => ir("perfil", { volver: true }) }
 ];
@@ -33,11 +32,12 @@ export function pintarMenu(app) {
   const perfil = estado.perfil;
   if (!perfil) { ir("perfil"); return; }
   const lista = el("div", { class: "tiles" });
-  SECCIONES.forEach((s, i) => {
+  const sala = salaGuardada();
+  const secciones = sala ? [{ id: "sala", titulo: `Volver a tu sala ${sala}`, sub: "Sigues en una sala abierta", principal: true, abrir: () => ir("unirse", { codigo: sala, auto: true }, { sinHistorial: true }) }, ...SECCIONES.map(x => ({ ...x, principal: false }))] : SECCIONES;
+  secciones.forEach((s, i) => {
     const b = el("button", { type: "button", class: "tile" + (s.principal ? " principal" : ""), style: `--i:${i}` });
     b.innerHTML = `<span class="ico">${ICONOS[s.id]}</span>`;
     b.append(el("span", { class: "txt" }, el("strong", {}, s.titulo), el("small", {}, s.sub)));
-    if (s.pronto) b.append(el("span", { class: "chip pronto" }, "Próximamente"));
     b.addEventListener("click", s.abrir);
     lista.append(b);
   });
@@ -65,13 +65,13 @@ export function pintarModalidad(app) {
     opcion("local", "Un solo celular", "Todos reunidos, pasándose el celular. Nadie más tiene que conectarse.", "#FF9F1C")));
 }
 
-export function pintarPronto(app, { titulo = "Próximamente", texto = "Esta parte está en camino." } = {}) {
+export function pintarPronto(app, { titulo = "Próximamente", texto = "Esta parte está en camino.", sinChip = false, volverA = "menu", datosVolver = {} } = {}) {
+  const volver = el("button", { type: "button", class: "btn play" }, volverA === "menu" ? "Volver al menú" : "Volver");
+  volver.addEventListener("click", () => ir(volverA, datosVolver));
   app.append(el("section", { class: "tarjeta" },
-    botonVolver("menu"),
-    el("span", { class: "chip pronto" }, "Próximamente"),
-    el("h1", {}, titulo),
-    el("p", {}, texto),
-    (() => { const b = el("button", { type: "button", class: "btn play" }, "Volver al menú"); b.addEventListener("click", () => ir("menu")); return b; })()));
+    botonVolver(volverA, datosVolver),
+    sinChip ? "" : el("span", { class: "chip pronto" }, "Próximamente"),
+    el("h1", {}, titulo), el("p", {}, texto), volver));
 }
 
 export function pintarAjustes(app) {

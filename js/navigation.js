@@ -3,12 +3,17 @@
 import { el, conSvg } from "./dom.js";
 
 const pantallas = new Map();
-let actual = null, turno = 0, primera = true;
+let actual = null, turno = 0, primera = true, limpiezas = [];
+// Pantallas de paso: hacen algo y siguen (cargar, crear una sala). No se guardan en el historial: si lo estuvieran,
+// el botón "atrás" las repetiría (por ejemplo, creando otra sala).
+const DE_PASO = new Set(["carga", "sala-nueva"]);
 
 export const esperar = ms => new Promise(r => setTimeout(r, ms));
 export const sinMovimiento = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const pantallaActual = () => actual;
 export function registrar(nombre, pintar) { pantallas.set(nombre, pintar); }
+// Una pantalla registra aquí lo que debe apagar al irse (escuchas de Firebase, temporizadores...).
+export function alSalir(fn) { limpiezas.push(fn); }
 
 function anotarHistorial(nombre, datos) {
   try {
@@ -18,17 +23,20 @@ function anotarHistorial(nombre, datos) {
   primera = false;
 }
 
-export async function ir(nombre, datos = {}, { desdeHistorial = false } = {}) {
+// sinHistorial: la pantalla se muestra pero no queda en el historial (para pasos que solo redirigen).
+export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistorial = false } = {}) {
   const pintar = pantallas.get(nombre);
   if (!pintar) throw new Error(`Pantalla desconocida: ${nombre}`);
   const mio = ++turno, app = document.getElementById("app");
   if (actual && !sinMovimiento()) { app.classList.add("sale"); await esperar(180); }
   if (mio !== turno) return; // otra navegación llegó después
   app.classList.remove("sale");
+  const pendientes = limpiezas; limpiezas = [];
+  pendientes.forEach(f => { try { f(); } catch (err) { console.warn("[Fiesta Party] limpieza:", err); } });
   app.replaceChildren();
   actual = nombre;
   await pintar(app, datos);
-  if (!desdeHistorial && nombre !== "carga") anotarHistorial(nombre, datos); // la carga es de paso: no queda en el historial
+  if (!desdeHistorial && !sinHistorial && !DE_PASO.has(nombre)) anotarHistorial(nombre, datos);
   if (!sinMovimiento()) { app.classList.add("entra"); setTimeout(() => app.classList.remove("entra"), 400); }
   if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
 }
@@ -39,11 +47,11 @@ window.addEventListener("popstate", e => {
 });
 
 // Pantalla de carga: muestra al personaje un momento y pasa al destino.
-registrar("carga", (app, { svg = "", texto = "Preparando la fiesta…", ms = 1300, destino = "menu" }) => {
+registrar("carga", (app, { svg = "", texto = "Preparando la fiesta…", ms = 1300, destino = "menu", datosDestino = {} }) => {
   const espera = sinMovimiento() ? 400 : ms;
   app.append(el("section", { class: "tarjeta carga", role: "status" },
     conSvg("div", { class: "avatar-carga" }, svg),
     el("h1", {}, texto),
     el("div", { class: "barra", "aria-hidden": "true" }, el("i", { style: `animation-duration:${espera}ms` }))));
-  setTimeout(() => { if (actual === "carga") ir(destino); }, espera);
+  setTimeout(() => { if (actual === "carga") ir(destino, datosDestino); }, espera);
 });

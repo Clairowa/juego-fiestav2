@@ -84,7 +84,10 @@ export function pintarPerfil(app, datos = {}) {
     }
     guardarPerfil({ nombre, personaje: sel });
     if (editando) ir("menu");
-    else ir("carga", { svg: P.svg(sel, "Tu personaje"), texto: `¡Listo, ${nombre}!`, destino: "menu" });
+    else {
+      const pendiente = estado.salaPendiente; estado.salaPendiente = null; // vino de un enlace ?sala=ABCD
+      ir("carga", { svg: P.svg(sel, "Tu personaje"), texto: `¡Listo, ${nombre}!`, destino: pendiente ? "unirse" : "menu", datosDestino: pendiente ? { codigo: pendiente } : {} });
+    }
   }
 
   const azar = el("button", { type: "button", class: "btn sec" });

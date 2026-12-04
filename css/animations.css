@@ -41,3 +41,8 @@
   .tile, .modalidad, .btn { transition: none; }
   .tile:hover, .modalidad:hover, .tile:active, .modalidad:active, .btn:active { transform: none; }
 }
+
+/* Lobby (Etapa 4): los jugadores aparecen con un pequeño salto y el código brilla suavemente */
+.jugador { animation: entra .3s ease-out; }
+.codigo { animation: brillo 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .jugador, .codigo { animation: none !important; } }

@@ -14,6 +14,13 @@ const MENSAJES = {
   "desconocido": () => ["No se pudo conectar", "Abre la consola del navegador (F12) y copia el error que aparece."]
 };
 
+// Convierte un error de conexión en un título y una ayuda comprensibles (lo usan también las salas).
+export function explicarError(err) {
+  const codigo = MENSAJES[err && err.code] ? err.code : "desconocido";
+  const [titulo, ayuda] = MENSAJES[codigo]((err && err.detail) || "");
+  return { codigo, titulo, ayuda };
+}
+
 export async function probarConexion(zona) {
   zona.replaceChildren(el("p", { class: "estado", role: "status" }, "Conectando…"));
   try {
@@ -24,8 +31,7 @@ export async function probarConexion(zona) {
     zona.replaceChildren(el("p", { class: "estado ok", role: "status" }, `Conectado a Firebase. Sesión anónima: ${(fb.getUid() || "").slice(0, 6)}…`));
   } catch (err) {
     console.error("[Fiesta Party] Conexión fallida:", err);
-    const codigo = MENSAJES[err && err.code] ? err.code : "desconocido";
-    const [titulo, ayuda] = MENSAJES[codigo]((err && err.detail) || "");
+    const { codigo, titulo, ayuda } = explicarError(err);
     const reintentar = el("button", { class: "btn sec", type: "button" }, "Reintentar");
     reintentar.addEventListener("click", () => probarConexion(zona));
     zona.replaceChildren(el("div", { class: "estado error", role: "alert" },

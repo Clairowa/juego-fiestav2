@@ -57,6 +57,9 @@ export function normalizar(sel) {
   if (!sel || problemas(datos, sel)) return null;
   return Object.fromEntries(CAMPOS.map(k => [k, sel[k] ?? null]));
 }
+// En la sala se guarda solo lo que el personaje lleva puesto; al leerlo se valida contra el catálogo (nunca se dibuja texto ajeno).
+export const paraSala = sel => Object.fromEntries(CAMPOS.filter(k => sel[k] != null).map(k => [k, sel[k]]));
+export const desdeSala = obj => normalizar(obj) || { ...datos.listos[0].sel };
 export const azarListo = () => ({ ...azar(datos.listos).sel });
 export function azarSel() {
   const cuerpo = azar(Object.keys(datos.cuerpos));

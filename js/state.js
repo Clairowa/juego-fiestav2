@@ -1,7 +1,7 @@
 // Estado compartido de la app (Etapa 2): perfil del jugador y su guardado en localStorage.
 const CLAVE = "fiestaParty.perfil";
 
-export const estado = { perfil: null, guardadoOk: true, modalidad: null }; // modalidad: "online" | "local" | null
+export const estado = { perfil: null, guardadoOk: true, modalidad: null, salaPendiente: null }; // modalidad: "online" | "local" | null
 
 export function cargarPerfil() {
   try {
@@ -26,3 +26,11 @@ export function guardarPerfil(perfil) {
   }
   return estado.guardadoOk;
 }
+
+/* ---------- sala actual (para "Volver a tu sala" tras recargar o salir de la pantalla) ---------- */
+const CLAVE_SALA = "fiestaParty.sala";
+export function salaGuardada() {
+  try { const c = localStorage.getItem(CLAVE_SALA); return c && /^[A-Z]{4}$/.test(c) ? c : null; } catch { return null; }
+}
+export function guardarSala(codigo) { try { localStorage.setItem(CLAVE_SALA, codigo); } catch { /* sin almacenamiento: se juega igual */ } }
+export function olvidarSala() { try { localStorage.removeItem(CLAVE_SALA); } catch { /* nada que borrar */ } }

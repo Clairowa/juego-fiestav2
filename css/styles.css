@@ -134,3 +134,41 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .etiquetas { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; }
 .modo .btn { margin-top: .8rem; }
 .btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+
+/* ---------- Salas y lobby (Etapa 4) ---------- */
+.codigo-entrada { text-align: center; font-size: 2rem; letter-spacing: .4em; text-indent: .4em; text-transform: uppercase; font-weight: 800; }
+.codigo-caja { margin: .6rem 0 .4rem; }
+.codigo-caja p { margin: 0 0 .3rem; font-size: .85rem; }
+.codigo { display: inline-block; padding: .3rem 1.2rem .3rem 1.6rem; border: 3px dashed var(--acento); border-radius: 18px; background: var(--panel); color: var(--acento); font-size: 2.8rem; font-weight: 900; letter-spacing: .35em; line-height: 1.2; }
+.fila-botones { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .6rem; }
+.fila-botones .btn { margin-top: 0; font-size: .9rem; }
+.conteo { margin: .8rem 0 .4rem; font-size: .9rem; }
+
+.jugadores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: .5rem; text-align: left; }
+.jugador { display: flex; align-items: center; gap: .7rem; padding: .5rem .7rem; border: 2px solid transparent; border-radius: 16px; background: var(--panel); }
+.jugador.yo { border-color: var(--activo); }
+.jugador.offline { opacity: .55; }
+.jugador .av { flex: none; width: 58px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, .18); overflow: hidden; }
+.jugador .av svg { width: 94%; height: 94%; }
+.jugador .info { flex: 1; min-width: 0; }
+.jugador .info strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.insignias { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; }
+.chip.corona { background: rgba(255, 200, 61, .22); color: var(--acento); display: inline-flex; align-items: center; gap: .25rem; }
+.expulsar { flex: none; min-height: 40px; padding: .3rem .7rem; border: 2px solid var(--error); border-radius: 12px; background: transparent; color: var(--error); font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; }
+.expulsar:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+
+.modo-sala { margin-top: 1.2rem; text-align: left; }
+.modo-sala h2 { margin: 0 0 .3rem; font-size: 1.1rem; }
+.modo-elegido { color: var(--texto); }
+.mini-modos { display: grid; gap: .5rem; margin-top: .5rem; }
+.mini-modo { display: flex; align-items: center; gap: .7rem; padding: .5rem .7rem; border-left: 6px solid var(--m); border-radius: 14px; background: var(--panel); }
+.mini-modo.elegido { outline: 2px solid var(--activo); }
+.mini-modo .ilus { flex: none; width: 76px; border-radius: 10px; background: rgba(0, 0, 0, .18); }
+.mini-modo .ilus svg { display: block; width: 100%; height: auto; }
+.mini-modo .info { flex: 1; min-width: 0; }
+.mini-modo .info strong { display: block; margin-bottom: .2rem; }
+.mini-modo .btn { flex: none; width: auto; min-width: 96px; margin: 0; }
+
+.acciones { margin-top: 1.2rem; }
+.espera { font-size: .95rem; }
+.aviso-lobby { min-height: 1.4em; margin: .6rem 0 0; color: var(--acento); font-size: .9rem; }
