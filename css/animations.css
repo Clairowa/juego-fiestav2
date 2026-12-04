@@ -46,3 +46,9 @@
 .jugador { animation: entra .3s ease-out; }
 .codigo { animation: brillo 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .jugador, .codigo { animation: none !important; } }
+
+/* Un solo celular (Etapa 5): el personaje de turno "respira" y salta al cambiar */
+.avatar-turno { animation: bote 2.8s ease-in-out infinite; }
+.avatar-turno.pop { animation: pop .35s ease-out; }
+.jl { animation: entra .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .avatar-turno, .avatar-turno.pop, .jl { animation: none !important; } }

@@ -55,7 +55,7 @@ export function pintarModalidad(app) {
   const opcion = (id, titulo, texto, color) => {
     const b = el("button", { type: "button", class: "modalidad", style: `--m:${color}` },
       el("strong", {}, titulo), el("span", {}, texto));
-    b.addEventListener("click", () => { estado.modalidad = id; ir("catalogo", { modalidad: id }); });
+    b.addEventListener("click", () => { estado.modalidad = id; if (id === "local") ir("local-jugadores"); else ir("catalogo", { modalidad: id }); });
     return b;
   };
   app.append(el("section", { class: "tarjeta" },

@@ -3,8 +3,8 @@ import { el, conSvg } from "./dom.js";
 import { ir } from "./navigation.js";
 import { estado, guardarPerfil } from "./state.js";
 import * as P from "./characters.js";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js";
 
-const MAX_NOMBRE = 14;
 const TABS = [["listos", "Listos"], ["cuerpo", "Cuerpo"], ["color", "Color"], ["ropa", "Ropa"], ["sombrero", "Sombrero"], ["cara", "Cara"], ["objeto", "Objeto"]];
 const COLECCION = { cuerpo: "cuerpos", ropa: "ropas", sombrero: "sombreros", cara: "caras", objeto: "objetos" };
 const miniatura = sel => `<svg viewBox="0 0 120 130" aria-hidden="true" focusable="false">${P.dibujo(sel)}</svg>`;
@@ -75,7 +75,7 @@ export function pintarPerfil(app, datos = {}) {
   function refrescar(pop) { pintarGrande(pop); pintarOpciones(); }
 
   function jugar() {
-    const nombre = entrada.value.replace(/\s+/g, " ").trim().slice(0, MAX_NOMBRE).trim();
+    const nombre = limpiarNombre(entrada.value);
     if (!nombre) {
       error.textContent = "Escribe tu nombre para jugar.";
       entrada.setAttribute("aria-invalid", "true");

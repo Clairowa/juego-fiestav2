@@ -172,3 +172,36 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .acciones { margin-top: 1.2rem; }
 .espera { font-size: .95rem; }
 .aviso-lobby { min-height: 1.4em; margin: .6rem 0 0; color: var(--acento); font-size: .9rem; }
+
+/* ---------- Un solo celular (Etapa 5) ---------- */
+.solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fila-agregar { display: flex; gap: .5rem; align-items: stretch; margin-top: .8rem; }
+.fila-agregar input { flex: 1; min-width: 0; margin-top: 0; }
+.fila-agregar .btn.agregar { width: auto; margin: 0; padding: 0 1.2rem; }
+
+.jugadores-local { list-style: none; margin: 0 0 .4rem; padding: 0; display: grid; grid-template-columns: 1fr; gap: .5rem; text-align: left; }
+.jl { display: flex; align-items: center; gap: .6rem; padding: .45rem .6rem; border-radius: 16px; background: var(--panel); }
+.jl .num { flex: none; width: 1.6rem; text-align: center; color: var(--suave); font-weight: 800; }
+.jl .av { flex: none; width: 54px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, .18); overflow: hidden; }
+.jl .av svg { width: 94%; height: 94%; }
+.jl .nombre { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icono { flex: none; min-height: 44px; padding: .3rem .7rem; border: 2px solid var(--borde); border-radius: 12px; background: transparent; color: var(--texto); font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; }
+.icono.quitar { border-color: var(--error); color: var(--error); }
+.icono:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+.resumen-jugadores { margin: .3rem 0 0; }
+.resumen-jugadores strong { color: var(--texto); }
+
+.turno { text-align: center; }
+.barra-turno { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.escena-turno { position: relative; width: 250px; height: 262px; margin: .6rem auto 0; }
+.avatar-turno { position: absolute; inset: 0; margin: auto; width: 226px; height: 242px; display: grid; place-items: center; background: var(--panel); border-radius: 50%; overflow: hidden; }
+.avatar-turno svg { width: 92%; height: 92%; }
+.nombre-turno { margin: .4rem 0 .6rem; font-size: 2rem; line-height: 1.15; overflow-wrap: anywhere; }
+.carta-contenido { min-height: 110px; margin: .4rem 0; padding: 1rem; display: grid; place-items: center; border: 3px dashed var(--borde); border-radius: 18px; background: var(--panel); }
+.carta-contenido p { margin: 0; }
+.turno .btn.play { min-height: 60px; font-size: 1.3rem; }
+.pendientes { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: .3rem 0 .6rem; }
+.mini-av { display: grid; place-items: center; width: 44px; height: 48px; border-radius: 50%; background: var(--panel); border: 3px solid transparent; overflow: hidden; }
+.mini-av svg { width: 94%; height: 94%; }
+.mini-av.ahora { border-color: var(--activo); }
+.mini-av.hecho { opacity: .35; }

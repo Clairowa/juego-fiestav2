@@ -46,7 +46,7 @@ export function validar(json) {
 export async function pintarCatalogo(app, datos = {}) {
   const consulta = !!datos.consulta, modalidad = datos.modalidad || estado.modalidad;
   const volver = el("button", { type: "button", class: "volver" }, "← Volver");
-  volver.addEventListener("click", () => ir(consulta ? "menu" : "modalidad"));
+  volver.addEventListener("click", () => ir(consulta ? "menu" : modalidad === "local" ? "local-jugadores" : "modalidad"));
   const caja = el("section", { class: "tarjeta ancho" }, volver);
   app.append(caja);
 
@@ -58,8 +58,19 @@ export async function pintarCatalogo(app, datos = {}) {
     return;
   }
 
+  if (!consulta && modalidad === "local" && !(estado.local && estado.local.jugadores.length >= 2)) { // sin jugadores no hay partida
+    const ir1 = el("button", { type: "button", class: "btn play" }, "Agregar jugadores");
+    ir1.addEventListener("click", () => ir("local-jugadores"));
+    caja.append(el("h1", {}, "Faltan los jugadores"), el("p", {}, "Primero dinos quiénes juegan."), ir1);
+    return;
+  }
   caja.append(el("h1", {}, consulta ? "Modos de juego" : "Elige un modo"));
   if (!consulta) caja.append(el("p", {}, "Se juega: ", el("strong", {}, MODALIDADES[modalidad] || "—")));
+  if (!consulta && modalidad === "local") {
+    const cambiar = el("button", { type: "button", class: "enlace" }, "Cambiar jugadores");
+    cambiar.addEventListener("click", () => ir("local-jugadores"));
+    caja.append(el("p", { class: "resumen-jugadores" }, "Juegan: ", el("strong", {}, estado.local.jugadores.map(j => j.nombre).join(", "))), cambiar);
+  }
   const rejilla = el("div", { class: "catalogo" });
   lista.forEach((m, i) => rejilla.append(tarjetaModo(m, i, { consulta, modalidad })));
   caja.append(rejilla);
@@ -85,8 +96,8 @@ function tarjetaModo(m, i, { consulta, modalidad }) {
   return carta;
 }
 
-// En línea: se crea la sala con ese modo ya elegido. Un solo celular llega en la Etapa 5.
+// En línea: se crea la sala con ese modo ya elegido. Un solo celular: empieza la partida con los jugadores ya registrados.
 function elegirModo(m, modalidad) {
   if (modalidad === "online") { ir("sala-nueva", { juego: m.id }); return; }
-  ir("pronto", { titulo: m.nombre, texto: "Jugar con un solo celular llega pronto. Está en camino." });
+  ir("local-partida", { modo: m.id });
 }

@@ -22,3 +22,11 @@
   .mini-modos { grid-template-columns: 1fr 1fr; }
   .mini-modo { flex-wrap: wrap; }
 }
+
+/* Un solo celular en pantallas anchas: lista en dos columnas y turno más grande */
+@media (min-width: 720px) {
+  .jugadores-local { grid-template-columns: 1fr 1fr; }
+  .escena-turno { width: 300px; height: 314px; }
+  .avatar-turno { width: 270px; height: 290px; }
+  .nombre-turno { font-size: 2.6rem; }
+}

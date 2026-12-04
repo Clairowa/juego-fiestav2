@@ -7,7 +7,9 @@ import { connect, getDb, getUid } from "./firebase.js";
 import { guardarSala, olvidarSala } from "./state.js";
 import { paraSala } from "./characters.js";
 
-export const MIN_JUGADORES = 2, MAX_JUGADORES = 15, MAX_NOMBRE = 14, RELEVO_MS = 6000;
+import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js";
+export { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico };
+export const RELEVO_MS = 6000;
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ"; // sin I, L ni O para que no se confundan con 1 y 0
 
 export class SalaError extends Error {
@@ -19,17 +21,6 @@ export const normalizarCodigo = txt => [...String(txt || "").toUpperCase()].filt
 const codigoAzar = () => Array.from({ length: 4 }, () => ALFABETO[Math.floor(Math.random() * ALFABETO.length)]).join("");
 const esPermiso = e => !!e && (e.code === "PERMISSION_DENIED" || /permission[_ ]denied/i.test(e.message || ""));
 const R = (codigo, sub = "") => ref(getDb(), `rooms/${codigo}${sub ? "/" + sub : ""}`);
-
-// Si el nombre ya está en la sala, el nuevo pasa a "Nombre (2)", "Nombre (3)"... sin pasar de 14 caracteres.
-export function nombreUnico(nombre, existentes) {
-  const usados = new Set(existentes.map(n => String(n).toLowerCase()));
-  if (!usados.has(nombre.toLowerCase())) return nombre;
-  for (let n = 2; n < 100; n++) {
-    const suf = ` (${n})`, c = nombre.slice(0, MAX_NOMBRE - suf.length).trimEnd() + suf;
-    if (!usados.has(c.toLowerCase())) return c;
-  }
-  return nombre;
-}
 
 // De objeto de Firebase a lista ordenada por llegada (el más antiguo primero).
 export const ordenar = obj => Object.entries(obj || {})
