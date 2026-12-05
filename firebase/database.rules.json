@@ -91,7 +91,7 @@
               ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms/' + $code + '/players/' + auth.uid).exists() && root.child('rooms/' + $code + '/meta/state').val() === 'question' && $q === root.child('rooms/' + $code + '/meta/q').val() + ''",
               ".validate": "(newData.isString() && newData.val().length <= 40) || newData.isBoolean() || newData.hasChildren()",
               "$i": {
-                ".validate": "$i.matches(/^[0-2]$/) && newData.isString() && newData.val().length <= 40 && (root.child('rooms/' + $code + '/meta/game').val() !== 'quien-es-mas-probable' || (newData.val() !== auth.uid && root.child('rooms/' + $code + '/players/' + newData.val()).exists()))"
+                ".validate": "$i.matches(/^[0-2]$/) && newData.isString() && newData.val().length <= 40 && (root.child('rooms/' + $code + '/meta/game').val() !== 'quien-es-mas-probable' || root.child('rooms/' + $code + '/players/' + newData.val()).exists())"
               }
             }
           }
