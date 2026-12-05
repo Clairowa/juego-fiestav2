@@ -1,0 +1,37 @@
+/* Ajustes para pantallas más grandes (tablet y computadora). El diseño base ya es para celular. */
+@media (min-width: 720px) {
+  #app { padding-top: 84px; }
+  .tarjeta, .perfil { width: min(100%, 560px); padding: 1.6rem; }
+  .escena { width: 250px; height: 262px; }
+  .grande { width: 226px; height: 242px; }
+  .opciones { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .op { font-size: .74rem; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #app { padding-top: 56px; }
+}
+
+/* Catálogo en dos columnas en tablet y computadora */
+@media (min-width: 720px) {
+  .catalogo { grid-template-columns: 1fr 1fr; gap: 1rem; }
+}
+
+/* Lobby en dos columnas en pantallas anchas */
+@media (min-width: 720px) {
+  .jugadores { grid-template-columns: 1fr 1fr; }
+  .mini-modos { grid-template-columns: 1fr 1fr; }
+  .mini-modo { flex-wrap: wrap; }
+}
+
+/* Un solo celular en pantallas anchas: lista en dos columnas y turno más grande */
+@media (min-width: 720px) {
+  .jugadores-local { grid-template-columns: 1fr 1fr; }
+  .escena-turno { width: 300px; height: 314px; }
+  .avatar-turno { width: 270px; height: 290px; }
+  .nombre-turno { font-size: 2.6rem; }
+}
+
+@media (min-width: 720px) {
+  .objetivos { grid-template-columns: repeat(3, 1fr); }
+  .partida .pregunta-texto { font-size: 2rem; }
+}

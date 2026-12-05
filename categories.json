@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "categorias": [
+    {
+      "id": "amigos",
+      "nombre": "🤝 Amigos"
+    },
+    {
+      "id": "pareja",
+      "nombre": "❤️ Pareja"
+    },
+    {
+      "id": "fiesta",
+      "nombre": "🎉 Fiesta"
+    }
+  ]
+}

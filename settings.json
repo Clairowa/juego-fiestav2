@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "intensidades": [
+    {
+      "id": 1,
+      "nombre": "😎 Normal"
+    },
+    {
+      "id": 2,
+      "nombre": "🌶️ Picante"
+    }
+  ]
+}

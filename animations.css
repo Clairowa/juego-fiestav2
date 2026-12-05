@@ -1,0 +1,58 @@
+/* Animaciones y transiciones (Etapa 2). Todo se apaga con "reducir movimiento" al final del archivo. */
+.forma { position: absolute; opacity: .5; animation: flotar var(--d, 7s) ease-in-out infinite alternate; }
+.forma svg { display: block; animation: girar var(--g, 4s) ease-in-out infinite alternate; }
+#bandas { position: absolute; top: 0; left: 50%; width: 1920px; margin-left: -960px; height: 70px; }
+.ban { transform-box: fill-box; transform-origin: 50% 0; animation: balanceo var(--b, 2s) ease-in-out infinite alternate; }
+.rayos { animation: rotar 40s linear infinite; }
+.grande { animation: bote 2.8s ease-in-out infinite; }
+.grande.pop { animation: pop .35s ease-out; }
+.btn.play { animation: brillo 2s ease-in-out infinite; }
+.avatar-carga { animation: bote 1s ease-in-out infinite; }
+
+/* Transición entre pantallas */
+#app { transition: opacity .18s ease, transform .18s ease; }
+#app.sale { opacity: 0; transform: translateY(8px); }
+#app.entra { animation: entra .35s ease-out; }
+
+@keyframes flotar { from { transform: translateY(0); } to { transform: translateY(-30px); } }
+@keyframes girar { from { transform: rotate(-22deg); } to { transform: rotate(26deg); } }
+@keyframes balanceo { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes rotar { to { transform: rotate(360deg); } }
+@keyframes bote { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+@keyframes pop { 0% { transform: scale(.88) rotate(-4deg); } 60% { transform: scale(1.07) rotate(2deg); } 100% { transform: scale(1); } }
+@keyframes brillo { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 200, 61, 0); } 50% { box-shadow: 0 0 18px 4px rgba(255, 200, 61, .55); } }
+@keyframes entra { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes llenar { to { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .forma, .forma svg, .ban, .rayos, .grande, .btn.play, .avatar-carga, #app.entra { animation: none !important; }
+  #app { transition: none; }
+  .barra i { animation-duration: 1ms !important; width: 100%; }
+}
+
+/* Menú y catálogo (Etapa 3): los botones y tarjetas entran en escalera y responden al toque. */
+.tile, .modo, .modalidad { animation: escalon .4s ease-out both; animation-delay: calc(var(--i, 0) * 70ms); }
+.tile, .modalidad, .btn { transition: transform .12s ease, filter .12s ease; }
+.tile:active, .modalidad:active, .btn:active { transform: scale(.97); }
+@media (hover: hover) { .tile:hover, .modalidad:hover { filter: brightness(1.12); transform: translateY(-2px); } }
+@keyframes escalon { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tile, .modo, .modalidad { animation: none !important; }
+  .tile, .modalidad, .btn { transition: none; }
+  .tile:hover, .modalidad:hover, .tile:active, .modalidad:active, .btn:active { transform: none; }
+}
+
+/* Lobby (Etapa 4): los jugadores aparecen con un pequeño salto y el código brilla suavemente */
+.jugador { animation: entra .3s ease-out; }
+.codigo { animation: brillo 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .jugador, .codigo { animation: none !important; } }
+
+/* Un solo celular (Etapa 5): el personaje de turno "respira" y salta al cambiar */
+.avatar-turno { animation: bote 2.8s ease-in-out infinite; }
+.avatar-turno.pop { animation: pop .35s ease-out; }
+.jl { animation: entra .25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .avatar-turno, .avatar-turno.pop, .jl { animation: none !important; } }
+
+/* El juego (Etapa 6): cada fase entra suave */
+.partida > * { animation: entra .3s ease-out; }
+@media (prefers-reduced-motion: reduce) { .partida > *, .barra-voto i { animation: none !important; transition: none !important; } }
