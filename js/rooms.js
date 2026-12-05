@@ -2,7 +2,7 @@
 // Estructura en la base:  rooms/{CODIGO}/meta    { host, state, created, game? }
 //                         rooms/{CODIGO}/players/{uid} { name, character, online, joinedAt }
 // Este archivo solo habla con Firebase; la pantalla vive en lobby.js. Se carga cuando se necesita una sala.
-import { ref, set, get, remove, onValue, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { connect, getDb, getUid } from "./firebase.js";
 import { guardarSala, olvidarSala } from "./state.js";
 import { paraSala } from "./characters.js";
@@ -170,3 +170,5 @@ export function exceso(jugadores, anfitrion) {
 export const tomarAnfitrion = codigo => set(R(codigo, "meta/host"), getUid());
 export const elegirJuego = (codigo, id) => set(R(codigo, "meta/game"), id);
 export const expulsar = (codigo, uid) => remove(R(codigo, `players/${uid}`));
+
+export const fijarAjustes = (codigo, opciones) => update(R(codigo, "meta"), { category: opciones.categoria, intensity: opciones.intensidad, rounds: null });

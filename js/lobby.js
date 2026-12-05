@@ -1,4 +1,5 @@
 // Pantallas de las salas (Etapa 4): crear sala, unirse con código y lobby. La parte de Firebase está en rooms.js.
+import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js";
 import { el, conSvg } from "./dom.js";
 import { ir, alSalir } from "./navigation.js";
 import { estado, olvidarSala } from "./state.js";
@@ -92,6 +93,7 @@ const CORONA = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="tru
 
 export function pintarLobby(app, { codigo }) {
   const uid = S.miUid();
+  let ajustes = null, guardando = false, iniciando = false;
   let ultimo = null, modos = null, errorModos = "", info = null, cargandoInfo = false, redirigido = false, confirmando = false, avisoT = null;
   const relevo = S.vigilarRelevo(codigo);
 
@@ -172,13 +174,23 @@ export function pintarLobby(app, { codigo }) {
       filas.append(fila);
     });
     modoCaja.append(filas);
-    if (elegido && info && info.id === elegido.id) { // rondas de la partida: las ajusta el anfitrión
-      const n = E.limitarRondas(est.meta.rounds == null ? E.rondasIniciales(info.disponibles) : est.meta.rounds, info.disponibles);
-      const cambiar = d => S.fijarRondas(codigo, E.limitarRondas(n + d, info.disponibles)).catch(() => anunciar("No se pudo cambiar las rondas."));
+    if (elegido && ajustes) modoCaja.append(selectorAjustes(ajustes, opciones(est.meta), est.esAnfitrion && !guardando && !iniciando, async nuevo => {
+      if (guardando || iniciando) return;
+      guardando = true;
+      pintarModo(ultimo); pintarAcciones(ultimo);
+      try { await S.fijarAjustes(codigo, nuevo); }
+      catch (err) { anunciar("No se pudieron guardar los ajustes."); }
+      finally { guardando = false; pintarModo(ultimo); pintarAcciones(ultimo); }
+    }));
+    if (elegido && info && info.id === elegido.id) {
+      const disponibles = filtrar(info.items, { ...opciones(est.meta), modalidad: "online" }).length;
+      if (!disponibles) { modoCaja.append(el("p", {}, "No hay preguntas para esta combinación.")); return; } // rondas de la partida: las ajusta el anfitrión
+      const n = E.limitarRondas(est.meta.rounds == null ? E.rondasIniciales(disponibles) : est.meta.rounds, disponibles);
+      const cambiar = d => S.fijarRondas(codigo, E.limitarRondas(n + d, disponibles)).catch(() => anunciar("No se pudo cambiar las rondas."));
       const fila = el("div", { class: "rondas" }, el("span", {}, "Rondas"));
       if (est.esAnfitrion) { const menos = el("button", { type: "button", class: "icono", "aria-label": "Una ronda menos" }, "−"), mas = el("button", { type: "button", class: "icono", "aria-label": "Una ronda más" }, "+"); menos.addEventListener("click", () => cambiar(-1)); mas.addEventListener("click", () => cambiar(1)); fila.append(menos); fila.append(el("strong", { class: "num-rondas", "aria-live": "polite" }, String(n))); fila.append(mas); }
       else fila.append(el("strong", { class: "num-rondas" }, String(n)));
-      fila.append(el("small", {}, `de ${info.disponibles} preguntas`));
+      fila.append(el("small", {}, `de ${disponibles} preguntas`));
       modoCaja.append(fila);
     }
   }
@@ -189,8 +201,8 @@ export function pintarLobby(app, { codigo }) {
     const modo = modos.find(m => m.id === est.meta.game);
     if (!modo || modo.estado !== "disponible" || (info && info.id === modo.id)) return;
     cargandoInfo = true;
-    try { const items = await cargarContenido(modo); info = { id: modo.id, disponibles: filtrar(items, { ...OPCIONES_POR_DEFECTO, modalidad: "online" }).length }; }
-    catch (err) { console.error(err); info = { id: modo.id, disponibles: 0 }; anunciar("No se pudo leer el contenido del modo."); }
+    try { const items = await cargarContenido(modo); info = { id: modo.id, items }; }
+    catch (err) { console.error(err); info = { id: modo.id, items: [] }; anunciar("No se pudo leer el contenido del modo."); }
     cargandoInfo = false;
     if (ultimo) { pintarModo(ultimo); pintarAcciones(ultimo); }
   }
@@ -200,19 +212,21 @@ export function pintarLobby(app, { codigo }) {
     const enLinea = est.jugadores.filter(j => j.online).length, faltan = Math.max(0, S.MIN_JUGADORES - enLinea);
     if (est.esAnfitrion) {
       const modo = modos && modos.find(m => m.id === est.meta.game);
-      const listo = !faltan && !!modo && modo.estado === "disponible" && !!info && info.disponibles > 0;
+      const listo = !faltan && !!modo && modo.estado === "disponible" && !!ajustes && !guardando && !iniciando && !!info && info.id === modo.id && filtrar(info.items, { ...opciones(est.meta), modalidad: "online" }).length > 0;
       const iniciar = el("button", { type: "button", class: "btn play", "aria-disabled": String(!listo) }, "Iniciar partida");
       iniciar.addEventListener("click", async () => {
         if (faltan) return anunciar(`Faltan ${faltan} jugador${faltan > 1 ? "es conectados" : " conectado"} para empezar.`);
         if (!est.meta.game) return anunciar("Elige primero un modo de juego.");
         if (!listo) return anunciar("Ese modo todavía no está listo.");
+        if (guardando || iniciando) return;
+        iniciando = true;
         iniciar.setAttribute("aria-disabled", "true");
         try {
-          const items = await cargarContenido(modo), utiles = filtrar(items, { ...OPCIONES_POR_DEFECTO, modalidad: "online" });
+          const items = await cargarContenido(modo), utiles = filtrar(items, { ...opciones(est.meta), modalidad: "online" });
           const rondas = E.limitarRondas(est.meta.rounds == null ? E.rondasIniciales(utiles.length) : est.meta.rounds, utiles.length);
           const juego = (await import(`../${modo.modulo}`)).default;
-          await T.iniciarPartidaOnline(codigo, est.meta, { ids: elegirOrden(utiles, rondas).map(i => i.id), rondas, version: firma(items), segundos: juego.segundos });
-        } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar("No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); }
+          await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: elegirOrden(utiles, rondas).map(i => i.id), rondas, version: firma(items), segundos: juego.segundos });
+        } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar("No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; }
       });
       acciones.append(iniciar);
     } else {
@@ -253,6 +267,6 @@ export function pintarLobby(app, { codigo }) {
     }
   });
   alSalir(() => { dejar(); relevo.detener(); clearTimeout(avisoT); });
-  cargarModos().then(m => { modos = m; }).catch(e => { errorModos = "No se pudo cargar la lista de modos."; console.error(e); })
+  Promise.all([cargarModos(), cargarAjustes()]).then(([m, a]) => { modos = m; ajustes = a; }).catch(e => { errorModos = "No se pudo cargar la lista de modos."; console.error(e); })
     .finally(() => { if (ultimo && ultimo.meta.state === "lobby") { pintarModo(ultimo); pintarAcciones(ultimo); cargarInfo(ultimo); } });
 }

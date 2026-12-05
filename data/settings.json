@@ -1,4 +1,13 @@
 {
-  "_etapa": "7",
-  "_nota": "Ajustes privados: interruptor de contenido +18 y versión del contenido. Vacío a propósito: se llena en esa etapa."
+  "version": 1,
+  "intensidades": [
+    {
+      "id": 1,
+      "nombre": "😎 Normal"
+    },
+    {
+      "id": 2,
+      "nombre": "🌶️ Picante"
+    }
+  ]
 }

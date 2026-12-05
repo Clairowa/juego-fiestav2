@@ -1,5 +1,6 @@
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
+import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js";
 import { el, conSvg } from "./dom.js";
 import { ir, alSalir } from "./navigation.js";
 import { estado, olvidarSala } from "./state.js";
@@ -24,27 +25,37 @@ export async function pintarPartidaAjustes(app, { modo: modoId } = {}) {
   const sesion = estado.local, caja = el("section", { class: "tarjeta" }, volver("catalogo", { modalidad: "local" }));
   app.append(caja);
   if (!sesion || sesion.jugadores.length < 2) { caja.append(el("h1", {}, "Faltan los jugadores"), el("p", {}, "Primero dinos quiénes juegan.")); return; }
-  let modo, todos, utiles;
+  let modo, todos, utiles, ajustes;
+  let actual = opciones();
   try {
     modo = (await cargarModos()).find(m => m.id === modoId);
     todos = await cargarContenido(modo);
+    ajustes = await cargarAjustes();
     utiles = filtrar(todos, { ...OPCIONES_POR_DEFECTO, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
-  if (!utiles.length) { caja.append(el("h1", {}, modo.nombre), el("p", {}, "No hay preguntas para esta combinación todavía.")); return; }
+
   let n = E.rondasIniciales(utiles.length);
   const num = el("strong", { class: "num-rondas", "aria-live": "polite" }), menos = el("button", { type: "button", class: "icono", "aria-label": "Una ronda menos" }, "−"), mas = el("button", { type: "button", class: "icono", "aria-label": "Una ronda más" }, "+");
-  const pintar = () => { num.textContent = String(n); menos.setAttribute("aria-disabled", String(n <= 1)); mas.setAttribute("aria-disabled", String(n >= E.rondasMaximas(utiles.length))); };
+  const controles = el("div"), cantidad = el("small");
+  const pintar = () => {
+    utiles = filtrar(todos, { ...actual, modalidad: "local" });
+    n = utiles.length ? E.limitarRondas(n, utiles.length) : 0;
+    controles.replaceChildren(selectorAjustes(ajustes, actual, true, nuevo => { actual = nuevo; n = 10; pintar(); }));
+    cantidad.textContent = utiles.length ? "de " + utiles.length + " preguntas" : "No hay preguntas para esta combinación.";
+    empezar.disabled = !utiles.length; menos.disabled = n <= 1; mas.disabled = !utiles.length || n >= E.rondasMaximas(utiles.length);
+    num.textContent = String(n); menos.setAttribute("aria-disabled", String(n <= 1)); mas.setAttribute("aria-disabled", String(n >= E.rondasMaximas(utiles.length))); };
   menos.addEventListener("click", () => { n = E.limitarRondas(n - 1, utiles.length); pintar(); });
   mas.addEventListener("click", () => { n = E.limitarRondas(n + 1, utiles.length); pintar(); });
   const empezar = el("button", { type: "button", class: "btn play" }, "Empezar");
   empezar.addEventListener("click", async () => {
+    if (!utiles.length) return;
     const juego = await cargarJuego(modo);
     sesion.partida = { modoId, modo, juego, todos: utiles, n, transporte: crearTransporteLocal({ items: elegirOrden(utiles, n), jugadores: sesion.jugadores }) };
     ir("partida-local", { modo: modoId });
   });
   pintar();
   caja.append(el("h1", {}, modo.nombre), el("p", {}, "Juegan: ", el("strong", {}, sesion.jugadores.map(j => j.nombre).join(", "))),
-    el("div", { class: "rondas" }, el("span", {}, "Rondas"), menos, num, mas, el("small", {}, `de ${utiles.length} preguntas`)), empezar);
+    controles, el("div", { class: "rondas" }, el("span", {}, "Rondas"), menos, num, mas, cantidad), empezar);
 }
 
 /* ---------- Un solo celular: la partida ---------- */

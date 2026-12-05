@@ -78,6 +78,7 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     // Solo el anfitrión: vuelve todos al lobby (sirve para "jugar otra vez" y para terminar la partida).
     async reiniciar() {
       const m = ultimaMeta, base = { host: m.host, state: "lobby", created: m.created };
+      if (m.category) base.category = m.category; if (m.intensity) base.intensity = m.intensity;
       if (m.game) base.game = m.game; if (m.rounds) base.rounds = m.rounds;
       await remove(R(codigo, "votes"));
       await set(R(codigo, "meta"), base);

@@ -1,4 +1,17 @@
 {
-  "_etapa": "7",
-  "_nota": "Categorías (amigos, pareja, fiesta, borrachera, fuerte) e intensidades (1-3). Vacío a propósito: se llena en esa etapa."
+  "version": 1,
+  "categorias": [
+    {
+      "id": "amigos",
+      "nombre": "🤝 Amigos"
+    },
+    {
+      "id": "pareja",
+      "nombre": "❤️ Pareja"
+    },
+    {
+      "id": "fiesta",
+      "nombre": "🎉 Fiesta"
+    }
+  ]
 }
