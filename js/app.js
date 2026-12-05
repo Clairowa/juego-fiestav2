@@ -7,6 +7,7 @@ import { pintarPerfil } from "./profile.js";
 import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js";
 import { pintarCatalogo } from "./catalog.js";
 import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js";
+import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js";
 import { iniciarDecoracion } from "./decoration.js";
 import { explicarError } from "./connection-status.js";
 
@@ -18,6 +19,9 @@ registrar("pronto", pintarPronto);
 registrar("ajustes", pintarAjustes);
 registrar("local-jugadores", pintarLocalJugadores);
 registrar("local-partida", pintarLocalPartida);
+registrar("partida-ajustes", pintarPartidaAjustes);
+registrar("partida-local", pintarPartidaLocal);
+registrar("partida", pintarPartidaOnline);
 
 // Las salas usan Firebase: su código se descarga solo al entrar a ellas, así el resto de la app nunca depende de Firebase.
 function perezosa(ruta, funcion) {

@@ -205,3 +205,45 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .mini-av svg { width: 94%; height: 94%; }
 .mini-av.ahora { border-color: var(--activo); }
 .mini-av.hecho { opacity: .35; }
+
+/* ---------- El juego: votar, resultados y final (Etapa 6) ---------- */
+.rondas { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 1rem 0; flex-wrap: wrap; }
+.rondas .icono { min-width: 44px; font-size: 1.3rem; }
+.num-rondas { min-width: 2ch; font-size: 1.6rem; }
+.rondas small { color: var(--suave); }
+.icono[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+.partida .pregunta-texto { margin: .8rem 0 .3rem; font-size: 1.6rem; line-height: 1.25; }
+.partida .titular { color: var(--acento); font-weight: 800; font-size: 1.15rem; }
+.reloj { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+.reloj-barra { flex: 1; height: 12px; border-radius: 99px; background: var(--panel); overflow: hidden; }
+.reloj-barra i { display: block; height: 100%; width: 100%; background: var(--acento); border-radius: 99px; }
+.reloj span { min-width: 2ch; font-weight: 800; }
+.cuenta { min-height: 2.6rem; margin: .4rem 0; font-size: 2.2rem; font-weight: 900; color: var(--acento); }
+.objetivos { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .8rem 0; }
+.objetivo { display: flex; align-items: center; gap: .5rem; min-height: 64px; padding: .4rem .6rem; border: 3px solid transparent; border-radius: 16px; background: var(--panel); color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
+.objetivo strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.objetivo[aria-pressed="true"] { border-color: var(--activo); background: rgba(255, 200, 61, .16); }
+.objetivo:disabled { opacity: .55; cursor: default; }
+.objetivo:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+.objetivo .mini-av { flex: none; }
+.barras { list-style: none; margin: .8rem 0; padding: 0; display: grid; gap: .5rem; }
+.fila-voto { display: flex; align-items: center; gap: .6rem; padding: .35rem .5rem; border-radius: 14px; background: var(--panel); text-align: left; }
+.fila-voto .nombre { flex: none; width: 7.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila-voto .mini-av { flex: none; }
+.barra-voto { flex: 1; height: 14px; border-radius: 99px; background: rgba(0, 0, 0, .25); overflow: hidden; }
+.barra-voto i { display: block; height: 100%; background: var(--borde); border-radius: 99px; transition: width .6s ease; }
+.fila-voto.ganador { outline: 2px solid var(--activo); }
+.fila-voto.ganador .barra-voto i { background: var(--acento); }
+.cuenta-votos { flex: none; min-width: 2ch; font-weight: 900; text-align: right; }
+.podio { display: flex; align-items: flex-end; justify-content: center; gap: .6rem; margin: 1rem 0; }
+.puesto { display: flex; flex-direction: column; align-items: center; gap: .3rem; flex: 1; max-width: 140px; }
+.puesto .mini-av { width: 64px; height: 68px; }
+.puesto-1 .mini-av { width: 84px; height: 90px; border-color: var(--activo); }
+.puesto .base { width: 100%; padding: .3rem 0; border-radius: 12px 12px 0 0; background: var(--panel); font-weight: 900; font-size: 1.3rem; }
+.puesto-1 .base { padding: 1.2rem 0; background: var(--acento); color: var(--acento-texto); }
+.puesto-2 .base { padding: .8rem 0; }
+.corona-podio { color: var(--acento); }
+.ranking { margin: .6rem 0; padding-left: 1.6rem; display: grid; gap: .4rem; text-align: left; }
+.ranking li { display: flex; align-items: center; gap: .6rem; }
+.resumen-rondas { text-align: left; margin: .6rem 0; }
+.resumen-rondas ul { padding-left: 1.2rem; }

@@ -141,6 +141,27 @@ export function candidatoRelevo(meta, jugadores) {
   const c = jugadores.find(j => j.online && j.uid !== meta.host);
   return c ? c.uid : null;
 }
+// Vigila si hace falta un relevo y, cuando me toca el turno, toma el mando. Lo usan el lobby y la partida.
+// Cada conectado espera un poco más que el anterior: si el primero no está mirando, lo hace el siguiente.
+export function vigilarRelevo(codigo) {
+  const uid = getUid();
+  let timer = null, ultimo = null;
+  return {
+    revisar(est) {
+      ultimo = est;
+      const turno = rangoRelevo(est.meta, est.jugadores, uid);
+      if (turno >= 0 && !timer) {
+        timer = setTimeout(async () => {
+          timer = null;
+          if (ultimo && rangoRelevo(ultimo.meta, ultimo.jugadores, uid) >= 0) { try { await tomarAnfitrion(codigo); } catch { /* otro ya lo tomó */ } }
+        }, RELEVO_MS + turno * RELEVO_MS / 2);
+      } else if (turno < 0 && timer) { clearTimeout(timer); timer = null; }
+    },
+    detener() { clearTimeout(timer); timer = null; }
+  };
+}
+export const fijarRondas = (codigo, n) => set(R(codigo, "meta/rounds"), n);
+
 // Si por entrar dos a la vez en el último cupo se pasan de 15, sobran los últimos en llegar. El anfitrión nunca sobra.
 export function exceso(jugadores, anfitrion) {
   const sobran = jugadores.length - MAX_JUGADORES;

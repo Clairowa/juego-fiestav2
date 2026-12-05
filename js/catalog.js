@@ -36,6 +36,8 @@ export function validar(json) {
     if (!ESTADOS[m.estado]) fallos.push(`${quien}: 'estado' debe ser "disponible" o "proximamente" (tiene ${JSON.stringify(m.estado)})`);
     if (!Array.isArray(m.modalidades) || !m.modalidades.length || m.modalidades.some(x => !MODALIDADES[x])) fallos.push(`${quien}: 'modalidades' debe usar "online" y/o "local"`);
     if (typeof m.modulo !== "string" || !/^games\/[a-z0-9-]+\.js$/.test(m.modulo)) fallos.push(`${quien}: 'modulo' debe verse como "games/mi-modo.js"`);
+    if (m.estilo !== undefined && !["grupal", "turnos"].includes(m.estilo)) fallos.push(`${quien}: 'estilo' debe ser "grupal" o "turnos"`);
+    if (m.contenido !== undefined && !(Array.isArray(m.contenido) && m.contenido.every(f => typeof f === "string" && /^[a-z0-9-]+\.json$/.test(f)))) fallos.push(`${quien}: 'contenido' debe ser una lista de archivos .json`);
     if (typeof m.color !== "string" || !/^#[0-9a-fA-F]{6}$/.test(m.color)) fallos.push(`${quien}: 'color' debe ser un color como "#FF5DA2"`);
     if (typeof m.ilustracion !== "string" || !m.ilustracion.trim().startsWith("<svg")) fallos.push(`${quien}: 'ilustracion' debe ser un SVG`);
   });
@@ -99,5 +101,6 @@ function tarjetaModo(m, i, { consulta, modalidad }) {
 // En línea: se crea la sala con ese modo ya elegido. Un solo celular: empieza la partida con los jugadores ya registrados.
 function elegirModo(m, modalidad) {
   if (modalidad === "online") { ir("sala-nueva", { juego: m.id }); return; }
-  ir("local-partida", { modo: m.id });
+  if (m.estilo === "turnos") ir("local-partida", { modo: m.id }); // se juega por turnos
+  else ir("partida-ajustes", { modo: m.id }); // se juega entre todos: elegir rondas y empezar
 }

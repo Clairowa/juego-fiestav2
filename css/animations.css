@@ -52,3 +52,7 @@
 .avatar-turno.pop { animation: pop .35s ease-out; }
 .jl { animation: entra .25s ease-out; }
 @media (prefers-reduced-motion: reduce) { .avatar-turno, .avatar-turno.pop, .jl { animation: none !important; } }
+
+/* El juego (Etapa 6): cada fase entra suave */
+.partida > * { animation: entra .3s ease-out; }
+@media (prefers-reduced-motion: reduce) { .partida > *, .barra-voto i { animation: none !important; transition: none !important; } }

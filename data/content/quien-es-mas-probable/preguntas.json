@@ -1,4 +1,453 @@
 {
-  "_etapa": "8",
-  "_nota": "Preguntas de ¿Quién es más probable?. Vacío a propósito: se llena en esa etapa."
+  "version": 1,
+  "items": [
+    {
+      "id": "qmp-001",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién es más probable que llegue tarde a su propia boda?",
+      "votos": 1,
+      "active": true,
+      "corto": "Llegar tarde a su boda"
+    },
+    {
+      "id": "qmp-002",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se quedaría dormido en plena fiesta?",
+      "votos": 1,
+      "active": true,
+      "corto": "Dormirse en la fiesta"
+    },
+    {
+      "id": "qmp-003",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién lloraría primero viendo una película?",
+      "votos": 1,
+      "active": true,
+      "corto": "Llorar en las películas"
+    },
+    {
+      "id": "qmp-004",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién haría el mayor ridículo bailando?",
+      "votos": 1,
+      "active": true,
+      "corto": "Bailar sin vergüenza"
+    },
+    {
+      "id": "qmp-005",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sobreviviría más tiempo en una isla desierta?",
+      "votos": 1,
+      "active": true,
+      "corto": "Sobrevivir en una isla"
+    },
+    {
+      "id": "qmp-006",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se haría famoso en TikTok?",
+      "votos": 1,
+      "active": true,
+      "corto": "Hacerse famoso en TikTok"
+    },
+    {
+      "id": "qmp-007",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién le escribiría a su ex a las 3 de la mañana?",
+      "votos": 1,
+      "active": true,
+      "corto": "Escribirle a su ex de madrugada"
+    },
+    {
+      "id": "qmp-008",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién gastaría toda su plata en una sola noche?",
+      "votos": 1,
+      "active": true,
+      "corto": "Gastar todo en una noche"
+    },
+    {
+      "id": "qmp-009",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se perdería en su propia ciudad?",
+      "votos": 1,
+      "active": true,
+      "corto": "Perderse en su ciudad"
+    },
+    {
+      "id": "qmp-010",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quiénes se casarían primero?",
+      "votos": 2,
+      "active": true,
+      "corto": "Casarse primero"
+    },
+    {
+      "id": "qmp-011",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quiénes harían el mejor dúo para robar un banco?",
+      "votos": 2,
+      "active": true,
+      "corto": "Robar un banco"
+    },
+    {
+      "id": "qmp-012",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién mentiría mejor sin que se le note?",
+      "votos": 1,
+      "active": true,
+      "corto": "Mentir sin que se note"
+    },
+    {
+      "id": "qmp-013",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se quedaría con el micrófono toda la noche en el karaoke?",
+      "votos": 1,
+      "active": true,
+      "corto": "Dueño del karaoke"
+    },
+    {
+      "id": "qmp-014",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién empezaría una pelea de comida?",
+      "votos": 1,
+      "active": true,
+      "corto": "Pelea de comida"
+    },
+    {
+      "id": "qmp-015",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se comería la última porción sin preguntar?",
+      "votos": 1,
+      "active": true,
+      "corto": "Robar la última porción"
+    },
+    {
+      "id": "qmp-016",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién dejaría el celular sonando en pleno cine?",
+      "votos": 1,
+      "active": true,
+      "corto": "Celular sonando en el cine"
+    },
+    {
+      "id": "qmp-017",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién llegaría a ser presidente?",
+      "votos": 1,
+      "active": true,
+      "corto": "Ser presidente"
+    },
+    {
+      "id": "qmp-018",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién cambiaría de look después de una ruptura?",
+      "votos": 1,
+      "active": true,
+      "corto": "Cambio de look tras una ruptura"
+    },
+    {
+      "id": "qmp-019",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quiénes serían pareja si estuvieran solteros?",
+      "votos": 2,
+      "active": true,
+      "corto": "Mejor pareja"
+    },
+    {
+      "id": "qmp-020",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién guardaría mejor un secreto?",
+      "votos": 1,
+      "active": true,
+      "corto": "Guardar secretos"
+    },
+    {
+      "id": "qmp-021",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién contaría el secreto de otro «sin querer»?",
+      "votos": 1,
+      "active": true,
+      "corto": "Chismoso oficial"
+    },
+    {
+      "id": "qmp-022",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería el último en irse de la fiesta?",
+      "votos": 1,
+      "active": true,
+      "corto": "Último en irse"
+    },
+    {
+      "id": "qmp-023",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se iría de la fiesta sin despedirse?",
+      "votos": 1,
+      "active": true,
+      "corto": "Irse sin despedirse"
+    },
+    {
+      "id": "qmp-024",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿A quiénes llevarías a un apocalipsis zombi?",
+      "votos": 3,
+      "active": true,
+      "corto": "Equipo anti-zombis"
+    },
+    {
+      "id": "qmp-025",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se pondría a cocinar a medianoche?",
+      "votos": 1,
+      "active": true,
+      "corto": "Cocinar a medianoche"
+    },
+    {
+      "id": "qmp-026",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién olvidaría su propio cumpleaños?",
+      "votos": 1,
+      "active": true,
+      "corto": "Olvidar su cumpleaños"
+    },
+    {
+      "id": "qmp-027",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién ganaría un reality show?",
+      "votos": 1,
+      "active": true,
+      "corto": "Ganar un reality"
+    },
+    {
+      "id": "qmp-028",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se tatuaría algo por impulso?",
+      "votos": 1,
+      "active": true,
+      "corto": "Tatuarse por impulso"
+    },
+    {
+      "id": "qmp-029",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quiénes entrarían en pánico si se queda trabado el ascensor?",
+      "votos": 2,
+      "active": true,
+      "corto": "Pánico en el ascensor"
+    },
+    {
+      "id": "qmp-030",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tendría una empresa millonaria?",
+      "votos": 1,
+      "active": true,
+      "corto": "Empresario millonario"
+    },
+    {
+      "id": "qmp-031",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién nombraría a su ex en cualquier conversación?",
+      "votos": 1,
+      "active": true,
+      "corto": "Nombrar a su ex"
+    },
+    {
+      "id": "qmp-032",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos",
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién subiría una foto vergonzosa de otro?",
+      "votos": 1,
+      "active": true,
+      "corto": "Subir fotos vergonzosas"
+    }
+  ]
 }

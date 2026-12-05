@@ -15,16 +15,17 @@ export function registrar(nombre, pintar) { pantallas.set(nombre, pintar); }
 // Una pantalla registra aquí lo que debe apagar al irse (escuchas de Firebase, temporizadores...).
 export function alSalir(fn) { limpiezas.push(fn); }
 
-function anotarHistorial(nombre, datos) {
+function anotarHistorial(nombre, datos, reemplazar) {
   try {
     const marca = { n: nombre, d: JSON.parse(JSON.stringify(datos)) };
-    if (primera) history.replaceState(marca, ""); else history.pushState(marca, "");
+    if (primera || reemplazar) history.replaceState(marca, ""); else history.pushState(marca, "");
   } catch { /* sin historial: la app sigue funcionando */ }
   primera = false;
 }
 
 // sinHistorial: la pantalla se muestra pero no queda en el historial (para pasos que solo redirigen).
-export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistorial = false } = {}) {
+// reemplazar: ocupa el lugar de la pantalla actual en el historial (por ejemplo, del lobby a la partida).
+export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistorial = false, reemplazar = false } = {}) {
   const pintar = pantallas.get(nombre);
   if (!pintar) throw new Error(`Pantalla desconocida: ${nombre}`);
   const mio = ++turno, app = document.getElementById("app");
@@ -36,7 +37,7 @@ export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistor
   app.replaceChildren();
   actual = nombre;
   await pintar(app, datos);
-  if (!desdeHistorial && !sinHistorial && !DE_PASO.has(nombre)) anotarHistorial(nombre, datos);
+  if (!desdeHistorial && !sinHistorial && !DE_PASO.has(nombre)) anotarHistorial(nombre, datos, reemplazar);
   if (!sinMovimiento()) { app.classList.add("entra"); setTimeout(() => app.classList.remove("entra"), 400); }
   if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
 }

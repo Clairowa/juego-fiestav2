@@ -89,4 +89,6 @@ export function dibujo(sel) {
   return ropa(R && R.atras) + t(B.atras) + gorro(H && H.atras) + t(B.base) + ropa(R && R.frente) + t(B.brazos) + t(B.cabeza)
     + cara(C && C.frente) + gorro(H && H.frente) + objeto(O && O.frente);
 }
-export const svg = (sel, titulo = "Personaje") => `<svg viewBox="0 0 120 130" role="img" aria-label="${titulo}">${dibujo(sel)}</svg>`;
+// El título (a menudo el nombre de otro jugador) se escapa: entra en un atributo HTML y no debe poder cerrarlo ni agregar código.
+const escapar = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+export const svg = (sel, titulo = "Personaje") => `<svg viewBox="0 0 120 130" role="img" aria-label="${escapar(titulo)}">${dibujo(sel)}</svg>`;

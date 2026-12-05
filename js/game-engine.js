@@ -1,2 +1,44 @@
-// ETAPA 6 · Motor general: rondas, temporizador, turnos, resultados
-// (Vacío a propósito: se llena en esa etapa. Nada de esto vive en index.html.)
+// Motor general de juegos (Etapa 6): rondas, reloj, quién respondió y ranking. No sabe de Firebase ni de ningún juego concreto:
+// cada modo aporta sus reglas (games/<modo>.js) y cada modalidad su transporte (transport-online.js / transport-local.js).
+export const RONDAS_POR_DEFECTO = 10, RONDAS_MAX = 30;
+export const rondasMaximas = disponibles => Math.max(1, Math.min(RONDAS_MAX, disponibles));
+export const rondasIniciales = disponibles => Math.min(RONDAS_POR_DEFECTO, rondasMaximas(disponibles));
+export const limitarRondas = (n, disponibles) => Math.min(rondasMaximas(disponibles), Math.max(1, Math.round(Number(n) || 1)));
+
+// "Ana", "Ana y Beto", "Ana, Beto y Cami"
+export function listaNombres(ids, jugadores) {
+  const n = ids.map(id => (jugadores.find(j => j.id === id) || {}).name).filter(Boolean);
+  return n.length < 2 ? (n[0] || "") : `${n.slice(0, -1).join(", ")} y ${n[n.length - 1]}`;
+}
+
+// ¿Respondieron todos los que están en línea?
+export const todosRespondieron = (respuestas, jugadores) => {
+  const enLinea = jugadores.filter(j => j.online);
+  return enLinea.length > 0 && enLinea.every(j => respuestas && respuestas[j.id] !== undefined);
+};
+
+// historial: [{ q, item, respuestas }]. Suma los votos recibidos en todas las rondas y cuántas rondas ganó cada uno.
+export function ranking(juego, historial, jugadores) {
+  const acc = Object.fromEntries(jugadores.map(j => [j.id, { id: j.id, votos: 0, rondas: 0 }]));
+  const porRonda = historial.map(h => {
+    const r = juego.resumir(h.respuestas, jugadores);
+    r.filas.forEach(f => { acc[f.id].votos += f.votos; });
+    r.ganadores.forEach(id => { acc[id].rondas++; });
+    return { item: h.item, resumen: r };
+  });
+  const orden = jugadores.map(j => j.id);
+  const lista = Object.values(acc).sort((a, b) => b.votos - a.votos || b.rondas - a.rondas || orden.indexOf(a.id) - orden.indexOf(b.id));
+  return { lista, porRonda };
+}
+
+// Reloj de cuenta regresiva sobre una hora de fin (la hora del servidor en línea). Devuelve una función para pararlo.
+export function crearReloj({ finaliza, ahora, alTick, alTerminar, cada = 250 }) {
+  let hecho = false;
+  const paso = () => {
+    const restante = Math.max(0, finaliza - ahora());
+    alTick && alTick(restante);
+    if (restante <= 0 && !hecho) { hecho = true; alTerminar && alTerminar(); }
+  };
+  const id = setInterval(paso, cada); paso();
+  return () => clearInterval(id);
+}

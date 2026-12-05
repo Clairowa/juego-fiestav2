@@ -30,3 +30,8 @@
   .avatar-turno { width: 270px; height: 290px; }
   .nombre-turno { font-size: 2.6rem; }
 }
+
+@media (min-width: 720px) {
+  .objetivos { grid-template-columns: repeat(3, 1fr); }
+  .partida .pregunta-texto { font-size: 2rem; }
+}
