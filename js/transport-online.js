@@ -13,7 +13,16 @@ const lista = v => Array.isArray(v) ? v : Object.values(v || {});
 const esPermiso = e => !!e && (e.code === "PERMISSION_DENIED" || /permission[_ ]denied/i.test(e.message || ""));
 
 function leerDesfase() {
-  return new Promise(res => { const dejar = onValue(ref(getDb(), ".info/serverTimeOffset"), s => { dejar(); res(s.val() || 0); }); });
+  return new Promise((res, reject) => {
+    const dejar = onValue(
+      ref(getDb(), ".info/serverTimeOffset"),
+      s => {
+        res(s.val() || 0);
+        queueMicrotask(() => dejar());
+      },
+      reject
+    );
+  });
 }
 
 export async function leerMeta(codigo) { return (await get(R(codigo, "meta"))).val(); }
