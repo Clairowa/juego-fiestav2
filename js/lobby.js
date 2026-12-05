@@ -183,7 +183,7 @@ export function pintarLobby(app, { codigo }) {
       finally { guardando = false; pintarModo(ultimo); pintarAcciones(ultimo); }
     }));
     if (elegido && info && info.id === elegido.id) {
-      const disponibles = filtrar(info.items, { ...opciones(est.meta), modalidad: "online" }).length;
+      const disponibles = filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" }).length;
       if (!disponibles) { modoCaja.append(el("p", {}, "No hay preguntas para esta combinación.")); return; } // rondas de la partida: las ajusta el anfitrión
       const n = E.limitarRondas(est.meta.rounds == null ? E.rondasIniciales(disponibles) : est.meta.rounds, disponibles);
       const cambiar = d => S.fijarRondas(codigo, E.limitarRondas(n + d, disponibles)).catch(() => anunciar("No se pudo cambiar las rondas."));
@@ -212,7 +212,7 @@ export function pintarLobby(app, { codigo }) {
     const enLinea = est.jugadores.filter(j => j.online).length, faltan = Math.max(0, S.MIN_JUGADORES - enLinea);
     if (est.esAnfitrion) {
       const modo = modos && modos.find(m => m.id === est.meta.game);
-      const listo = !faltan && !!modo && modo.estado === "disponible" && !!ajustes && !guardando && !iniciando && !!info && info.id === modo.id && filtrar(info.items, { ...opciones(est.meta), modalidad: "online" }).length > 0;
+      const listo = !faltan && !!modo && modo.estado === "disponible" && !!ajustes && !guardando && !iniciando && !!info && info.id === modo.id && filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" }).length > 0;
       const iniciar = el("button", { type: "button", class: "btn play", "aria-disabled": String(!listo) }, "Iniciar partida");
       iniciar.addEventListener("click", async () => {
         if (faltan) return anunciar(`Faltan ${faltan} jugador${faltan > 1 ? "es conectados" : " conectado"} para empezar.`);
@@ -222,7 +222,7 @@ export function pintarLobby(app, { codigo }) {
         iniciando = true;
         iniciar.setAttribute("aria-disabled", "true");
         try {
-          const items = await cargarContenido(modo), utiles = filtrar(items, { ...opciones(est.meta), modalidad: "online" });
+          const items = await cargarContenido(modo), utiles = filtrar(items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" });
           const rondas = E.limitarRondas(est.meta.rounds == null ? E.rondasIniciales(utiles.length) : est.meta.rounds, utiles.length);
           const juego = (await import(`../${modo.modulo}`)).default;
           await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: elegirOrden(utiles, rondas).map(i => i.id), rondas, version: firma(items), segundos: juego.segundos });

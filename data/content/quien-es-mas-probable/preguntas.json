@@ -1,973 +1,701 @@
 {
-  "version": 1,
+  "version": 2,
   "items": [
     {
-      "id": "qmp-001",
+      "id": "rev71-01",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién es más probable que llegue tarde a su propia boda?",
-      "votos": 1,
+      "text": "¿Quién sería la peor persona para sentarse a tu lado en un minuto de silencio?",
       "active": true,
-      "corto": "Llegar tarde a su boda"
+      "votos": 1
     },
     {
-      "id": "qmp-002",
+      "id": "rev71-02",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién se quedaría dormido en plena fiesta?",
-      "votos": 1,
+      "text": "¿Quién podría imitar a alguien de este grupo con una sola frase y hacer que todos sepan quién es?",
       "active": true,
-      "corto": "Dormirse en la fiesta"
+      "votos": 1
     },
     {
-      "id": "qmp-003",
+      "id": "rev71-03",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién lloraría primero viendo una película?",
-      "votos": 1,
+      "text": "¿Quién diría «estoy a cinco minutos» mientras todavía busca qué ponerse?",
       "active": true,
-      "corto": "Llorar en las películas"
+      "votos": 1
     },
     {
-      "id": "qmp-004",
+      "id": "rev71-04",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién haría el mayor ridículo bailando?",
-      "votos": 1,
+      "text": "¿A quién llamarías si necesitaras que te recojan a las tres de la mañana?",
       "active": true,
-      "corto": "Bailar sin vergüenza"
+      "votos": 1
     },
     {
-      "id": "qmp-005",
+      "id": "rev71-05",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién sobreviviría más tiempo en una isla desierta?",
-      "votos": 1,
+      "text": "¿Qué dos del grupo jamás deberían sentarse juntos en una exposición?",
       "active": true,
-      "corto": "Sobrevivir en una isla"
+      "votos": 2
     },
     {
-      "id": "qmp-006",
+      "id": "rev71-06",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién se haría famoso en TikTok?",
-      "votos": 1,
+      "text": "¿Quién te reconocería desde media cuadra solo por tu forma de caminar?",
       "active": true,
-      "corto": "Hacerse famoso en TikTok"
+      "votos": 1
     },
     {
-      "id": "qmp-007",
+      "id": "rev71-07",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién le escribiría a su ex a las 3 de la mañana?",
-      "votos": 1,
+      "text": "¿Quién tiene guardado un sticker tuyo que tú darías lo que fuera por borrar?",
       "active": true,
-      "corto": "Escribirle a su ex de madrugada"
+      "votos": 1
     },
     {
-      "id": "qmp-008",
+      "id": "rev71-08",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién gastaría toda su plata en una sola noche?",
-      "votos": 1,
+      "text": "¿Quién se acuerda de una vergüenza tuya de hace años, hasta con fecha y testigos?",
       "active": true,
-      "corto": "Gastar todo en una noche"
+      "votos": 1
     },
     {
-      "id": "qmp-009",
+      "id": "rev71-09",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién se perdería en su propia ciudad?",
-      "votos": 1,
+      "text": "¿Qué dos podrían discutir veinte minutos sobre cómo llegar mientras los demás ya llegaron?",
       "active": true,
-      "corto": "Perderse en su ciudad"
+      "votos": 2
     },
     {
-      "id": "qmp-010",
+      "id": "rev71-10",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos",
-        "fiesta"
+        "amigos"
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quiénes se casarían primero?",
-      "votos": 2,
+      "text": "Si este grupo se hiciera famoso mañana, ¿a quién le pediríamos primero que borre sus historias destacadas?",
       "active": true,
-      "corto": "Casarse primero"
+      "votos": 1
     },
     {
-      "id": "qmp-011",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quiénes harían el mejor dúo para robar un banco?",
-      "votos": 2,
-      "active": true,
-      "corto": "Robar un banco"
-    },
-    {
-      "id": "qmp-012",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién mentiría mejor sin que se le note?",
-      "votos": 1,
-      "active": true,
-      "corto": "Mentir sin que se note"
-    },
-    {
-      "id": "qmp-013",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién se quedaría con el micrófono toda la noche en el karaoke?",
-      "votos": 1,
-      "active": true,
-      "corto": "Dueño del karaoke"
-    },
-    {
-      "id": "qmp-014",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién empezaría una pelea de comida?",
-      "votos": 1,
-      "active": true,
-      "corto": "Pelea de comida"
-    },
-    {
-      "id": "qmp-015",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién se comería la última porción sin preguntar?",
-      "votos": 1,
-      "active": true,
-      "corto": "Robar la última porción"
-    },
-    {
-      "id": "qmp-016",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién dejaría el celular sonando en pleno cine?",
-      "votos": 1,
-      "active": true,
-      "corto": "Celular sonando en el cine"
-    },
-    {
-      "id": "qmp-017",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién llegaría a ser presidente?",
-      "votos": 1,
-      "active": true,
-      "corto": "Ser presidente"
-    },
-    {
-      "id": "qmp-018",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién cambiaría de look después de una ruptura?",
-      "votos": 1,
-      "active": true,
-      "corto": "Cambio de look tras una ruptura"
-    },
-    {
-      "id": "qmp-019",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quiénes serían pareja si estuvieran solteros?",
-      "votos": 2,
-      "active": true,
-      "corto": "Mejor pareja"
-    },
-    {
-      "id": "qmp-020",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién guardaría mejor un secreto?",
-      "votos": 1,
-      "active": true,
-      "corto": "Guardar secretos"
-    },
-    {
-      "id": "qmp-021",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién contaría el secreto de otro «sin querer»?",
-      "votos": 1,
-      "active": true,
-      "corto": "Chismoso oficial"
-    },
-    {
-      "id": "qmp-022",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién sería el último en irse de la fiesta?",
-      "votos": 1,
-      "active": true,
-      "corto": "Último en irse"
-    },
-    {
-      "id": "qmp-023",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién se iría de la fiesta sin despedirse?",
-      "votos": 1,
-      "active": true,
-      "corto": "Irse sin despedirse"
-    },
-    {
-      "id": "qmp-024",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿A quiénes llevarías a un apocalipsis zombi?",
-      "votos": 3,
-      "active": true,
-      "corto": "Equipo anti-zombis"
-    },
-    {
-      "id": "qmp-025",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién se pondría a cocinar a medianoche?",
-      "votos": 1,
-      "active": true,
-      "corto": "Cocinar a medianoche"
-    },
-    {
-      "id": "qmp-026",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién olvidaría su propio cumpleaños?",
-      "votos": 1,
-      "active": true,
-      "corto": "Olvidar su cumpleaños"
-    },
-    {
-      "id": "qmp-027",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién ganaría un reality show?",
-      "votos": 1,
-      "active": true,
-      "corto": "Ganar un reality"
-    },
-    {
-      "id": "qmp-028",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién se tatuaría algo por impulso?",
-      "votos": 1,
-      "active": true,
-      "corto": "Tatuarse por impulso"
-    },
-    {
-      "id": "qmp-029",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quiénes entrarían en pánico si se queda trabado el ascensor?",
-      "votos": 2,
-      "active": true,
-      "corto": "Pánico en el ascensor"
-    },
-    {
-      "id": "qmp-030",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién tendría una empresa millonaria?",
-      "votos": 1,
-      "active": true,
-      "corto": "Empresario millonario"
-    },
-    {
-      "id": "qmp-031",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién nombraría a su ex en cualquier conversación?",
-      "votos": 1,
-      "active": true,
-      "corto": "Nombrar a su ex"
-    },
-    {
-      "id": "qmp-032",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos",
-        "fiesta"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién subiría una foto vergonzosa de otro?",
-      "votos": 1,
-      "active": true,
-      "corto": "Subir fotos vergonzosas"
-    },
-    {
-      "id": "qmp-033",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que organice una cita sorpresa?",
-      "votos": 1,
-      "active": true,
-      "corto": "Organice una cita sorpresa"
-    },
-    {
-      "id": "qmp-034",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que recuerde todos los aniversarios?",
-      "votos": 1,
-      "active": true,
-      "corto": "Recuerde todos los aniversarios"
-    },
-    {
-      "id": "qmp-035",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que robe las papas del plato del otro?",
-      "votos": 1,
-      "active": true,
-      "corto": "Robe las papas del plato del otro"
-    },
-    {
-      "id": "qmp-036",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que se quede dormido viendo una película juntos?",
-      "votos": 1,
-      "active": true,
-      "corto": "Se quede dormido viendo una película juntos"
-    },
-    {
-      "id": "qmp-037",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que escriba una carta de amor?",
-      "votos": 1,
-      "active": true,
-      "corto": "Escriba una carta de amor"
-    },
-    {
-      "id": "qmp-038",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que elija el destino de las vacaciones?",
-      "votos": 1,
-      "active": true,
-      "corto": "Elija el destino de las vacaciones"
-    },
-    {
-      "id": "qmp-039",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que prepare el desayuno sorpresa?",
-      "votos": 1,
-      "active": true,
-      "corto": "Prepare el desayuno sorpresa"
-    },
-    {
-      "id": "qmp-040",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que guarde todas las fotos juntos?",
-      "votos": 1,
-      "active": true,
-      "corto": "Guarde todas las fotos juntos"
-    },
-    {
-      "id": "qmp-041",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que invente un apodo cariñoso?",
-      "votos": 1,
-      "active": true,
-      "corto": "Invente un apodo cariñoso"
-    },
-    {
-      "id": "qmp-042",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "pareja"
-      ],
-      "intensity": 1,
-      "type": "question",
-      "text": "¿Quién es más probable que planee una noche de juegos?",
-      "votos": 1,
-      "active": true,
-      "corto": "Planee una noche de juegos"
-    },
-    {
-      "id": "qmp-043",
+      "id": "rev71-11",
       "game": "quien-es-mas-probable",
       "category": [
         "amigos"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que revele que tuvo un crush secreto?",
-      "votos": 1,
+      "text": "¿Quién estaría con tres a la vez y todavía diría «no tengo nada serio con nadie»?",
       "active": true,
-      "corto": "Revele que tuvo un crush secreto"
+      "votos": 1
     },
     {
-      "id": "qmp-044",
+      "id": "rev71-13",
       "game": "quien-es-mas-probable",
       "category": [
         "amigos"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que mande un mensaje coqueto y se arrepienta?",
-      "votos": 1,
+      "text": "Si todos estuvieran solteros, ¿qué dos de este grupo terminarían siendo pareja?",
       "active": true,
-      "corto": "Mande un mensaje coqueto y se arrepienta"
+      "votos": 2
     },
     {
-      "id": "qmp-045",
+      "id": "rev71-14",
       "game": "quien-es-mas-probable",
       "category": [
         "amigos"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que se ponga nervioso al recibir un cumplido?",
-      "votos": 1,
+      "text": "¿Quién volvería con su ex a escondidas para ahorrarse el sermón del grupo?",
       "active": true,
-      "corto": "Se ponga nervioso al recibir un cumplido"
+      "votos": 1
     },
     {
-      "id": "qmp-046",
+      "id": "rev71-16",
       "game": "quien-es-mas-probable",
       "category": [
         "amigos"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que confiese un flechazo inesperado?",
-      "votos": 1,
+      "text": "Si te enteraras de que dos de acá ya se besaron y lo guardaron en secreto, ¿de quiénes sospecharías?",
       "active": true,
-      "corto": "Confiese un flechazo inesperado"
+      "votos": 2
     },
     {
-      "id": "qmp-047",
+      "id": "rev71-17",
       "game": "quien-es-mas-probable",
       "category": [
         "amigos"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que coquetee sin darse cuenta?",
-      "votos": 1,
+      "text": "¿Quién diría «ya lo superé» y cinco minutos después preguntaría «¿y con quién vino?»?",
       "active": true,
-      "corto": "Coquetee sin darse cuenta"
+      "votos": 1
     },
     {
-      "id": "qmp-048",
+      "id": "rev71-18",
       "game": "quien-es-mas-probable",
       "category": [
         "amigos"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que se sonroje al hablar de su crush?",
-      "votos": 1,
+      "text": "¿Quién se picaría si su «solo amigo» o «solo amiga» empezara a salir con alguien?",
       "active": true,
-      "corto": "Se sonroje al hablar de su crush"
+      "votos": 1
     },
     {
-      "id": "qmp-049",
+      "id": "rev71-19",
       "game": "quien-es-mas-probable",
       "category": [
         "amigos"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que se atreva a invitar a salir a alguien?",
-      "votos": 1,
+      "text": "¿Quién le daría a su ex otra oportunidad después de habernos hecho jurar a todos que se lo impidiéramos?",
       "active": true,
-      "corto": "Se atreva a invitar a salir a alguien"
+      "votos": 1
     },
     {
-      "id": "qmp-050",
+      "id": "rev71-20",
       "game": "quien-es-mas-probable",
       "category": [
         "amigos"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que tenga una cita a ciegas?",
-      "votos": 1,
+      "text": "¿Quién se haría el sorprendido al escuchar un chisme del que fue protagonista?",
       "active": true,
-      "corto": "Tenga una cita a ciegas"
+      "votos": 1
     },
     {
-      "id": "qmp-051",
+      "id": "rev71-21",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos"
+        "pareja"
       ],
-      "intensity": 2,
+      "intensity": 1,
       "type": "question",
-      "text": "¿Quién es más probable que dedique una canción a alguien en secreto?",
-      "votos": 1,
+      "text": "¿Quién sabe, por un simple «ya», que al otro le pasa algo?",
       "active": true,
-      "corto": "Dedique una canción a alguien en secreto"
+      "votos": 1
     },
     {
-      "id": "qmp-052",
+      "id": "rev71-22",
       "game": "quien-es-mas-probable",
       "category": [
-        "amigos"
+        "pareja"
       ],
-      "intensity": 2,
+      "intensity": 1,
       "type": "question",
-      "text": "¿Quién es más probable que se enamore de alguien de su grupo?",
-      "votos": 1,
+      "text": "¿Quién podría pedir la comida de los dos y acertar hasta con las salsas?",
       "active": true,
-      "corto": "Se enamore de alguien de su grupo"
+      "votos": 1
     },
     {
-      "id": "qmp-053",
+      "id": "rev71-23",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién guardaría la entrada de su primera cita y sabría exactamente dónde está?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-24",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "Si volvieran al día en que se conocieron, ¿quién recordaría primero qué llevaba puesto el otro?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-25",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se queda despierto hasta recibir el «ya llegué»?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-26",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién notaría que el otro quiere irse de una reunión con solo cruzar miradas?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-27",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién recuerda un cumplido de hace meses que el otro ya olvidó haber dicho?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-28",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién diría «ven, te guardé la mejor parte» al compartir un postre?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-29",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sabría elegir la canción exacta para un video de ustedes dos?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-30",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería el primero en decir «extraño cuando hacíamos eso» y armar el plan para repetirlo?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-31",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que tome la iniciativa para dar un beso?",
-      "votos": 1,
+      "text": "¿Quién quiso dar el primer beso mucho antes de admitirlo?",
       "active": true,
-      "corto": "Tome la iniciativa para dar un beso"
+      "votos": 1
     },
     {
-      "id": "qmp-054",
+      "id": "rev71-32",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que prepare una sorpresa romántica atrevida?",
-      "votos": 1,
+      "text": "¿Quién tendría más roche si el otro leyera lo que le contó a su mejor amigo después de la primera cita?",
       "active": true,
-      "corto": "Prepare una sorpresa romántica atrevida"
+      "votos": 1
     },
     {
-      "id": "qmp-055",
+      "id": "rev71-33",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que se sonroje con una mirada?",
-      "votos": 1,
+      "text": "¿Quién mandaría un mensaje coqueto desde el otro lado de la mesa solo para verle la cara al otro?",
       "active": true,
-      "corto": "Se sonroje con una mirada"
+      "votos": 1
     },
     {
-      "id": "qmp-056",
+      "id": "rev71-34",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que proponga una cita inesperada?",
-      "votos": 1,
+      "text": "¿Quién se hace el difícil un ratito porque le encanta que el otro le siga el juego?",
       "active": true,
-      "corto": "Proponga una cita inesperada"
+      "votos": 1
     },
     {
-      "id": "qmp-057",
+      "id": "rev71-35",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que mande un mensaje coqueto a medianoche?",
-      "votos": 1,
+      "text": "¿Quién propuso «ver una película» aquella vez y ahora mismo ni se acuerda del título?",
       "active": true,
-      "corto": "Mande un mensaje coqueto a medianoche"
+      "votos": 1
     },
     {
-      "id": "qmp-058",
+      "id": "rev71-36",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que haga el primer movimiento?",
-      "votos": 1,
+      "text": "¿Quién tiene clarísimo qué prenda del otro fue la que le llamó la atención por primera vez?",
       "active": true,
-      "corto": "Haga el primer movimiento"
+      "votos": 1
     },
     {
-      "id": "qmp-059",
+      "id": "rev71-37",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que invente un reto romántico?",
-      "votos": 1,
+      "text": "¿Quién se atrevería a decir «eso que acabas de hacer me encanta» en pleno momento?",
       "active": true,
-      "corto": "Invente un reto romántico"
+      "votos": 1
     },
     {
-      "id": "qmp-060",
+      "id": "rev71-38",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que pida otro beso al despedirse?",
-      "votos": 1,
+      "text": "¿Quién alargaría una despedida diez minutos con la excusa de «un beso más»?",
       "active": true,
-      "corto": "Pida otro beso al despedirse"
+      "votos": 1
     },
     {
-      "id": "qmp-061",
+      "id": "rev71-39",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que se atreva a bailar muy cerca?",
-      "votos": 1,
+      "text": "Si hoy se conocieran de nuevo en una fiesta, ¿quién encontraría primero la forma de quedarse a solas con el otro?",
       "active": true,
-      "corto": "Se atreva a bailar muy cerca"
+      "votos": 1
     },
     {
-      "id": "qmp-062",
+      "id": "rev71-40",
       "game": "quien-es-mas-probable",
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que confiese una fantasía de cita romántica?",
-      "votos": 1,
+      "text": "¿Quién tiene una cita en mente que todavía le da un poquito de roche proponer?",
       "active": true,
-      "corto": "Confiese una fantasía de cita romántica"
+      "votos": 1
     },
     {
-      "id": "qmp-063",
+      "id": "rev71-41",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tiene la historia más rara de cómo terminó en esta fiesta?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-42",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién parece tranquilo hasta que suena esa canción que lo saca de la silla?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-43",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos parecen conocerse de toda la vida, aunque podrían haberse conocido hoy?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-44",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tiene pinta de saber hacer algo que nadie en esta mesa adivinaría?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-45",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "Si cada persona pusiera la última canción que escuchó a solas, ¿quién nos sorprendería más?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-46",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién parece tener un apodo cuya explicación merece una ronda entera?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-47",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tendría una foto con alguien famoso guardada en su celular?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-48",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos elegirías para un dúo de karaoke aunque todavía no hayas oído cantar a ninguno?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-49",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tiene pinta de haber trabajado en algo que jamás le adivinarías?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-50",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién podría contar una anécdota tan difícil de creer que terminaría sacando el celular para mostrar pruebas?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-51",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que se atreva a bailar con su crush?",
-      "votos": 1,
+      "text": "Si esto fuera una cita a ciegas por parejas, ¿a qué dos sentarías juntos para ver qué pasa?",
       "active": true,
-      "corto": "Se atreva a bailar con su crush"
+      "votos": 2
     },
     {
-      "id": "qmp-064",
+      "id": "rev71-52",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que reciba más cumplidos en la fiesta?",
-      "votos": 1,
+      "text": "¿Quién daría su número primero si alguien de esta fiesta le gustara?",
       "active": true,
-      "corto": "Reciba más cumplidos en la fiesta"
+      "votos": 1
     },
     {
-      "id": "qmp-065",
+      "id": "rev71-53",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que invite a bailar a alguien desconocido?",
-      "votos": 1,
+      "text": "¿Quién tiene pinta de haber rechazado a alguien y después haberse arrepentido?",
       "active": true,
-      "corto": "Invite a bailar a alguien desconocido"
+      "votos": 1
     },
     {
-      "id": "qmp-066",
+      "id": "rev71-54",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que termine con una cita para el día siguiente?",
-      "votos": 1,
+      "text": "¿Quién besaría en la primera cita si hay química?",
       "active": true,
-      "corto": "Termine con una cita para el día siguiente"
+      "votos": 1
     },
     {
-      "id": "qmp-067",
+      "id": "rev71-55",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que revele su crush durante un juego?",
-      "votos": 1,
+      "text": "¿Quién parece difícil de conquistar, pero cae rapidísimo si le hacen reír?",
       "active": true,
-      "corto": "Revele su crush durante un juego"
+      "votos": 1
     },
     {
-      "id": "qmp-068",
+      "id": "rev71-56",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que se ponga rojo con un piropo?",
-      "votos": 1,
+      "text": "¿Quién tendría la mejor historia de una cita que salió terriblemente mal?",
       "active": true,
-      "corto": "Se ponga rojo con un piropo"
+      "votos": 1
     },
     {
-      "id": "qmp-069",
+      "id": "rev71-57",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que haga una declaración romántica improvisada?",
-      "votos": 1,
+      "text": "¿Qué dos podrían estar coqueteando ahora mismo y hacernos creer que solo están conversando?",
       "active": true,
-      "corto": "Haga una declaración romántica improvisada"
+      "votos": 2
     },
     {
-      "id": "qmp-070",
+      "id": "rev71-58",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que se atreva a cantar una serenata?",
-      "votos": 1,
+      "text": "¿Quién es más de decir «me gustas» de frente que de pasarse semanas mandando indirectas?",
       "active": true,
-      "corto": "Se atreva a cantar una serenata"
+      "votos": 1
     },
     {
-      "id": "qmp-071",
+      "id": "rev71-59",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que intercambie números con alguien que le gusta?",
-      "votos": 1,
+      "text": "¿Quién parece haber tenido un crush con alguien que al principio le caía pésimo?",
       "active": true,
-      "corto": "Intercambie números con alguien que le gusta"
+      "votos": 1
     },
     {
-      "id": "qmp-072",
+      "id": "rev71-60",
       "game": "quien-es-mas-probable",
       "category": [
         "fiesta"
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que sea el primero en lanzar una indirecta coqueta?",
-      "votos": 1,
+      "text": "¿Quién se atrevería a decir qué fue lo primero que le llamó la atención de alguien de esta mesa?",
       "active": true,
-      "corto": "Sea el primero en lanzar una indirecta coqueta"
+      "votos": 1
     }
   ]
 }

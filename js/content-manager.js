@@ -44,7 +44,8 @@ export async function cargarContenido(modo) {
 }
 
 // Solo ítems activos de la categoría y la intensidad EXACTA pedidas (y de la modalidad, si el ítem la limita).
-export const filtrar = (items, { categoria, intensidad, modalidad }) => items.filter(it => it.active
+export const filtrar = (items, { categoria, intensidad, modalidad, jugadores }) => items.filter(it => it.active
+  && (jugadores !== 2 || (it.votos || 1) === 1)
   && (it.category === "todas" || it.category.includes(categoria)) && it.intensity === intensidad
   && (!it.modalidades || !modalidad || it.modalidades.includes(modalidad)));
 

@@ -26,7 +26,7 @@ export function selectorAjustes(config, actual, editable, cambiar) {
     for (const item of lista) {
       const elegido = actual[campo] === item.id;
       const b = el("button", { type: "button", class: "btn sec", "aria-pressed": String(elegido), disabled: !editable }, item.nombre);
-      b.addEventListener("click", () => cambiar({ ...actual, [campo]: item.id }));
+      if (editable && !elegido) b.addEventListener("click", () => cambiar({ ...actual, [campo]: item.id }));
       botones.append(b);
     }
     grupo.append(botones);
