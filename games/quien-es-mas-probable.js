@@ -4,12 +4,12 @@ export default {
   segundos: 20, // tiempo para votar en línea
   votosPor: item => Math.min(3, Math.max(1, item.votos || 1)),
   // A quién se puede votar. En línea nadie vota por sí mismo; en un solo celular se elige entre todos.
-  objetivos: (yo, jugadores) => jugadores.filter(j => j.id !== yo),
+  objetivos: (yo, jugadores) => jugadores,
   // Una respuesta es la lista de personas elegidas: sin repetir, de la sala, sin uno mismo y no más que los votos de la pregunta.
   validar(resp, { item, yo, jugadores }) {
     const n = this.votosPor(item);
     return Array.isArray(resp) && resp.length >= 1 && resp.length <= n && new Set(resp).size === resp.length
-      && resp.every(id => id !== yo && jugadores.some(j => j.id === id));
+      &&  resp.every(id => jugadores.some(j => j.id === id));
   },
   // respuestas: { quien: [ids votados] }. Devuelve cuántos votos recibió cada jugador y quién ganó la ronda.
   resumir(respuestas, jugadores) {
