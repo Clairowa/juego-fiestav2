@@ -158,18 +158,6 @@
       "votos": 1
     },
     {
-      "id": "rev71-16",
-      "game": "quien-es-mas-probable",
-      "category": [
-        "amigos"
-      ],
-      "intensity": 2,
-      "type": "question",
-      "text": "Si te enteraras de que dos de acá ya se besaron y lo guardaron en secreto, ¿de quiénes sospecharías?",
-      "active": true,
-      "votos": 2
-    },
-    {
       "id": "rev71-17",
       "game": "quien-es-mas-probable",
       "category": [
@@ -216,6 +204,630 @@
       "text": "¿Quién se haría el sorprendido al escuchar un chisme del que fue protagonista?",
       "active": true,
       "votos": 1
+    },
+    {
+      "id": "rev71-61",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién es más probable que meta a alguien a escondidas por el segundo piso de su casa?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-62",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién volvería a caer con alguien solo porque le escribió «te extraño» a las 2 a. m.?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-63",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién podría negar hasta la muerte que le gusta alguien, aunque todos ya lo sepan?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-64",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de haber mandado una foto atrevida y después arrepentirse?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-65",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién es más probable que regrese de una fiesta con chupetones?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-66",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién aceptaría una invitación a pasar la noche con alguien que acaba de conocer?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-67",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién sería descubierto por sus propios mensajes si le revisaran el celular?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-68",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién de aquí te parece más atractivo, aunque nunca lo admitirías?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-69",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de ser un peligro cuando está soltero?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-70",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién de aquí sería tu gusto culposo?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-71",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de tener un amor secreto dentro del grupo?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-72",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién sería capaz de escaparse de su casa para verse con alguien?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-73",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de ser inocente, pero de inocente no tiene nada?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-74",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién es más probable que se bese con alguien por una apuesta?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-75",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de tener a alguien esperando un mensaje suyo?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-76",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Con quién de este grupo tendrías una cita sin que nadie se entere?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-77",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de haber tenido algo con alguien que nadie se imaginaría?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-78",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién sería capaz de coquetear con alguien para conseguir lo que quiere?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-79",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de tener una doble vida?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-80",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién es más probable que tenga una aplicación de citas a escondidas?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-81",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién de aquí crees que besa mejor?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-82",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de haber tenido un encuentro romántico en un lugar público?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-83",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién es más probable que salga con alguien mucho mayor que él o ella?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-84",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de haber tenido algo con alguien durante unas vacaciones?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-85",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién sería capaz de salir con alguien solo porque le parece físicamente atractivo?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-86",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de tener una historia picante que nunca le ha contado al grupo?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-87",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién de aquí podría hacerte dudar de tu soltería?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-88",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién es más probable que termine besándose con alguien después de decir que no quería nada?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-89",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de haber tenido que esconder a alguien cuando llegaron sus padres?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-90",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién sería capaz de tener algo con su vecino o vecina?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-91",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de ser completamente diferente cuando está a solas con alguien que le gusta?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-92",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién de aquí te daría más curiosidad conocer en una cita?",
+      "active": true,
+      "votos": 1
+    },
+    {
+      "id": "rev71-93",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos de aquí tienen una tensión que ninguno quiere admitir?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-94",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían terminar siendo amigos con derechos?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-95",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos tienen más pinta de ser una pareja tóxica?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-96",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían terminar besándose en una fiesta?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-97",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos harían una pareja que nadie se esperaba?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-98",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos tienen más química cuando están juntos?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-99",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían enamorarse después de jurar que solo son amigos?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-100",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos tendrían una relación a escondidas del grupo?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-101",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían tener una cita y terminar discutiendo antes de pedir la comida?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-102",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos parecen una pareja sin darse cuenta?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-103",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían pasar toda una noche juntos sin aburrirse?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-104",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos se pondrían más nerviosos si tuvieran que mirarse fijamente durante un minuto?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-105",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos tienen más pinta de gustarse, pero son demasiado orgullosos para admitirlo?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-106",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían terminar juntos después de una fiesta y no contárselo a nadie?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-107",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos serían la pareja más celosa del grupo?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-108",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían confundirse entre una amistad y algo más?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-109",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos tendrían la relación más intensa?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-110",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían terminar enamorándose durante un viaje juntos?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-111",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos se harían los difíciles aunque se gustaran mutuamente?",
+      "active": true,
+      "votos": 2
+    },
+    {
+      "id": "rev71-112",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos tienen más pinta de haber coqueteado alguna vez?",
+      "active": true,
+      "votos": 2
     },
     {
       "id": "rev71-21",
