@@ -6,7 +6,7 @@ import { ir, alSalir } from "./navigation.js";
 import { estado, olvidarSala } from "./state.js";
 import { svg } from "./characters.js";
 import { cargarModos } from "./catalog.js";
-import { cargarContenido, filtrar, elegirOrden } from "./content-manager.js";
+import { cargarContenido, filtrar, elegirOrden, registrarOrden } from "./content-manager.js";
 import { crearTransporteLocal } from "./transport-local.js";
 import { explicarError } from "./connection-status.js";
 import * as E from "./game-engine.js";
@@ -56,7 +56,9 @@ export async function pintarPartidaAjustes(app, { modo: modoId } = {}) {
   empezar.addEventListener("click", async () => {
     if (!utiles.length) return;
     const juego = await cargarJuego(modo);
-    sesion.partida = { modoId, modo, juego, todos: utiles, n, transporte: crearTransporteLocal({ items: elegirOrden(utiles, n), jugadores: sesion.jugadores }) };
+    const orden = elegirOrden(utiles, n);
+    sesion.partida = { modoId, modo, juego, todos: utiles, n, transporte: crearTransporteLocal({ items: orden, jugadores: sesion.jugadores }) };
+    registrarOrden(orden);
     ir("partida-local", { modo: modoId });
   });
   pintarSelector();
@@ -70,7 +72,7 @@ export function pintarPartidaLocal(app, { modo: modoId } = {}) {
   const p = estado.local && estado.local.partida;
   if (!p || p.modoId !== modoId) return tarjetaError(app, "No encontramos la partida", "Elige el modo otra vez para empezar.", "Elegir un modo", () => ir("catalogo", { modalidad: "local" }));
   const salir = () => { estado.local.partida = null; ir("menu"); };
-  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, acciones: { terminar: salir, salirMenu: salir, otraVez: () => p.transporte.reiniciar(elegirOrden(p.todos, p.n)) } });
+  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, acciones: { terminar: salir, salirMenu: salir, otraVez: () => { const orden = elegirOrden(p.todos, p.n); p.transporte.reiniciar(orden); registrarOrden(orden); } } });
 }
 
 /* ---------- En línea: la partida ---------- */
