@@ -9,7 +9,7 @@ import { explicarError } from "./connection-status.js";
 import * as S from "./rooms.js";
 import * as T from "./transport-online.js";
 import * as E from "./game-engine.js";
-import { cargarContenido, filtrar, elegirOrden, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js";
+import { cargarContenido, filtrar, elegirOrden, registrarOrden, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js";
 
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -225,7 +225,9 @@ export function pintarLobby(app, { codigo }) {
           const items = await cargarContenido(modo), utiles = filtrar(items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" });
           const rondas = E.limitarRondas(est.meta.rounds == null ? E.rondasIniciales(utiles.length) : est.meta.rounds, utiles.length);
           const juego = (await import(`../${modo.modulo}`)).default;
-          await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: elegirOrden(utiles, rondas).map(i => i.id), rondas, version: firma(items), segundos: juego.segundos });
+          const orden = elegirOrden(utiles, rondas);
+          await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: orden.map(i => i.id), rondas, version: firma(items), segundos: juego.segundos });
+          registrarOrden(orden);
         } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar("No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; }
       });
       acciones.append(iniciar);
