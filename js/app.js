@@ -7,7 +7,7 @@ import { pintarPerfil } from "./profile.js";
 import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js";
 import { pintarCatalogo } from "./catalog.js";
 import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js";
-import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js";
+import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=10.1.1";
 import { iniciarDecoracion } from "./decoration.js";
 import { explicarError } from "./connection-status.js";
 

@@ -290,17 +290,21 @@ function montar({ app, transporte, juego, modo, acciones }) {
     const j = f.jugadores.find(j => j.id === f.turno);
     const puede = !online || f.yo === f.turno;
     const encabezado = cabecera(f);
+    encabezado.setAttribute("class", "barra-turno barra-shot");
     const shot = botonAccion("🎲 Shot · " + f.salvavidas + "/" + (f.total>10?2:1), "sec shot-lateral", () => transporte.salvavidas(f.q));
     shot.disabled = !puede || f.fase !== "pregunta" || !!f.dado || !f.salvavidas;
     shot.setAttribute("aria-label", "Salvavidas Shot: " + f.salvavidas + " disponibles");
     encabezado.append(shot);
     const partes = [encabezado, el("h1", {}, "Turno de " + (j?.name || "jugador"))];
-    if (j) partes.push(avatar(j));
+    if (j) partes.push(el("div", {class:"shot-avatar"}, avatar(j)));
     const escogio = Object.values(f.respuestas).some(v => v !== undefined);
     if (f.dado) {
       const clave = f.q + ":" + f.turno + ":" + f.dado;
       const animar = ultimoDado !== clave; ultimoDado=clave;
-      const dado = el("div", {class:"shot-dado" + (animar ? " shot-animado" : ""), "aria-hidden":"true"}, ["","⚀","⚁","⚂"][f.dado]);
+      const puntos = f.dado===1 ? [[50,50]] : f.dado===2 ? [[28,28],[72,72]] : [[28,28],[50,50],[72,72]];
+      const dado = conSvg("div", {class:"shot-dado" + (animar ? " shot-animado" : ""), "aria-hidden":"true"},
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" focusable="false"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#FFC83D" stroke-width="6"/>' +
+        puntos.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="8.5" fill="#24173D"/>').join("")+'</svg>');
       partes.push(el("div",{class:"shot-resultado",role:"status"},dado,el("strong",{},"¡Salió " + f.dado + "!"),el("p",{},f.dado+" ficha"+(f.dado===1?"":"s")+" simbólica"+(f.dado===1?"":"s")+" · Turno salvado."),el("small",{},"Brindis opcional, también sin alcohol.")));
     } else ultimoDado=null;
     if (f.fase === "resultados") {
