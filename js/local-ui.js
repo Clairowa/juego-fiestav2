@@ -1,179 +1,238 @@
-// Pantallas de un solo celular (Etapa 5): quiénes juegan y a quién le toca. No usa Firebase.
-// La lógica está en local-game.js; la tarjeta de contenido de la partida la llenará el motor de juegos (Etapa 6).
+// Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
+// Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
+import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js";
 import { el, conSvg } from "./dom.js";
 import { ir, alSalir } from "./navigation.js";
-import { estado, cargarListaLocal, guardarListaLocal } from "./state.js";
-import { svg, normalizar } from "./characters.js";
+import { estado, olvidarSala } from "./state.js";
+import { svg } from "./characters.js";
 import { cargarModos } from "./catalog.js";
-import * as L from "./local-game.js";
-import { MAX_NOMBRE } from "./players.js";
+import { cargarContenido, filtrar, iniciarConMazo } from "./content-manager.js";
+import { crearTransporteLocal } from "./transport-local.js";
+import { explicarError } from "./connection-status.js";
+import * as E from "./game-engine.js";
 
-const botonVolver = (destino, datos, texto = "← Volver") => {
-  const b = el("button", { type: "button", class: "volver" }, texto);
-  b.addEventListener("click", () => ir(destino, datos));
-  return b;
+const cargarJuego = async modo => (await import(`../${modo.modulo}`)).default;
+const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => ir(destino, datos)); return b; };
+// Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
+const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
+const tarjetaError = (app, titulo, texto, boton, alClic) => {
+  const b = el("button", { type: "button", class: "btn play" }, boton); b.addEventListener("click", alClic);
+  app.append(el("section", { class: "tarjeta", role: "alert" }, el("h1", {}, titulo), el("p", {}, texto), b));
 };
 
-// La sesión local vive en memoria mientras la app esté abierta. La lista de jugadores se recuerda para la próxima vez.
-export function asegurarSesionLocal() {
-  if (estado.local) return estado.local;
-  let jugadores = L.restaurarLista(cargarListaLocal());
-  if (!jugadores.length && estado.perfil) {
-    const personaje = normalizar(estado.perfil.personaje);
-    if (personaje) jugadores = [L.crearJugador(estado.perfil.nombre, personaje)];
-  }
-  estado.local = { jugadores, turnos: null, modo: null };
-  return estado.local;
+/* ---------- Un solo celular: elegir rondas ---------- */
+export async function pintarPartidaAjustes(app, { modo: modoId } = {}) {
+  const sesion = estado.local, caja = el("section", { class: "tarjeta" }, volver("catalogo", { modalidad: "local" }));
+  app.append(caja);
+  if (!sesion || sesion.jugadores.length < 2) { caja.append(el("h1", {}, "Faltan los jugadores"), el("p", {}, "Primero dinos quiénes juegan.")); return; }
+  let modo, todos, utiles, ajustes;
+  let actual = opciones();
+  try {
+    modo = (await cargarModos()).find(m => m.id === modoId);
+    [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
+    utiles = filtrar(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
+  } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
+
+  let n = E.rondasIniciales(utiles.length);
+  const num = el("strong", { class: "num-rondas", "aria-live": "polite" }), menos = el("button", { type: "button", class: "icono", "aria-label": "Una ronda menos" }, "−"), mas = el("button", { type: "button", class: "icono", "aria-label": "Una ronda más" }, "+");
+  const controles = el("div"), cantidad = el("small");
+  const pintarSelector = () => {
+    controles.replaceChildren(selectorAjustes(ajustes, actual, true, nuevo => {
+      actual = nuevo;
+      utiles = filtrar(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
+      n = E.rondasIniciales(utiles.length);
+      pintarSelector();
+      pintar();
+    }));
+  };
+  const pintar = () => {
+    n = utiles.length ? E.limitarRondas(n, utiles.length) : 0;
+    cantidad.textContent = utiles.length ? "de " + utiles.length + " preguntas" : "No hay preguntas para esta combinación.";
+    empezar.disabled = iniciando || !utiles.length; menos.disabled = n <= 1; mas.disabled = !utiles.length || n >= E.rondasMaximas(utiles.length);
+    num.textContent = String(n); menos.setAttribute("aria-disabled", String(n <= 1)); mas.setAttribute("aria-disabled", String(n >= E.rondasMaximas(utiles.length))); };
+  menos.addEventListener("click", () => { n = E.limitarRondas(n - 1, utiles.length); pintar(); });
+  mas.addEventListener("click", () => { n = E.limitarRondas(n + 1, utiles.length); pintar(); });
+  let iniciando = false;
+  const empezar = el("button", { type: "button", class: "btn play" }, "Empezar");
+  empezar.addEventListener("click", async () => {
+    if (!utiles.length || iniciando) return;
+    iniciando = true; empezar.disabled = true;
+    const elegibles = utiles, cantidad = n;
+    try {
+      const juego = await cargarJuego(modo);
+      await iniciarConMazo(elegibles, cantidad, orden => {
+        sesion.partida = { modoId, modo, juego, todos: elegibles, n: cantidad, transporte: crearTransporteLocal({ items: orden, jugadores: sesion.jugadores }) };
+      });
+      ir("partida-local", { modo: modoId });
+    } catch (err) { console.error(err); iniciando = false; pintar(); }
+  });
+  pintarSelector();
+  pintar();
+  caja.append(el("h1", {}, modo.nombre), el("p", {}, "Juegan: ", el("strong", {}, sesion.jugadores.map(j => j.nombre).join(", "))),
+    controles, el("div", { class: "rondas" }, el("span", {}, "Rondas"), menos, num, mas, cantidad), empezar);
 }
 
-/* ---------- ¿Quiénes juegan? ---------- */
-export function pintarLocalJugadores(app, datos = {}) {
-  const sesion = asegurarSesionLocal();
-  const volverA = datos.volverA || null; // "local-partida" cuando se editan jugadores en plena partida
-  let lista = sesion.jugadores, avisoT = null;
+/* ---------- Un solo celular: la partida ---------- */
+export function pintarPartidaLocal(app, { modo: modoId } = {}) {
+  const p = estado.local && estado.local.partida;
+  if (!p || p.modoId !== modoId) return tarjetaError(app, "No encontramos la partida", "Elige el modo otra vez para empezar.", "Elegir un modo", () => ir("catalogo", { modalidad: "local" }));
+  const salir = () => { estado.local.partida = null; ir("menu"); };
+  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, acciones: { terminar: salir, salirMenu: salir, otraVez: () => iniciarConMazo(p.todos, p.n, orden => p.transporte.reiniciar(orden)) } });
+}
 
-  const entrada = el("input", { id: "nuevo-jugador", type: "text", maxlength: String(MAX_NOMBRE), placeholder: "Nombre", autocomplete: "off", "aria-describedby": "error-jugador" });
-  const agregar = el("button", { type: "button", class: "btn play agregar" }, "Agregar");
-  const error = el("p", { class: "error-msg", id: "error-jugador", role: "alert" });
-  const conteo = el("p", { class: "conteo" });
-  const ul = el("ul", { class: "jugadores-local", "aria-label": "Jugadores" });
-  const aviso = el("p", { class: "aviso-lobby", role: "status" });
-  const continuar = el("button", { type: "button", class: "btn play" }, volverA ? "Guardar y volver a la partida" : "Continuar");
-  const mezclar = el("button", { type: "button", class: "btn sec" }, "Mezclar el orden");
-  const desdeCero = el("button", { type: "button", class: "btn sec" }, "Empezar desde cero");
-  const anunciar = t => { aviso.textContent = t; clearTimeout(avisoT); avisoT = setTimeout(() => { aviso.textContent = ""; }, 3500); };
+/* ---------- En línea: la partida ---------- */
+export async function pintarPartidaOnline(app, { codigo } = {}) {
+  const carga = el("section", { class: "tarjeta" }, el("div", { class: "spinner", "aria-hidden": "true" }), el("h1", { role: "status" }, "Entrando a la partida…"));
+  app.append(carga);
+  try {
+    let T, S;
+    try { [T, S] = await Promise.all([import("./transport-online.js"), import("./rooms.js")]); }
+    catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
+    const meta = await T.leerMeta(codigo);
+    if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
+    const modo = (await cargarModos()).find(m => m.id === meta.game);
+    if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
+    const [items, juego] = [await cargarContenido(modo), await cargarJuego(modo)];
+    const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);
+    carga.remove();
+    montar({ app, transporte, juego, modo, acciones: {
+      relevo, terminar: () => transporte.reiniciar(), otraVez: () => transporte.reiniciar(),
+      salirMenu: () => ir("menu"), alLobby: () => ir("lobby", { codigo }, { reemplazar: true }),
+      alSalir: motivo => { olvidarSala(); S.detenerPresencia(); ir("pronto", { titulo: motivo === "expulsado" ? "Saliste de la sala" : "La sala se cerró", texto: motivo === "expulsado" ? "El anfitrión te sacó de la sala." : "Ya no hay nadie en esa sala o no se puede abrir.", sinChip: true }); }
+    } });
+  } catch (err) {
+    console.error("[Fiesta Party] Partida en línea:", err);
+    carga.remove();
+    const { titulo, ayuda } = err && err.code ? explicarError(err) : { titulo: "No se pudo abrir la partida", ayuda: err.message };
+    tarjetaError(app, titulo, ayuda, "Volver al menú", () => ir("menu"));
+  }
+}
 
-  function guardar(nueva) { lista = nueva; sesion.jugadores = nueva; guardarListaLocal(nueva); pintar(); }
+/* ---------- Pantalla común: votar, resultados y final ---------- */
+function montar({ app, transporte, juego, modo, acciones }) {
+  const online = transporte.modalidad === "online";
+  const caja = el("section", { class: "tarjeta ancho partida" });
+  app.append(caja);
+  let foto = null, seleccion = [], faseVista = null, qVista = -1, revelado = -1, aviso = "", confirmandoFin = false, cuenta = null, cuentaT = null, pararReloj = null, barra = null, segundosTxt = null, avisoT = null;
+  const nombres = ids => E.listaNombres(ids, foto.jugadores);
+  const decir = t => { aviso = t; pintar(); clearTimeout(avisoT); avisoT = setTimeout(() => { aviso = ""; pintar(); }, 3000); };
+
+  const cabecera = f => el("div", { class: "barra-turno" }, el("span", { class: "chip suave" }, `Pregunta ${f.q + 1} de ${f.total}`), el("span", { class: "chip pronto" }, modo.nombre));
+  const botonAccion = (texto, clase, fn) => { const b = el("button", { type: "button", class: "btn " + clase }, texto); b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") === "true") return; b.setAttribute("aria-disabled", "true"); Promise.resolve(fn()).catch(e => { console.error(e); b.removeAttribute("aria-disabled"); decir("No se pudo completar la acción."); }); }); return b; };
+
+  function revisarReveal() {
+    if (!online || !foto || foto.fase !== "pregunta" || revelado === foto.q) return;
+    if (E.todosRespondieron(foto.respuestas, foto.jugadores) || foto.ahora() >= foto.finaliza) {
+      const q = foto.q; revelado = q; transporte.revelar().catch(() => {});
+      setTimeout(() => { if (revelado === q) revelado = -1; }, 3000); // si no se pudo, se reintenta
+    }
+  }
+  function actualizarReloj(ms) {
+    if (barra) barra.style.width = `${Math.max(0, Math.min(100, ms / (juego.segundos * 1000) * 100))}%`;
+    if (segundosTxt) segundosTxt.textContent = String(Math.ceil(Math.max(0, ms) / 1000));
+  }
+  function arrancarReloj(f) {
+    if (pararReloj) pararReloj();
+    pararReloj = E.crearReloj({ finaliza: f.finaliza, ahora: f.ahora,
+      alTick: actualizarReloj,
+      alTerminar: revisarReveal });
+  }
+
+  function pintarPregunta(f) {
+    const n = juego.votosPor(f.item), objetivos = online ? juego.objetivos(f.yo, f.jugadores) : f.jugadores;
+    const yaVote = online && f.respuestas[f.yo] !== undefined;
+    const rejilla = el("div", { class: "objetivos", role: "group", "aria-label": "Jugadores" });
+    objetivos.forEach(j => {
+      const b = el("button", { type: "button", class: "objetivo", "aria-pressed": String(seleccion.includes(j.id)), disabled: yaVote }, avatar(j), el("strong", {}, j.name));
+      b.addEventListener("click", () => {
+        if (seleccion.includes(j.id)) seleccion = seleccion.filter(x => x !== j.id);
+        else if (n === 1) seleccion = [j.id];
+        else if (seleccion.length < n) seleccion = [...seleccion, j.id];
+        else return decir(`Solo puedes elegir ${n}.`);
+        pintar();
+      });
+      rejilla.append(b);
+    });
+    const partes = [cabecera(f)];
+    if (online) { barra = el("i"); segundosTxt = el("span", {}, ""); actualizarReloj(f.finaliza - f.ahora()); partes.push(el("div", { class: "reloj", role: "timer", "aria-label": "Tiempo para votar" }, el("div", { class: "reloj-barra" }, barra), segundosTxt)); }
+    partes.push(el("h1", { class: "pregunta-texto" }, f.item.text), el("p", {}, online ? juego.textos.instruccionOnline(n) : juego.textos.instruccionLocal(n)));
+    if (!online) {
+      const c = el("button", { type: "button", class: "btn sec" }, "Cuenta regresiva");
+      c.addEventListener("click", () => { clearInterval(cuentaT); let k = 3; cuenta = String(k); pintar(); cuentaT = setInterval(() => { k--; cuenta = k > 0 ? String(k) : "¡Señalen!"; pintar(); if (k < 0) { clearInterval(cuentaT); cuenta = null; pintar(); } }, 800); });
+      partes.push(c, el("p", { class: "cuenta", "aria-live": "assertive" }, cuenta || ""));
+    }
+    partes.push(rejilla);
+    if (yaVote) {
+      const enLinea = f.jugadores.filter(j => j.online), votaron = enLinea.filter(j => f.respuestas[j.id] !== undefined).length;
+      partes.push(el("p", { class: "estado ok", role: "status" }, `Tu voto está enviado. Han votado ${votaron} de ${enLinea.length}.`));
+    } else {
+      const ok = seleccion.length >= 1;
+      partes.push(botonAccion(online ? "Confirmar voto" : "Ver resultado", "play", async () => {
+        if (!ok) { decir("Elige a alguien primero."); throw new Error("sin selección"); }
+        if (!juego.validar(seleccion, { item: f.item, yo: f.yo, jugadores: f.jugadores })) { decir("Esa elección no es válida."); throw new Error("elección inválida"); }
+        await transporte.responder(seleccion);
+      }));
+      if (!ok) { const b = partes[partes.length - 1]; b.setAttribute("aria-disabled", "true"); b.addEventListener("click", () => decir("Elige a alguien primero.")); }
+    }
+    return partes;
+  }
+
+  function pintarResultados(f) {
+    const r = juego.resumir(f.respuestas, f.jugadores), max = Math.max(1, r.max);
+    const filas = el("ul", { class: "barras" });
+    r.filas.forEach(fila => {
+      const j = f.jugadores.find(x => x.id === fila.id);
+      const i = el("i"); i.style.width = `${fila.votos / max * 100}%`;
+      filas.append(el("li", { class: "fila-voto" + (r.ganadores.includes(fila.id) ? " ganador" : "") }, avatar(j), el("strong", { class: "nombre" }, j.name), el("div", { class: "barra-voto" }, i), el("span", { class: "cuenta-votos" }, String(fila.votos))));
+    });
+    const ultima = f.q + 1 >= f.total;
+    const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), el("p", { class: "titular", role: "status" }, juego.textos.titular(r, nombres)), filas];
+    if (f.esAnfitrion) {
+      partes.push(botonAccion(ultima ? "Ver resultados finales" : "Siguiente pregunta", "play", () => transporte.siguiente()));
+      const t = el("button", { type: "button", class: "btn sec" }, confirmandoFin ? "¿Seguro? Toca otra vez para terminar" : "Terminar partida");
+      t.addEventListener("click", () => { if (!confirmandoFin) { confirmandoFin = true; pintar(); setTimeout(() => { confirmandoFin = false; pintar(); }, 4000); } else { confirmandoFin = false; acciones.terminar(); } });
+      partes.push(t);
+    } else partes.push(el("p", { class: "espera" }, "Esperando al anfitrión…"));
+    return partes;
+  }
+
+  function pintarFinal(f) {
+    const { lista, porRonda } = E.ranking(juego, f.historial, f.jugadores);
+    const j = id => f.jugadores.find(x => x.id === id);
+    const puesto = (pos, e) => el("div", { class: `puesto puesto-${pos}` }, pos === 1 ? conSvg("span", { class: "corona-podio" }, '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z" fill="currentColor"/></svg>') : "", avatar(j(e.id)), el("strong", {}, j(e.id).name), el("span", { class: "chip suave" }, `${e.votos} voto${e.votos === 1 ? "" : "s"}`), el("span", { class: "base" }, String(pos)));
+    const podio = el("div", { class: "podio" }, ...[1, 0, 2].filter(i => lista[i]).map(i => puesto(i + 1, lista[i])));
+    const resto = el("ol", { class: "ranking", start: "4" }, ...lista.slice(3).map(e => el("li", {}, avatar(j(e.id)), el("strong", { class: "nombre" }, j(e.id).name), el("span", { class: "chip suave" }, `${e.votos}`))));
+    const detalle = el("details", { class: "resumen-rondas" }, el("summary", {}, "Qué dijo el grupo en cada pregunta"),
+      el("ul", {}, ...porRonda.map(r => el("li", {}, el("em", {}, r.item.corto || r.item.text), ": ", nombres(r.resumen.ganadores) || "nadie"))));
+    const partes = [el("h1", {}, "¡Fin de la partida!"), el("p", { class: "titular" }, juego.textos.rankingTitulo), podio, lista.length > 3 ? resto : "", detalle];
+    if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez())); else partes.push(el("p", { class: "espera" }, "Esperando al anfitrión…"));
+    const m = el("button", { type: "button", class: "btn sec" }, "Volver al menú"); m.addEventListener("click", () => acciones.salirMenu());
+    partes.push(m);
+    return partes;
+  }
 
   function pintar() {
-    ul.replaceChildren();
-    lista.forEach((j, i) => {
-      const cambiar = el("button", { type: "button", class: "icono", "aria-label": `Cambiar el personaje de ${j.nombre}` }, "Cambiar");
-      const quitar = el("button", { type: "button", class: "icono quitar", "aria-label": `Quitar a ${j.nombre}` }, "Quitar");
-      cambiar.addEventListener("click", () => guardar(L.cambiarPersonaje(lista, j.id)));
-      quitar.addEventListener("click", () => { guardar(L.quitarJugador(lista, j.id)); anunciar(`${j.nombre} salió de la lista.`); entrada.focus(); });
-      ul.append(el("li", { class: "jl" },
-        el("span", { class: "num", "aria-hidden": "true" }, String(i + 1)),
-        conSvg("div", { class: "av" }, svg(j.personaje, j.nombre)),
-        el("strong", { class: "nombre" }, j.nombre), cambiar, quitar));
-    });
-    const faltan = Math.max(0, L.MIN_JUGADORES - lista.length);
-    conteo.textContent = `${lista.length} de ${L.MAX_JUGADORES} jugadores` + (faltan ? ` · agrega ${faltan} más para empezar` : "");
-    continuar.setAttribute("aria-disabled", String(lista.length < L.MIN_JUGADORES));
-    mezclar.setAttribute("aria-disabled", String(lista.length < 2));
+    const f = foto; if (!f) return;
+    if (f.fase === "lobby") { if (acciones.alLobby) acciones.alLobby(); return; }
+    const partes = f.error === "version"
+      ? [el("h1", {}, "Tu versión del juego es distinta"), el("p", { role: "alert" }, "El anfitrión tiene otra versión de las preguntas. Recarga la página (Ctrl + F5) y vuelve a entrar a la sala."), botonAccion("Recargar", "play", () => location.reload())]
+      : f.fase === "pregunta" ? pintarPregunta(f) : f.fase === "resultados" ? pintarResultados(f) : pintarFinal(f);
+    if (aviso) partes.push(el("p", { class: "aviso-lobby", role: "status" }, aviso));
+    caja.replaceChildren(...partes);
   }
 
-  function sumar() {
-    error.textContent = ""; entrada.removeAttribute("aria-invalid");
-    const r = L.agregarJugador(lista, entrada.value);
-    if (r.error) {
-      error.textContent = r.error === "lleno" ? `Ya son ${L.MAX_JUGADORES} jugadores, el máximo.` : "Escribe un nombre.";
-      entrada.setAttribute("aria-invalid", "true"); entrada.focus(); return;
+  const alFoto = f => {
+    const cambio = !foto || f.fase !== faseVista || f.q !== qVista;
+    foto = f;
+    if (cambio) {
+      seleccion = []; confirmandoFin = false; cuenta = null; clearInterval(cuentaT);
+      if (pararReloj && f.fase !== "pregunta") { pararReloj(); pararReloj = null; }
+      faseVista = f.fase; qVista = f.q;
     }
-    entrada.value = "";
-    guardar(r.lista);
-    anunciar(r.renombrado ? `Ya había alguien con ese nombre: quedó como ${r.jugador.nombre}.` : `${r.jugador.nombre} se unió.`);
-    entrada.focus();
-  }
-
-  agregar.addEventListener("click", sumar);
-  entrada.addEventListener("keydown", e => { if (e.key === "Enter") sumar(); });
-  entrada.addEventListener("input", () => { error.textContent = ""; entrada.removeAttribute("aria-invalid"); });
-  mezclar.addEventListener("click", () => { if (lista.length >= 2) { guardar(L.mezclarLista(lista)); anunciar("Orden mezclado."); } });
-  desdeCero.addEventListener("click", () => {
-    const yo = estado.perfil && normalizar(estado.perfil.personaje);
-    guardar(yo ? [L.crearJugador(estado.perfil.nombre, yo)] : []);
-    anunciar("Lista reiniciada."); entrada.focus();
-  });
-  continuar.addEventListener("click", () => {
-    if (lista.length < L.MIN_JUGADORES) { anunciar(`Faltan ${L.MIN_JUGADORES - lista.length} jugador${L.MIN_JUGADORES - lista.length > 1 ? "es" : ""} para empezar.`); return; }
-    if (volverA) {
-      if (sesion.turnos && L.sincronizarTurnos(sesion.turnos, lista).eraActual) sesion.turnos.siguiente();
-      ir(volverA, { modo: datos.modo });
-    } else { estado.modalidad = "local"; ir("catalogo", { modalidad: "local" }); }
-  });
-  alSalir(() => clearTimeout(avisoT));
-
-  app.append(el("section", { class: "tarjeta ancho" },
-    volverA ? botonVolver(volverA, { modo: datos.modo }, "← Volver a la partida") : botonVolver("modalidad"),
-    el("h1", {}, "¿Quiénes juegan?"),
-    el("p", {}, `Escribe el nombre de cada persona (de ${L.MIN_JUGADORES} a ${L.MAX_JUGADORES}). Cada una recibe un personaje al azar.`),
-    el("div", { class: "fila-agregar" }, el("label", { for: "nuevo-jugador", class: "solo-lectores" }, "Nombre del jugador"), entrada, agregar),
-    error, conteo, ul, el("div", { class: "fila-botones" }, mezclar, desdeCero), continuar, aviso));
-  pintar();
-  entrada.focus();
-}
-
-/* ---------- Partida: a quién le toca ---------- */
-export async function pintarLocalPartida(app, datos = {}) {
-  const sesion = estado.local;
-  if (!sesion || sesion.jugadores.length < L.MIN_JUGADORES) {
-    const ir1 = el("button", { type: "button", class: "btn play" }, "Agregar jugadores");
-    ir1.addEventListener("click", () => ir("local-jugadores"));
-    app.append(el("section", { class: "tarjeta" }, el("h1", {}, "Faltan los jugadores"), el("p", {}, "Primero dinos quiénes juegan."), ir1));
-    return;
-  }
-  const modoId = datos.modo || null;
-  if (!sesion.turnos || sesion.modo !== modoId) { sesion.turnos = L.crearTurnos(sesion.jugadores.map(j => j.id)); sesion.modo = modoId; }
-  const turnos = sesion.turnos;
-  if (!turnos.estado().actual) turnos.alAzar(); // empieza alguien al azar
-  let modo = null;
-  try { modo = (await cargarModos()).find(m => m.id === modoId) || null; } catch { /* se muestra sin el nombre */ }
-  const nombreModo = modo ? modo.nombre : "la partida";
-  const porId = id => sesion.jugadores.find(j => j.id === id);
-
-  const chipRonda = el("span", { class: "chip suave" });
-  const avatar = el("div", { class: "avatar-turno" });
-  const nombre = el("h1", { class: "nombre-turno", "aria-live": "polite" });
-  const pendientes = el("div", { class: "pendientes", "aria-label": "Quién ya jugó en esta ronda" });
-  const siguiente = el("button", { type: "button", class: "btn play" }, "Siguiente");
-  const azar = el("button", { type: "button", class: "btn sec" }, "Elegir al azar");
-  const terminar = el("button", { type: "button", class: "btn sec" }, "Terminar");
-  const cambiar = el("button", { type: "button", class: "btn sec" }, "Cambiar jugadores");
-  let confirmando = false;
-
-  function pintar(pop) {
-    const e = turnos.estado(), j = porId(e.actual);
-    chipRonda.textContent = `Ronda ${e.ronda}`;
-    nombre.textContent = j ? `Le toca a ${j.nombre}` : "";
-    avatar.innerHTML = j ? svg(j.personaje, j.nombre) : "";
-    if (pop) { avatar.classList.remove("pop"); void avatar.offsetWidth; avatar.classList.add("pop"); }
-    pendientes.replaceChildren(...sesion.jugadores.map(p => {
-      const hecho = e.pasaron.includes(p.id) && p.id !== e.actual;
-      return conSvg("span", { class: "mini-av" + (p.id === e.actual ? " ahora" : hecho ? " hecho" : ""), title: p.nombre, role: "img", "aria-label": `${p.nombre}${p.id === e.actual ? ", le toca ahora" : hecho ? ", ya jugó" : ", falta"}` }, svg(p.personaje, p.nombre));
-    }));
-  }
-  siguiente.addEventListener("click", () => { turnos.siguiente(); pintar(true); });
-  azar.addEventListener("click", () => { turnos.alAzar(); pintar(true); });
-  cambiar.addEventListener("click", () => ir("local-jugadores", { volverA: "local-partida", modo: modoId }));
-  terminar.addEventListener("click", () => {
-    if (!confirmando) {
-      confirmando = true; terminar.textContent = "¿Seguro? Toca otra vez para terminar";
-      setTimeout(() => { confirmando = false; terminar.textContent = "Terminar"; }, 4000);
-      return;
-    }
-    sesion.turnos = null; sesion.modo = null;
-    ir("menu");
-  });
-
-  // Que la pantalla no se apague mientras se pasan el celular (donde el navegador lo permite).
-  let candado = null, activo = true;
-  const pedirCandado = async () => {
-    try { if (activo && navigator.wakeLock && !candado) { candado = await navigator.wakeLock.request("screen"); candado.addEventListener && candado.addEventListener("release", () => { candado = null; }); } }
-    catch { candado = null; }
+    pintar();
+    if (cambio && online && f.fase === "pregunta" && !f.error) arrancarReloj(f);
+    if (online) { revisarReveal(); if (acciones.relevo) acciones.relevo.revisar(f.sala); }
   };
-  const alVolver = () => { if (document.visibilityState === "visible") pedirCandado(); };
-  document.addEventListener("visibilitychange", alVolver);
-  pedirCandado();
-  alSalir(() => { activo = false; document.removeEventListener("visibilitychange", alVolver); if (candado && candado.release) { try { candado.release(); } catch { /* ya liberado */ } } candado = null; });
-
-  app.append(el("section", { class: "tarjeta ancho turno" },
-    el("div", { class: "barra-turno" }, chipRonda, el("span", { class: "chip pronto" }, nombreModo)),
-    el("div", { class: "escena-turno" }, el("div", { class: "rayos", "aria-hidden": "true" }), avatar),
-    nombre,
-    el("div", { class: "carta-contenido", role: "region", "aria-label": "Contenido de la partida" }, el("p", {}, `Aquí aparecerá la pregunta o el reto de «${nombreModo}».`)),
-    siguiente, azar,
-    el("p", { class: "conteo" }, "Ya jugaron en esta ronda:"), pendientes,
-    el("div", { class: "fila-botones" }, cambiar, terminar)));
-  pintar(false);
+  const dejar = transporte.suscribir(alFoto, online ? { alSalir: acciones.alSalir } : undefined);
+  alSalir(() => { dejar(); if (pararReloj) pararReloj(); clearInterval(cuentaT); clearTimeout(avisoT); if (acciones.relevo) acciones.relevo.detener(); });
 }
