@@ -1,4 +1,1085 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "vr-truth-001",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál es tu manía más rara?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-002",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué mentira inocente cuentas con frecuencia?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-003",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué canción te da vergüenza admitir que te gusta?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-004",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál fue tu peor compra?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-005",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué talento inútil tienes?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-006",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué moda seguiste y ahora lamentas?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-007",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál es tu miedo más absurdo?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-008",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué excusa inventaste para no salir?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-009",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué comida extraña te gusta?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-010",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué es lo más torpe que hiciste en público?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-011",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál fue tu cita más incómoda?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-012",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué secreto inocente guardaste durante años?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-013",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué es lo más atrevido que hiciste para ligar?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-014",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te hace perder el interés en una cita?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-015",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál fue tu peor mensaje de coqueteo?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-016",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Alguna vez fingiste que no te gustaba alguien?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-017",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué cumplido te dejó sin palabras?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-018",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué rumor sobre ti fue totalmente falso?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-019",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué cosa te da vergüenza admitir que te atrae?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-020",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué anécdota de una noche de fiesta nunca cuentas completa?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-021",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál sería tu cita ideal?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-022",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué pequeño gesto te hace feliz?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-023",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál es tu idea de una tarde perfecta?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-024",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué cosa valoras más en una relación?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-025",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué canción dedicarías?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-026",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué película romántica te gusta?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-027",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué destino elegirías para viajar juntos?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-028",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué recuerdo te hace sonreír?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-029",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué hábito te parece adorable?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-030",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué regalo sencillo te gustaría recibir?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-031",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué detalle te parece irresistible?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-032",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál sería una cita atrevida pero cómoda para ti?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-033",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué gesto de coqueteo te funciona mejor?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-034",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te hace sonrojar?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-035",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué límite consideras importante respetar?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-036",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué elogio recuerdas con cariño?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-037",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué fantasía romántica te gustaría vivir?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-038",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué encuentro inesperado te parecería emocionante?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-039",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te parece más atractivo de una personalidad?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-040",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué conversación te ayuda a sentir confianza?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-041",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué canción no puede faltar en una fiesta?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-042",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál fue tu baile más gracioso?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-043",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué disfraz elegirías para una fiesta temática?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-044",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál es tu anécdota más divertida de una reunión?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-045",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué snack salvaría cualquier fiesta?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-046",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué juego de fiesta te gusta más?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-047",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué famoso invitarías a una reunión?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-048",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué te hace reír sin control?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-049",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué harías si fueras DJ durante cinco minutos?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-050",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué frase siempre dices al despedirte?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-051",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál fue tu salida más espontánea?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-052",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué situación de fiesta te hizo sonrojar?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-053",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál fue tu peor intento de impresionar a alguien?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-054",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué historia de una fiesta parece mentira pero es real?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-055",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué excusa usaste para retirarte de una cita?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-056",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué harías si te confunden con alguien famoso?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-057",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál fue el mayor cambio de planes en una noche?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-058",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué mensaje te dio vergüenza enviar?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-059",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué encuentro inesperado recuerdas de una reunión?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-060",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál es tu momento más teatral en una fiesta?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-061",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué apodo infantil recuerdas con vergüenza?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-062",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué cosa perdiste de la forma más absurda?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-063",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué palabra pronunciaste mal durante años?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-064",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué objeto guardarías aunque no sirva?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-065",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué habilidad quisieras aprender en un día?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-066",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué mentira dijiste para impresionar a una cita?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-067",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Alguna vez mantuviste un romance en secreto?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-068",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué es lo más impulsivo que hiciste por atracción?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-069",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál fue tu mayor metida de pata al coquetear?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-070",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué experiencia romántica te sorprendió más?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-071",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué tradición te gustaría crear en pareja?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-072",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué actividad sencilla disfrutas compartir?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-073",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué historia romántica te hizo reír?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-074",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué gesto de apoyo recuerdas?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-075",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué significa para ti una buena sorpresa?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-076",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué momento romántico te puso muy nervioso?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-077",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué tipo de cita espontánea aceptarías?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-078",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué gesto de cariño no esperabas recibir?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-079",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué frase te parece irresistiblemente coqueta?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-080",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué plan romántico tienes pendiente?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-081",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué música te hace bailar aunque no quieras?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-082",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál es tu excusa más graciosa para llegar tarde?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-083",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué recuerdo guardarías de una fiesta ideal?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-084",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué personaje interpretarías en un karaoke?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-085",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué concurso absurdo ganarías?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-truth-086",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué secreto divertido guardaste después de una fiesta?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-truth-087",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál fue tu peor frase para romper el hielo?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-truth-088",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué plan improvisado terminó siendo memorable?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-truth-089",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué cita inesperada te hizo reír?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-truth-090",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué situación te hizo querer desaparecer de la vergüenza?",
+      "active": true,
+      "tema": "creatividad"
+    }
+  ]
 }
