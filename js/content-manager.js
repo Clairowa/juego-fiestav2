@@ -89,11 +89,21 @@ export function elegirOrden(items, n, azar = Math.random) {
   return salida;
 }
 
+// Para elegir libremente, cada turno reserva una verdad y un reto sin repetir.
+export const capacidad = items => items[0]?.game === "verdad-o-reto"
+  ? Math.min(items.filter(i => i.type === "truth").length, items.filter(i => i.type === "dare").length) : items.length;
+export function elegirParejas(items, n) {
+  const v = elegirOrden(items.filter(i => i.type === "truth"), n);
+  const r = elegirOrden(items.filter(i => i.type === "dare"), n);
+  return v.slice(0,r.length).flatMap((i,k) => [i,r[k]]);
+}
+
 // Serializa el inicio de partidas entre pestañas cuando Web Locks está disponible.
 export async function iniciarConMazo(items, n, iniciar) {
   if (!items.length) throw new Error("No hay preguntas disponibles.");
   const ejecutar = async () => {
-    const orden = elegirOrden(items, n);
+    const orden = items[0].game === "verdad-o-reto" ? elegirParejas(items, n) : elegirOrden(items, n);
+    if (!orden.length) throw new Error("Faltan cartas disponibles.");
     await iniciar(orden);
     registrarOrden(orden);
     return orden;

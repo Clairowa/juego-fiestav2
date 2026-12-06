@@ -9,7 +9,7 @@ import { explicarError } from "./connection-status.js";
 import * as S from "./rooms.js";
 import * as T from "./transport-online.js";
 import * as E from "./game-engine.js";
-import { cargarContenido, filtrar, iniciarConMazo, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js";
+import { cargarContenido, filtrar, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js";
 
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -183,9 +183,9 @@ export function pintarLobby(app, { codigo }) {
       finally { guardando = false; pintarModo(ultimo); pintarAcciones(ultimo); }
     }));
     if (elegido && info && info.id === elegido.id) {
-      const disponibles = filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" }).length;
+      const disponibles = capacidad(filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" }));
       if (!disponibles) { modoCaja.append(el("p", {}, "No hay preguntas para esta combinación.")); return; } // rondas de la partida: las ajusta el anfitrión
-      const n = E.limitarRondas(est.meta.rounds == null ? E.rondasIniciales(disponibles) : est.meta.rounds, disponibles);
+      const n = E.limitarRondas(est.meta.rounds == null ? (est.meta.game === "verdad-o-reto" ? Math.max(10,est.jugadores.filter(j=>j.online).length) : E.rondasIniciales(disponibles)) : est.meta.rounds, disponibles);
       const cambiar = d => S.fijarRondas(codigo, E.limitarRondas(n + d, disponibles)).catch(() => anunciar("No se pudo cambiar las rondas."));
       const fila = el("div", { class: "rondas" }, el("span", {}, "Rondas"));
       if (est.esAnfitrion) { const menos = el("button", { type: "button", class: "icono", "aria-label": "Una ronda menos" }, "−"), mas = el("button", { type: "button", class: "icono", "aria-label": "Una ronda más" }, "+"); menos.addEventListener("click", () => cambiar(-1)); mas.addEventListener("click", () => cambiar(1)); fila.append(menos); fila.append(el("strong", { class: "num-rondas", "aria-live": "polite" }, String(n))); fila.append(mas); }
@@ -212,7 +212,7 @@ export function pintarLobby(app, { codigo }) {
     const enLinea = est.jugadores.filter(j => j.online).length, faltan = Math.max(0, S.MIN_JUGADORES - enLinea);
     if (est.esAnfitrion) {
       const modo = modos && modos.find(m => m.id === est.meta.game);
-      const listo = !faltan && !!modo && modo.estado === "disponible" && !!ajustes && !guardando && !iniciando && !!info && info.id === modo.id && filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" }).length > 0;
+      const listo = !faltan && !!modo && modo.estado === "disponible" && !!ajustes && !guardando && !iniciando && !!info && info.id === modo.id && capacidad(filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" })) > 0;
       const iniciar = el("button", { type: "button", class: "btn play", "aria-disabled": String(!listo) }, "Iniciar partida");
       iniciar.addEventListener("click", async () => {
         if (faltan) return anunciar(`Faltan ${faltan} jugador${faltan > 1 ? "es conectados" : " conectado"} para empezar.`);
@@ -223,12 +223,12 @@ export function pintarLobby(app, { codigo }) {
         iniciar.setAttribute("aria-disabled", "true");
         try {
           const items = await cargarContenido(modo), utiles = filtrar(items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" });
-          const rondas = E.limitarRondas(est.meta.rounds == null ? E.rondasIniciales(utiles.length) : est.meta.rounds, utiles.length);
+          const rondas = E.limitarRondas(est.meta.rounds == null ? (modo.id === "verdad-o-reto" ? Math.max(10,est.jugadores.filter(j=>j.online).length) : E.rondasIniciales(capacidad(utiles))) : est.meta.rounds, capacidad(utiles));
           const juego = (await import(`../${modo.modulo}`)).default;
           await iniciarConMazo(utiles, rondas, async orden => {
             const metaActual = await T.leerMeta(codigo);
             if (!metaActual || metaActual.state !== "lobby" || metaActual.host !== est.meta.host) throw new Error("La sala ya cambió.");
-            await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: orden.map(i => i.id), rondas, version: firma(items), segundos: juego.segundos });
+            await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: orden.map(i => i.id), rondas, version: firma(items), segundos: juego.segundos, turno: juego.tipoRespuesta === "turno" ? est.jugadores.find(j => j.online)?.uid : undefined });
           });
         } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar("No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; }
       });
