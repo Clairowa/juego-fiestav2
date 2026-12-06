@@ -40,7 +40,7 @@
       "nombre": "Verdad o reto",
       "descripcion": "Te toca elegir: contestar con la verdad o cumplir un reto.",
       "color": "#3DDC97",
-      "estado": "proximamente",
+      "estado": "disponible",
       "modalidades": [
         "online",
         "local"
