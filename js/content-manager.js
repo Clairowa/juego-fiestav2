@@ -3,25 +3,8 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-export function validar(json, juego, ruta) {
-  if (!json || !Array.isArray(json.items)) return [`${ruta}: falta la lista 'items'`];
-  const fallos = [], vistos = new Set();
-  json.items.forEach((it, i) => {
-    const quien = `${ruta}, ${it && it.id ? `ítem "${it.id}"` : `ítem n.º ${i + 1}`}`;
-    if (!it || typeof it !== "object") { fallos.push(`${quien}: no es un objeto`); return; }
-    if (typeof it.id !== "string" || !/^[a-z0-9-]+$/.test(it.id)) fallos.push(`${quien}: 'id' inválido`);
-    else if (vistos.has(it.id)) fallos.push(`${quien}: 'id' repetido`); else vistos.add(it.id);
-    if (it.game !== juego) fallos.push(`${quien}: 'game' debe ser "${juego}"`);
-    if (!(it.category === "todas" || (Array.isArray(it.category) && it.category.length && it.category.every(c => typeof c === "string")))) fallos.push(`${quien}: 'category' debe ser una lista de categorías o "todas"`);
-    if (![1, 2, 3].includes(it.intensity)) fallos.push(`${quien}: 'intensity' debe ser 1, 2 o 3`);
-    if (typeof it.type !== "string" || !it.type) fallos.push(`${quien}: falta 'type'`);
-    if (typeof it.text !== "string" || !it.text.trim()) fallos.push(`${quien}: falta 'text'`);
-    if (typeof it.active !== "boolean") fallos.push(`${quien}: 'active' debe ser true o false`);
-    if (it.votos !== undefined && ![1, 2, 3].includes(it.votos)) fallos.push(`${quien}: 'votos' debe ser 1, 2 o 3`);
-    if (it.modalidades !== undefined && !(Array.isArray(it.modalidades) && it.modalidades.every(m => m === "online" || m === "local"))) fallos.push(`${quien}: 'modalidades' debe usar "online" y/o "local"`);
-  });
-  return fallos;
-}
+import { validar } from "./content-schema.js";
+export { validar } from "./content-schema.js";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
