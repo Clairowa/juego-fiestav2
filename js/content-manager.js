@@ -49,11 +49,60 @@ export const filtrar = (items, { categoria, intensidad, modalidad, jugadores }) 
   && (it.category === "todas" || it.category.includes(categoria)) && it.intensity === intensidad
   && (!it.modalidades || !modalidad || it.modalidades.includes(modalidad)));
 
-// n ítems distintos al azar (nunca se repite uno en la misma partida).
-export function elegirOrden(items, n, azar = Math.random) {
+// Mazo persistente por juego: los IDs no usados tienen prioridad; después, los más antiguos.
+const memoria = new Map();
+const claveMazo = juego => "fiesta-party:mazo:v1:" + juego;
+function leerMazo(juego) {
+  try {
+    const crudo = JSON.parse(localStorage.getItem(claveMazo(juego)) || "null");
+    if (Array.isArray(crudo) && crudo.every(id => typeof id === "string")) {
+      if (!memoria.has(juego)) memoria.set(juego, [...new Set(crudo)]);
+    }
+  } catch { /* almacenamiento no disponible: usar memoria de sesión */ }
+  return memoria.get(juego) || [];
+}
+export function registrarOrden(items) {
+  if (!items.length) return;
+  const juego = items[0].game, ids = new Set(items.map(i => i.id));
+  const historial = [...leerMazo(juego).filter(id => !ids.has(id)), ...ids];
+  memoria.set(juego, historial);
+  try { localStorage.setItem(claveMazo(juego), JSON.stringify(historial)); } catch {}
+}
+function barajar(items, azar) {
   const r = [...items];
-  for (let i = r.length - 1; i > 0; i--) { const k = Math.floor(azar() * (i + 1)); [r[i], r[k]] = [r[k], r[i]]; }
-  return r.slice(0, Math.min(n, r.length));
+  for (let i = r.length - 1; i > 0; i--) {
+    const k = Math.floor(azar() * (i + 1));
+    [r[i], r[k]] = [r[k], r[i]];
+  }
+  return r;
+}
+// Selección pura: no cambia el historial hasta confirmar que la partida comenzó.
+export function elegirOrden(items, n, azar = Math.random) {
+  if (!items.length || n <= 0) return [];
+  const historial = leerMazo(items[0].game);
+  const antiguedad = new Map(historial.map((id, i) => [id, i]));
+  const unicos = [...new Map(items.map(i => [i.id, i])).values()];
+  const nuevos = barajar(unicos.filter(i => !antiguedad.has(i.id)), azar);
+  const usados = unicos.filter(i => antiguedad.has(i.id))
+    .sort((a, b) => antiguedad.get(a.id) - antiguedad.get(b.id));
+  const salida = [], temas = new Map();
+  // No sacrificar preguntas nuevas por variedad; alternar dentro del conjunto prioritario.
+  while (salida.length < Math.min(n, unicos.length)) {
+    const fuente = nuevos.length ? nuevos : usados;
+    // Ventana limitada de las más antiguas, para no repetir las recientes.
+    const candidatos = fuente.slice(0, nuevos.length ? fuente.length : Math.min(4, fuente.length));
+    const previo = salida.at(-1);
+    const tema = i => i.tema || i.id;
+    const score = i => (previo && tema(i) === tema(previo) ? 12 : 0)
+      + (temas.get(tema(i)) || 0) * 2
+      + (previo && (i.votos || 1) > 1 && (previo.votos || 1) > 1 ? 8 : 0)
+      + (previo && (i.votos || 1) === (previo.votos || 1) ? 1 : 0);
+    const mejor = candidatos.reduce((a, b) => score(b) < score(a) ? b : a);
+    fuente.splice(fuente.indexOf(mejor), 1);
+    salida.push(mejor);
+    temas.set(tema(mejor), (temas.get(tema(mejor)) || 0) + 1);
+  }
+  return salida;
 }
 
 // Huella corta de los ids del contenido: el anfitrión la guarda en la sala y los demás comprueban que tienen la misma versión.
