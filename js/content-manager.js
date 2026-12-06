@@ -50,13 +50,14 @@ export const filtrar = (items, { categoria, intensidad, modalidad, jugadores }) 
   && (!it.modalidades || !modalidad || it.modalidades.includes(modalidad)));
 
 // Mazo persistente por juego: los IDs no usados tienen prioridad; después, los más antiguos.
-const memoria = new Map();
+const memoria = new Map(), sinPersistir = new Set();
 const claveMazo = juego => "fiesta-party:mazo:v1:" + juego;
 function leerMazo(juego) {
+  if (sinPersistir.has(juego)) return memoria.get(juego) || [];
   try {
     const crudo = JSON.parse(localStorage.getItem(claveMazo(juego)) || "null");
     if (Array.isArray(crudo) && crudo.every(id => typeof id === "string")) {
-      if (!memoria.has(juego)) memoria.set(juego, [...new Set(crudo)]);
+      memoria.set(juego, [...new Set(crudo)]);
     }
   } catch { /* almacenamiento no disponible: usar memoria de sesión */ }
   return memoria.get(juego) || [];
@@ -66,7 +67,7 @@ export function registrarOrden(items) {
   const juego = items[0].game, ids = new Set(items.map(i => i.id));
   const historial = [...leerMazo(juego).filter(id => !ids.has(id)), ...ids];
   memoria.set(juego, historial);
-  try { localStorage.setItem(claveMazo(juego), JSON.stringify(historial)); } catch {}
+  try { localStorage.setItem(claveMazo(juego), JSON.stringify(historial)); sinPersistir.delete(juego); } catch { sinPersistir.add(juego); }
 }
 function barajar(items, azar) {
   const r = [...items];
@@ -105,8 +106,28 @@ export function elegirOrden(items, n, azar = Math.random) {
   return salida;
 }
 
-// Huella corta de los ids del contenido: el anfitrión la guarda en la sala y los demás comprueban que tienen la misma versión.
+// Serializa el inicio de partidas entre pestañas cuando Web Locks está disponible.
+export async function iniciarConMazo(items, n, iniciar) {
+  if (!items.length) throw new Error("No hay preguntas disponibles.");
+  const ejecutar = async () => {
+    const orden = elegirOrden(items, n);
+    await iniciar(orden);
+    registrarOrden(orden);
+    return orden;
+  };
+  const locks = globalThis.navigator?.locks;
+  return locks ? locks.request(claveMazo(items[0].game), ejecutar) : ejecutar();
+}
+
+// Huella determinista del contenido completo, independiente del orden de claves e ítems.
+function canonico(v) {
+  if (Array.isArray(v)) return "[" + v.map(canonico).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + canonico(v[k])).join(",") + "}";
+  return JSON.stringify(v);
+}
 export function firma(items) {
-  let h = 5381; for (const ch of items.map(i => i.id).sort().join("|")) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0;
-  return `${items.length}-${h.toString(36)}`;
+  let h = 5381;
+  const contenido = canonico([...items].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  for (let i = 0; i < contenido.length; i++) h = ((h * 33) ^ contenido.charCodeAt(i)) >>> 0;
+  return `v2-${items.length}-${h.toString(36)}`;
 }
