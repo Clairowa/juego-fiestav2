@@ -23,7 +23,7 @@
       "nombre": "Yo nunca nunca",
       "descripcion": "Se lee algo que nunca has hecho. Si a ti sí te pasó, toca confesarlo.",
       "color": "#FFC83D",
-      "estado": "proximamente",
+      "estado": "disponible",
       "modalidades": [
         "online",
         "local"
