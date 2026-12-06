@@ -110,10 +110,10 @@ export async function pintarPartidaOnline(app, { codigo } = {}) {
 
 /* ---------- Pantalla común: votar, resultados y final ---------- */
 function montar({ app, transporte, juego, modo, acciones }) {
-  const online = transporte.modalidad === "online";
+  const online = transporte.modalidad === "online", confesion = juego.tipoRespuesta === "confesion";
   const caja = el("section", { class: "tarjeta ancho partida" });
   app.append(caja);
-  let foto = null, seleccion = [], faseVista = null, qVista = -1, revelado = -1, aviso = "", confirmandoFin = false, cuenta = null, cuentaT = null, pararReloj = null, barra = null, segundosTxt = null, avisoT = null;
+  let foto = null, seleccion = [], respuestaBinaria = null, faseVista = null, qVista = -1, revelado = -1, aviso = "", confirmandoFin = false, cuenta = null, cuentaT = null, pararReloj = null, barra = null, segundosTxt = null, avisoT = null;
   const nombres = ids => E.listaNombres(ids, foto.jugadores);
   const decir = t => { aviso = t; pintar(); clearTimeout(avisoT); avisoT = setTimeout(() => { aviso = ""; pintar(); }, 3000); };
 
@@ -121,7 +121,7 @@ function montar({ app, transporte, juego, modo, acciones }) {
   const botonAccion = (texto, clase, fn) => { const b = el("button", { type: "button", class: "btn " + clase }, texto); b.addEventListener("click", () => { if (b.getAttribute("aria-disabled") === "true") return; b.setAttribute("aria-disabled", "true"); Promise.resolve(fn()).catch(e => { console.error(e); b.removeAttribute("aria-disabled"); decir("No se pudo completar la acción."); }); }); return b; };
 
   function revisarReveal() {
-    if (!online || !foto || foto.fase !== "pregunta" || revelado === foto.q) return;
+    if (!online || !foto || foto.error || foto.fase !== "pregunta" || revelado === foto.q) return;
     if (E.todosRespondieron(foto.respuestas, foto.jugadores) || foto.ahora() >= foto.finaliza) {
       const q = foto.q; revelado = q; transporte.revelar().catch(() => {});
       setTimeout(() => { if (revelado === q) revelado = -1; }, 3000); // si no se pudo, se reintenta
@@ -136,6 +136,78 @@ function montar({ app, transporte, juego, modo, acciones }) {
     pararReloj = E.crearReloj({ finaliza: f.finaliza, ahora: f.ahora,
       alTick: actualizarReloj,
       alTerminar: revisarReveal });
+  }
+
+  function pintarConfesion(f) {
+    const partes = [cabecera(f)];
+    if (online) {
+      barra = el("i"); segundosTxt = el("span", {}, "");
+      actualizarReloj(f.finaliza - f.ahora());
+      partes.push(el("div", { class: "reloj", role: "timer", "aria-label": "Tiempo para responder" }, el("div", { class: "reloj-barra" }, barra), segundosTxt));
+    }
+    partes.push(el("h1", { class: "pregunta-texto" }, f.item.text));
+    if (online) {
+      if (f.respuestas[f.yo] !== undefined) {
+        const enLinea = f.jugadores.filter(j => j.online);
+        partes.push(el("p", { class: "estado ok", role: "status" }, "Respuesta enviada. Han respondido " + enLinea.filter(j => f.respuestas[j.id] !== undefined).length + " de " + enLinea.length + "."));
+      } else {
+        partes.push(el("p", {}, "Responde con sinceridad, o deja pasar la ronda."));
+        const opciones = el("div", { class: "ajustes-opciones", role: "group", "aria-label": "Tu respuesta" });
+        for (const [valor, texto] of [[true, "🙋 Sí lo hice"], [false, "✋ Nunca lo hice"]]) {
+          const b = el("button", { type: "button", class: "btn sec", "aria-pressed": String(respuestaBinaria === valor) }, texto);
+          b.addEventListener("click", () => { respuestaBinaria = valor; pintar(); });
+          opciones.append(b);
+        }
+        const confirmar = botonAccion("Confirmar respuesta", "play", () => {
+          if (!juego.validar(respuestaBinaria, f)) return;
+          return transporte.responder(respuestaBinaria);
+        });
+        if (respuestaBinaria === null) confirmar.setAttribute("aria-disabled", "true");
+        partes.push(opciones, confirmar);
+      }
+    } else {
+      partes.push(el("p", {}, "Entre todos, marca a quienes SÍ lo hicieron. Si nadie lo hizo, no marques a nadie."));
+      const rejilla = el("div", { class: "objetivos", role: "group", "aria-label": "Personas que sí lo hicieron" });
+      for (const j of f.jugadores) {
+        const b = el("button", { type: "button", class: "objetivo", "aria-pressed": String(seleccion.includes(j.id)) }, avatar(j), el("strong", {}, j.name));
+        b.addEventListener("click", () => { seleccion = seleccion.includes(j.id) ? seleccion.filter(id => id !== j.id) : [...seleccion,j.id]; pintar(); });
+        rejilla.append(b);
+      }
+      partes.push(rejilla, el("p", {}, seleccion.length + " de " + f.jugadores.length + " personas"), botonAccion("Confirmar resultado", "play", () => {
+        if (juego.validar(seleccion, f)) return transporte.responder([...seleccion]);
+      }));
+    }
+    return partes;
+  }
+
+  function resumenConfesion(r) {
+    return el("div", { class: "confesion-resumen" },
+      ...[["Sí lo hice",r.si], ["Nunca lo hice",r.no], ["Sin respuesta",r.sinRespuesta]].map(([nombre,total]) =>
+        el("div", { class: "confesion-dato" }, el("strong", {}, String(total)), el("span", {}, nombre))));
+  }
+  function pintarResultadoConfesion(f) {
+    const r = juego.resumir(f.respuestas, f.jugadores);
+    const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), resumenConfesion(r)];
+    if (f.esAnfitrion) {
+      partes.push(botonAccion(f.q+1 >= f.total ? "Ver resultados finales" : "Siguiente frase", "play", () => transporte.siguiente()));
+      const t = el("button", { type:"button", class:"btn sec" }, confirmandoFin ? "¿Seguro? Toca otra vez para terminar" : "Terminar partida");
+      t.addEventListener("click", () => {
+        if (!confirmandoFin) { confirmandoFin = true; pintar(); setTimeout(() => { confirmandoFin = false; pintar(); }, 4000); }
+        else { confirmandoFin = false; acciones.terminar(); }
+      });
+      partes.push(t);
+    }
+    else partes.push(el("p", { class: "espera" }, "Esperando al anfitrión…"));
+    return partes;
+  }
+  function pintarFinalConfesion(f) {
+    const rondas = juego.final(f.historial, f.jugadores);
+    const partes = [el("h1", {}, "¡Fin de la partida!"), el("p", {}, rondas.length + " frases completadas"),
+      el("ul", { class: "resumen-rondas" }, ...rondas.map(r => el("li", {}, el("strong", {}, r.item.text), el("p", {}, r.si+" sí · "+r.no+" nunca · "+r.sinRespuesta+" sin respuesta"))))];
+    if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez()));
+    else partes.push(el("p", {class:"espera"}, "Esperando al anfitrión…"));
+    const m = el("button", { type:"button", class:"btn sec" }, "Volver al menú"); m.addEventListener("click", () => acciones.salirMenu()); partes.push(m);
+    return partes;
   }
 
   function pintarPregunta(f) {
@@ -216,7 +288,7 @@ function montar({ app, transporte, juego, modo, acciones }) {
     if (f.fase === "lobby") { if (acciones.alLobby) acciones.alLobby(); return; }
     const partes = f.error === "version"
       ? [el("h1", {}, "Tu versión del juego es distinta"), el("p", { role: "alert" }, "El anfitrión tiene otra versión de las preguntas. Recarga la página (Ctrl + F5) y vuelve a entrar a la sala."), botonAccion("Recargar", "play", () => location.reload())]
-      : f.fase === "pregunta" ? pintarPregunta(f) : f.fase === "resultados" ? pintarResultados(f) : pintarFinal(f);
+      : f.fase === "pregunta" ? (confesion ? pintarConfesion(f) : pintarPregunta(f)) : f.fase === "resultados" ? (confesion ? pintarResultadoConfesion(f) : pintarResultados(f)) : (confesion ? pintarFinalConfesion(f) : pintarFinal(f));
     if (aviso) partes.push(el("p", { class: "aviso-lobby", role: "status" }, aviso));
     caja.replaceChildren(...partes);
   }
@@ -225,7 +297,7 @@ function montar({ app, transporte, juego, modo, acciones }) {
     const cambio = !foto || f.fase !== faseVista || f.q !== qVista;
     foto = f;
     if (cambio) {
-      seleccion = []; confirmandoFin = false; cuenta = null; clearInterval(cuentaT);
+      seleccion = []; respuestaBinaria = null; confirmandoFin = false; cuenta = null; clearInterval(cuentaT);
       if (pararReloj && f.fase !== "pregunta") { pararReloj(); pararReloj = null; }
       faseVista = f.fase; qVista = f.q;
     }
