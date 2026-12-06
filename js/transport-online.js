@@ -38,7 +38,7 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
   const turnos = juego.tipoRespuesta === "turno";
   const uid = getUid(), desfase = await leerDesfase(), ahora = () => Date.now() + desfase;
   const porId = new Map(items.map(i => [i.id, i])), version = firma(items);
-  let meta, jugadoresCrudos, votos, ultimaMeta = null;
+  let meta, jugadoresCrudos, votos, ultimaMeta = null, salvavidas = turnos ? undefined : {}, gastando = false;
   const escuchas = new Set();
 
   function foto() {
@@ -53,11 +53,13 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     const q = meta.q || 0, hechas = fase === "final" ? total : q;
     const pareja = i => order.slice(i*2,i*2+2).map(id => porId.get(id));
     const respuestas = i => en(votos,i) || {};
+    const usos = Object.values(salvavidas?.[meta.turn] || {});
+    const dado = usos.find(u=>u.q===q)?.dado || null;
     const propias = turnos ? { [meta.turn]: respuestas(q)[meta.turn] } : respuestas(q);
-    return { ...base, q, total, item: turnos ? juego.elegir(propias, pareja(q)) : porId.get(order[q]), ...(turnos ? { pareja: pareja(q), turno: meta.turn } : {}), finaliza: meta.endsAt, respuestas: propias,
+    return { ...base, q, total, item: turnos ? juego.elegir(propias, pareja(q)) : porId.get(order[q]), ...(turnos ? { pareja: pareja(q), turno: meta.turn, salvavidas: Math.max(0,(total>10?2:1)-usos.length), dado } : {}), finaliza: meta.endsAt, respuestas: propias,
       historial: Array.from({ length: hechas }, (_, i) => ({ q: i, item: turnos ? juego.elegir(respuestas(i), pareja(i)) : porId.get(order[i]), respuestas: respuestas(i) })) };
   }
-  const emitir = () => { if (meta === undefined || jugadoresCrudos === undefined || votos === undefined) return; ultimaMeta = meta; const f = foto(); escuchas.forEach(fn => fn(f)); };
+  const emitir = () => { if (meta === undefined || jugadoresCrudos === undefined || votos === undefined || salvavidas === undefined) return; ultimaMeta = meta; const f = foto(); escuchas.forEach(fn => fn(f)); };
 
   return {
     modalidad: "online", ahora,
@@ -68,11 +70,21 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
       const a = onValue(R(codigo, "meta"), s => { meta = s.val(); if (meta === null) return salir("sala-cerrada"); emitir(); }, () => salir("sin-permiso"));
       const b = onValue(R(codigo, "players"), s => { jugadoresCrudos = s.val() || {}; if (!(uid in jugadoresCrudos)) return salir("expulsado"); emitir(); }, () => salir("sin-permiso"));
       const c = onValue(R(codigo, "votes"), s => { votos = s.val() || {}; emitir(); }, () => salir("sin-permiso"));
-      return () => { cerrado = true; escuchas.delete(fn); a(); b(); c(); };
+      const d = turnos ? onValue(R(codigo, "salvavidas"), s => {salvavidas=s.val() || {}; emitir();}, () => salir("sin-permiso")) : ()=>{};
+      return () => { cerrado = true; escuchas.delete(fn); a(); b(); c(); d(); };
     },
     responder: resp => {
-      if (turnos && (!juego.validar(resp,foto()) || votos?.[ultimaMeta.q]?.[uid] !== undefined)) return Promise.reject(new Error("Turno inválido"));
+      if (turnos && (foto().dado || !juego.validar(resp,foto()) || votos?.[ultimaMeta.q]?.[uid] !== undefined)) return Promise.reject(new Error("Turno inválido"));
       return set(R(codigo, `votes/${ultimaMeta.q}/${uid}`), resp);
+    },
+    async salvavidas(qEsperada) {
+      const f = foto();
+      if (gastando || !turnos || f.error || f.fase !== "pregunta" || f.turno !== uid || f.q !== qEsperada || f.dado || !f.salvavidas) return;
+      gastando = true;
+      try {
+        const slot = Object.keys(salvavidas[uid] || {}).length + 1;
+        await set(R(codigo, `salvavidas/${uid}/${slot}`), {q:f.q,dado:1+Math.floor(Math.random()*3)});
+      } finally {gastando=false;}
     },
     // Cualquier jugador puede pasar de "votando" a "resultados" (las reglas lo permiten); si dos lo hacen a la vez, gana el primero.
     async revelar() { if (turnos && (ultimaMeta.state !== "question" || (uid !== ultimaMeta.host && uid !== ultimaMeta.turn))) return; try { await set(R(codigo, "meta/state"), "results"); } catch (e) { if (!esPermiso(e)) throw e; } },
@@ -92,6 +104,7 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
       if (m.category) base.category = m.category; if (m.intensity) base.intensity = m.intensity;
       if (m.game) base.game = m.game; if (m.rounds) base.rounds = m.rounds;
       await remove(R(codigo, "votes"));
+      if (turnos) await remove(R(codigo, "salvavidas"));
       await set(R(codigo, "meta"), base);
     }
   };

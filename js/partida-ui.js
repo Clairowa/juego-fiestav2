@@ -285,16 +285,31 @@ function montar({ app, transporte, juego, modo, acciones }) {
     return partes;
   }
 
+  let ultimoDado = null;
   function pintarTurno(f) {
     const j = f.jugadores.find(j => j.id === f.turno);
     const puede = !online || f.yo === f.turno;
-    const partes = [cabecera(f), el("h1", {}, "Turno de " + (j?.name || "jugador"))];
+    const encabezado = cabecera(f);
+    const shot = botonAccion("🎲 Shot · " + f.salvavidas + "/" + (f.total>10?2:1), "sec shot-lateral", () => transporte.salvavidas(f.q));
+    shot.disabled = !puede || f.fase !== "pregunta" || !!f.dado || !f.salvavidas;
+    shot.setAttribute("aria-label", "Salvavidas Shot: " + f.salvavidas + " disponibles");
+    encabezado.append(shot);
+    const partes = [encabezado, el("h1", {}, "Turno de " + (j?.name || "jugador"))];
     if (j) partes.push(avatar(j));
     const escogio = Object.values(f.respuestas).some(v => v !== undefined);
+    if (f.dado) {
+      const clave = f.q + ":" + f.turno + ":" + f.dado;
+      const animar = ultimoDado !== clave; ultimoDado=clave;
+      const dado = el("div", {class:"shot-dado" + (animar ? " shot-animado" : ""), "aria-hidden":"true"}, ["","⚀","⚁","⚂"][f.dado]);
+      partes.push(el("div",{class:"shot-resultado",role:"status"},dado,el("strong",{},"¡Salió " + f.dado + "!"),el("p",{},f.dado+" ficha"+(f.dado===1?"":"s")+" simbólica"+(f.dado===1?"":"s")+" · Turno salvado."),el("small",{},"Brindis opcional, también sin alcohol.")));
+    } else ultimoDado=null;
     if (f.fase === "resultados") {
-      partes.push(el("h2", {}, f.item?.text || "Turno pasado"));
+      if (!f.dado) partes.push(el("h2", {}, f.item?.text || "Turno pasado"));
       if (f.esAnfitrion) partes.push(botonAccion(f.q+1 >= f.total ? "Ver final" : "Siguiente turno", "play", () => transporte.siguiente()), botonAccion("Volver al lobby o menú", "sec", () => acciones.terminar()));
       else partes.push(el("p", {}, "Esperando al anfitrión…"));
+    } else if (f.dado) {
+      if (puede || f.esAnfitrion) partes.push(botonAccion("Continuar", "play", () => transporte.revelar()));
+      else partes.push(el("p",{class:"espera"},"Esperando al jugador de turno…"));
     } else if (!escogio) {
       partes.push(el("p", {}, puede ? "Elige una carta. Puedes pasar sin penalización." : "Esperando la elección…"));
       if (puede) for (const [tipo, texto] of [["truth","Verdad"],["dare","Reto"],["pass","Pasar turno"]]) partes.push(botonAccion(texto, tipo === "pass" ? "sec" : "play", async () => { await transporte.responder(tipo); if (online && tipo === "pass") await transporte.revelar(); }));

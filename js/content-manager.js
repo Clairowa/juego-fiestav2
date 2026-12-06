@@ -122,5 +122,5 @@ export function firma(items) {
   let h = 5381;
   const contenido = canonico([...items].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   for (let i = 0; i < contenido.length; i++) h = ((h * 33) ^ contenido.charCodeAt(i)) >>> 0;
-  return `v2-${items.length}-${h.toString(36)}`;
+  return `${items[0]?.game === "verdad-o-reto" ? "v3" : "v2"}-${items.length}-${h.toString(36)}`;
 }
