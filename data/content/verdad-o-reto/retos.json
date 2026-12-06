@@ -1,4 +1,1085 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "vr-dare-001",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Imita a un presentador de noticias.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-002",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Habla como robot durante diez segundos.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-003",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz una pose de superhéroe.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-004",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa un anuncio para un calcetín.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-005",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Canta una frase como ópera.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-006",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Dibuja un gato con los ojos cerrados.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-007",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Cuenta un chiste malo.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-008",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Imita a un animal sin decir cuál.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-009",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz una estatua durante diez segundos.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-010",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Describe una pizza como si fuera un tesoro.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-011",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Improvisa una frase de conquista absurda.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-012",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Actúa una cita desastrosa sin mencionar nombres.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-013",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz una declaración de amor a una silla.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-014",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Inventa un poema dramático sobre un helado.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-015",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Simula una llamada de una celebridad enamorada.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-016",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Vende una camiseta imaginaria como objeto de lujo.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-017",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Cuenta una historia inventada con final inesperado.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-018",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Interpreta a un villano de telenovela.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-019",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz un discurso de disculpas a una planta.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-020",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Baila diez segundos como si protagonizaras un videoclip.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-021",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa un apodo cariñoso ficticio.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-022",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Describe una cita ideal en tres palabras.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-023",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Escribe un microrrelato romántico improvisado.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-024",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz un corazón con las manos.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-025",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Recita un cumplido creativo sin señalar a nadie.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-026",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Imita una escena de película romántica.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-027",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa un menú para una cita.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-028",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Dibuja un corazón sin mirar.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-029",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Narra un encuentro romántico imaginario.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-030",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Crea un eslogan de una comedia romántica.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-031",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Improvisa una invitación a una cita de película.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-032",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Di un cumplido a un personaje ficticio.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-033",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz una escena de seducción cómica hacia un objeto.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-034",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Describe una cita secreta imaginaria.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-035",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Interpreta a un galán exageradamente nervioso.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-036",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Inventa una frase romántica con tres palabras al azar.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-037",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Susurra una frase dramática como un actor de cine.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-038",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz una pose de portada de novela romántica.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-039",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Improvisa una serenata sin mencionar nombres.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-040",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Cuenta un final romántico alternativo para un cuento.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-041",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz un paso de baile inventado.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-042",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Presenta la fiesta como un evento deportivo.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-043",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Imita a un DJ sin música.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-044",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa un lema para esta fiesta.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-045",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz una pasarela de diez segundos.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-046",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Nombra cinco snacks rápidamente.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-047",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Interpreta a un mimo.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-048",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Imita un efecto de sonido de videojuego.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-049",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz una coreografía con las manos.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-050",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Cuenta una historia de tres frases.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-051",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Actúa como si acabaras de ganar un premio absurdo.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-052",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Improvisa un brindis con una bebida imaginaria.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-053",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz una confesión ficticia de villano.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-054",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Inventa una historia de fiesta con giro dramático.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-055",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Imita a un influencer promocionando aire.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-056",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz un baile de celebración exagerado.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-057",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Interpreta una escena de espionaje sin levantarte.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-058",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz un anuncio de una discoteca imaginaria.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-059",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Crea un personaje de fiesta y preséntalo.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-060",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Cuenta una anécdota ficticia como si fuera un escándalo de televisión.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-061",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz una rima con tu nombre.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-062",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Imita una alarma despertadora.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-063",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Describe un día normal como película de acción.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-064",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa un saludo extraterrestre.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-065",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Dibuja una cara sin levantar el lápiz.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-066",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Cuenta una cita ficticia como reportero de chismes.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-067",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Interpreta un coqueteo fallido con una almohada.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-068",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Improvisa una explicación absurda para llegar tarde a una cita.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-069",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz una escena de celos por una hamburguesa.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-070",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Di una frase de conquista con voz de villano.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-071",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa un nombre para un restaurante romántico.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-072",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Describe el regalo ideal sin decir su nombre.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-073",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz una mini entrevista a una pareja imaginaria.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-074",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Recita una promesa divertida a tu comida favorita.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-075",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Dibuja dos estrellas entrelazadas.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-076",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Crea una carta de amor de una sola frase.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-077",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Actúa como protagonista de una cita a ciegas ficticia.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-078",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Describe un beso de película sin actuarlo.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-079",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Inventa una escena romántica con un paraguas.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-080",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz un anuncio de perfume imaginario.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-081",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz un ritmo dando palmas.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-082",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa una canción sobre una papa.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-083",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Actúa como comentarista de un baile imaginario.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-084",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Describe un sombrero invisible.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-085",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz una imitación de un teléfono antiguo.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "vr-dare-086",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Inventa un rumor absurdo sobre un personaje ficticio.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "vr-dare-087",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Simula una entrevista después de ganar un concurso ridículo.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "vr-dare-088",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz un monólogo de telenovela sobre perder un zapato.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "vr-dare-089",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Presenta una alfombra roja imaginaria.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "vr-dare-090",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Improvisa una excusa divertida para una salida desastrosa.",
+      "active": true,
+      "tema": "creatividad"
+    }
+  ]
 }
