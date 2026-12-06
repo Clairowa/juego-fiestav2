@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "items": [
     {
       "id": "rev71-01",
@@ -11,7 +11,8 @@
       "type": "question",
       "text": "¿Quién sería la peor persona para sentarse a tu lado en un minuto de silencio?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "humor"
     },
     {
       "id": "rev71-02",
@@ -23,7 +24,8 @@
       "type": "question",
       "text": "¿Quién podría imitar a alguien de este grupo con una sola frase y hacer que todos sepan quién es?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "humor"
     },
     {
       "id": "rev71-03",
@@ -35,7 +37,8 @@
       "type": "question",
       "text": "¿Quién diría «estoy a cinco minutos» mientras todavía busca qué ponerse?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "costumbres"
     },
     {
       "id": "rev71-04",
@@ -47,7 +50,8 @@
       "type": "question",
       "text": "¿A quién llamarías si necesitaras que te recojan a las tres de la mañana?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-05",
@@ -59,7 +63,8 @@
       "type": "question",
       "text": "¿Qué dos del grupo jamás deberían sentarse juntos en una exposición?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "humor"
     },
     {
       "id": "rev71-06",
@@ -71,7 +76,8 @@
       "type": "question",
       "text": "¿Quién te reconocería desde media cuadra solo por tu forma de caminar?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "costumbres"
     },
     {
       "id": "rev71-07",
@@ -83,7 +89,8 @@
       "type": "question",
       "text": "¿Quién tiene guardado un sticker tuyo que tú darías lo que fuera por borrar?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-08",
@@ -95,7 +102,8 @@
       "type": "question",
       "text": "¿Quién se acuerda de una vergüenza tuya de hace años, hasta con fecha y testigos?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-09",
@@ -107,7 +115,8 @@
       "type": "question",
       "text": "¿Qué dos podrían discutir veinte minutos sobre cómo llegar mientras los demás ya llegaron?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "humor"
     },
     {
       "id": "rev71-10",
@@ -119,7 +128,8 @@
       "type": "question",
       "text": "Si este grupo se hiciera famoso mañana, ¿a quién le pediríamos primero que borre sus historias destacadas?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-11",
@@ -131,7 +141,8 @@
       "type": "question",
       "text": "¿Quién estaría con tres a la vez y todavía diría «no tengo nada serio con nadie»?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-13",
@@ -143,7 +154,8 @@
       "type": "question",
       "text": "Si todos estuvieran solteros, ¿qué dos de este grupo terminarían siendo pareja?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-14",
@@ -155,7 +167,8 @@
       "type": "question",
       "text": "¿Quién volvería con su ex a escondidas para ahorrarse el sermón del grupo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "exparejas"
     },
     {
       "id": "rev71-17",
@@ -167,7 +180,8 @@
       "type": "question",
       "text": "¿Quién diría «ya lo superé» y cinco minutos después preguntaría «¿y con quién vino?»?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "exparejas"
     },
     {
       "id": "rev71-18",
@@ -179,7 +193,8 @@
       "type": "question",
       "text": "¿Quién se picaría si su «solo amigo» o «solo amiga» empezara a salir con alguien?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "celos"
     },
     {
       "id": "rev71-19",
@@ -189,9 +204,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién le daría a su ex otra oportunidad después de habernos hecho jurar a todos que se lo impidiéramos?",
+      "text": "¿Quién cancelaría una cita perfecta si descubre que la otra persona trata mal al mesero?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "dilemas"
     },
     {
       "id": "rev71-20",
@@ -203,7 +219,8 @@
       "type": "question",
       "text": "¿Quién se haría el sorprendido al escuchar un chisme del que fue protagonista?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-61",
@@ -215,7 +232,8 @@
       "type": "question",
       "text": "¿Quién es más probable que meta a alguien a escondidas por el segundo piso de su casa?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "secretos"
     },
     {
       "id": "rev71-62",
@@ -225,9 +243,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién volvería a caer con alguien solo porque le escribió «te extraño» a las 2 a. m.?",
+      "text": "¿Quién ensayaría una declaración romántica frente al espejo y olvidaría todo al ver a esa persona?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "humor"
     },
     {
       "id": "rev71-63",
@@ -239,7 +258,8 @@
       "type": "question",
       "text": "¿Quién podría negar hasta la muerte que le gusta alguien, aunque todos ya lo sepan?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-64",
@@ -251,7 +271,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de haber mandado una foto atrevida y después arrepentirse?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "secretos"
     },
     {
       "id": "rev71-65",
@@ -263,7 +284,8 @@
       "type": "question",
       "text": "¿Quién es más probable que regrese de una fiesta con chupetones?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-66",
@@ -275,7 +297,8 @@
       "type": "question",
       "text": "¿Quién aceptaría una invitación a pasar la noche con alguien que acaba de conocer?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-67",
@@ -287,7 +310,8 @@
       "type": "question",
       "text": "¿Quién sería descubierto por sus propios mensajes si le revisaran el celular?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-68",
@@ -299,7 +323,8 @@
       "type": "question",
       "text": "¿Quién de aquí te parece más atractivo, aunque nunca lo admitirías?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-69",
@@ -311,7 +336,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de ser un peligro cuando está soltero?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-70",
@@ -321,9 +347,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién de aquí sería tu gusto culposo?",
+      "text": "¿Quién tiene un tipo de persona que siempre critica pero termina eligiendo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "personalidad"
     },
     {
       "id": "rev71-71",
@@ -335,7 +362,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de tener un amor secreto dentro del grupo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-72",
@@ -347,7 +375,8 @@
       "type": "question",
       "text": "¿Quién sería capaz de escaparse de su casa para verse con alguien?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "secretos"
     },
     {
       "id": "rev71-73",
@@ -359,7 +388,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de ser inocente, pero de inocente no tiene nada?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "secretos"
     },
     {
       "id": "rev71-74",
@@ -371,7 +401,8 @@
       "type": "question",
       "text": "¿Quién es más probable que se bese con alguien por una apuesta?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-75",
@@ -383,7 +414,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de tener a alguien esperando un mensaje suyo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-76",
@@ -395,7 +427,8 @@
       "type": "question",
       "text": "¿Con quién de este grupo tendrías una cita sin que nadie se entere?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-77",
@@ -407,7 +440,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de haber tenido algo con alguien que nadie se imaginaría?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "secretos"
     },
     {
       "id": "rev71-78",
@@ -419,7 +453,8 @@
       "type": "question",
       "text": "¿Quién sería capaz de coquetear con alguien para conseguir lo que quiere?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-79",
@@ -431,7 +466,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de tener una doble vida?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-80",
@@ -443,7 +479,8 @@
       "type": "question",
       "text": "¿Quién es más probable que tenga una aplicación de citas a escondidas?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "secretos"
     },
     {
       "id": "rev71-81",
@@ -455,7 +492,8 @@
       "type": "question",
       "text": "¿Quién de aquí crees que besa mejor?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-82",
@@ -467,7 +505,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de haber tenido un encuentro romántico en un lugar público?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-83",
@@ -479,7 +518,8 @@
       "type": "question",
       "text": "¿Quién es más probable que salga con alguien mucho mayor que él o ella?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-84",
@@ -491,7 +531,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de haber tenido algo con alguien durante unas vacaciones?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-85",
@@ -503,7 +544,8 @@
       "type": "question",
       "text": "¿Quién sería capaz de salir con alguien solo porque le parece físicamente atractivo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-86",
@@ -515,7 +557,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de tener una historia picante que nunca le ha contado al grupo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-87",
@@ -527,7 +570,8 @@
       "type": "question",
       "text": "¿Quién de aquí podría hacerte dudar de tu soltería?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-88",
@@ -539,7 +583,8 @@
       "type": "question",
       "text": "¿Quién es más probable que termine besándose con alguien después de decir que no quería nada?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-89",
@@ -549,9 +594,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién tiene más pinta de haber tenido que esconder a alguien cuando llegaron sus padres?",
+      "text": "¿Quién pondría el nombre de su crush como una tienda en sus contactos para evitar preguntas?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "humor"
     },
     {
       "id": "rev71-90",
@@ -563,7 +609,8 @@
       "type": "question",
       "text": "¿Quién sería capaz de tener algo con su vecino o vecina?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-91",
@@ -575,7 +622,8 @@
       "type": "question",
       "text": "¿Quién tiene más pinta de ser completamente diferente cuando está a solas con alguien que le gusta?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-92",
@@ -585,9 +633,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién de aquí te daría más curiosidad conocer en una cita?",
+      "text": "¿Quién preferiría una cita sorpresa antes que saber todos los detalles del plan?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "dilemas"
     },
     {
       "id": "rev71-93",
@@ -597,9 +646,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos de aquí tienen una tensión que ninguno quiere admitir?",
+      "text": "¿Qué dos serían capaces de fingir que son pareja para conseguir un descuento de San Valentín?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-94",
@@ -611,7 +661,8 @@
       "type": "question",
       "text": "¿Qué dos podrían terminar siendo amigos con derechos?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-95",
@@ -623,7 +674,8 @@
       "type": "question",
       "text": "¿Qué dos tienen más pinta de ser una pareja tóxica?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "celos"
     },
     {
       "id": "rev71-96",
@@ -635,7 +687,8 @@
       "type": "question",
       "text": "¿Qué dos podrían terminar besándose en una fiesta?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-97",
@@ -647,7 +700,8 @@
       "type": "question",
       "text": "¿Qué dos harían una pareja que nadie se esperaba?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-98",
@@ -657,9 +711,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos tienen más química cuando están juntos?",
+      "text": "¿Qué dos armarían un podcast contando sus desastres amorosos y se harían virales?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "humor"
     },
     {
       "id": "rev71-99",
@@ -671,7 +726,8 @@
       "type": "question",
       "text": "¿Qué dos podrían enamorarse después de jurar que solo son amigos?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-100",
@@ -683,7 +739,8 @@
       "type": "question",
       "text": "¿Qué dos tendrían una relación a escondidas del grupo?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "secretos"
     },
     {
       "id": "rev71-101",
@@ -695,7 +752,8 @@
       "type": "question",
       "text": "¿Qué dos podrían tener una cita y terminar discutiendo antes de pedir la comida?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "humor"
     },
     {
       "id": "rev71-102",
@@ -707,7 +765,8 @@
       "type": "question",
       "text": "¿Qué dos parecen una pareja sin darse cuenta?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-103",
@@ -719,7 +778,8 @@
       "type": "question",
       "text": "¿Qué dos podrían pasar toda una noche juntos sin aburrirse?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-104",
@@ -731,7 +791,8 @@
       "type": "question",
       "text": "¿Qué dos se pondrían más nerviosos si tuvieran que mirarse fijamente durante un minuto?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-105",
@@ -741,9 +802,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos tienen más pinta de gustarse, pero son demasiado orgullosos para admitirlo?",
+      "text": "¿Qué dos se atreverían a presentarse mutuamente a sus familias en una cita doble?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "dilemas"
     },
     {
       "id": "rev71-106",
@@ -753,9 +815,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos podrían terminar juntos después de una fiesta y no contárselo a nadie?",
+      "text": "¿Qué dos podrían descubrir un romance ajeno solo observando cómo se saludan?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "secretos"
     },
     {
       "id": "rev71-107",
@@ -767,7 +830,8 @@
       "type": "question",
       "text": "¿Qué dos serían la pareja más celosa del grupo?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "celos"
     },
     {
       "id": "rev71-108",
@@ -777,9 +841,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos podrían confundirse entre una amistad y algo más?",
+      "text": "¿Qué dos serían capaces de llegar vestidos igual a una cita sin ponerse de acuerdo?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "humor"
     },
     {
       "id": "rev71-109",
@@ -791,7 +856,8 @@
       "type": "question",
       "text": "¿Qué dos tendrían la relación más intensa?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-110",
@@ -803,7 +869,8 @@
       "type": "question",
       "text": "¿Qué dos podrían terminar enamorándose durante un viaje juntos?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-111",
@@ -813,9 +880,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos se harían los difíciles aunque se gustaran mutuamente?",
+      "text": "¿Qué dos se cubrirían si uno necesita escapar de una cita incómoda?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "confianza"
     },
     {
       "id": "rev71-112",
@@ -825,9 +893,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos tienen más pinta de haber coqueteado alguna vez?",
+      "text": "¿Qué dos tendrían la negociación más larga para elegir dónde cenar en una cita?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "personalidad"
     },
     {
       "id": "rev71-21",
@@ -839,7 +908,8 @@
       "type": "question",
       "text": "¿Quién sabe, por un simple «ya», que al otro le pasa algo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-22",
@@ -851,7 +921,8 @@
       "type": "question",
       "text": "¿Quién podría pedir la comida de los dos y acertar hasta con las salsas?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "costumbres"
     },
     {
       "id": "rev71-23",
@@ -863,7 +934,8 @@
       "type": "question",
       "text": "¿Quién guardaría la entrada de su primera cita y sabría exactamente dónde está?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-24",
@@ -875,7 +947,8 @@
       "type": "question",
       "text": "Si volvieran al día en que se conocieron, ¿quién recordaría primero qué llevaba puesto el otro?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-25",
@@ -887,7 +960,8 @@
       "type": "question",
       "text": "¿Quién se queda despierto hasta recibir el «ya llegué»?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-26",
@@ -899,7 +973,8 @@
       "type": "question",
       "text": "¿Quién notaría que el otro quiere irse de una reunión con solo cruzar miradas?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-27",
@@ -911,7 +986,8 @@
       "type": "question",
       "text": "¿Quién recuerda un cumplido de hace meses que el otro ya olvidó haber dicho?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-28",
@@ -923,7 +999,8 @@
       "type": "question",
       "text": "¿Quién diría «ven, te guardé la mejor parte» al compartir un postre?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "costumbres"
     },
     {
       "id": "rev71-29",
@@ -935,7 +1012,8 @@
       "type": "question",
       "text": "¿Quién sabría elegir la canción exacta para un video de ustedes dos?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-30",
@@ -947,7 +1025,8 @@
       "type": "question",
       "text": "¿Quién sería el primero en decir «extraño cuando hacíamos eso» y armar el plan para repetirlo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-31",
@@ -959,7 +1038,8 @@
       "type": "question",
       "text": "¿Quién quiso dar el primer beso mucho antes de admitirlo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-32",
@@ -971,7 +1051,8 @@
       "type": "question",
       "text": "¿Quién tendría más roche si el otro leyera lo que le contó a su mejor amigo después de la primera cita?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-33",
@@ -983,7 +1064,8 @@
       "type": "question",
       "text": "¿Quién mandaría un mensaje coqueto desde el otro lado de la mesa solo para verle la cara al otro?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-34",
@@ -995,7 +1077,8 @@
       "type": "question",
       "text": "¿Quién se hace el difícil un ratito porque le encanta que el otro le siga el juego?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-35",
@@ -1007,7 +1090,8 @@
       "type": "question",
       "text": "¿Quién propuso «ver una película» aquella vez y ahora mismo ni se acuerda del título?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-36",
@@ -1019,7 +1103,8 @@
       "type": "question",
       "text": "¿Quién tiene clarísimo qué prenda del otro fue la que le llamó la atención por primera vez?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-37",
@@ -1031,7 +1116,8 @@
       "type": "question",
       "text": "¿Quién se atrevería a decir «eso que acabas de hacer me encanta» en pleno momento?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-38",
@@ -1043,7 +1129,8 @@
       "type": "question",
       "text": "¿Quién alargaría una despedida diez minutos con la excusa de «un beso más»?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-39",
@@ -1055,7 +1142,8 @@
       "type": "question",
       "text": "Si hoy se conocieran de nuevo en una fiesta, ¿quién encontraría primero la forma de quedarse a solas con el otro?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-40",
@@ -1067,7 +1155,8 @@
       "type": "question",
       "text": "¿Quién tiene una cita en mente que todavía le da un poquito de roche proponer?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-41",
@@ -1079,7 +1168,8 @@
       "type": "question",
       "text": "¿Quién tiene la historia más rara de cómo terminó en esta fiesta?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-42",
@@ -1091,7 +1181,8 @@
       "type": "question",
       "text": "¿Quién parece tranquilo hasta que suena esa canción que lo saca de la silla?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "humor"
     },
     {
       "id": "rev71-43",
@@ -1103,7 +1194,8 @@
       "type": "question",
       "text": "¿Qué dos parecen conocerse de toda la vida, aunque podrían haberse conocido hoy?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "compatibilidad"
     },
     {
       "id": "rev71-44",
@@ -1115,7 +1207,8 @@
       "type": "question",
       "text": "¿Quién tiene pinta de saber hacer algo que nadie en esta mesa adivinaría?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "humor"
     },
     {
       "id": "rev71-45",
@@ -1127,7 +1220,8 @@
       "type": "question",
       "text": "Si cada persona pusiera la última canción que escuchó a solas, ¿quién nos sorprendería más?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "costumbres"
     },
     {
       "id": "rev71-46",
@@ -1139,7 +1233,8 @@
       "type": "question",
       "text": "¿Quién parece tener un apodo cuya explicación merece una ronda entera?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-47",
@@ -1151,7 +1246,8 @@
       "type": "question",
       "text": "¿Quién tendría una foto con alguien famoso guardada en su celular?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-48",
@@ -1163,7 +1259,8 @@
       "type": "question",
       "text": "¿Qué dos elegirías para un dúo de karaoke aunque todavía no hayas oído cantar a ninguno?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "humor"
     },
     {
       "id": "rev71-49",
@@ -1175,7 +1272,8 @@
       "type": "question",
       "text": "¿Quién tiene pinta de haber trabajado en algo que jamás le adivinarías?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-50",
@@ -1187,7 +1285,8 @@
       "type": "question",
       "text": "¿Quién podría contar una anécdota tan difícil de creer que terminaría sacando el celular para mostrar pruebas?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "confianza"
     },
     {
       "id": "rev71-51",
@@ -1199,7 +1298,8 @@
       "type": "question",
       "text": "Si esto fuera una cita a ciegas por parejas, ¿a qué dos sentarías juntos para ver qué pasa?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-52",
@@ -1211,7 +1311,8 @@
       "type": "question",
       "text": "¿Quién daría su número primero si alguien de esta fiesta le gustara?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-53",
@@ -1223,7 +1324,8 @@
       "type": "question",
       "text": "¿Quién tiene pinta de haber rechazado a alguien y después haberse arrepentido?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "exparejas"
     },
     {
       "id": "rev71-54",
@@ -1235,7 +1337,8 @@
       "type": "question",
       "text": "¿Quién besaría en la primera cita si hay química?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "recuerdos"
     },
     {
       "id": "rev71-55",
@@ -1247,7 +1350,8 @@
       "type": "question",
       "text": "¿Quién parece difícil de conquistar, pero cae rapidísimo si le hacen reír?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-56",
@@ -1259,7 +1363,8 @@
       "type": "question",
       "text": "¿Quién tendría la mejor historia de una cita que salió terriblemente mal?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "aventuras"
     },
     {
       "id": "rev71-57",
@@ -1271,7 +1376,8 @@
       "type": "question",
       "text": "¿Qué dos podrían estar coqueteando ahora mismo y hacernos creer que solo están conversando?",
       "active": true,
-      "votos": 2
+      "votos": 2,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-58",
@@ -1283,7 +1389,8 @@
       "type": "question",
       "text": "¿Quién es más de decir «me gustas» de frente que de pasarse semanas mandando indirectas?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
     },
     {
       "id": "rev71-59",
@@ -1295,7 +1402,8 @@
       "type": "question",
       "text": "¿Quién parece haber tenido un crush con alguien que al principio le caía pésimo?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "atraccion"
     },
     {
       "id": "rev71-60",
@@ -1307,7 +1415,2491 @@
       "type": "question",
       "text": "¿Quién se atrevería a decir qué fue lo primero que le llamó la atención de alguien de esta mesa?",
       "active": true,
-      "votos": 1
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-110",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se reiría de un chiste que no entendió para no quedar mal?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-111",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién compraría algo por internet y olvidaría que lo pidió?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-112",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién viajaría sin maleta y confiaría en resolver todo al llegar?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-113",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se convertiría en alcalde solo para cambiar una calle que le molesta?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-114",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién detectaría primero que alguien está teniendo un mal día?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-115",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos harían el peor equipo intentando armar un mueble sin instrucciones?",
+      "active": true,
+      "votos": 2,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-116",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tiene más probabilidades de guardar bolsas dentro de otra bolsa durante años?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-117",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién devolvería una billetera aunque estuviera llegando tarde?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-118",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería capaz de defender una opinión absurda con una presentación de diapositivas?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-119",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién terminaría en otra ciudad por subirse al bus equivocado?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-120",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién conservaría un chat antiguo por nostalgia?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-121",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién saludaría a un desconocido convencido de que es su amigo?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-122",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos elegirías para organizarte una fiesta sorpresa sin arruinarla?",
+      "active": true,
+      "votos": 2,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-123",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién pediría la misma comida cada vez que visita un restaurante?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-124",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sobreviviría mejor una semana sin internet?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-125",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién convertiría una caída en una coreografía para disimular?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-126",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos ganarían un concurso de improvisación sin haberse preparado?",
+      "active": true,
+      "votos": 2,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-127",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién renunciaría a un premio con tal de no cantar en público?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-128",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería el mejor dando una noticia difícil con tacto?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-129",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se llevaría un tupper enorme a una reunión por si sobra comida?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-130",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién podría hacerse amigo del vigilante en cinco minutos?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-131",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería confundido con un empleado de una tienda y terminaría ayudando?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-132",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién aceptaría participar en un concurso de televisión sin leer las reglas?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-133",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos tendrían la mejor anécdota de cuando recién se conocieron?",
+      "active": true,
+      "votos": 2,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-134",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién elegiría perder una apuesta antes que admitir que no sabe bailar?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-135",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tiene más probabilidades de perder el celular mientras lo tiene en la mano?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-136",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería el mejor narrador de un documental sobre este grupo?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-137",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién prestaría su cargador aunque tenga poca batería?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-138",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos serían los peores detectives siguiendo pistas falsas?",
+      "active": true,
+      "votos": 2,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-139",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se apuntaría a una clase de cocina solo para comerse lo que preparen?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-140",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tiene más alarmas que horas de sueño?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-141",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién terminaría dirigiendo una actividad aunque solo haya ido de invitado?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-142",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién elegiría vivir un mes sin música antes que sin memes?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-143",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién haría una reseña dramática de un menú de cinco soles?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-144",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos serían capaces de rescatar una reunión que está aburridísima?",
+      "active": true,
+      "votos": 2,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-145",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién mandaría un mensaje comprometedor al chat equivocado?",
+      "active": true,
+      "votos": 1,
+      "tema": "chismes"
+    },
+    {
+      "id": "v73-146",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién borraría un mensaje coqueto y luego mandaría uno todavía peor?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-147",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién admitiría una mentira pequeña aunque eso le arruine una cita?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-148",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién sería el primero en cambiar su foto de perfil después de una ruptura?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-149",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tendría un apodo vergonzoso en el celular de alguien que le gusta?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-150",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién usaría una playlist como indirecta en vez de decir lo que siente?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-151",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos se darían cuenta antes que nadie de un romance secreto?",
+      "active": true,
+      "votos": 2,
+      "tema": "chismes"
+    },
+    {
+      "id": "v73-152",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién confundiría el nombre de su cita con el de un personaje de una serie?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-153",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién le diría a un amigo que su crush no le conviene aunque se moleste?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-154",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién aceptaría una cita en un lugar elegido al azar?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-155",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién dejaría de responderle a alguien por una razón completamente absurda?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-156",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos serían los mejores dando consejos amorosos que jamás aplican?",
+      "active": true,
+      "votos": 2,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-157",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más pinta de haber escrito una carta que nunca se atrevió a entregar?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-158",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se pondría nervioso si su crush le dedica una canción en karaoke?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-159",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién preferiría escuchar una verdad incómoda sobre su cita antes que quedar en ridículo?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-160",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién convertiría una discusión sobre comida en una oportunidad para ligar?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-161",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién sabe más historias de amor del grupo de las que cuenta?",
+      "active": true,
+      "votos": 1,
+      "tema": "chismes"
+    },
+    {
+      "id": "v73-162",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos serían los mejores anfitriones de un programa de citas desastrosas?",
+      "active": true,
+      "votos": 2,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-163",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se ilusionaría por un cumplido sobre algo que nadie más nota?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-164",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tendría una conversación entera guardada por lo ridícula que fue?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-165",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién deja la ropa preparada para salir y termina poniéndose otra cosa?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-166",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién inventaría una canción para que el otro lave los platos?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-167",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién planearía un paseo sin revisar si el lugar está abierto?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-168",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién pediría disculpas primero después de un malentendido?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-169",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién recuerda el primer chiste interno de la relación?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-170",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién cedería la última porción de pizza aunque tenga mucha hambre?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-171",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se emocionaría más escogiendo muebles para vivir juntos?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-172",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién robaría la manta durante una noche fría sin darse cuenta?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-173",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién haría voces distintas para contar lo que hizo la mascota?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-174",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién elegiría una ruta más larga solo por las vistas?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-175",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién pregunta primero cómo estuvo el día del otro?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-176",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién reconoce inmediatamente el olor del perfume del otro?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-177",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién preferiría arreglar algo roto antes que comprar uno nuevo?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-178",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién organizaría mejor un presupuesto para vacaciones?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-179",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se queda mirando el menú aunque siempre pide lo mismo?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-180",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién saldría peor en una foto de pasaporte y la usaría como sticker?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-181",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién propondría aprender a bailar juntos?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-182",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sabría cuándo el otro necesita espacio sin que se lo pida?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-183",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién recordaría una promesa graciosa que hicieron al comienzo?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-184",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién elegiría una noche tranquila en casa antes que un evento elegante?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-185",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería mejor negociando con un vendedor en un mercado?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-186",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién llenaría la galería del celular de fotos de comidas compartidas?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-187",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién convertiría una discusión sobre el control remoto en un juicio ficticio?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-188",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién propondría adoptar una mascota después de ver una foto?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-189",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se atrevería a decir que necesita ayuda cuando está abrumado?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-190",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién elegiría exactamente el lugar donde celebrar un aniversario sorpresa?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-191",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se atrevería a cambiar de ciudad por un proyecto compartido?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-192",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería más paciente enseñándole una habilidad nueva al otro?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-193",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién olvidaría dónde dejó las llaves justo antes de salir?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-194",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién mandaría un meme como respuesta a una declaración cursi?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-195",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién sería capaz de convertir una compra en el supermercado en una cita romántica?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-196",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tardó más en contarle a su familia que estaba enamorado?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-197",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se pondría más nervioso al recibir un cumplido en público?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-198",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se atrevería primero a proponer una cita sin celulares?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-199",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién recuerda un gesto del otro que le pareció irresistible?",
+      "active": true,
+      "votos": 1,
+      "tema": "atraccion"
+    },
+    {
+      "id": "v73-200",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se acuerda mejor del momento en que dejaron de ser solo amigos?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-201",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tiene más facilidad para decir lo que le gusta de la relación?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-202",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién mandaría una nota romántica escondida en una mochila?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-203",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién guardó un borrador de mensaje antes de enviar su primera indirecta?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-204",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién elegiría una escapada sorpresa para celebrar cualquier excusa?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-205",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se reiría primero intentando recrear una escena romántica de película?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-206",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién preferiría hacer una pregunta incómoda antes que quedarse con la duda?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-207",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién elegiría preparar al otro para una cita como si fuera su estilista?",
+      "active": true,
+      "votos": 1,
+      "tema": "atraccion"
+    },
+    {
+      "id": "v73-208",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién recuerda mejor la primera vez que el otro le hizo sentir especial?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-209",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién cambiaría de plan solo para tener diez minutos más a solas?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-210",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se sonroja más cuando el otro le dice algo bonito delante de amigos?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-211",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tendría más mensajes cursis de la relación guardados en favoritos?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-212",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién propondría una cita en la madrugada para ver salir el sol?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-213",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién haría una imitación exagerada de cómo coqueteaba al principio?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-214",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién aceptaría elegir juntos un apodo romántico totalmente ridículo?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-215",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién notaría antes un cambio sutil en el aspecto del otro?",
+      "active": true,
+      "votos": 1,
+      "tema": "atraccion"
+    },
+    {
+      "id": "v73-216",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién contaría con más detalles cómo fue su primera despedida después de una cita?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-217",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién es más de demostrar cariño con gestos que con palabras?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-218",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién recrearía su primera cita incluyendo los errores de ese día?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-219",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién admitiría que al principio sobreanalizaba cada emoji del otro?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-220",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién podría convertir una fila para entrar en una competencia de chistes?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-221",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién llega con una bolsa de snacks como si fuera una excursión?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-222",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién terminaría ayudando a decorar aunque no conozca al anfitrión?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-223",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se adueñaría del micrófono en una dinámica de grupo?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-224",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se aseguraría de que nadie se quede solo?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-225",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos harían el baile sincronizado más desastroso?",
+      "active": true,
+      "votos": 2,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-226",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se sacaría una selfie con la decoración antes de saludar?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-227",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién propondría un juego inventado en ese mismo momento?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-228",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién dejaría la mejor silla para alguien que acaba de llegar?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-229",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién acabaría conociendo los nombres de todos en media hora?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-230",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tendría la mejor historia sobre una fiesta infantil?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-231",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se tomaría demasiado en serio un concurso de mímica?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-232",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos escogerías para organizar una fiesta temática en una tarde?",
+      "active": true,
+      "votos": 2,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-233",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería el primero en preguntar dónde está la comida?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-234",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién participaría en un concurso de baile improvisado?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-235",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién preferiría apagar la música antes que perder una conversación interesante?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-236",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién empezaría a conversar sobre teorías conspirativas de caricaturas?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-237",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se inventaría un nombre artístico para presentarse en karaoke?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-238",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos conseguirían que todos participen en un juego nuevo?",
+      "active": true,
+      "votos": 2,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-239",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién terminaría con veinte fotos grupales casi idénticas?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-240",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién recordaría mejor los nombres de canciones antiguas?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-241",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se ofrecería a ordenar al final sin que se lo pidan?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-242",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién explicaría un juego con tanta emoción que se olvidaría de las reglas?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-243",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tendría más facilidad para romper el hielo entre desconocidos?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-244",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién cambiaría de sitio para incluir a alguien que llegó tarde?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-245",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién improvisaría una búsqueda del tesoro con objetos de la fiesta?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-246",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería capaz de llevarse accidentalmente el abrigo equivocado?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-247",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos serían los comentaristas perfectos de una competencia de baile?",
+      "active": true,
+      "votos": 2,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-248",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién tendría una anécdota de un disfraz que salió fatal?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-249",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién podría inventar un nombre para esta reunión que luego se vuelva tradición?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-250",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién intentaría impresionar a alguien contando una historia y terminaría contradiciéndose?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-251",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién pediría una canción solo para ver si alguien capta la indirecta?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-252",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién parece conocer a alguien de la fiesta pero no cuenta de dónde?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-253",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se atrevería a rechazar una cita delante de sus amigos con educación?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-254",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién llamaría más la atención sin intentar destacar?",
+      "active": true,
+      "votos": 1,
+      "tema": "atraccion"
+    },
+    {
+      "id": "v73-255",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos serían los mejores narradores de los acontecimientos de esta noche?",
+      "active": true,
+      "votos": 2,
+      "tema": "chismes"
+    },
+    {
+      "id": "v73-256",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién aceptaría una cita sorpresa organizada por alguien de confianza?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-257",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién cambiaría su plan de la noche por una conversación que le interesa?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-258",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién confundiría un saludo amable con una indirecta romántica?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-259",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién invitaría a bailar a alguien que le gusta aunque baile fatal?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-260",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tendría más vergüenza si mostraran su primera conversación con un crush?",
+      "active": true,
+      "votos": 1,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-261",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién diría que no hay química aunque todos insistan en emparejarlo?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-262",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos protagonizarían la mejor comedia romántica ambientada en esta fiesta?",
+      "active": true,
+      "votos": 2,
+      "tema": "atraccion"
+    },
+    {
+      "id": "v73-263",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién escucharía un rumor y sería capaz de guardárselo toda la noche?",
+      "active": true,
+      "votos": 1,
+      "tema": "chismes"
+    },
+    {
+      "id": "v73-264",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién organizaría una cita doble sin tener idea de dónde ir?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-265",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se quedaría hablando de la vida con alguien que acaba de conocer?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-266",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién ensayaría una frase para ligar y terminaría diciendo algo sobre el clima?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-267",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién dejaría un cumplido escrito en una servilleta?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-268",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién defendería a alguien si el grupo empieza a hacerle bromas incómodas?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-269",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos podrían descubrir que tienen el mismo crush y tomárselo con humor?",
+      "active": true,
+      "votos": 2,
+      "tema": "secretos"
+    },
+    {
+      "id": "v73-270",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se fijaría antes en la risa de alguien que en su ropa?",
+      "active": true,
+      "votos": 1,
+      "tema": "atraccion"
+    },
+    {
+      "id": "v73-271",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién elegiría terminar una cita viendo el amanecer en vez de ir a otro local?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-272",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tendría la mejor respuesta a una indirecta inesperada?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-273",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se haría famoso por contar las citas más raras sin revelar nombres?",
+      "active": true,
+      "votos": 1,
+      "tema": "chismes"
+    },
+    {
+      "id": "v73-274",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos serían los peores intentando hacerse pasar por una pareja de celebridades?",
+      "active": true,
+      "votos": 2,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-275",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería capaz de contar un secreto en voz baja usando un micrófono encendido?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-276",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién ganaría un debate si el tema fuera por qué su mascota es superior a todas?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-277",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se acuerda de las contraseñas de sus videojuegos de infancia?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-278",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos podrían dirigir una película usando solo el celular y objetos de la casa?",
+      "active": true,
+      "votos": 2,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-279",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién te avisaría discretamente que llevas la etiqueta de la ropa por fuera?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-280",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién preferiría quedar como el villano de una historia antes que revelar el secreto de un amigo?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-281",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién tendría más suerte ligando cuando no está intentando ligar?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-282",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se equivocaría de destinatario al enviar flores?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-283",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién identificaría al protagonista de un chisme aunque cambiaran todos los nombres?",
+      "active": true,
+      "votos": 1,
+      "tema": "chismes"
+    },
+    {
+      "id": "v73-284",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién se atrevería a admitir delante del grupo que cambió de opinión sobre alguien?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-285",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos competirían por conquistar a un personaje ficticio y se lo tomarían demasiado en serio?",
+      "active": true,
+      "votos": 2,
+      "tema": "compatibilidad"
+    },
+    {
+      "id": "v73-286",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Qué dos sabrían organizar una cita sorpresa para un tercero sin delatarse?",
+      "active": true,
+      "votos": 2,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-287",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién terminaría una cita temprano si descubre que no tienen nada de qué conversar?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-288",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién ganaría una competencia de imitar las expresiones del otro?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-289",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién guardaría las cajas de los regalos porque podrían servir algún día?",
+      "active": true,
+      "votos": 1,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v73-290",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién sería más honesto al opinar sobre un corte de pelo nuevo?",
+      "active": true,
+      "votos": 1,
+      "tema": "confianza"
+    },
+    {
+      "id": "v73-291",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién se apuntaría a una carrera de carritos junto al otro?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-292",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién propondría intercambiar la organización de citas durante un mes?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-293",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién reconoce la primera fotografía que se tomaron juntos sin ver la fecha?",
+      "active": true,
+      "votos": 1,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v73-294",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién escribiría un mensaje romántico usando únicamente emojis?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-295",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Qué dos podrían ganar un concurso de disfraces con cosas prestadas?",
+      "active": true,
+      "votos": 2,
+      "tema": "humor"
+    },
+    {
+      "id": "v73-296",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién recordaría el cumpleaños de todos después de conocerlos una sola vez?",
+      "active": true,
+      "votos": 1,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v73-297",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "question",
+      "text": "¿Quién propondría una foto grupal con una pose completamente absurda?",
+      "active": true,
+      "votos": 1,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v73-298",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién preferiría confesar una metida de pata antes de que alguien cuente su versión?",
+      "active": true,
+      "votos": 1,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v73-299",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién buscaría una excusa para quedarse cerca de alguien que le interesa?",
+      "active": true,
+      "votos": 1,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v73-300",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "question",
+      "text": "¿Quién intentaría hacer una entrada triunfal para impresionar a alguien y entraría por la puerta equivocada?",
+      "active": true,
+      "votos": 1,
+      "tema": "humor"
     }
   ]
 }
