@@ -6,7 +6,7 @@ import { ir, alSalir } from "./navigation.js";
 import { estado, olvidarSala } from "./state.js";
 import { svg } from "./characters.js";
 import { cargarModos } from "./catalog.js";
-import { cargarContenido, filtrar, elegirOrden, registrarOrden } from "./content-manager.js";
+import { cargarContenido, filtrar, iniciarConMazo } from "./content-manager.js";
 import { crearTransporteLocal } from "./transport-local.js";
 import { explicarError } from "./connection-status.js";
 import * as E from "./game-engine.js";
@@ -48,18 +48,23 @@ export async function pintarPartidaAjustes(app, { modo: modoId } = {}) {
   const pintar = () => {
     n = utiles.length ? E.limitarRondas(n, utiles.length) : 0;
     cantidad.textContent = utiles.length ? "de " + utiles.length + " preguntas" : "No hay preguntas para esta combinación.";
-    empezar.disabled = !utiles.length; menos.disabled = n <= 1; mas.disabled = !utiles.length || n >= E.rondasMaximas(utiles.length);
+    empezar.disabled = iniciando || !utiles.length; menos.disabled = n <= 1; mas.disabled = !utiles.length || n >= E.rondasMaximas(utiles.length);
     num.textContent = String(n); menos.setAttribute("aria-disabled", String(n <= 1)); mas.setAttribute("aria-disabled", String(n >= E.rondasMaximas(utiles.length))); };
   menos.addEventListener("click", () => { n = E.limitarRondas(n - 1, utiles.length); pintar(); });
   mas.addEventListener("click", () => { n = E.limitarRondas(n + 1, utiles.length); pintar(); });
+  let iniciando = false;
   const empezar = el("button", { type: "button", class: "btn play" }, "Empezar");
   empezar.addEventListener("click", async () => {
-    if (!utiles.length) return;
-    const juego = await cargarJuego(modo);
-    const orden = elegirOrden(utiles, n);
-    sesion.partida = { modoId, modo, juego, todos: utiles, n, transporte: crearTransporteLocal({ items: orden, jugadores: sesion.jugadores }) };
-    registrarOrden(orden);
-    ir("partida-local", { modo: modoId });
+    if (!utiles.length || iniciando) return;
+    iniciando = true; empezar.disabled = true;
+    const elegibles = utiles, cantidad = n;
+    try {
+      const juego = await cargarJuego(modo);
+      await iniciarConMazo(elegibles, cantidad, orden => {
+        sesion.partida = { modoId, modo, juego, todos: elegibles, n: cantidad, transporte: crearTransporteLocal({ items: orden, jugadores: sesion.jugadores }) };
+      });
+      ir("partida-local", { modo: modoId });
+    } catch (err) { console.error(err); iniciando = false; pintar(); }
   });
   pintarSelector();
   pintar();
@@ -72,7 +77,7 @@ export function pintarPartidaLocal(app, { modo: modoId } = {}) {
   const p = estado.local && estado.local.partida;
   if (!p || p.modoId !== modoId) return tarjetaError(app, "No encontramos la partida", "Elige el modo otra vez para empezar.", "Elegir un modo", () => ir("catalogo", { modalidad: "local" }));
   const salir = () => { estado.local.partida = null; ir("menu"); };
-  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, acciones: { terminar: salir, salirMenu: salir, otraVez: () => { const orden = elegirOrden(p.todos, p.n); p.transporte.reiniciar(orden); registrarOrden(orden); } } });
+  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, acciones: { terminar: salir, salirMenu: salir, otraVez: () => iniciarConMazo(p.todos, p.n, orden => p.transporte.reiniciar(orden)) } });
 }
 
 /* ---------- En línea: la partida ---------- */
@@ -122,11 +127,14 @@ function montar({ app, transporte, juego, modo, acciones }) {
       setTimeout(() => { if (revelado === q) revelado = -1; }, 3000); // si no se pudo, se reintenta
     }
   }
+  function actualizarReloj(ms) {
+    if (barra) barra.style.width = `${Math.max(0, Math.min(100, ms / (juego.segundos * 1000) * 100))}%`;
+    if (segundosTxt) segundosTxt.textContent = String(Math.ceil(Math.max(0, ms) / 1000));
+  }
   function arrancarReloj(f) {
     if (pararReloj) pararReloj();
-    const total = juego.segundos * 1000;
     pararReloj = E.crearReloj({ finaliza: f.finaliza, ahora: f.ahora,
-      alTick: ms => { if (barra) barra.style.width = `${Math.min(100, ms / total * 100)}%`; if (segundosTxt) segundosTxt.textContent = String(Math.ceil(ms / 1000)); },
+      alTick: actualizarReloj,
       alTerminar: revisarReveal });
   }
 
@@ -146,7 +154,7 @@ function montar({ app, transporte, juego, modo, acciones }) {
       rejilla.append(b);
     });
     const partes = [cabecera(f)];
-    if (online) { barra = el("i"); segundosTxt = el("span", {}, ""); partes.push(el("div", { class: "reloj", role: "timer", "aria-label": "Tiempo para votar" }, el("div", { class: "reloj-barra" }, barra), segundosTxt)); }
+    if (online) { barra = el("i"); segundosTxt = el("span", {}, ""); actualizarReloj(f.finaliza - f.ahora()); partes.push(el("div", { class: "reloj", role: "timer", "aria-label": "Tiempo para votar" }, el("div", { class: "reloj-barra" }, barra), segundosTxt)); }
     partes.push(el("h1", { class: "pregunta-texto" }, f.item.text), el("p", {}, online ? juego.textos.instruccionOnline(n) : juego.textos.instruccionLocal(n)));
     if (!online) {
       const c = el("button", { type: "button", class: "btn sec" }, "Cuenta regresiva");
