@@ -255,3 +255,9 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .ajustes-opciones .btn { flex: 1 1 auto; width: auto; padding: .65rem; }
 .ajustes-opciones .btn[aria-pressed="true"] { background: var(--activo); color: var(--acento-texto); }
 .ajustes-opciones .btn:disabled { cursor: default; }
+
+/* Yo nunca nunca: resultados agregados; no modifica los estilos de otros modos. */
+.confesion-resumen { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; margin:1rem 0; }
+.confesion-dato { background:var(--panel); border-radius:12px; padding:.75rem .25rem; display:grid; gap:.25rem; text-align:center; }
+.confesion-dato strong { font-size:1.8rem; color:var(--acento); }
+.confesion-dato span { font-size:.85rem; overflow-wrap:anywhere; }
