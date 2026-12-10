@@ -32,7 +32,7 @@ export function iniciarDecoracion() {
   const capa = document.getElementById("deco");
   if (!capa) return;
   capa.insertAdjacentHTML("beforeend", banderines());
-  const cantidad = window.innerWidth < 500 ? 16 : 26; // menos en celulares, para cuidar el rendimiento
+  const cantidad = window.innerWidth < 500 ? 6 : 12; // menos en celulares, para cuidar el rendimiento
   for (let i = 0; i < cantidad; i++) {
     const tam = 14 + Math.random() * 22, f = document.createElement("span");
     f.className = "forma";
