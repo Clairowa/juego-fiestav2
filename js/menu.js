@@ -35,7 +35,7 @@ export function pintarMenu(app) {
   const sala = salaGuardada();
   const secciones = sala ? [{ id: "sala", titulo: `Volver a tu sala ${sala}`, sub: "Sigues en una sala abierta", principal: true, abrir: () => ir("unirse", { codigo: sala, auto: true }, { sinHistorial: true }) }, ...SECCIONES.map(x => ({ ...x, principal: false }))] : SECCIONES;
   secciones.forEach((s, i) => {
-    const b = el("button", { type: "button", class: "tile" + (s.principal ? " principal" : ""), style: `--i:${i}` });
+    const b = el("button", { type: "button", class: "tile" + (s.principal ? " principal" : ""), style: `--i:${i}`, "data-tile": s.id });
     b.innerHTML = `<span class="ico">${ICONOS[s.id]}</span>`;
     b.append(el("span", { class: "txt" }, el("strong", {}, s.titulo), el("small", {}, s.sub)));
     b.addEventListener("click", s.abrir);
@@ -43,7 +43,8 @@ export function pintarMenu(app) {
   });
   const ajustes = el("button", { type: "button", class: "enlace" }, "Ajustes");
   ajustes.addEventListener("click", () => ir("ajustes"));
-  app.append(el("section", { class: "tarjeta" },
+  app.append(el("section", { class: "tarjeta pocket-menu" },
+    el("img", { class: "fiesta-logo", src: "assets/logo.webp", alt: "Fiesta Party" }),
     conSvg("div", { class: "avatar-menu" }, svg(perfil.personaje, "Tu personaje")),
     el("h1", {}, `¡Hola, ${perfil.nombre}!`),
     el("p", {}, "¿Qué hacemos hoy?"),
@@ -76,11 +77,13 @@ export function pintarPronto(app, { titulo = "Próximamente", texto = "Esta part
 
 export function pintarAjustes(app) {
   const zona = el("div", { class: "zona-conexion" });
+  const sonido = el("button", {type:"button", class:"btn sec"}, window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado");
+  sonido.addEventListener("click", () => { window.fiestaSound?.toggle(); sonido.textContent = window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado"; });
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
   probar.addEventListener("click", () => import("./connection-status.js").then(m => m.probarConexion(zona)));
   app.append(el("section", { class: "tarjeta" },
     botonVolver("menu"),
     el("h1", {}, "Ajustes"),
     el("p", {}, "Prueba si la app puede conectarse a Firebase, que se usa para jugar en línea."),
-    probar, zona));
+    sonido, probar, zona));
 }
