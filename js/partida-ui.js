@@ -316,7 +316,10 @@ function montar({ app, transporte, juego, modo, acciones }) {
       else partes.push(el("p",{class:"espera"},"Esperando al jugador de turno…"));
     } else if (!escogio) {
       partes.push(el("p", {}, puede ? "Elige una carta. Puedes pasar sin penalización." : "Esperando la elección…"));
-      if (puede) for (const [tipo, texto] of [["truth","Verdad"],["dare","Reto"],["pass","Pasar turno"]]) partes.push(botonAccion(texto, tipo === "pass" ? "sec" : "play", async () => { await transporte.responder(tipo); if (online && tipo === "pass") await transporte.revelar(); }));
+      if (puede) {
+        const elegir = (tipo, texto, clase) => botonAccion(texto, clase, async () => { await transporte.responder(tipo); if (online && tipo === "pass") await transporte.revelar(); });
+        partes.push(el("div", {class:"cartas-eleccion"}, elegir("truth","Verdad","play carta-verdad"), elegir("dare","Reto","play carta-reto")), elegir("pass","Pasar turno","sec"));
+      }
       if (online && f.esAnfitrion && !puede) partes.push(botonAccion("Saltar turno", "sec", () => transporte.revelar()));
     } else {
       partes.push(el("h2", {class:"pregunta-texto"}, f.item?.text || "Turno pasado"));
