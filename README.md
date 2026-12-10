@@ -32,3 +32,56 @@ Los módulos ES y los JSON **no funcionan abriendo `index.html` con doble clic**
 - **No publiques `firebase/database.rules.json` hasta la Etapa 4.** Exige sesión anónima y la app de la Etapa 4 está preparada para eso. Hasta entonces, mantén las reglas de prueba de tu proyecto nuevo.
 - GitHub Pages distingue mayúsculas de minúsculas: `games/` y `Games/` no son lo mismo.
 - Al cambiar un archivo JSON, GitHub Pages puede tardar unos minutos en mostrarlo.
+
+## v7.3 — Rejugabilidad
+- Mazo inteligente: prioriza preguntas nunca seleccionadas y, al agotarse, reutiliza las más antiguas.
+- Alterna temas y tipos de votación cuando el contenido disponible lo permite.
+- Historial compartido entre modo local y anfitrión online en el mismo navegador. Se guardan los IDs seleccionados al comenzar una partida (incluso si se abandona); si el navegador bloquea localStorage, solo se conserva en memoria durante la sesión.
+- Banco de 300 preguntas activas: 50/87 Amigos, 44/38 Pareja y 43/38 Fiesta (Normal/Picante).
+- El campo opcional `tema` permite clasificar preguntas nuevas sin modificar el motor. Mantener IDs únicos y estables; conservar `votos` para las preguntas que relacionan jugadores.
+- Actualizar juntos los archivos JS y preguntas.json. Todos los jugadores online deben cargar la versión nueva. No se cambian reglas de Firebase ni configuración.
+- Pruebas del algoritmo: `node tests/mazo.test.mjs` (Node 24).
+
+## v7.3.1 — Correcciones
+- El temporizador conserva el progreso real al repintar y reserva un ancho fijo para los segundos.
+- La firma de contenido detecta cambios de texto, tema, votos y demás campos, además de IDs; es estable ante reordenamiento. Los clientes online deben actualizarse juntos.
+- El historial vuelve a leer el almacenamiento antes de seleccionar y registrar. Web Locks, cuando está disponible, serializa el inicio entre pestañas del mismo navegador. Sin Web Locks aún puede haber una carrera si se inician dos partidas exactamente a la vez.
+- No se modifican preguntas, categorías, configuración ni reglas Firebase.
+- Pruebas: `node tests/mazo.test.mjs` (Node 24).
+
+## Fase 8 — Gestión privada de contenido JSON
+- El editor independiente `Fiesta-Party-Editor-Privado.html` se entrega aparte del juego. Abrirlo con doble clic en el navegador. No hace falta iniciar sesión, lanzar un servidor ni subirlo a GitHub.
+- Selecciona el modo/archivo, abre el JSON correspondiente desde `data/content/`, busca la pregunta y edítala. Puedes agregar, activar o desactivar contenido, seleccionar categorías, intensidad, tema y número de votos.
+- Guarda los cambios en el editor y descarga el JSON validado. Sustituye el archivo correspondiente conservando exactamente su nombre y ubicación. Los IDs existentes son estables. Los nuevos se generan automáticamente. No elimines IDs ya publicados si solo quieres ocultar contenido: usa desactivar.
+- El editor no escribe en Firebase ni en GitHub. El usuario controla la publicación. Nunca subas el editor privado al repositorio público.
+- El contrato de los JSON está en `js/content-schema.js`. Valida categorías Amigos/Pareja/Fiesta e intensidades Normal/Picante, IDs de hasta 40 caracteres, tipo, texto, estado y propiedades opcionales. Los otros modos tienen contenedores válidos vacíos y siguen deshabilitados hasta la fase 9; su contrato es preparatorio.
+- Al actualizar contenido, recarga todos los clientes antes de comenzar nuevas partidas online. No cambies el JSON durante una partida en curso.
+- Validación de todos los JSON: `node tools/validar-contenido.mjs`.
+- Pruebas (desde la carpeta del proyecto, Node 24): `node tests/mazo.test.mjs`, `node tests/contenido.test.mjs`, `node tests/simulacion-local.mjs`, `node tests/simulacion-online.mjs`. Si el editor está al lado de la carpeta del proyecto, también `node tests/editor.test.mjs` (DOM simulado).
+- Se conservan las 300 preguntas y los ajustes de la v7.3.1 intactos. No se modifican Firebase, el temporizador ni los personajes.
+
+## Fase 9.1 — Yo nunca nunca
+- Nuevo modo disponible en catálogo, local y online. 120 frases (20 por categoría e intensidad).
+- En local, el grupo marca a quienes sí lo hicieron; cero seleccionados significa que nadie lo hizo. En online cada jugador confirma sí/no; el temporizador permite no responder. El resultado distingue sí, nunca y sin respuesta.
+- La pantalla final muestra un resumen de rondas, no un ranking por confesiones. Las respuestas no son anónimas a nivel de la base de datos: la interfaz muestra totales, pero los miembros de la sala pueden leer los votos según las reglas existentes.
+- Reutiliza el mazo inteligente, la firma de contenido, el temporizador y el transporte. No exige beber ni realizar acciones.
+- El editor privado de fase 8 ya admite frases.json; no es necesario modificarlo.
+- Pruebas: node tests/yo-nunca.test.mjs, node tests/yo-nunca-online.test.mjs, node tests/yo-nunca-ui.test.mjs (DOM simulado). Online usa un servidor simulado, no Firebase real.
+- A o B y Verdad o reto siguen deshabilitados hasta las siguientes subfases.
+
+## Fase 10.0 — Verdad o reto
+- Disponible en local y online, con selección de verdad, reto o pasar sin penalización.
+- 90 verdades y 90 retos: 15 de cada tipo por combinación de categoría e intensidad.
+- Cada turno reserva dos cartas diferentes (una de cada tipo); solo se presenta la elegida. Se registran ambas en el mazo al comenzar para reducir repetición entre partidas.
+- El jugador de turno elige en línea; el jugador o anfitrión termina el turno; el anfitrión avanza. Los desconectados se omiten al seleccionar el siguiente turno.
+- Sin reloj obligatorio ni castigos. El modo A o B permanece pendiente. El editor privado no se incluye ni modifica.
+- Incluye banco actualizado de Yo nunca nunca (168 frases). Las reglas de Firebase no cambian respecto a 9.1.
+- Pruebas: ejecutar desde esta carpeta `node tools/validar-contenido.mjs` y `for f in tests/*.mjs; do node "$f" || exit 1; done`. Las pruebas online usan Firebase simulado, no una sala real.
+
+## Fase 10.1 — Salvavidas Shot
+- Botón independiente junto a la cabecera de Verdad o Reto, antes y después de elegir carta.
+- 1 salvavidas por jugador hasta 10 turnos; 2 desde 11 turnos. Se recuperan al reiniciar la partida.
+- Dado de 1 a 3 fichas simbólicas y brindis opcional (sin obligación de beber); conservar el paso gratuito.
+- El resultado se almacena en Firebase una sola vez por turno y los clientes lo leen. El dado se genera en el cliente, no es un sistema de azar verificable criptográficamente.
+- **Necesario:** publicar las reglas de `firebase/database.rules.json` en Firebase Realtime Database antes de probar la versión online. Contienen el permiso de la nueva rama salvavidas. Las pruebas usan un transporte simulado, no el emulador oficial ni la base real.
+- Cambios respecto de 10.0: js/partida-ui.js, js/transport-local.js, js/transport-online.js, js/content-manager.js, css/styles.css, firebase/database.rules.json. Los bancos de verdades y retos incluyen las 250 cartas revisadas (si ya se subieron, no hay que repetir esa actualización).
