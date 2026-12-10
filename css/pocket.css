@@ -1,0 +1,54 @@
+/* Fiesta Party 11.6 • Mobile First. La lógica y las clases originales siguen intactas. */
+:root{--bg:radial-gradient(ellipse at 50% 0,#43275e,#171321 64%);--tarjeta:#21192f;--panel:#30243f;--texto:#fff8ed;--suave:#c9bdd7;--borde:#514064;--input:#171321;--btn2:#b49aff;--btn2-texto:#171321;--acento:#ffd04a;--acento-texto:#171321;--activo:#ffd04a;--rayos:#b49aff35;--ok:#89e7ab;--error:#ff8caa;--radio:12px}
+html{overscroll-behavior-y:none}body{background:var(--bg);background-attachment:scroll;min-height:100dvh}
+#app{padding:calc(14px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));min-height:100dvh}
+#bandas{opacity:.16}#deco .forma{opacity:.22;animation:none}#deco .forma svg{animation:none}
+.tarjeta,.perfil,.tarjeta.ancho{width:min(100%,500px);padding:15px;background:var(--tarjeta);border:2px solid #100d18;border-radius:12px;box-shadow:0 6px #0b0812}
+h1{font-size:clamp(24px,6vw,32px);font-weight:950;letter-spacing:-.045em}
+h2{font-weight:900;letter-spacing:-.035em}
+button{touch-action:manipulation}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn,.tile,.modalidad{min-height:48px;border:2px solid #100d18;border-radius:8px;box-shadow:0 5px #100d18;font-weight:900;transition:transform .12s,box-shadow .12s}
+.btn:active:not(:disabled),.tile:active,.modalidad:active{transform:translateY(4px);box-shadow:0 1px #100d18}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+input,select{min-height:46px;border-radius:7px;font-size:16px}
+.fiesta-logo{display:block;width:min(85%,265px);height:auto;margin:0 auto;object-fit:contain}
+.mini-logo{width:125px;margin-bottom:6px}
+.pocket-menu{background-color:#4b2b72;background-image:radial-gradient(#b49aff35 1.3px,transparent 1.3px);background-size:12px 12px}
+.pocket-menu .avatar-menu{height:122px;width:122px;margin:0 auto;background:#ffd04a;border:2px solid #100d18;box-shadow:4px 4px #21152f}
+.pocket-menu h1{margin:10px 0 2px}.pocket-menu p{margin:0 0 12px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#b49aff;color:#171321;display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;gap:5px;min-height:100px;padding:9px 6px}
+.tile.principal{grid-column:1/-1;flex-direction:row;min-height:64px}
+.tile .ico{background:#100d1820;border-radius:7px;width:34px;height:34px}
+.tile strong{font-size:14px}.tile small,.tile.principal small{color:#241a38;font-size:10px;line-height:1.15}
+.tile[data-tile=crear]{background:#69def5}.tile[data-tile=unirse]{background:#ff76a3}.tile[data-tile=modos]{background:#89e7ab}.tile[data-tile=personaje]{background:#b49aff}
+.tile .txt{display:block;flex:initial}.pocket-menu .enlace{color:#fff;font-weight:850}
+.escena{height:190px;width:190px}.grande{height:182px;width:174px;background:#ffd04a;border:2px solid #100d18;box-shadow:4px 4px #100d18}.grande svg{height:100%;width:100%}.rayos{animation:none}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:5px}.tab{padding:8px 2px;font-size:11px;border-radius:6px;min-height:40px}
+.opciones{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.op{border-radius:7px;min-height:80px;font-size:11px}.op svg{height:76px;width:100%}.op .dot{height:52px;aspect-ratio:auto}
+.catalogo{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.modo{border:2px solid #100d18;border-top:7px solid var(--m);background:#30243f;border-radius:8px;padding:9px;box-shadow:0 4px #100d18;min-width:0}
+.modo .ilus{background:var(--m);border-radius:6px}.modo .ilus svg{height:80px}.modo h2{font-size:16px;overflow-wrap:anywhere}.modo p{font-size:11px}.modo .btn{font-size:12px}
+.chip{border-radius:5px;max-width:100%;overflow-wrap:anywhere}
+.jugadores,.jugadores-local,.mini-modos{grid-template-columns:1fr}.jugador,.mini-modo,.objetivo,.confesion-dato,.fila-voto{border-radius:8px}
+.jugador .av,.mini-av{background:#4c3765}
+.codigo{border:2px solid #ffd04a;border-radius:8px;letter-spacing:.12em}
+.partida{background:#171321;border-color:transparent;box-shadow:none;padding:8px}
+.partida .pregunta-texto{background:#fff6df;color:#171321;border:2px solid #100d18;border-radius:8px;box-shadow:0 5px #7d55b6;padding:21px 12px;min-height:104px;display:grid;place-items:center;font-size:clamp(20px,5.5vw,28px);overflow-wrap:anywhere}
+.objetivos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.objetivo{border:2px solid #514064;background:#30243f;min-width:0;padding:8px}.objetivo[aria-pressed=true]{border-color:#ffd04a}
+.reloj-barra,.barra-voto{border-radius:4px}.reloj span{flex:0 0 3ch}
+.cartas-eleccion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 10px}
+.cartas-eleccion .btn{aspect-ratio:1;display:flex;justify-content:center;align-items:center;flex-direction:column;font-size:clamp(18px,5vw,25px);text-transform:uppercase;margin:0}
+.carta-verdad.btn{background:#b49aff}.carta-reto.btn{background:#ff76a3}
+.carta-verdad::before,.carta-reto::before{content:"?";display:grid;place-items:center;background:#fff6df;border:2px solid #171321;border-radius:6px;width:49px;height:62px;font-size:38px;transform:rotate(-9deg);box-shadow:3px 3px #171321;margin-bottom:8px}
+.carta-reto::before{content:"!";transform:rotate(9deg)}
+.shot-lateral.btn{background:#ffd04a;color:#171321;border-radius:7px}
+.shot-avatar{min-height:112px}.shot-avatar .mini-av{width:105px;height:115px}.shot-avatar svg{width:100%;height:100%}
+.volver,.enlace{min-height:44px}.barra-shot{min-height:55px}
+@media(max-width:350px){.tarjeta,.perfil{padding:10px}.modo h2{font-size:14px}.tab{font-size:10px}.tile small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* No reiniciar brillos en cada repintado, especialmente en la fase de votación. */
+.btn.play,.codigo,.ban,.jugador{animation:none}
+.partida .ganador{border:2px solid #ffd04a;background:#402e55}
+.partida.animar-fase .ganador .mini-av{animation:pop .35s ease-out}
+@media(prefers-reduced-motion:reduce){.partida.animar-fase .ganador .mini-av{animation:none}}
