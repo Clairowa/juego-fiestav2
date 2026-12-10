@@ -156,6 +156,69 @@
       "base": "<ellipse cx=\"46\" cy=\"121\" rx=\"13\" ry=\"6\" fill=\"{c-osc25}\"/><ellipse cx=\"74\" cy=\"121\" rx=\"13\" ry=\"6\" fill=\"{c-osc25}\"/><ellipse cx=\"60\" cy=\"80\" rx=\"38\" ry=\"40\" fill=\"{c}\"/><circle cx=\"40\" cy=\"98\" r=\"5\" fill=\"{c-osc12}\"/><circle cx=\"82\" cy=\"102\" r=\"6\" fill=\"{c-osc12}\"/><circle cx=\"68\" cy=\"112\" r=\"4\" fill=\"{c-osc12}\"/>",
       "brazos": "<circle cx=\"22\" cy=\"86\" r=\"9\" fill=\"{c}\"/><circle cx=\"98\" cy=\"78\" r=\"9\" fill=\"{c}\"/>",
       "cabeza": "<circle cx=\"60\" cy=\"62\" r=\"16\" fill=\"#fff\"/><circle cx=\"62\" cy=\"63\" r=\"8\" fill=\"#4CC9F0\"/><circle cx=\"62\" cy=\"63\" r=\"4\" fill=\"#241a3d\"/><path d=\"M38 88 Q60 112 82 88 Q60 94 38 88Z\" fill=\"#7a1230\"/><path d=\"M46 90 L50 97 L54 91Z M56 91 L60 98 L64 91Z M66 91 L70 97 L74 90Z\" fill=\"#fff\"/>"
+    },
+    "zorra": {
+      "nombre": "Zorra",
+      "ropa": true,
+      "ojo": 51,
+      "mano": [
+        96,
+        88
+      ],
+      "sombrero": {
+        "y": 27,
+        "s": 0.9
+      },
+      "ropaAjuste": {
+        "dy": 0,
+        "s": 1
+      },
+      "atras": "",
+      "base": "<ellipse cx=\"46\" cy=\"121\" rx=\"13\" ry=\"6\" fill=\"#241a3d\"/><ellipse cx=\"74\" cy=\"121\" rx=\"13\" ry=\"6\" fill=\"#241a3d\"/><rect x=\"34\" y=\"76\" width=\"52\" height=\"42\" rx=\"18\" fill=\"#DDE3F0\"/>",
+      "brazos": "<circle cx=\"24\" cy=\"88\" r=\"9\" fill=\"{c}\"/><circle cx=\"96\" cy=\"88\" r=\"9\" fill=\"{c}\"/>",
+      "cabeza": "<circle cx=\"60\" cy=\"52\" r=\"29\" fill=\"{c}\"/><circle cx=\"47\" cy=\"51\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"73\" cy=\"51\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"48\" cy=\"52\" r=\"3.25\" fill=\"#241a3d\"/><circle cx=\"74\" cy=\"52\" r=\"3.25\" fill=\"#241a3d\"/><circle cx=\"36\" cy=\"61\" r=\"5\" fill=\"#FF8FA3\" opacity=\".65\"/><circle cx=\"84\" cy=\"61\" r=\"5\" fill=\"#FF8FA3\" opacity=\".65\"/><path d=\"M50 65 Q60 75 70 65\" fill=\"none\" stroke=\"#241a3d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>"
+    },
+    "venado": {
+      "nombre": "Venado",
+      "ropa": true,
+      "ojo": 51,
+      "mano": [
+        96,
+        88
+      ],
+      "sombrero": {
+        "y": 27,
+        "s": 0.9
+      },
+      "ropaAjuste": {
+        "dy": 0,
+        "s": 1
+      },
+      "atras": "",
+      "base": "<ellipse cx=\"46\" cy=\"121\" rx=\"13\" ry=\"6\" fill=\"#241a3d\"/><ellipse cx=\"74\" cy=\"121\" rx=\"13\" ry=\"6\" fill=\"#241a3d\"/><rect x=\"34\" y=\"76\" width=\"52\" height=\"42\" rx=\"18\" fill=\"#DDE3F0\"/>",
+      "brazos": "<circle cx=\"24\" cy=\"88\" r=\"9\" fill=\"{c}\"/><circle cx=\"96\" cy=\"88\" r=\"9\" fill=\"{c}\"/>",
+      "cabeza": "<circle cx=\"60\" cy=\"52\" r=\"29\" fill=\"{c}\"/><circle cx=\"47\" cy=\"51\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"73\" cy=\"51\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"48\" cy=\"52\" r=\"3.25\" fill=\"#241a3d\"/><circle cx=\"74\" cy=\"52\" r=\"3.25\" fill=\"#241a3d\"/><circle cx=\"36\" cy=\"61\" r=\"5\" fill=\"#FF8FA3\" opacity=\".65\"/><circle cx=\"84\" cy=\"61\" r=\"5\" fill=\"#FF8FA3\" opacity=\".65\"/><path d=\"M50 65 Q60 75 70 65\" fill=\"none\" stroke=\"#241a3d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>"
+    },
+    "pantera": {
+      "nombre": "Pantera",
+      "ropa": true,
+      "ojo": 51,
+      "mano": [
+        96,
+        88
+      ],
+      "sombrero": {
+        "y": 27,
+        "s": 0.9
+      },
+      "ropaAjuste": {
+        "dy": 0,
+        "s": 1
+      },
+      "atras": "",
+      "base": "<ellipse cx=\"46\" cy=\"121\" rx=\"13\" ry=\"6\" fill=\"#241a3d\"/><ellipse cx=\"74\" cy=\"121\" rx=\"13\" ry=\"6\" fill=\"#241a3d\"/><rect x=\"34\" y=\"76\" width=\"52\" height=\"42\" rx=\"18\" fill=\"#DDE3F0\"/>",
+      "brazos": "<circle cx=\"24\" cy=\"88\" r=\"9\" fill=\"{c}\"/><circle cx=\"96\" cy=\"88\" r=\"9\" fill=\"{c}\"/>",
+      "cabeza": "<circle cx=\"60\" cy=\"52\" r=\"29\" fill=\"{c}\"/><circle cx=\"47\" cy=\"51\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"73\" cy=\"51\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"48\" cy=\"52\" r=\"3.25\" fill=\"#241a3d\"/><circle cx=\"74\" cy=\"52\" r=\"3.25\" fill=\"#241a3d\"/><circle cx=\"36\" cy=\"61\" r=\"5\" fill=\"#FF8FA3\" opacity=\".65\"/><circle cx=\"84\" cy=\"61\" r=\"5\" fill=\"#FF8FA3\" opacity=\".65\"/><path d=\"M50 65 Q60 75 70 65\" fill=\"none\" stroke=\"#241a3d\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>"
     }
   },
   "ropas": {
@@ -183,6 +246,14 @@
     "pirata": {
       "nombre": "Camiseta pirata",
       "frente": "<rect x=\"32\" y=\"78\" width=\"56\" height=\"40\" rx=\"16\" fill=\"#fff\"/><path d=\"M34 92 H86 M34 106 H86\" stroke=\"#D7263D\" stroke-width=\"7\"/>"
+    },
+    "urbana": {
+      "nombre": "Top y falda",
+      "frente": "<path d=\"M38 82 Q60 74 82 82 L98 120 H22Z\" fill=\"#7B5CFF\"/><path d=\"M60 90 C44 102 50 112 58 108 L56 117 H64 L62 108 C70 112 76 102 60 90Z\" fill=\"#fff\"/>"
+    },
+    "andino": {
+      "nombre": "Casaca andina",
+      "frente": "<rect x=\"32\" y=\"78\" width=\"56\" height=\"40\" rx=\"16\" fill=\"#FF5DA2\"/><circle cx=\"60\" cy=\"100\" r=\"13\" fill=\"#241a3d\"/><circle cx=\"60\" cy=\"100\" r=\"9\" fill=\"none\" stroke=\"#7a6aa8\" stroke-width=\"1.2\"/><circle cx=\"60\" cy=\"100\" r=\"3.5\" fill=\"#FFC83D\"/>"
     }
   },
   "sombreros": {
@@ -219,6 +290,14 @@
     "cumple": {
       "nombre": "Gorro de cumpleaños",
       "frente": "<path d=\"M-16 2 L0 -22 L16 2Z\" fill=\"#4CC9F0\"/><circle cx=\"-2\" cy=\"-10\" r=\"2\" fill=\"#FFC83D\"/><circle cx=\"4\" cy=\"-4\" r=\"2\" fill=\"#FFC83D\"/><circle cx=\"0\" cy=\"-22\" r=\"4.5\" fill=\"#FF5DA2\"/>"
+    },
+    "chullo": {
+      "nombre": "Chullo",
+      "frente": "<path d=\"M-16 2 L0 -22 L16 2Z\" fill=\"#FF5DA2\"/><path d=\"M-8 -9 H8\" stroke=\"#FFC83D\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-22\" r=\"5\" fill=\"#FFC83D\"/>"
+    },
+    "gorra": {
+      "nombre": "Gorra",
+      "frente": "<path d=\"M-16 2 L0 -22 L16 2Z\" fill=\"#FF5DA2\"/><path d=\"M-8 -9 H8\" stroke=\"#FFC83D\" stroke-width=\"4\"/><circle cx=\"0\" cy=\"-22\" r=\"5\" fill=\"#FFC83D\"/>"
     }
   },
   "caras": {
@@ -255,6 +334,10 @@
     "globo": {
       "nombre": "Globo",
       "frente": "<path d=\"M0 0 L4 -22\" stroke=\"#fff\" stroke-width=\"1.5\"/><ellipse cx=\"6\" cy=\"-34\" rx=\"10\" ry=\"12\" fill=\"#FF5DA2\"/><path d=\"M6 -22 l-3 4 h6z\" fill=\"#FF5DA2\"/><ellipse cx=\"2\" cy=\"-38\" rx=\"2.5\" ry=\"4\" fill=\"#fff\" opacity=\".5\"/>"
+    },
+    "cartera": {
+      "nombre": "Cartera",
+      "frente": "<g transform=\"translate(-10 4) rotate(14)\"><rect x=\"0\" y=\"-32\" width=\"22\" height=\"30\" rx=\"4\" fill=\"#fff\" stroke=\"#241a3d\" stroke-width=\"1.5\"/><text x=\"11\" y=\"-11\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#D7263D\" font-family=\"sans-serif\">A</text></g>"
     }
   },
   "listos": [
@@ -386,6 +469,45 @@
         "sombrero": null,
         "cara": null,
         "objeto": "carta"
+      }
+    },
+    {
+      "id": "zorra",
+      "nombre": "Zorra Urbana",
+      "rasgo": "Nueva integrante de la pandilla.",
+      "sel": {
+        "cuerpo": "zorra",
+        "color": "naranja",
+        "ropa": "urbana",
+        "sombrero": null,
+        "cara": null,
+        "objeto": "cartera"
+      }
+    },
+    {
+      "id": "venado",
+      "nombre": "Venado Andino",
+      "rasgo": "Nuevo integrante de la pandilla.",
+      "sel": {
+        "cuerpo": "venado",
+        "color": "piel-media",
+        "ropa": "andino",
+        "sombrero": "chullo",
+        "cara": null,
+        "objeto": null
+      }
+    },
+    {
+      "id": "pantera",
+      "nombre": "Pantera Nocturna",
+      "rasgo": "Nuevo integrante de la pandilla.",
+      "sel": {
+        "cuerpo": "pantera",
+        "color": "violeta",
+        "ropa": "mago",
+        "sombrero": "mago",
+        "cara": null,
+        "objeto": null
       }
     }
   ]
