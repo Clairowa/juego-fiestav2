@@ -103,7 +103,7 @@ export function pintarPerfil(app, datos = {}) {
   const atras = el("button", { type: "button", class: "volver" }, "← Volver sin guardar");
   atras.addEventListener("click", () => ir("menu"));
   app.append(el("section", { class: "perfil", "aria-label": "Tu perfil" },
-    editando ? atras : "",
+    editando ? atras : el("img", {class:"fiesta-logo mini-logo", src:"assets/logo.webp", alt:"Fiesta Party"}),
     el("h1", {}, editando ? "Tu personaje" : "Crea tu personaje"),
     el("div", { class: "escena" }, el("div", { class: "rayos", "aria-hidden": "true" }), grande),
     nombrePj, rasgo, resumen, azar, tabs, panel,
