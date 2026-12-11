@@ -85,3 +85,17 @@ Los módulos ES y los JSON **no funcionan abriendo `index.html` con doble clic**
 - El resultado se almacena en Firebase una sola vez por turno y los clientes lo leen. El dado se genera en el cliente, no es un sistema de azar verificable criptográficamente.
 - **Necesario:** publicar las reglas de `firebase/database.rules.json` en Firebase Realtime Database antes de probar la versión online. Contienen el permiso de la nueva rama salvavidas. Las pruebas usan un transporte simulado, no el emulador oficial ni la base real.
 - Cambios respecto de 10.0: js/partida-ui.js, js/transport-local.js, js/transport-online.js, js/content-manager.js, css/styles.css, firebase/database.rules.json. Los bancos de verdades y retos incluyen las 250 cartas revisadas (si ya se subieron, no hay que repetir esa actualización).
+
+## v11.6.1 — Mantenimiento técnico
+
+- Se conserva la interfaz 11.6, el catálogo, las 648 cartas y el configurador Firebase.
+- Reloj: se detiene al llegar a cero; si la revelación no llega, reintenta la misma ronda cada tres segundos una vez terminada la operación anterior. Se cancela al navegar.
+- El cambio de modo ignora resultados de cargas antiguas; los archivos de contenido se descargan en paralelo, sin peticiones duplicadas durante la sesión.
+- Inicio y avance online usan transacciones que comprueban el estado y anfitrión; reinicio actualiza meta, votos y salvavidas juntos. Se rechazan acciones obsoletas y votos inválidos.
+- Los votos ajenos no reconstruyen la pantalla de pregunta. El catálogo de avatares conserva su geometría y colores; reutiliza plantillas SVG con identificadores únicos.
+- Navegación con comprobación de vigencia después de cargas; cerrados los temporizadores y las suscripciones al salir.
+- Control de caché uniforme en los módulos y hojas de estilo.
+- Firebase: reglas propuestas para respuestas por modo, impedir revelación anticipada por jugadores que no son anfitriones y registrar desconexiones. El anfitrión puede limpiar plazas desconectadas más de 15 minutos en el lobby; una transacción protege a quien ya se reconectó. No borra salas abandonadas sin ningún cliente: esa tarea necesita un proceso de servidor programado. No cambia la privacidad de votos de las salas.
+- Pruebas verificadas con Node 24: `node --test tests/mantenimiento.test.mjs` (simulador de Firebase, sin acceder a la base real). Ejecutar nuevamente tras cualquier modificación.
+- **Despliegue:** primero prueba los cambios en una rama separada; no cambies preguntas ni reglas durante partidas. El cliente tiene compatibilidad con las reglas anteriores para presencia. Antes de publicar las reglas propuestas, guarda las reglas actuales y valídalas en el emulador oficial o entorno de pruebas de Firebase. Después publica cliente y reglas en conjunto, y pide a todos recargar. No hay migración de los JSON ni de `config.js`. Las reglas no se despliegan automáticamente al subirlas a GitHub Pages.
+- Pendientes de validación fuera del simulador: Firebase real con varios teléfonos, reconexión en redes inestables, medición de rendimiento móvil y reglas en el emulador.
