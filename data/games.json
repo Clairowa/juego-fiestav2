@@ -16,7 +16,29 @@
       "estilo": "grupal",
       "contenido": [
         "preguntas.json"
-      ]
+      ],
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "20 s por pregunta en línea",
+        "objetivo": "Descubre qué persona del grupo encaja mejor con cada situación.",
+        "pasos": [
+          "El anfitrión elige la categoría, intensidad y número de rondas.",
+          "Lee la pregunta y elige a la persona o personas que mejor encajen.",
+          "Confirma el voto. Mira quién recibió más votos y comenta el resultado.",
+          "Al terminar, revisa el ranking acumulado del grupo."
+        ],
+        "reglas": [
+          "Según la carta, puedes elegir hasta tres personas distintas. Con dos jugadores solo aparecen preguntas de una elección.",
+          "Los empates se muestran como tales.",
+          "El ranking suma los votos recibidos durante todas las rondas."
+        ],
+        "online": "Cada persona vota desde su dispositivo, con 20 segundos para responder.",
+        "local": "Cuenten 3, 2, 1 y señalen. Registren en el celular a la persona o personas más señaladas.",
+        "extra": {
+          "titulo": "Ejemplo",
+          "texto": "¿Quién dejaría un mensaje sin responder durante tres días? Voten y descubran a quién señala la mayoría."
+        }
+      }
     },
     {
       "id": "yo-nunca-nunca",
@@ -33,7 +55,29 @@
       "estilo": "grupal",
       "contenido": [
         "frases.json"
-      ]
+      ],
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "20 s por frase en línea",
+        "objetivo": "Descubran experiencias, anécdotas y secretos que cada uno quiera compartir.",
+        "pasos": [
+          "Elijan categoría, intensidad y rondas.",
+          "Lean la frase que empieza con «Yo nunca nunca…».",
+          "Cada jugador indica si lo ha hecho o nunca lo ha hecho.",
+          "Comparen los resultados y sigan con la próxima frase."
+        ],
+        "reglas": [
+          "No hay respuestas correctas ni ganadores.",
+          "En línea puedes dejar pasar la ronda sin responder.",
+          "Contar detalles personales es opcional; beber no es un requisito."
+        ],
+        "online": "Cada jugador marca «Sí lo hice» o «Nunca lo hice» y confirma.",
+        "local": "Marquen juntos a quienes sí lo hicieron; el resto cuenta como «Nunca lo hizo».",
+        "extra": {
+          "titulo": "Ejemplo",
+          "texto": "Yo nunca nunca he inventado una excusa para hablarle a mi crush."
+        }
+      }
     },
     {
       "id": "verdad-o-reto",
@@ -51,7 +95,29 @@
       "contenido": [
         "verdades.json",
         "retos.json"
-      ]
+      ],
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "Por turnos",
+        "objetivo": "Escoge si quieres responder una verdad, cumplir un reto o pasar tu turno.",
+        "pasos": [
+          "Elijan la categoría, intensidad y cantidad de turnos.",
+          "Cuando te toque, elige Verdad o Reto.",
+          "Se revela la pregunta o desafío correspondiente. Completa el turno o pasa si no quieres hacerlo.",
+          "Continúen hasta completar todos los turnos."
+        ],
+        "reglas": [
+          "Cada turno ofrece una verdad y un reto distintos.",
+          "Puedes pasar o terminar un turno sin penalización ni obligación de contar algo.",
+          "El salvavidas Shot permite saltar un turno con una tirada simbólica. Hay uno por persona, o dos si la partida supera diez turnos."
+        ],
+        "online": "Todos ven el turno en curso; solo la persona indicada elige la carta.",
+        "local": "El grupo comparte el teléfono y se sigue el orden de jugadores.",
+        "extra": {
+          "titulo": "Salvavidas",
+          "texto": "El dado muestra fichas simbólicas. No exige tomar alcohol. Puedes usarlo o elegir pasar."
+        }
+      }
     },
     {
       "id": "a-o-b",
@@ -68,7 +134,29 @@
       "estilo": "grupal",
       "contenido": [
         "opciones.json"
-      ]
+      ],
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "25 s por pregunta en línea",
+        "objetivo": "Escoge entre dos alternativas y descubre cuánto coincide tu grupo.",
+        "pasos": [
+          "Elijan la categoría, intensidad y cantidad de rondas.",
+          "Lean el dilema y las dos alternativas.",
+          "Elijan A o B y confirmen los votos.",
+          "Vean los porcentajes, comenten su elección si desean y pasen a la siguiente pregunta."
+        ],
+        "reglas": [
+          "No hay respuestas correctas ni puntuaciones individuales.",
+          "El porcentaje se calcula solamente sobre los votos emitidos.",
+          "Si ambas opciones tienen los mismos votos, se muestra un empate."
+        ],
+        "online": "Cada jugador elige desde su celular; dispone de 25 segundos.",
+        "local": "Todos eligen en voz alta y registran A o B por persona. Tocar la misma letra de nuevo quita el voto.",
+        "extra": {
+          "titulo": "Ejemplo",
+          "texto": "¿Qué preferirías? A: que tu crush lea tus indirectas. B: que tus amigos descubran a quién le gustas."
+        }
+      }
     },
     {
       "id": "fiesta-cards",
@@ -82,7 +170,29 @@
       "modulo": "games/fiesta-cards.js",
       "estilo": "grupal",
       "contenido": [],
-      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"rotate(-14 36 48)\"><rect x=\"12\" y=\"10\" width=\"47\" height=\"67\" rx=\"8\" fill=\"#70e3f7\" stroke=\"#211831\" stroke-width=\"3\"/><text x=\"20\" y=\"27\" font-family=\"sans-serif\" font-weight=\"800\" font-size=\"14\" fill=\"#211831\">3</text><path d=\"M29 34a14 14 0 1 0 15 19 14 14 0 0 1-15-19Z\" fill=\"#211831\"/></g><g transform=\"rotate(12 81 47)\"><rect x=\"57\" y=\"10\" width=\"48\" height=\"67\" rx=\"8\" fill=\"#ff80ad\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m81 25-14 23h12l-3 18 17-27H81z\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><path d=\"M108 8v14M101 15h14M10 68v13M4 74h12\" stroke=\"#fff8ed\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>"
+      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"rotate(-14 36 48)\"><rect x=\"12\" y=\"10\" width=\"47\" height=\"67\" rx=\"8\" fill=\"#70e3f7\" stroke=\"#211831\" stroke-width=\"3\"/><text x=\"20\" y=\"27\" font-family=\"sans-serif\" font-weight=\"800\" font-size=\"14\" fill=\"#211831\">3</text><path d=\"M29 34a14 14 0 1 0 15 19 14 14 0 0 1-15-19Z\" fill=\"#211831\"/></g><g transform=\"rotate(12 81 47)\"><rect x=\"57\" y=\"10\" width=\"48\" height=\"67\" rx=\"8\" fill=\"#ff80ad\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m81 25-14 23h12l-3 18 17-27H81z\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><path d=\"M108 8v14M101 15h14M10 68v13M4 74h12\" stroke=\"#fff8ed\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>",
+      "guia": {
+        "jugadores": "2–8",
+        "tiempo": "25 s por turno (previsto)",
+        "objetivo": "Sé la primera persona en quedarte sin cartas, combinando estrategia y eventos aleatorios.",
+        "pasos": [
+          "Se reparte una mano inicial de cinco cartas y se coloca una carta en el centro.",
+          "En tu turno, juega una carta compatible por familia o número consecutivo, o activa una especial. Si robas, pasa el turno.",
+          "Los eventos pueden elegir objetivos al azar y activar fichas de shot. Utiliza defensas cuando te corresponda.",
+          "Al resolver la última carta, el jugador sin cartas gana."
+        ],
+        "reglas": [
+          "Dos modos previstos: Normal, centrado en estrategia, y Fiesta, con más eventos de azar.",
+          "Una sola pila central, robo, ataques, protecciones, rebotes y cartas de acción.",
+          "Se prevé una ventana de ocho segundos para responder a ataques. No se permiten rebotes infinitos.",
+          "Las fichas de shot son simbólicas; beber es opcional y no afecta la partida."
+        ],
+        "online": "Las manos serán privadas y cada jugador utilizará su propio dispositivo.",
+        "extra": {
+          "titulo": "Cartas previstas",
+          "texto": "¡Te toca!, ¡Todos!, Ruleta, Mala suerte, Escudo, Rebote, Salvavidas, Regalo y Doble jugada. El equilibrio definitivo se probará antes del lanzamiento."
+        }
+      }
     },
     {
       "id": "el-impostor",
@@ -97,7 +207,30 @@
       "modulo": "games/el-impostor.js",
       "estilo": "grupal",
       "contenido": [],
-      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#211831\" stroke-width=\"2.5\"><path d=\"M5 79c1-18 9-25 23-25s22 7 23 25z\" fill=\"#70e3f7\"/><circle cx=\"28\" cy=\"40\" r=\"16\" fill=\"#70e3f7\"/><path d=\"M68 79c1-18 9-25 23-25s22 7 23 25z\" fill=\"#a5efb0\"/><circle cx=\"91\" cy=\"40\" r=\"16\" fill=\"#a5efb0\"/><path d=\"M34 83c1-21 10-30 26-30s25 9 26 30z\" fill=\"#30243f\"/><circle cx=\"60\" cy=\"37\" r=\"19\" fill=\"#30243f\"/></g><path d=\"M43 36q17-9 34 0v11q-17 9-34 0z\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"2\"/><ellipse cx=\"52\" cy=\"41\" rx=\"3.5\" ry=\"4.7\" fill=\"#211831\"/><ellipse cx=\"68\" cy=\"41\" rx=\"3.5\" ry=\"4.7\" fill=\"#211831\"/><circle cx=\"60\" cy=\"13\" r=\"11\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"2\"/><text x=\"60\" y=\"19\" font-size=\"18\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"900\" fill=\"#211831\">?</text></svg>"
+      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#211831\" stroke-width=\"2.5\"><path d=\"M5 79c1-18 9-25 23-25s22 7 23 25z\" fill=\"#70e3f7\"/><circle cx=\"28\" cy=\"40\" r=\"16\" fill=\"#70e3f7\"/><path d=\"M68 79c1-18 9-25 23-25s22 7 23 25z\" fill=\"#a5efb0\"/><circle cx=\"91\" cy=\"40\" r=\"16\" fill=\"#a5efb0\"/><path d=\"M34 83c1-21 10-30 26-30s25 9 26 30z\" fill=\"#30243f\"/><circle cx=\"60\" cy=\"37\" r=\"19\" fill=\"#30243f\"/></g><path d=\"M43 36q17-9 34 0v11q-17 9-34 0z\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"2\"/><ellipse cx=\"52\" cy=\"41\" rx=\"3.5\" ry=\"4.7\" fill=\"#211831\"/><ellipse cx=\"68\" cy=\"41\" rx=\"3.5\" ry=\"4.7\" fill=\"#211831\"/><circle cx=\"60\" cy=\"13\" r=\"11\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"2\"/><text x=\"60\" y=\"19\" font-size=\"18\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"900\" fill=\"#211831\">?</text></svg>",
+      "guia": {
+        "jugadores": "3–12",
+        "tiempo": "3–6 min aprox.",
+        "objetivo": "Descubre quién finge conocer la palabra secreta o engaña al grupo como impostor.",
+        "pasos": [
+          "Se sortean los roles. El grupo recibe una palabra y el impostor no la conoce o recibe una parecida.",
+          "Por turnos, cada jugador dice una pista relacionada, sin revelar directamente la palabra.",
+          "Después de una o dos vueltas de pistas, discutan y voten por un sospechoso.",
+          "Si descubren al impostor, tendrá una última oportunidad de adivinar la palabra."
+        ],
+        "reglas": [
+          "No se puede votar por uno mismo.",
+          "Si hay empate, se realiza otra votación entre los sospechosos empatados; si persiste, sobrevive el impostor.",
+          "El grupo gana si lo descubre y este no adivina la palabra.",
+          "Variantes previstas: Clásico, Camuflado y Doble impostor; esta última se ajustará según el tamaño del grupo."
+        ],
+        "online": "Cada uno recibe únicamente su propio rol y vota desde su dispositivo.",
+        "local": "Pasen el celular para que cada persona vea su rol sin mostrarlo a las demás.",
+        "extra": {
+          "titulo": "Ejemplo",
+          "texto": "Palabra del grupo: Playa. Pistas: arena, verano, olas. El impostor tiene que improvisar."
+        }
+      }
     },
     {
       "id": "bomba-de-palabras",
@@ -112,7 +245,29 @@
       "modulo": "games/bomba-de-palabras.js",
       "estilo": "turnos",
       "contenido": [],
-      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M62 25q11-21 27-14l8 3\" fill=\"none\" stroke=\"#211831\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M98 3v19m-9-9h18m-15-5 12 12m0-12-12 12\" stroke=\"#fff8ed\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"49\" y=\"20\" width=\"24\" height=\"17\" rx=\"4\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"3\"/><circle cx=\"61\" cy=\"56\" r=\"29\" fill=\"#30243f\" stroke=\"#211831\" stroke-width=\"3\"/><ellipse cx=\"48\" cy=\"43\" rx=\"8\" ry=\"5\" fill=\"#b49aff\" opacity=\".65\"/><text x=\"61\" y=\"68\" font-family=\"sans-serif\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"900\" fill=\"#ffd24b\">?</text><path d=\"M12 36l12 6m-14 14h12m75 0h13m-15 13 11 7\" stroke=\"#211831\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M62 25q11-21 27-14l8 3\" fill=\"none\" stroke=\"#211831\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M98 3v19m-9-9h18m-15-5 12 12m0-12-12 12\" stroke=\"#fff8ed\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"49\" y=\"20\" width=\"24\" height=\"17\" rx=\"4\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"3\"/><circle cx=\"61\" cy=\"56\" r=\"29\" fill=\"#30243f\" stroke=\"#211831\" stroke-width=\"3\"/><ellipse cx=\"48\" cy=\"43\" rx=\"8\" ry=\"5\" fill=\"#b49aff\" opacity=\".65\"/><text x=\"61\" y=\"68\" font-family=\"sans-serif\" font-size=\"34\" text-anchor=\"middle\" font-weight=\"900\" fill=\"#ffd24b\">?</text><path d=\"M12 36l12 6m-14 14h12m75 0h13m-15 13 11 7\" stroke=\"#211831\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "Bomba: 20–45 s",
+        "objetivo": "Responde rápido y conserva tus vidas mientras la bomba circula.",
+        "pasos": [
+          "Aparece una categoría aleatoria y comienza un temporizador secreto.",
+          "Di o escribe una respuesta que encaje y pasa la bomba al siguiente jugador.",
+          "Cuando explote, quien la tenga pierde una vida y empieza otra categoría.",
+          "La última persona con vidas gana."
+        ],
+        "reglas": [
+          "No se pueden repetir respuestas.",
+          "Cada jugador comienza con dos vidas.",
+          "Variantes previstas: categoría normal, letra sorpresa y orden caótico."
+        ],
+        "online": "Escribe tu respuesta y pasa la bomba desde el celular.",
+        "local": "Digan las respuestas en voz alta y registren cada pase en el dispositivo compartido.",
+        "extra": {
+          "titulo": "Ejemplo",
+          "texto": "Excusas para hablarle a tu ex: «Feliz cumpleaños», «Soñé contigo», «Me equivoqué de chat»."
+        }
+      }
     },
     {
       "id": "cuanto-me-conoces",
@@ -127,7 +282,30 @@
       "modulo": "games/cuanto-me-conoces.js",
       "estilo": "turnos",
       "contenido": [],
-      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"13\" y=\"13\" width=\"94\" height=\"65\" rx=\"10\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"M36 78l-8 8v-9\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"23\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#70e3f7\"/><rect x=\"63\" y=\"23\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#ff80ad\"/><rect x=\"23\" y=\"49\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#ffd24b\"/><rect x=\"63\" y=\"49\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#b49aff\"/><g stroke=\"#211831\" stroke-width=\"2.8\" stroke-linecap=\"round\"><path d=\"M30 32h19m20 0h20m-59 26h19m20 0h20\"/></g><circle cx=\"90\" cy=\"60\" r=\"16\" fill=\"#a5efb0\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m83 60 5 5 9-11\" fill=\"none\" stroke=\"#211831\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"13\" y=\"13\" width=\"94\" height=\"65\" rx=\"10\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"M36 78l-8 8v-9\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"23\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#70e3f7\"/><rect x=\"63\" y=\"23\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#ff80ad\"/><rect x=\"23\" y=\"49\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#ffd24b\"/><rect x=\"63\" y=\"49\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#b49aff\"/><g stroke=\"#211831\" stroke-width=\"2.8\" stroke-linecap=\"round\"><path d=\"M30 32h19m20 0h20m-59 26h19m20 0h20\"/></g><circle cx=\"90\" cy=\"60\" r=\"16\" fill=\"#a5efb0\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m83 60 5 5 9-11\" fill=\"none\" stroke=\"#211831\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "10–15 min aprox.",
+        "objetivo": "Adivina lo que responderían tus amigos o tu pareja y acumula aciertos.",
+        "pasos": [
+          "Cada turno elige a un protagonista.",
+          "El protagonista responde una pregunta sobre sí mismo sin mostrar su elección.",
+          "Los demás intentan adivinar qué respondió.",
+          "Se revela la respuesta, se suman puntos y cambia el protagonista."
+        ],
+        "reglas": [
+          "Cada acierto concede un punto.",
+          "Todos tienen el mismo número de turnos como protagonistas.",
+          "Algunas preguntas usarán personas del grupo como opciones.",
+          "Gana quien acumule más aciertos; las preguntas personales serán voluntarias."
+        ],
+        "online": "La respuesta del protagonista queda oculta hasta cerrar las predicciones.",
+        "local": "El protagonista y los demás se pasan el teléfono para elegir sin mostrar sus respuestas.",
+        "extra": {
+          "titulo": "Ejemplo",
+          "texto": "¿Qué haría Alexis si su ex le escribe a las 2 de la mañana? Adivinen antes de revelar su elección."
+        }
+      }
     },
     {
       "id": "palabra-prohibida",
@@ -142,7 +320,30 @@
       "modulo": "games/palabra-prohibida.js",
       "estilo": "turnos",
       "contenido": [],
-      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"rotate(-7 58 43)\"><rect x=\"18\" y=\"7\" width=\"78\" height=\"73\" rx=\"9\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"3\"/><rect x=\"26\" y=\"16\" width=\"62\" height=\"19\" rx=\"4\" fill=\"#a5efb0\"/><text x=\"57\" y=\"29\" font-size=\"10\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"900\" fill=\"#211831\">PALABRA</text><g stroke=\"#ff5da2\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"m29 43 7 7m0-7-7 7m0 7 7 7m0-7-7 7\"/></g><path d=\"M44 47h34M44 61h25\" stroke=\"#211831\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle cx=\"94\" cy=\"65\" r=\"17\" fill=\"#ff80ad\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m86 57 16 16m0-16L86 73\" stroke=\"#211831\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"rotate(-7 58 43)\"><rect x=\"18\" y=\"7\" width=\"78\" height=\"73\" rx=\"9\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"3\"/><rect x=\"26\" y=\"16\" width=\"62\" height=\"19\" rx=\"4\" fill=\"#a5efb0\"/><text x=\"57\" y=\"29\" font-size=\"10\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"900\" fill=\"#211831\">PALABRA</text><g stroke=\"#ff5da2\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"m29 43 7 7m0-7-7 7m0 7 7 7m0-7-7 7\"/></g><path d=\"M44 47h34M44 61h25\" stroke=\"#211831\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><circle cx=\"94\" cy=\"65\" r=\"17\" fill=\"#ff80ad\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m86 57 16 16m0-16L86 73\" stroke=\"#211831\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+      "guia": {
+        "jugadores": "4–14",
+        "tiempo": "45 s por turno",
+        "objetivo": "Consigue que tu equipo adivine la mayor cantidad de palabras sin usar las pistas prohibidas.",
+        "pasos": [
+          "Forma dos equipos y elige a quien dará las pistas.",
+          "La persona que explica recibe la palabra secreta y cinco términos prohibidos.",
+          "Sus compañeros intentan adivinar durante 45 segundos.",
+          "Cambia el equipo y suma los aciertos hasta completar los turnos de ambos."
+        ],
+        "reglas": [
+          "Cada palabra acertada vale un punto; si dices una prohibida, se anula la carta.",
+          "Máximo dos pases por turno.",
+          "No vale decir la palabra ni sus derivados directos.",
+          "Pueden aparecer reglas sorpresa: una palabra, preguntas o mímica si todos pueden verse."
+        ],
+        "online": "Utiliza pistas escritas o una llamada externa si los jugadores quieren hablar.",
+        "local": "Quien explica sostiene el teléfono sin mostrar la carta al resto.",
+        "extra": {
+          "titulo": "Ejemplo",
+          "texto": "Palabra: CRUSH. No puedes decir: gustar, amor, enamorado, cita ni atracción."
+        }
+      }
     }
   ]
 }
