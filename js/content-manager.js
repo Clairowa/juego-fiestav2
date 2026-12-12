@@ -3,27 +3,35 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { validar } from "./content-schema.js";
-export { validar } from "./content-schema.js";
+import { validar } from "./content-schema.js?v=11.6.1";
+export { validar } from "./content-schema.js?v=11.6.1";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
   if (cache.has(modo.id)) return cache.get(modo.id);
-  const items = [], ids = new Set();
-  for (const archivo of modo.contenido || []) {
-    const ruta = `data/content/${modo.id}/${archivo}`;
-    let json;
-    try {
-      const r = await fetch(ruta, { cache: "no-cache" });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      json = await r.json();
-    } catch (err) { throw new Error(`No se pudo leer ${ruta} (${err.message}).`); }
-    const fallos = validar(json, modo.id, ruta);
-    if (fallos.length) throw new Error(`${fallos.slice(0, 3).join(" · ")}${fallos.length > 3 ? ` · (y ${fallos.length - 3} más)` : ""}`);
-    for (const it of json.items) { if (ids.has(it.id)) throw new Error(`${ruta}: el id "${it.id}" ya existe en otro archivo de ${modo.id}`); ids.add(it.id); items.push(it); }
-  }
-  cache.set(modo.id, items);
-  return items;
+  const carga = (async () => {
+    const items = [], ids = new Set();
+    // Descarga paralela y promesa compartida; la combinación conserva el orden original.
+    const archivos = await Promise.all((modo.contenido || []).map(async archivo => {
+      const ruta = `data/content/${modo.id}/${archivo}`;
+      let json;
+      try {
+        const r = await fetch(ruta, { cache: "no-cache" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        json = await r.json();
+      } catch (err) { throw new Error(`No se pudo leer ${ruta} (${err.message}).`); }
+      const fallos = validar(json, modo.id, ruta);
+      if (fallos.length) throw new Error(fallos.slice(0, 3).join(" · "));
+      return { ruta, items: json.items };
+    }));
+    for (const archivo of archivos) for (const it of archivo.items) {
+      if (ids.has(it.id)) throw new Error(`${archivo.ruta}: el id "${it.id}" ya existe en otro archivo de ${modo.id}`);
+      ids.add(it.id); items.push(it);
+    }
+    return items;
+  })();
+  cache.set(modo.id, carga);
+  try { return await carga; } catch (err) { if (cache.get(modo.id) === carga) cache.delete(modo.id); throw err; }
 }
 
 // Solo ítems activos de la categoría y la intensidad EXACTA pedidas (y de la modalidad, si el ítem la limita).

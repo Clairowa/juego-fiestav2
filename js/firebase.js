@@ -3,7 +3,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { firebaseConfig } from "../config.js";
+import { firebaseConfig } from "../config.js?v=11.6.1";
 
 export const TIMEOUT_MS = 10000;
 const REQUERIDOS = ["apiKey", "authDomain", "databaseURL", "projectId", "appId"];
@@ -17,7 +17,7 @@ export class ConnectionError extends Error {
   }
 }
 
-let app = null, auth = null, db = null, stopWatch = null;
+let app = null, auth = null, db = null, conexion = null;
 
 export const getDb = () => db;
 export const getUid = () => auth?.currentUser?.uid ?? null;
@@ -41,18 +41,22 @@ function traducirErrorAuth(err) {
   return new ConnectionError("desconocido", c || err?.message);
 }
 
-function esperarBaseDeDatos(database) {
-  stopWatch?.();
-  return new Promise(resolver => {
-    let listo = false;
-    const dejar = onValue(ref(database, ".info/connected"), snap => {
-      if (snap.val() === true && !listo) { listo = true; resolver(); queueMicrotask(() => dejar()); }
-    });
-    stopWatch = dejar;
+function esperarBaseDeDatos(database, ms) {
+  return new Promise((resolver, rechazar) => {
+    let dejar;
+    const terminar = (fn, valor) => { clearTimeout(timer); queueMicrotask(() => dejar?.()); fn(valor); };
+    const timer = setTimeout(() => terminar(rechazar, new ConnectionError("timeout-bd")), ms);
+    dejar = onValue(ref(database, ".info/connected"), snap => {
+      if (snap.val() === true) terminar(resolver);
+    }, err => terminar(rechazar, new ConnectionError("desconocido", err.message)));
   });
 }
 
-export async function connect({ timeoutMs = TIMEOUT_MS } = {}) {
+export function connect({ timeoutMs = TIMEOUT_MS } = {}) {
+  if (!conexion) conexion = conectar(timeoutMs).finally(() => { conexion = null; });
+  return conexion;
+}
+async function conectar(timeoutMs) {
   const pendientes = camposPendientes(firebaseConfig);
   if (pendientes.length) throw new ConnectionError("config-incompleta", pendientes.join(", "));
   if (!/^https:\/\/.+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(firebaseConfig.databaseURL))
@@ -72,6 +76,6 @@ export async function connect({ timeoutMs = TIMEOUT_MS } = {}) {
     throw err instanceof ConnectionError ? err : traducirErrorAuth(err);
   }
 
-  await conTiempoLimite(esperarBaseDeDatos(db), timeoutMs, "timeout-bd");
+  await esperarBaseDeDatos(db, timeoutMs);
   return { uid: getUid() };
 }

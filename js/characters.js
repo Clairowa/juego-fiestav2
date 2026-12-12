@@ -4,13 +4,6 @@ const CAMPOS = ["cuerpo", "color", "ropa", "sombrero", "cara", "objeto"];
 const OPCIONALES = { ropa: "ropas", sombrero: "sombreros", cara: "caras", objeto: "objetos" };
 let datos = null;
 
-/* ---------- color ---------- */
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mez = (h, t, k) => { const a = rgb(h), b = rgb(t); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, "0")).join(""); };
-const FILTROS = { osc: (h, k) => mez(h, "#000000", k / 100), clr: (h, k) => mez(h, "#ffffff", k / 100) };
-// Las plantillas del catálogo usan {c} (color elegido), {c-osc20} (20% más oscuro), {c-clr70} (70% más claro)...
-const plantilla = (txt, hex) => txt.replace(/\{c(?:-(osc|clr)(\d+))?\}/g, (_, f, k) => f ? FILTROS[f](hex, +k) : hex);
-
 /* ---------- catálogo ---------- */
 export async function cargarCatalogo() {
   if (datos) return datos;
@@ -30,10 +23,10 @@ export const catalogo = () => datos;
 
 function problemas(d, sel) {
   if (!sel || typeof sel !== "object") return "no es válido";
-  if (!d.cuerpos[sel.cuerpo]) return `usa un cuerpo que no existe (${sel.cuerpo})`;
+  if (!Object.hasOwn(d.cuerpos, sel.cuerpo)) return `usa un cuerpo que no existe (${sel.cuerpo})`;
   if (!d.colores.some(c => c.id === sel.color)) return `usa un color que no existe (${sel.color})`;
   for (const [campo, coleccion] of Object.entries(OPCIONALES))
-    if (sel[campo] != null && !d[coleccion][sel[campo]]) return `usa ${campo} que no existe (${sel[campo]})`;
+    if (sel[campo] != null && !Object.hasOwn(d[coleccion], sel[campo])) return `usa ${campo} que no existe (${sel[campo]})`;
   return "";
 }
 function validar(d) {
@@ -77,25 +70,13 @@ export function resumen(sel) {
 }
 
 /* ---------- dibujo ---------- */
-function dibujoOriginal(sel) {
-  const B = datos.cuerpos[sel.cuerpo], hex = datos.colores.find(c => c.id === sel.color).hex, t = s => plantilla(s || "", hex);
-  const R = B.ropa && sel.ropa ? datos.ropas[sel.ropa] : null, H = sel.sombrero ? datos.sombreros[sel.sombrero] : null;
-  const C = sel.cara ? datos.caras[sel.cara] : null, O = sel.objeto ? datos.objetos[sel.objeto] : null;
-  const aj = B.ropaAjuste || { dy: 0, s: 1 };
-  const ropa = g => g ? `<g transform="translate(60 ${97 + aj.dy}) scale(${aj.s}) translate(-60 -97)">${g}</g>` : "";
-  const gorro = g => g ? `<g transform="translate(60 ${B.sombrero.y}) scale(${B.sombrero.s})">${g}</g>` : "";
-  const cara = g => g ? `<g transform="translate(60 ${B.ojo})">${g}</g>` : "";
-  const objeto = g => g ? `<g transform="translate(${B.mano[0]} ${B.mano[1]})">${g}</g>` : "";
-  return ropa(R && R.atras) + t(B.atras) + gorro(H && H.atras) + t(B.base) + ropa(R && R.frente) + t(B.brazos) + t(B.cabeza)
-    + cara(C && C.frente) + gorro(H && H.frente) + objeto(O && O.frente);
-}
 // El título (a menudo el nombre de otro jugador) se escapa: entra en un atributo HTML y no debe poder cerrarlo ni agregar código.
 const escapar = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const svg = (sel, titulo = "Personaje") => `<svg viewBox="0 0 120 130" role="img" aria-label="${escapar(titulo)}">${dibujo(sel)}</svg>`;
 
 let sequence=0;function shade(hex,k){return '#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')}
-function avatarPocket(sel,exp='normal',mode='',still=false){
-const id='a'+(++sequence),c=sel.cuerpo==='pantera'&&sel.color==='violeta'?'#494257':datos.colores.find(x=>x.id===sel.color)?.hex||'#f6bd90',d=shade(c,.73),b=sel.cuerpo,R=sel.ropa,H=sel.sombrero,F=sel.cara,O=sel.objeto;
+function avatarPocket(sel,exp='normal',mode='',still=false,id='FP_AVATAR_ID'){
+const c=sel.cuerpo==='pantera'&&sel.color==='violeta'?'#494257':datos.colores.find(x=>x.id===sel.color)?.hex||'#f6bd90',d=shade(c,.73),b=sel.cuerpo,R=sel.ropa,H=sel.sombrero,F=sel.cara,O=sel.objeto;
 const st='stroke="#20182a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
 const grad=(a,z)=>'<linearGradient id="'+id+a+'" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="'+z+'"/><stop offset="1" stop-color="'+shade(z,.76)+'"/></linearGradient>';
 const g=a=>'url(#'+id+a+')';
@@ -144,4 +125,16 @@ if(O==='cartera')obj='<path d="M150 144q12-19 24 0" stroke="#2a2230" stroke-widt
 return '<svg class="avatar-pocket '+mode+(still?' static':'')+'" viewBox="16 -4 180 210" role="img" aria-label="Avatar"><defs>'+grad('skin',c)+grad('cloth',cloth)+'</defs><ellipse cx="100" cy="191" rx="43" ry="7" fill="#120e1a" opacity=".55"/><g class="bodymove">'+tail+'<g '+st+'><path d="M80 155h17v29H80zM103 155h17v29h-17z" fill="#454057"/><path d="M80 177Q66 178 68 187Q80 194 98 188V179ZM120 177Q134 178 132 187Q120 194 102 188V179Z" fill="#fff4e6"/><path d="M77 121Q60 127 57 149L68 155 87 131M123 121Q140 127 143 149L132 155 113 131" fill="'+g('cloth')+'"/><ellipse cx="63" cy="150" rx="9" ry="10" fill="'+c+'"/><ellipse cx="137" cy="150" rx="9" ry="10" fill="'+c+'"/><path d="M91 105h18v14H91z" fill="'+d+'"/></g>'+clothes+'<g class="headmove">'+ears+head+face+hat+'</g>'+obj+'</g></svg>';
 }
 
-export function dibujo(sel) { const B=datos.cuerpos[sel.cuerpo]; return avatarPocket({...sel,ropa:B.ropa?sel.ropa:null}, "normal", "", true).replace('viewBox="16 -4 180 210"','x="0" y="0" width="120" height="130" viewBox="16 -4 180 210"'); }
+// Cache acotada de plantillas; cada instancia conserva IDs SVG únicos.
+const dibujos = new Map();
+export function dibujo(sel) {
+  const B = datos.cuerpos[sel.cuerpo], normal = {...sel, ropa:B.ropa ? sel.ropa : null};
+  const clave = JSON.stringify(CAMPOS.map(k => normal[k] ?? null));
+  let plantilla = dibujos.get(clave);
+  if (!plantilla) {
+    plantilla = avatarPocket(normal, "normal", "", true).replace('viewBox="16 -4 180 210"', 'x="0" y="0" width="120" height="130" viewBox="16 -4 180 210"');
+    if (dibujos.size >= 128) dibujos.delete(dibujos.keys().next().value);
+    dibujos.set(clave, plantilla);
+  }
+  return plantilla.replaceAll("FP_AVATAR_ID", "a" + (++sequence));
+}

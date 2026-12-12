@@ -1,9 +1,9 @@
 // Pantalla de perfil (Etapa 2): nombre, personaje armado por piezas, vista previa, Al azar y PLAY.
-import { el, conSvg } from "./dom.js";
-import { ir } from "./navigation.js";
-import { estado, guardarPerfil } from "./state.js";
-import * as P from "./characters.js";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js";
+import { el, conSvg } from "./dom.js?v=11.6.1";
+import { ir } from "./navigation.js?v=11.6.1";
+import { estado, guardarPerfil } from "./state.js?v=11.6.1";
+import * as P from "./characters.js?v=11.6.1";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=11.6.1";
 
 const TABS = [["listos", "Listos"], ["cuerpo", "Cuerpo"], ["color", "Color"], ["ropa", "Ropa"], ["sombrero", "Sombrero"], ["cara", "Cara"], ["objeto", "Objeto"]];
 const COLECCION = { cuerpo: "cuerpos", ropa: "ropas", sombrero: "sombreros", cara: "caras", objeto: "objetos" };

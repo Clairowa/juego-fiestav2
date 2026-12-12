@@ -1,15 +1,15 @@
 // Arranque de Fiesta Party. El perfil no necesita Firebase: la conexión se prueba solo cuando se pide (Etapa 4 la usará para las salas).
-import { el } from "./dom.js";
-import { cargarCatalogo } from "./characters.js";
-import { cargarPerfil, estado } from "./state.js";
-import { registrar, ir } from "./navigation.js";
-import { pintarPerfil } from "./profile.js";
-import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js";
-import { pintarCatalogo } from "./catalog.js";
-import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js";
-import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=10.1.1";
-import { iniciarDecoracion } from "./decoration.js";
-import { explicarError } from "./connection-status.js";
+import { el } from "./dom.js?v=11.6.1";
+import { cargarCatalogo } from "./characters.js?v=11.6.1";
+import { cargarPerfil, estado } from "./state.js?v=11.6.1";
+import { registrar, ir } from "./navigation.js?v=11.6.1";
+import { pintarPerfil } from "./profile.js?v=11.6.1";
+import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js?v=11.6.1";
+import { pintarCatalogo } from "./catalog.js?v=11.6.1";
+import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js?v=11.6.1";
+import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=11.6.1";
+import { iniciarDecoracion } from "./decoration.js?v=11.6.1";
+import { explicarError } from "./connection-status.js?v=11.6.1";
 
 registrar("perfil", pintarPerfil);
 registrar("menu", pintarMenu);
@@ -25,10 +25,11 @@ registrar("partida", pintarPartidaOnline);
 
 // Las salas usan Firebase: su código se descarga solo al entrar a ellas, así el resto de la app nunca depende de Firebase.
 function perezosa(ruta, funcion) {
-  return async (app, datos) => {
+  return async (app, datos, contexto) => {
     let modulo;
     try { modulo = await import(ruta); }
     catch (err) {
+      if (!contexto.vigente()) return;
       console.error("[Fiesta Party] No se pudo cargar", ruta, err);
       const { titulo, ayuda } = explicarError({ code: "no-carga-firebase", detail: err && err.message });
       const volver = el("button", { class: "btn play", type: "button" }, "Volver al menú");
@@ -36,12 +37,12 @@ function perezosa(ruta, funcion) {
       app.append(el("section", { class: "tarjeta error", role: "alert" }, el("h1", {}, titulo), el("p", {}, ayuda), volver));
       return;
     }
-    return modulo[funcion](app, datos);
+    if (contexto.vigente()) return modulo[funcion](app, datos, contexto);
   };
 }
-registrar("lobby", perezosa("./lobby.js", "pintarLobby"));
-registrar("unirse", perezosa("./lobby.js", "pintarUnirse"));
-registrar("sala-nueva", perezosa("./lobby.js", "pintarSalaNueva"));
+registrar("lobby", perezosa("./lobby.js?v=11.6.1", "pintarLobby"));
+registrar("unirse", perezosa("./lobby.js?v=11.6.1", "pintarUnirse"));
+registrar("sala-nueva", perezosa("./lobby.js?v=11.6.1", "pintarSalaNueva"));
 
 // Enlace de invitación: ?sala=ABCD
 const enlaceSala = new URLSearchParams(location.search).get("sala");

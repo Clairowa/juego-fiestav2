@@ -37,8 +37,31 @@ export function crearReloj({ finaliza, ahora, alTick, alTerminar, cada = 250 }) 
   const paso = () => {
     const restante = Math.max(0, finaliza - ahora());
     alTick && alTick(restante);
-    if (restante <= 0 && !hecho) { hecho = true; alTerminar && alTerminar(); }
+    if (restante <= 0 && !hecho) { hecho = true; clearInterval(id); alTerminar && alTerminar(); }
   };
   const id = setInterval(paso, cada); paso();
   return () => clearInterval(id);
+}
+
+// Reintenta solo la misma ronda, sin escrituras simultáneas ni temporizadores al salir.
+export function crearRevelador(revelar, { espera = 3000, programar = setTimeout, cancelar = clearTimeout } = {}) {
+  let foto, timer, intento, cerrado = false;
+  const elegible = f => f && !f.error && f.fase === "pregunta" &&
+    (f.ahora() >= f.finaliza || (f.esAnfitrion && todosRespondieron(f.respuestas, f.jugadores)));
+  const limpiar = () => { if (timer != null) cancelar(timer); timer = null; };
+  function revisar(f) {
+    if (cerrado) return;
+    if (foto?.q !== f?.q || foto?.fase !== f?.fase) { limpiar(); intento = null; }
+    foto = f;
+    if (!elegible(f) || timer != null || intento) return;
+    const actual = { q: f.q }; intento = actual;
+    Promise.resolve().then(() => {
+      if (!cerrado && intento === actual && foto.q === actual.q && elegible(foto)) return revelar(actual.q);
+    }).catch(() => {}).finally(() => {
+      if (cerrado || intento !== actual) return;
+      intento = null;
+      if (foto?.q === actual.q && elegible(foto)) timer = programar(() => { timer = null; revisar(foto); }, espera);
+    });
+  }
+  return { revisar, detener() { cerrado = true; limpiar(); intento = null; foto = null; } };
 }

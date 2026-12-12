@@ -1,15 +1,15 @@
 // Pantallas de las salas (Etapa 4): crear sala, unirse con código y lobby. La parte de Firebase está en rooms.js.
-import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js";
-import { el, conSvg } from "./dom.js";
-import { ir, alSalir } from "./navigation.js";
-import { estado, olvidarSala } from "./state.js";
-import { svg, desdeSala } from "./characters.js";
-import { cargarModos } from "./catalog.js";
-import { explicarError } from "./connection-status.js";
-import * as S from "./rooms.js";
-import * as T from "./transport-online.js";
-import * as E from "./game-engine.js";
-import { cargarContenido, filtrar, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js";
+import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=11.6.1";
+import { el, conSvg } from "./dom.js?v=11.6.1";
+import { ir, alSalir } from "./navigation.js?v=11.6.1";
+import { estado, olvidarSala } from "./state.js?v=11.6.1";
+import { svg, desdeSala } from "./characters.js?v=11.6.1";
+import { cargarModos } from "./catalog.js?v=11.6.1";
+import { explicarError } from "./connection-status.js?v=11.6.1";
+import * as S from "./rooms.js?v=11.6.1";
+import * as T from "./transport-online.js?v=11.6.1";
+import * as E from "./game-engine.js?v=11.6.1";
+import { cargarContenido, filtrar, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=11.6.1";
 
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -30,14 +30,14 @@ const botonVolver = (destino, datos, texto = "← Volver") => {
 };
 
 /* ---------- Crear sala ---------- */
-export function pintarSalaNueva(app, { juego = null } = {}) {
+export function pintarSalaNueva(app, { juego = null } = {}, contexto = { vigente: () => true }) {
   const caja = el("section", { class: "tarjeta" }, botonVolver("menu"));
   app.append(caja);
   const crear = async () => {
     caja.replaceChildren(botonVolver("menu"), el("div", { class: "spinner", "aria-hidden": "true" }), el("h1", { role: "status" }, "Creando tu sala…"));
     try {
       const codigo = await S.crearSala(estado.perfil, { juego });
-      ir("lobby", { codigo });
+      if (contexto.vigente()) ir("lobby", { codigo });
     } catch (err) {
       console.error("[Fiesta Party] Crear sala:", err);
       const { titulo, ayuda, codigo } = explicar(err);
@@ -51,7 +51,7 @@ export function pintarSalaNueva(app, { juego = null } = {}) {
 }
 
 /* ---------- Unirse con código ---------- */
-export function pintarUnirse(app, datos = {}) {
+export function pintarUnirse(app, datos = {}, contexto = { vigente: () => true }) {
   const { codigo = "", auto = false } = datos;
   delete datos.auto; // se usa una sola vez: así el botón "atrás" no vuelve a intentar entrar solo
   const entrada = el("input", { id: "codigo", type: "text", class: "codigo-entrada", maxlength: "4", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", placeholder: "ABCD", "aria-describedby": "error-codigo" });
@@ -66,7 +66,7 @@ export function pintarUnirse(app, datos = {}) {
     ocupado = true; entrar.setAttribute("aria-disabled", "true"); entrar.textContent = "Entrando…";
     try {
       const c = await S.unirseSala(entrada.value, estado.perfil);
-      ir("lobby", { codigo: c });
+      if (contexto.vigente()) ir("lobby", { codigo: c });
     } catch (err) {
       console.error("[Fiesta Party] Unirse:", err);
       if (err instanceof S.SalaError && (err.code === "no-existe" || err.code === "ya-empezo")) olvidarSala();
@@ -91,14 +91,15 @@ export function pintarUnirse(app, datos = {}) {
 /* ---------- Lobby ---------- */
 const CORONA = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z" fill="currentColor"/></svg>`;
 
-export function pintarLobby(app, { codigo }) {
+export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, alSalir }) {
   const uid = S.miUid();
   let ajustes = null, guardando = false, iniciando = false;
-  let ultimo = null, modos = null, errorModos = "", info = null, cargandoInfo = false, redirigido = false, confirmando = false, avisoT = null;
+  let ultimo = null, modos = null, errorModos = "", info = null, cargandoInfo = null, redirigido = false, confirmando = false, avisoT = null;
   const relevo = S.vigilarRelevo(codigo);
+  let claveJugadores = "";
 
   const aviso = el("p", { class: "aviso-lobby", role: "status" });
-  const anunciar = txt => { aviso.textContent = txt; clearTimeout(avisoT); avisoT = setTimeout(() => { aviso.textContent = ""; }, 3500); };
+  const anunciar = txt => { if (!contexto.vigente()) return; aviso.textContent = txt; clearTimeout(avisoT); avisoT = setTimeout(() => { aviso.textContent = ""; }, 3500); };
   const enlace = `${location.origin}${location.pathname}?sala=${codigo}`;
 
   async function copiar(texto, ok) {
@@ -133,6 +134,9 @@ export function pintarLobby(app, { codigo }) {
 
   /* --- pintado --- */
   function pintarJugadores(est) {
+    const clave = JSON.stringify([est.meta.host, est.jugadores]);
+    if (claveJugadores === clave) return;
+    claveJugadores = clave;
     lista.replaceChildren();
     est.jugadores.forEach(j => {
       const li = el("li", { class: "jugador" + (j.online ? "" : " offline") + (j.uid === uid ? " yo" : "") });
@@ -162,13 +166,13 @@ export function pintarLobby(app, { codigo }) {
       : el("p", {}, est.esAnfitrion ? "Elige a qué van a jugar." : "El anfitrión aún no eligió el modo."));
     const filas = el("div", { class: "mini-modos" });
     modos.forEach(m => {
-      const puede = est.esAnfitrion && m.estado === "disponible" && m.modalidades.includes("online");
+      const puede = est.esAnfitrion && !iniciando && !guardando && m.estado === "disponible" && m.modalidades.includes("online");
       const fila = el("div", { class: "mini-modo" + (elegido && elegido.id === m.id ? " elegido" : ""), style: `--m:${m.color}` },
         conSvg("div", { class: "ilus" }, m.ilustracion),
         el("div", { class: "info" }, el("strong", {}, m.nombre), el("span", { class: "chip " + (m.estado === "disponible" ? "ok" : "pronto") }, m.estado === "disponible" ? "Disponible" : "Próximamente")));
       if (puede) {
         const b = el("button", { type: "button", class: "btn " + (elegido && elegido.id === m.id ? "sec" : "play") }, elegido && elegido.id === m.id ? "Elegido" : "Elegir");
-        b.addEventListener("click", () => S.elegirJuego(codigo, m.id).catch(() => anunciar("No se pudo elegir el modo.")));
+        b.addEventListener("click", () => { if (iniciando || guardando) return; if (est.meta.game === m.id) cargarInfo(est); else S.elegirJuego(codigo, m.id).catch(() => anunciar("No se pudo elegir el modo.")); });
         fila.append(b);
       }
       filas.append(fila);
@@ -186,9 +190,9 @@ export function pintarLobby(app, { codigo }) {
       const disponibles = capacidad(filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" }));
       if (!disponibles) { modoCaja.append(el("p", {}, "No hay preguntas para esta combinación.")); return; } // rondas de la partida: las ajusta el anfitrión
       const n = E.limitarRondas(est.meta.rounds == null ? (est.meta.game === "verdad-o-reto" ? Math.max(10,est.jugadores.filter(j=>j.online).length) : E.rondasIniciales(disponibles)) : est.meta.rounds, disponibles);
-      const cambiar = d => S.fijarRondas(codigo, E.limitarRondas(n + d, disponibles)).catch(() => anunciar("No se pudo cambiar las rondas."));
+      const cambiar = d => !iniciando && !guardando && S.fijarRondas(codigo, E.limitarRondas(n + d, disponibles)).catch(() => anunciar("No se pudo cambiar las rondas."));
       const fila = el("div", { class: "rondas" }, el("span", {}, "Rondas"));
-      if (est.esAnfitrion) { const menos = el("button", { type: "button", class: "icono", "aria-label": "Una ronda menos" }, "−"), mas = el("button", { type: "button", class: "icono", "aria-label": "Una ronda más" }, "+"); menos.addEventListener("click", () => cambiar(-1)); mas.addEventListener("click", () => cambiar(1)); fila.append(menos); fila.append(el("strong", { class: "num-rondas", "aria-live": "polite" }, String(n))); fila.append(mas); }
+      if (est.esAnfitrion) { const menos = el("button", { type: "button", class: "icono", "aria-label": "Una ronda menos", disabled: iniciando || guardando }, "−"), mas = el("button", { type: "button", class: "icono", "aria-label": "Una ronda más", disabled: iniciando || guardando }, "+"); menos.addEventListener("click", () => cambiar(-1)); mas.addEventListener("click", () => cambiar(1)); fila.append(menos); fila.append(el("strong", { class: "num-rondas", "aria-live": "polite" }, String(n))); fila.append(mas); }
       else fila.append(el("strong", { class: "num-rondas" }, String(n)));
       fila.append(el("small", {}, `de ${disponibles} preguntas`));
       modoCaja.append(fila);
@@ -197,14 +201,21 @@ export function pintarLobby(app, { codigo }) {
 
   // Cuántas preguntas hay para el modo elegido (define el máximo de rondas).
   async function cargarInfo(est) {
-    if (cargandoInfo || !modos) return;
+    if (!modos || !contexto.vigente()) return;
     const modo = modos.find(m => m.id === est.meta.game);
-    if (!modo || modo.estado !== "disponible" || (info && info.id === modo.id)) return;
-    cargandoInfo = true;
-    try { const items = await cargarContenido(modo); info = { id: modo.id, items }; }
-    catch (err) { console.error(err); info = { id: modo.id, items: [] }; anunciar("No se pudo leer el contenido del modo."); }
-    cargandoInfo = false;
-    if (ultimo) { pintarModo(ultimo); pintarAcciones(ultimo); }
+    if (!modo || modo.estado !== "disponible" || info?.id === modo.id || cargandoInfo?.id === modo.id) return;
+    const solicitud = { id: modo.id }; cargandoInfo = solicitud;
+    try {
+      const items = await cargarContenido(modo);
+      if (cargandoInfo === solicitud && ultimo?.meta.game === modo.id && contexto.vigente()) info = { id: modo.id, items };
+    } catch (err) {
+      if (cargandoInfo === solicitud && contexto.vigente() && ultimo?.meta.game === modo.id) { console.error(err); anunciar("No se pudo leer el contenido del modo. Vuelve a elegirlo para reintentar."); }
+    } finally {
+      if (cargandoInfo === solicitud) {
+        cargandoInfo = null;
+        if (ultimo && contexto.vigente()) { pintarModo(ultimo); pintarAcciones(ultimo); }
+      }
+    }
   }
 
   function pintarAcciones(est) {
@@ -220,17 +231,17 @@ export function pintarLobby(app, { codigo }) {
         if (!listo) return anunciar("Ese modo todavía no está listo.");
         if (guardando || iniciando) return;
         iniciando = true;
-        iniciar.setAttribute("aria-disabled", "true");
+        iniciar.setAttribute("aria-disabled", "true"); pintarModo(est);
         try {
           const items = await cargarContenido(modo), utiles = filtrar(items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" });
           const rondas = E.limitarRondas(est.meta.rounds == null ? (modo.id === "verdad-o-reto" ? Math.max(10,est.jugadores.filter(j=>j.online).length) : E.rondasIniciales(capacidad(utiles))) : est.meta.rounds, capacidad(utiles));
-          const juego = (await import(`../${modo.modulo}`)).default;
+          const juego = (await import(`../${modo.modulo}?v=11.6.1`)).default;
           await iniciarConMazo(utiles, rondas, async orden => {
             const metaActual = await T.leerMeta(codigo);
-            if (!metaActual || metaActual.state !== "lobby" || metaActual.host !== est.meta.host) throw new Error("La sala ya cambió.");
+            if (!contexto.vigente() || !metaActual || metaActual.state !== "lobby" || ["host", "game", "category", "intensity", "rounds"].some(k => metaActual[k] !== est.meta[k])) throw new Error("La sala ya cambió.");
             await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: orden.map(i => i.id), rondas, version: firma(items), segundos: juego.segundos, turno: juego.tipoRespuesta === "turno" ? est.jugadores.find(j => j.online)?.uid : undefined });
           });
-        } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar("No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; }
+        } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar("No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; if (contexto.vigente() && ultimo) { pintarModo(ultimo); pintarAcciones(ultimo); } }
       });
       acciones.append(iniciar);
     } else {
@@ -245,32 +256,38 @@ export function pintarLobby(app, { codigo }) {
       }
       salir.setAttribute("aria-disabled", "true");
       await S.salirDeSala(codigo);
-      ir("menu");
+      if (contexto.vigente()) ir("menu");
     });
     acciones.append(salir);
   }
 
   /* --- tareas del anfitrión y relevo --- */
   function revisar(est) {
-    if (est.esAnfitrion) S.exceso(est.jugadores, est.meta.host).forEach(u => S.expulsar(codigo, u).catch(() => {})); // por si entraron dos a la vez en el último cupo
+    if (est.esAnfitrion) {
+      S.exceso(est.jugadores, est.meta.host).forEach(u => S.expulsar(codigo, u).catch(() => {}));
+      S.jugadoresCaducados(est).forEach(u => S.expulsarCaducado(codigo, u).catch(() => {}));
+    } // por si entraron dos a la vez en el último cupo
     relevo.revisar(est);
   }
 
   /* --- arranque --- */
   const dejar = S.observarSala(codigo, {
     alCambiar: est => {
+      if (!contexto.vigente()) return;
       ultimo = est;
       if (est.meta.state !== "lobby") { if (!redirigido) { redirigido = true; ir("partida", { codigo }, { reemplazar: true }); } return; } // la partida empezó (o ya estaba en curso)
       pintarJugadores(est); pintarModo(est); pintarAcciones(est); revisar(est); cargarInfo(est);
     },
     alSalir: motivo => {
+      if (!contexto.vigente()) return;
       olvidarSala(); S.detenerPresencia();
       ir("pronto", motivo === "expulsado"
         ? { titulo: "Saliste de la sala", texto: "El anfitrión te sacó de la sala o la sala está llena.", sinChip: true }
         : { titulo: "La sala se cerró", texto: "Ya no hay nadie en esa sala o no se puede abrir.", sinChip: true });
     }
   });
-  alSalir(() => { dejar(); relevo.detener(); clearTimeout(avisoT); });
+  const limpieza = setInterval(() => { if (contexto.vigente() && ultimo?.meta.state === "lobby") revisar(ultimo); }, 60000);
+  contexto.alSalir(() => { dejar(); relevo.detener(); clearTimeout(avisoT); clearInterval(limpieza); });
   Promise.all([cargarModos(), cargarAjustes()]).then(([m, a]) => { modos = m; ajustes = a; }).catch(e => { errorModos = "No se pudo cargar la lista de modos."; console.error(e); })
-    .finally(() => { if (ultimo && ultimo.meta.state === "lobby") { pintarModo(ultimo); pintarAcciones(ultimo); cargarInfo(ultimo); } });
+    .finally(() => { if (contexto.vigente() && ultimo && ultimo.meta.state === "lobby") { pintarModo(ultimo); pintarAcciones(ultimo); cargarInfo(ultimo); } });
 }

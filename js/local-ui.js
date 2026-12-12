@@ -1,12 +1,12 @@
 // Pantallas de un solo celular (Etapa 5): quiénes juegan y a quién le toca. No usa Firebase.
 // La lógica está en local-game.js; la tarjeta de contenido de la partida la llenará el motor de juegos (Etapa 6).
-import { el, conSvg } from "./dom.js";
-import { ir, alSalir } from "./navigation.js";
-import { estado, cargarListaLocal, guardarListaLocal } from "./state.js";
-import { svg, normalizar } from "./characters.js";
-import { cargarModos } from "./catalog.js";
-import * as L from "./local-game.js";
-import { MAX_NOMBRE } from "./players.js";
+import { el, conSvg } from "./dom.js?v=11.6.1";
+import { ir, alSalir } from "./navigation.js?v=11.6.1";
+import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=11.6.1";
+import { svg, normalizar } from "./characters.js?v=11.6.1";
+import { cargarModos } from "./catalog.js?v=11.6.1";
+import * as L from "./local-game.js?v=11.6.1";
+import { MAX_NOMBRE } from "./players.js?v=11.6.1";
 
 const botonVolver = (destino, datos, texto = "← Volver") => {
   const b = el("button", { type: "button", class: "volver" }, texto);
@@ -105,7 +105,7 @@ export function pintarLocalJugadores(app, datos = {}) {
 }
 
 /* ---------- Partida: a quién le toca ---------- */
-export async function pintarLocalPartida(app, datos = {}) {
+export async function pintarLocalPartida(app, datos = {}, contexto = { vigente: () => true, alSalir }) {
   const sesion = estado.local;
   if (!sesion || sesion.jugadores.length < L.MIN_JUGADORES) {
     const ir1 = el("button", { type: "button", class: "btn play" }, "Agregar jugadores");
@@ -119,6 +119,7 @@ export async function pintarLocalPartida(app, datos = {}) {
   if (!turnos.estado().actual) turnos.alAzar(); // empieza alguien al azar
   let modo = null;
   try { modo = (await cargarModos()).find(m => m.id === modoId) || null; } catch { /* se muestra sin el nombre */ }
+  if (!contexto.vigente()) return;
   const nombreModo = modo ? modo.nombre : "la partida";
   const porId = id => sesion.jugadores.find(j => j.id === id);
 
@@ -159,13 +160,13 @@ export async function pintarLocalPartida(app, datos = {}) {
   // Que la pantalla no se apague mientras se pasan el celular (donde el navegador lo permite).
   let candado = null, activo = true;
   const pedirCandado = async () => {
-    try { if (activo && navigator.wakeLock && !candado) { candado = await navigator.wakeLock.request("screen"); candado.addEventListener && candado.addEventListener("release", () => { candado = null; }); } }
+    try { if (activo && navigator.wakeLock && !candado) { const nuevo = await navigator.wakeLock.request("screen"); if (!activo) { await nuevo.release(); return; } candado = nuevo; nuevo.addEventListener && nuevo.addEventListener("release", () => { if (candado === nuevo) candado = null; }); } }
     catch { candado = null; }
   };
   const alVolver = () => { if (document.visibilityState === "visible") pedirCandado(); };
   document.addEventListener("visibilitychange", alVolver);
   pedirCandado();
-  alSalir(() => { activo = false; document.removeEventListener("visibilitychange", alVolver); if (candado && candado.release) { try { candado.release(); } catch { /* ya liberado */ } } candado = null; });
+  contexto.alSalir(() => { activo = false; document.removeEventListener("visibilitychange", alVolver); if (candado && candado.release) { try { candado.release(); } catch { /* ya liberado */ } } candado = null; });
 
   app.append(el("section", { class: "tarjeta ancho turno" },
     el("div", { class: "barra-turno" }, chipRonda, el("span", { class: "chip pronto" }, nombreModo)),

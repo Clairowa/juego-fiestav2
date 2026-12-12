@@ -1,11 +1,11 @@
 // Transporte en línea (Etapa 6): la partida vive en Firebase y todos los celulares ven lo mismo.
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
-import { ref, set, get, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js";
-import { ordenar } from "./rooms.js";
-import { desdeSala } from "./characters.js";
-import { firma } from "./content-manager.js";
+import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDb, getUid } from "./firebase.js?v=11.6.1";
+import { ordenar } from "./rooms.js?v=11.6.1";
+import { desdeSala } from "./characters.js?v=11.6.1";
+import { firma } from "./content-manager.js?v=11.6.1";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
@@ -14,13 +14,15 @@ const esPermiso = e => !!e && (e.code === "PERMISSION_DENIED" || /permission[_ ]
 
 function leerDesfase() {
   return new Promise((res, reject) => {
-    const dejar = onValue(
+    let dejar, timer;
+    const terminar = (fn, valor) => { clearTimeout(timer); queueMicrotask(() => dejar?.()); fn(valor); };
+    timer = setTimeout(() => terminar(reject, new Error("No se pudo sincronizar el reloj de la sala.")), 10000);
+    dejar = onValue(
       ref(getDb(), ".info/serverTimeOffset"),
       s => {
-        res(s.val() || 0);
-        queueMicrotask(() => dejar());
+        terminar(res, s.val() || 0);
       },
-      reject
+      e => terminar(reject, e)
     );
   });
 }
@@ -29,8 +31,15 @@ export async function leerMeta(codigo) { return (await get(R(codigo, "meta"))).v
 
 // El anfitrión empieza la partida: un solo cambio atómico de la sala. Fija el orden de las preguntas (por id) y la versión del contenido.
 export async function iniciarPartidaOnline(codigo, meta, { ids, rondas, version, segundos, turno }) {
-  const desfase = await leerDesfase();
-  await set(R(codigo, "meta"), { ...meta, state: "question", q: 0, order: ids, rounds: rondas, contentVersion: version, ...(turno ? { turn: turno } : {}), endsAt: Date.now() + desfase + segundos * 1000 });
+  const desfase = await leerDesfase(), uid = getUid();
+  const resultado = await runTransaction(R(codigo, "meta"), actual => {
+    if (!actual || actual.state !== "lobby" || actual.host !== uid ||
+      ["host", "game", "rounds"].some(k => actual[k] !== meta[k]) || (actual.category ?? "amigos") !== (meta.category ?? "amigos") || (actual.intensity ?? 1) !== (meta.intensity ?? 1)) return;
+    return { ...actual, category: meta.category ?? "amigos", intensity: meta.intensity ?? 1,
+      state: "question", q: 0, order: ids, rounds: rondas, contentVersion: version,
+      ...(turno ? { turn: turno } : {}), endsAt: Date.now() + desfase + segundos * 1000 };
+  }, { applyLocally: false });
+  if (!resultado.committed) throw new Error("La sala cambió antes de iniciar.");
 }
 
 // items: TODOS los ítems del modo (no solo los filtrados), para encontrar cualquier id que venga en la sala.
@@ -38,7 +47,7 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
   const turnos = juego.tipoRespuesta === "turno";
   const uid = getUid(), desfase = await leerDesfase(), ahora = () => Date.now() + desfase;
   const porId = new Map(items.map(i => [i.id, i])), version = firma(items);
-  let meta, jugadoresCrudos, votos, ultimaMeta = null, salvavidas = turnos ? undefined : {}, gastando = false;
+  let meta, jugadoresCrudos, votos, ultimaMeta = null, salvavidas = turnos ? undefined : {}, gastando = false, avanzando = false, reiniciando = false;
   const escuchas = new Set();
 
   function foto() {
@@ -59,22 +68,35 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     return { ...base, q, total, item: turnos ? juego.elegir(propias, pareja(q)) : porId.get(order[q]), ...(turnos ? { pareja: pareja(q), turno: meta.turn, salvavidas: Math.max(0,(total>10?2:1)-usos.length), dado } : {}), finaliza: meta.endsAt, respuestas: propias,
       historial: Array.from({ length: hechas }, (_, i) => ({ q: i, item: turnos ? juego.elegir(respuestas(i), pareja(i)) : porId.get(order[i]), respuestas: respuestas(i) })) };
   }
-  const emitir = () => { if (meta === undefined || jugadoresCrudos === undefined || votos === undefined || salvavidas === undefined) return; ultimaMeta = meta; const f = foto(); escuchas.forEach(fn => fn(f)); };
+  let pendiente = false;
+  const emitir = () => {
+    if (pendiente) return;
+    pendiente = true;
+    queueMicrotask(() => {
+      pendiente = false;
+      if (!escuchas.size || !meta || jugadoresCrudos === undefined || !Object.hasOwn(jugadoresCrudos, uid) || votos === undefined || salvavidas === undefined) return;
+      ultimaMeta = meta;
+      const f = foto(); escuchas.forEach(fn => fn(f));
+    });
+  };
 
   return {
     modalidad: "online", ahora,
     suscribir(fn, { alSalir } = {}) {
       escuchas.add(fn);
       let cerrado = false;
-      const salir = m => { if (!cerrado) { cerrado = true; alSalir && alSalir(m); } };
+      const salir = m => { if (!cerrado) { cerrado = true; escuchas.delete(fn); alSalir && alSalir(m); } };
       const a = onValue(R(codigo, "meta"), s => { meta = s.val(); if (meta === null) return salir("sala-cerrada"); emitir(); }, () => salir("sin-permiso"));
       const b = onValue(R(codigo, "players"), s => { jugadoresCrudos = s.val() || {}; if (!(uid in jugadoresCrudos)) return salir("expulsado"); emitir(); }, () => salir("sin-permiso"));
       const c = onValue(R(codigo, "votes"), s => { votos = s.val() || {}; emitir(); }, () => salir("sin-permiso"));
       const d = turnos ? onValue(R(codigo, "salvavidas"), s => {salvavidas=s.val() || {}; emitir();}, () => salir("sin-permiso")) : ()=>{};
       return () => { cerrado = true; escuchas.delete(fn); a(); b(); c(); d(); };
     },
-    responder: resp => {
-      if (turnos && (foto().dado || !juego.validar(resp,foto()) || votos?.[ultimaMeta.q]?.[uid] !== undefined)) return Promise.reject(new Error("Turno inválido"));
+    responder: (resp, qEsperada = ultimaMeta?.q) => {
+      if (!ultimaMeta || ultimaMeta.state !== "question" || ultimaMeta.q !== qEsperada || votos?.[qEsperada]?.[uid] !== undefined)
+        return Promise.reject(new Error("La ronda ha cambiado."));
+      const f = foto();
+      if (f.error || !juego.validar(resp, f) || (turnos && f.dado)) return Promise.reject(new Error("Respuesta inválida."));
       return set(R(codigo, `votes/${ultimaMeta.q}/${uid}`), resp);
     },
     async salvavidas(qEsperada) {
@@ -86,26 +108,48 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
         await set(R(codigo, `salvavidas/${uid}/${slot}`), {q:f.q,dado:1+Math.floor(Math.random()*3)});
       } finally {gastando=false;}
     },
-    // Cualquier jugador puede pasar de "votando" a "resultados" (las reglas lo permiten); si dos lo hacen a la vez, gana el primero.
-    async revelar() { if (turnos && (ultimaMeta.state !== "question" || (uid !== ultimaMeta.host && uid !== ultimaMeta.turn))) return; try { await set(R(codigo, "meta/state"), "results"); } catch (e) { if (!esPermiso(e)) throw e; } },
-    // Solo el anfitrión: siguiente pregunta, o el final si era la última.
-    async siguiente() {
-      const m = ultimaMeta, total = m.rounds || lista(m.order).length;
-      if (turnos && (m.state !== "results" || uid !== m.host)) return;
-      if ((m.q || 0) + 1 >= total) return set(R(codigo, "meta"), { ...m, state: "final" });
-      const jugadores = ordenar(jugadoresCrudos);
-      const pos = jugadores.findIndex(j => j.uid === m.turn);
-      const turno = jugadores.map((_,i) => jugadores[(pos+i+1)%jugadores.length]).find(j => j.online)?.uid || m.host;
-      return set(R(codigo, "meta"), { ...m, ...(turnos ? { turn: turno } : {}), state: "question", q: (m.q || 0) + 1, endsAt: ahora() + juego.segundos * 1000 });
+    // El anfitrión revela con una transacción; el resto solo según las reglas de cada modo.
+    async revelar(qEsperada = ultimaMeta?.q) {
+      const m = ultimaMeta;
+      if (!m || m.state !== "question" || m.q !== qEsperada) return;
+      if (turnos && uid !== m.host && uid !== m.turn) return;
+      if (uid === m.host) {
+        await runTransaction(R(codigo, "meta"), actual => {
+          if (!actual || actual.host !== uid || actual.state !== "question" || actual.q !== qEsperada || actual.endsAt !== m.endsAt) return;
+          return { ...actual, state: "results" };
+        }, { applyLocally: false });
+      } else {
+        try { await set(R(codigo, "meta/state"), "results"); }
+        catch (e) { if (!esPermiso(e) || turnos) throw e; }
+      }
+    },
+    // El anfitrión avanza exactamente la ronda que está viendo.
+    async siguiente(qEsperada = ultimaMeta?.q) {
+      const m = ultimaMeta;
+      if (avanzando || !m || m.state !== "results" || m.q !== qEsperada || uid !== m.host) return;
+      avanzando = true;
+      try {
+        const jugadores = ordenar(jugadoresCrudos);
+        const pos = jugadores.findIndex(j => j.uid === m.turn);
+        const turno = jugadores.map((_,i) => jugadores[(pos+i+1)%jugadores.length]).find(j => j.online)?.uid || m.host;
+        await runTransaction(R(codigo, "meta"), actual => {
+          if (!actual || actual.host !== uid || actual.state !== "results" || actual.q !== qEsperada || actual.endsAt !== m.endsAt) return;
+          const total = actual.rounds || lista(actual.order).length;
+          if (actual.q + 1 >= total) return { ...actual, state: "final" };
+          return { ...actual, ...(turnos ? { turn: turno } : {}), state: "question", q: actual.q + 1, endsAt: ahora() + juego.segundos * 1000 };
+        }, { applyLocally: false });
+      } finally { avanzando = false; }
     },
     // Solo el anfitrión: vuelve todos al lobby (sirve para "jugar otra vez" y para terminar la partida).
     async reiniciar() {
-      const m = ultimaMeta, base = { host: m.host, state: "lobby", created: m.created };
+      const m = ultimaMeta;
+      if (reiniciando || !m || m.host !== uid || m.state === "lobby") return;
+      reiniciando = true;
+      const base = { host: m.host, state: "lobby", created: m.created };
       if (m.category) base.category = m.category; if (m.intensity) base.intensity = m.intensity;
       if (m.game) base.game = m.game; if (m.rounds) base.rounds = m.rounds;
-      await remove(R(codigo, "votes"));
-      if (turnos) await remove(R(codigo, "salvavidas"));
-      await set(R(codigo, "meta"), base);
+      try { await update(ref(getDb(), `rooms/${codigo}`), { meta: base, votes: null, salvavidas: null }); }
+      finally { reiniciando = false; }
     }
   };
 }

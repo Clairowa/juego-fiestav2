@@ -1,6 +1,6 @@
 // Prueba de conexión con Firebase. Firebase se carga solo cuando se pide, así que el perfil y los menús
 // funcionan aunque falle el CDN, config.js o haya un bloqueador de anuncios.
-import { el } from "./dom.js";
+import { el } from "./dom.js?v=11.6.1";
 
 const MENSAJES = {
   "config-incompleta": d => ["Falta conectar Firebase", `Abre config.js y reemplaza cada PEGA_AQUI con los datos de tu proyecto. Pendientes: ${d}.`],
@@ -25,7 +25,7 @@ export async function probarConexion(zona) {
   zona.replaceChildren(el("p", { class: "estado", role: "status" }, "Conectando…"));
   try {
     let fb;
-    try { fb = await import("./firebase.js"); }
+    try { fb = await import("./firebase.js?v=11.6.1"); }
     catch (err) { throw Object.assign(new Error("firebase.js"), { code: "no-carga-firebase", detail: err && err.message }); }
     await fb.connect();
     zona.replaceChildren(el("p", { class: "estado ok", role: "status" }, `Conectado a Firebase. Sesión anónima: ${(fb.getUid() || "").slice(0, 6)}…`));

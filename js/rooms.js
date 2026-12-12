@@ -2,12 +2,12 @@
 // Estructura en la base:  rooms/{CODIGO}/meta    { host, state, created, game? }
 //                         rooms/{CODIGO}/players/{uid} { name, character, online, joinedAt }
 // Este archivo solo habla con Firebase; la pantalla vive en lobby.js. Se carga cuando se necesita una sala.
-import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { connect, getDb, getUid } from "./firebase.js";
-import { guardarSala, olvidarSala } from "./state.js";
-import { paraSala } from "./characters.js";
+import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { connect, getDb, getUid } from "./firebase.js?v=11.6.1";
+import { guardarSala, olvidarSala } from "./state.js?v=11.6.1";
+import { paraSala } from "./characters.js?v=11.6.1";
 
-import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js";
+import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=11.6.1";
 export { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico };
 export const RELEVO_MS = 6000;
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ"; // sin I, L ni O para que no se confundan con 1 y 0
@@ -24,27 +24,41 @@ const R = (codigo, sub = "") => ref(getDb(), `rooms/${codigo}${sub ? "/" + sub :
 
 // De objeto de Firebase a lista ordenada por llegada (el más antiguo primero).
 export const ordenar = obj => Object.entries(obj || {})
-  .map(([uid, j]) => ({ uid, name: j.name, character: j.character, online: j.online === true, joinedAt: typeof j.joinedAt === "number" ? j.joinedAt : Infinity }))
+  .map(([uid, j]) => ({ uid, name: j.name, character: j.character, online: j.online === true, offlineSince: typeof j.offlineSince === "number" ? j.offlineSince : null, joinedAt: typeof j.joinedAt === "number" ? j.joinedAt : Infinity }))
   .sort((a, b) => (a.joinedAt - b.joinedAt) || (a.uid < b.uid ? -1 : 1));
 
+export const GRACIA_OFFLINE_MS = 15 * 60 * 1000;
 const jugador = (perfil, nombre) => ({ name: nombre, character: paraSala(perfil.personaje), online: true, joinedAt: serverTimestamp() });
 
 /* ---------- presencia: "en línea" mientras la página esté abierta ---------- */
 let presencia = null;
 function iniciarPresencia(codigo) {
-  detenerPresencia();
-  const db = getDb(), online = ref(db, `rooms/${codigo}/players/${getUid()}/online`);
-  const dejar = onValue(ref(db, ".info/connected"), snap => {
-    if (snap.val() !== true) return;
-    onDisconnect(online).set(false).then(() => set(online, true)).catch(() => { /* ya no estamos en la sala */ });
+  if (presencia?.codigo === codigo) return;
+  if (presencia) {
+    const anterior = presencia;
+    anterior.dejar(); presencia = null;
+    // Primero marcar ausente; no cancelar el aviso de desconexión si falla.
+    update(anterior.jugadorRef, { online: false, offlineSince: serverTimestamp() }).catch(() => set(anterior.online, false)).then(() => Promise.allSettled([onDisconnect(anterior.online).cancel(), onDisconnect(anterior.jugadorRef).cancel()])).catch(() => {});
+  }
+  const db = getDb(), jugadorRef = ref(db, `rooms/${codigo}/players/${getUid()}`);
+  const online = ref(db, `rooms/${codigo}/players/${getUid()}/online`);
+  const actual = { codigo, online, jugadorRef, dejar: () => {} };
+  presencia = actual;
+  actual.dejar = onValue(ref(db, ".info/connected"), async snap => {
+    if (snap.val() !== true || presencia !== actual) return;
+    try {
+      await onDisconnect(jugadorRef).update({ online: false, offlineSince: serverTimestamp() });
+      if (presencia === actual) await update(jugadorRef, { online: true, offlineSince: null });
+    } catch {
+      // Compatibilidad si todavía están publicadas las reglas anteriores.
+      try { await onDisconnect(online).set(false); if (presencia === actual) await set(online, true); } catch { /* ya no estamos en la sala */ }
+    }
   });
-  presencia = { dejar, online };
 }
-export function detenerPresencia() {
+export function detenerPresencia({ cancelar = true } = {}) {
   if (!presencia) return;
-  presencia.dejar();
-  Promise.resolve(onDisconnect(presencia.online).cancel()).catch(() => {});
-  presencia = null;
+  const anterior = presencia; presencia = null; anterior.dejar();
+  if (cancelar) Promise.allSettled([onDisconnect(anterior.online).cancel(), onDisconnect(anterior.jugadorRef).cancel()]);
 }
 
 /* ---------- crear, unirse, salir ---------- */
@@ -55,7 +69,7 @@ export async function crearSala(perfil, { juego = null, generarCodigo = codigoAz
   for (let i = 0; i < 6 && !codigo; i++) {
     const c = generarCodigo(), meta = { host: uid, state: "lobby", created: serverTimestamp() };
     if (juego) meta.game = juego;
-    try { await set(R(c, "meta"), meta); codigo = c; }
+    try { if ((await get(R(c, "meta"))).exists()) continue; await set(R(c, "meta"), meta); codigo = c; }
     catch (err) { if (!esPermiso(err)) throw err; } // código ya usado (las reglas no dejan pisarlo): se prueba otro
   }
   if (!codigo) throw new SalaError("reglas");
@@ -92,19 +106,23 @@ export async function unirseSala(codigoTxt, perfil) {
 }
 
 export async function salirDeSala(codigo) {
-  detenerPresencia();
+  const anterior = presencia?.codigo === codigo ? presencia : null;
+  if (anterior) detenerPresencia({ cancelar: false });
   const uid = getUid();
+  let borrado = false;
   try {
     const meta = (await get(R(codigo, "meta"))).val();
     const otros = ordenar((await get(R(codigo, "players"))).val()).filter(j => j.uid !== uid);
     if (meta && meta.host === uid) {
-      if (!otros.length) { await remove(R(codigo)); return; } // último en salir: la sala se borra
+      if (!otros.length) { await remove(R(codigo)); borrado = true; return; } // último en salir: la sala se borra
       await set(R(codigo, "meta/host"), (otros.find(j => j.online) || otros[0]).uid); // pasa el mando antes de irse
     }
-    await remove(R(codigo, `players/${uid}`));
+    await remove(R(codigo, `players/${uid}`)); borrado = true;
   } catch (err) {
     console.warn("[Fiesta Party] No se pudo salir limpiamente de la sala:", err);
+    try { await update(R(codigo, `players/${uid}`), { online: false, offlineSince: serverTimestamp() }); } catch { /* conservar onDisconnect */ }
   } finally {
+    if (borrado && anterior && presencia?.codigo !== codigo) Promise.allSettled([onDisconnect(anterior.online).cancel(), onDisconnect(anterior.jugadorRef).cancel()]);
     olvidarSala();
   }
 }
@@ -172,3 +190,16 @@ export const elegirJuego = (codigo, id) => set(R(codigo, "meta/game"), id);
 export const expulsar = (codigo, uid) => remove(R(codigo, `players/${uid}`));
 
 export const fijarAjustes = (codigo, opciones) => update(R(codigo, "meta"), { category: opciones.categoria, intensity: opciones.intensidad, rounds: null });
+
+// Retira únicamente plazas desconectadas desde hace 15 min, durante el lobby.
+export function jugadoresCaducados(est, ahora = Date.now()) {
+  if (!est.esAnfitrion || est.meta.state !== "lobby") return [];
+  return est.jugadores.filter(j => j.uid !== est.meta.host && !j.online && j.offlineSince != null && ahora - j.offlineSince >= GRACIA_OFFLINE_MS).map(j => j.uid);
+}
+
+// La transacción evita expulsar a quien se reconectó entre la lectura y la limpieza.
+export async function expulsarCaducado(codigo, uid, ahora = Date.now()) {
+  return runTransaction(R(codigo, `players/${uid}`), j =>
+    j && j.online === false && typeof j.offlineSince === "number" && ahora - j.offlineSince >= GRACIA_OFFLINE_MS ? null : undefined,
+    { applyLocally: false });
+}

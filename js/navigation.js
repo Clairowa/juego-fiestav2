@@ -1,6 +1,6 @@
 // Cambio de pantallas con transición e historial (Etapas 2-3). Cada pantalla es una función registrada por nombre.
 // Con el historial, el botón "atrás" del celular o del navegador vuelve a la pantalla anterior en vez de salir de la página.
-import { el, conSvg } from "./dom.js";
+import { el, conSvg } from "./dom.js?v=11.6.1";
 
 const pantallas = new Map();
 let actual = null, turno = 0, primera = true, limpiezas = [];
@@ -36,7 +36,10 @@ export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistor
   pendientes.forEach(f => { try { f(); } catch (err) { console.warn("[Fiesta Party] limpieza:", err); } });
   app.replaceChildren();
   actual = nombre;
-  await pintar(app, datos);
+  const contexto = { vigente: () => mio === turno,
+    alSalir(fn) { if (mio === turno) limpiezas.push(fn); else fn(); } };
+  await pintar(app, datos, contexto);
+  if (!contexto.vigente()) return;
   if (!desdeHistorial && !sinHistorial && !DE_PASO.has(nombre)) anotarHistorial(nombre, datos, reemplazar);
   if (!sinMovimiento()) { app.classList.add("entra"); setTimeout(() => app.classList.remove("entra"), 400); }
   if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
@@ -48,11 +51,12 @@ window.addEventListener("popstate", e => {
 });
 
 // Pantalla de carga: muestra al personaje un momento y pasa al destino.
-registrar("carga", (app, { svg = "", texto = "Preparando la fiesta…", ms = 1300, destino = "menu", datosDestino = {} }) => {
+registrar("carga", (app, { svg = "", texto = "Preparando la fiesta…", ms = 1300, destino = "menu", datosDestino = {} }, contexto) => {
   const espera = sinMovimiento() ? 400 : ms;
   app.append(el("section", { class: "tarjeta carga", role: "status" },
     conSvg("div", { class: "avatar-carga" }, svg),
     el("h1", {}, texto),
     el("div", { class: "barra", "aria-hidden": "true" }, el("i", { style: `animation-duration:${espera}ms` }))));
-  setTimeout(() => { if (actual === "carga") ir(destino, datosDestino); }, espera);
+  const timer = setTimeout(() => { if (contexto.vigente()) ir(destino, datosDestino); }, espera);
+  contexto.alSalir(() => clearTimeout(timer));
 });

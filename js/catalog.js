@@ -1,8 +1,8 @@
 // Catálogo de modos de juego (Etapa 3). Lee data/games.json: agregar un modo es agregar una entrada ahí,
 // su archivo en games/ y su contenido en data/content/. Este archivo y el menú no se tocan.
-import { el, conSvg } from "./dom.js";
-import { ir } from "./navigation.js";
-import { estado } from "./state.js";
+import { el, conSvg } from "./dom.js?v=11.6.1";
+import { ir } from "./navigation.js?v=11.6.1";
+import { estado } from "./state.js?v=11.6.1";
 
 const ESTADOS = { disponible: "Disponible", proximamente: "Próximamente" };
 const MODALIDADES = { online: "En línea", local: "Un solo celular" };
@@ -45,7 +45,7 @@ export function validar(json) {
 }
 
 // datos: { modalidad: "online" | "local" } para elegir un modo, o { consulta: true } para solo mirarlos.
-export async function pintarCatalogo(app, datos = {}) {
+export async function pintarCatalogo(app, datos = {}, contexto = { vigente: () => true }) {
   const consulta = !!datos.consulta, modalidad = datos.modalidad || estado.modalidad;
   const volver = el("button", { type: "button", class: "volver" }, "← Volver");
   volver.addEventListener("click", () => ir(consulta ? "menu" : modalidad === "local" ? "local-jugadores" : "modalidad"));
@@ -60,6 +60,7 @@ export async function pintarCatalogo(app, datos = {}) {
     return;
   }
 
+  if (!contexto.vigente()) return;
   if (!consulta && modalidad === "local" && !(estado.local && estado.local.jugadores.length >= 2)) { // sin jugadores no hay partida
     const ir1 = el("button", { type: "button", class: "btn play" }, "Agregar jugadores");
     ir1.addEventListener("click", () => ir("local-jugadores"));
