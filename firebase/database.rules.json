@@ -11,11 +11,11 @@
           ".write": "auth != null && ((!data.exists() && newData.child('host').val() === auth.uid) || data.child('host').val() === auth.uid)",
           ".validate": "newData.hasChildren(['host', 'state', 'created'])",
           "host": {
-            ".write": "auth != null && newData.val() === auth.uid && root.child('rooms/' + $code + '/players/' + auth.uid).exists() && (!root.child('rooms/' + $code + '/players/' + data.val()).exists() || root.child('rooms/' + $code + '/players/' + data.val() + '/online').val() === false)",
+            ".write": "auth != null && newData.val() === auth.uid && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true && (!root.child('rooms/' + $code + '/players/' + data.val()).exists() || root.child('rooms/' + $code + '/players/' + data.val() + '/online').val() === false)",
             ".validate": "newData.isString() && newData.val().length <= 40"
           },
           "state": {
-            ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists() && data.val() === 'question' && newData.val() === 'results' && (root.child('rooms/' + $code + '/meta/game').val() !== 'verdad-o-reto' || root.child('rooms/' + $code + '/meta/turn').val() === auth.uid)",
+            ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true && data.val() === 'question' && newData.val() === 'results' && ((root.child('rooms/' + $code + '/meta/game').val() === 'verdad-o-reto' && root.child('rooms/' + $code + '/meta/turn').val() === auth.uid) || (root.child('rooms/' + $code + '/meta/game').val() !== 'verdad-o-reto' && root.child('rooms/' + $code + '/meta/endsAt').isNumber() && root.child('rooms/' + $code + '/meta/endsAt').val() <= now))",
             ".validate": "newData.isString() && (newData.val() === 'lobby' || newData.val() === 'question' || newData.val() === 'results' || newData.val() === 'final')"
           },
           "q": {
@@ -79,6 +79,9 @@
             },
             "$other": {
               ".validate": false
+            },
+            "offlineSince": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 60000"
             }
           }
         },
@@ -89,7 +92,7 @@
             ".validate": "$q.matches(/^[0-9]{1,2}$/)",
             "$uid": {
               ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms/' + $code + '/players/' + auth.uid).exists() && root.child('rooms/' + $code + '/meta/state').val() === 'question' && $q === root.child('rooms/' + $code + '/meta/q').val() + '' && (root.child('rooms/' + $code + '/meta/game').val() !== 'verdad-o-reto' || root.child('rooms/' + $code + '/meta/turn').val() === auth.uid)",
-              ".validate": "(newData.isString() && newData.val().length <= 40) || newData.isBoolean() || newData.hasChildren()",
+              ".validate": "((root.child('rooms/' + $code + '/meta/game').val() === 'verdad-o-reto' && (newData.val() === 'truth' || newData.val() === 'dare' || newData.val() === 'pass')) || (root.child('rooms/' + $code + '/meta/game').val() === 'yo-nunca-nunca' && newData.isBoolean()) || (root.child('rooms/' + $code + '/meta/game').val() === 'quien-es-mas-probable' && newData.hasChild('0') && (!newData.hasChild('2') || newData.hasChild('1')) && (!newData.hasChild('1') || newData.child('0').val() !== newData.child('1').val()) && (!newData.hasChild('2') || (newData.child('2').val() !== newData.child('0').val() && newData.child('2').val() !== newData.child('1').val()))))",
               "$i": {
                 ".validate": "$i.matches(/^[0-2]$/) && newData.isString() && newData.val().length <= 40 && (root.child('rooms/' + $code + '/meta/game').val() !== 'quien-es-mas-probable' || root.child('rooms/' + $code + '/players/' + newData.val()).exists())"
               }
