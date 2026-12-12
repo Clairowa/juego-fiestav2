@@ -1,0 +1,75 @@
+/* Fiesta Party 11.9: guía de juegos. Aislada de menú, vestidor y partidas. */
+#app.guia-activa{display:block;padding:0;min-height:100vh;min-height:100dvh}
+.fp-guia{--guia-fondo:#130e20;--guia-panel:#211831;--guia-borde:#554064;--guia-texto:#fff8ed;--guia-muted:#c8bbd8;--guia-acento:#ffd24b;min-height:100vh;min-height:100dvh;width:100%;background:radial-gradient(ellipse at 10% 5%,#35214d 0,transparent 45%),var(--guia-fondo);color:var(--guia-texto);text-align:left}
+.fp-guia *{box-sizing:border-box}
+.fp-guia .guia-shell{width:min(100%,1080px);margin:0 auto;padding:24px 24px max(32px,env(safe-area-inset-bottom))}
+.fp-guia h1,.fp-guia h2,.fp-guia p{margin:0}
+.fp-guia p{color:var(--guia-muted);line-height:1.55}
+.fp-guia .guia-volver{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:#2d213d;border:1px solid var(--guia-borde);color:white;padding:8px 14px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px #0e0a16;margin-bottom:18px}
+.fp-guia button:focus-visible{outline:3px solid #fff8ed;outline-offset:4px}
+.fp-guia .guia-cabecera{max-width:740px;margin:0 0 15px}
+.fp-guia .guia-kicker{display:block;color:#b49aff;font-size:11px;font-weight:900;letter-spacing:.14em;margin-bottom:4px}
+.fp-guia h1{font-size:clamp(29px,5.5vw,44px);line-height:1.07;font-weight:950;letter-spacing:-.055em;overflow-wrap:anywhere}
+.fp-guia .guia-cabecera p{font-size:14px;margin-top:9px}
+.fp-guia .guia-resumen,.fp-guia .guia-etiquetas{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fp-guia .guia-resumen{margin-bottom:18px}
+.fp-guia .guia-chip{display:inline-flex;align-items:center;background:#403250;color:#e6d9f6;padding:4px 8px;border-radius:6px;font-size:10px;line-height:1.2;font-weight:800;max-width:100%}
+.fp-guia .guia-disponible{color:#a5efb0;background:#243e35}
+.fp-guia .guia-pendiente{color:#ffd985;background:#493723}
+.fp-guia .guia-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fp-guia .guia-modo{display:flex;flex-direction:column;text-align:left;min-width:0;min-height:0;color:var(--guia-texto);background:var(--guia-panel);border:1px solid var(--guia-borde);border-top:4px solid var(--modo);border-radius:13px;padding:10px;box-shadow:0 5px #0c0913;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}
+.fp-guia .guia-modo:hover{border-color:var(--modo)}
+.fp-guia .guia-modo:active{transform:translateY(2px)}
+.fp-guia .guia-arte{background:var(--modo);display:grid;place-items:center;height:113px;border-radius:8px;overflow:hidden;min-width:0}
+.fp-guia .guia-arte svg{height:100%;width:100%;max-width:150px;padding:9px;display:block}
+.fp-guia .guia-cuerpo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:11px 2px 2px}
+.fp-guia .guia-cuerpo h2{font-size:19px;font-weight:950;line-height:1.12;letter-spacing:-.035em;overflow-wrap:anywhere}
+.fp-guia .guia-cuerpo p{font-size:13px;margin-bottom:auto;overflow-wrap:anywhere}
+.fp-guia .guia-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #554064;padding:10px 0 1px;font-size:13px;font-weight:900;color:#fff8ed;margin-top:2px}
+.fp-guia .guia-cta span{font-size:18px;font-weight:900;color:var(--modo)}
+.fp-guia .guia-hero{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:19px;padding:14px;background:#211831;border:1px solid #554064;border-top:4px solid var(--modo);border-radius:14px;box-shadow:0 5px #0d0916;margin-bottom:14px}
+.fp-guia .guia-hero .guia-arte{height:135px}
+.fp-guia .guia-hero-copy{display:grid;gap:9px;min-width:0}
+.fp-guia .guia-hero-copy p{font-size:14px}
+.fp-guia .guia-aviso{background:#463420;color:#ffdfaa;border:1px solid #825f39;padding:11px 12px;border-radius:9px;font-size:12px;margin:12px 0}
+.fp-guia .guia-datos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fp-guia .guia-datos>div{background:#2d223f;border:1px solid #554064;border-radius:10px;padding:12px;min-width:0}
+.fp-guia .guia-datos small{display:block;font-size:10px;font-weight:900;color:#b49aff;letter-spacing:.1em;margin-bottom:5px}
+.fp-guia .guia-datos strong{display:block;font-weight:900;font-size:16px;overflow-wrap:anywhere;line-height:1.24}
+.fp-guia .guia-detalle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.fp-guia .guia-col{display:grid;gap:14px;min-width:0}
+.fp-guia .guia-seccion{background:#211831;border:1px solid #554064;border-radius:13px;padding:17px;box-shadow:0 4px #0e0a16;min-width:0}
+.fp-guia .guia-seccion h2{font-size:20px;font-weight:950;letter-spacing:-.03em;margin-bottom:10px}
+.fp-guia .guia-seccion p,.fp-guia .guia-lista,.fp-guia .guia-pasos{font-size:14px;line-height:1.5;color:var(--guia-muted)}
+.fp-guia .guia-pasos,.fp-guia .guia-lista{padding:0;margin:0;list-style:none;display:grid;gap:11px}
+.fp-guia .guia-pasos li{display:grid;grid-template-columns:29px minmax(0,1fr);gap:9px;align-items:start}
+.fp-guia .guia-num{width:29px;height:29px;display:grid;place-items:center;background:#b49aff;color:#171321;border-radius:7px;font-size:14px;font-weight:950}
+.fp-guia .guia-lista li{position:relative;padding-left:16px;overflow-wrap:anywhere}
+.fp-guia .guia-lista li:before{content:'✦';color:#ffd24b;font-size:11px;position:absolute;left:0;top:4px}
+.fp-guia .guia-modalidad{background:#30243f;border-radius:8px;padding:12px;margin-top:8px}
+.fp-guia .guia-modalidad strong{color:#70e3f7;font-size:14px;font-weight:900}
+.fp-guia .guia-modalidad p{margin-top:4px;font-size:13px}
+@media(max-width:820px){.fp-guia .guia-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .fp-guia .guia-shell{max-width:540px;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ .fp-guia .guia-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .fp-guia .guia-modo{display:grid;grid-template-columns:94px minmax(0,1fr);gap:10px;align-items:start;padding:9px;border-top:1px solid var(--guia-borde);border-left:4px solid var(--modo)}
+ .fp-guia .guia-modo .guia-arte{height:90px;align-self:start}
+ .fp-guia .guia-arte svg{padding:5px}
+ .fp-guia .guia-cuerpo{padding:0;gap:6px}
+ .fp-guia .guia-cuerpo h2{font-size:17px}
+ .fp-guia .guia-cuerpo p{font-size:12px}
+ .fp-guia .guia-cta{padding-top:7px}
+ .fp-guia .guia-hero{grid-template-columns:100px minmax(0,1fr);gap:12px;padding:10px}
+ .fp-guia .guia-hero .guia-arte{height:102px}
+ .fp-guia .guia-hero h1{font-size:25px}
+ .fp-guia .guia-hero-copy p{font-size:12px}
+ .fp-guia .guia-hero-copy{gap:6px}
+ .fp-guia .guia-detalle{grid-template-columns:minmax(0,1fr);gap:12px}
+ .fp-guia .guia-col{gap:12px}
+ .fp-guia .guia-seccion{padding:14px}
+ .fp-guia .guia-datos strong{font-size:14px}
+ .fp-guia .guia-seccion p,.fp-guia .guia-lista,.fp-guia .guia-pasos{font-size:14px}
+}
+@media(max-width:350px){.fp-guia .guia-modo{grid-template-columns:76px minmax(0,1fr)}.fp-guia .guia-modo .guia-arte{height:76px}.fp-guia .guia-hero{grid-template-columns:83px minmax(0,1fr)}.fp-guia .guia-hero .guia-arte{height:83px}}
+@media(prefers-reduced-motion:reduce){.fp-guia .guia-modo{transition:none}}
