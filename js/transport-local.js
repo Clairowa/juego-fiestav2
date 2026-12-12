@@ -21,7 +21,7 @@ export function crearTransporteLocal({ items, jugadores, juego }) {
     foto,
     suscribir(f) { escuchas.add(f); f(foto()); return () => escuchas.delete(f); },
     // En un solo celular quien lo tiene anota lo que votó el grupo: es una única respuesta ("grupo") y pasa directo a resultados.
-    responder(resp) { if (fase !== "pregunta") return; if (turnos && (dado() || Object.keys(respuestas).length || !juego.validar(resp,foto()))) return; respuestas = { grupo: resp }; if (!turnos || resp === "pass") fase = "resultados"; emitir(); },
+    responder(resp, qEsperada = q) { if (fase !== "pregunta") return; if (juego?.tipoRespuesta === "eleccion" && (qEsperada !== q || !juego.validar(resp, foto()))) return; if (turnos && (dado() || Object.keys(respuestas).length || !juego.validar(resp,foto()))) return; respuestas = { grupo: juego?.tipoRespuesta === "eleccion" ? { ...resp } : resp }; if (!turnos || resp === "pass") fase = "resultados"; emitir(); },
     salvavidas(qEsperada) {
       if (!turnos || fase !== "pregunta" || q !== qEsperada || dado() || usos().length >= limite()) return;
       (salvavidas[turno()] ||= {})[usos().length+1] = {q, dado: 1+Math.floor(Math.random()*3)};

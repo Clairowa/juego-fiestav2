@@ -7,11 +7,11 @@ import { estado, olvidarSala } from "./state.js?v=11.6.1";
 import { svg } from "./characters.js?v=11.6.1";
 import { cargarModos } from "./catalog.js?v=11.6.1";
 import { cargarContenido, filtrar, iniciarConMazo, capacidad } from "./content-manager.js?v=11.6.1";
-import { crearTransporteLocal } from "./transport-local.js?v=11.6.1";
+import { crearTransporteLocal } from "./transport-local.js?v=11.8";
 import { explicarError } from "./connection-status.js?v=11.6.1";
 import * as E from "./game-engine.js?v=11.6.1";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=11.6.1`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=${modo.id === "a-o-b" ? "11.8" : "11.6.1"}`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => ir(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -119,9 +119,10 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
 /* ---------- Pantalla común: votar, resultados y final ---------- */
 function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: () => true, alSalir } }) {
   const turnos = juego.tipoRespuesta === "turno";
-  const online = transporte.modalidad === "online", confesion = juego.tipoRespuesta === "confesion";
-  const caja = el("section", { class: "tarjeta ancho partida" });
+  const online = transporte.modalidad === "online", confesion = juego.tipoRespuesta === "confesion", eleccion = juego.tipoRespuesta === "eleccion";
+  const caja = el("section", { class: "tarjeta ancho partida" + (eleccion ? " ab-partida" : "") });
   app.append(caja);
+  let votosAB = Object.create(null);
   let foto = null, seleccion = [], respuestaBinaria = null, faseVista = null, qVista = -1, aviso = "", confirmandoFin = false, cuenta = null, cuentaT = null, pararReloj = null, barra = null, segundosTxt = null, avisoT = null, finT = null, ocupado = false, cerrado = false;
   const nombres = ids => E.listaNombres(ids, foto.jugadores);
   const decir = t => { if (cerrado) return; aviso = t; pintar(); clearTimeout(avisoT); avisoT = setTimeout(() => { aviso = ""; pintar(); }, 3000); };
@@ -148,7 +149,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     if (pararReloj) pararReloj();
     pararReloj = E.crearReloj({ finaliza: f.finaliza, ahora: f.ahora,
       alTick: actualizarReloj,
-      alTerminar: revisarReveal });
+      alTerminar: () => { if (eleccion) pintar(); revisarReveal(); } });
   }
 
   function pintarConfesion(f) {
@@ -220,6 +221,131 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez()));
     else partes.push(el("p", {class:"espera"}, "Esperando al anfitrión…"));
     const m = el("button", { type:"button", class:"btn sec" }, "Volver al menú"); m.addEventListener("click", () => acciones.salirMenu()); partes.push(m);
+    return partes;
+  }
+
+  /* A o B: pantallas propias, sin alterar las de los juegos anteriores. */
+  const letrasAB = ["A", "B"];
+  const claseAB = letra => "ab-" + letra.toLowerCase();
+  function tarjetaAB(item, letra, interactiva = false, marcada = false, alElegir) {
+    const texto = item.opciones[letrasAB.indexOf(letra)];
+    const b = el(interactiva ? "button" : "div", {
+      class: "ab-carta " + claseAB(letra),
+      ...(interactiva ? { type:"button", "aria-pressed":String(marcada), "aria-label":letra + ": " + texto } : {})
+    }, el("span", { class:"ab-letra", "aria-hidden":"true" }, letra), el("strong", {}, texto));
+    if (interactiva) b.addEventListener("click", alElegir);
+    return b;
+  }
+
+  function pintarPreguntaAB(f) {
+    const partes = [cabecera(f)];
+    if (online) {
+      barra = el("i"); segundosTxt = el("span", {}, "");
+      actualizarReloj(f.finaliza - f.ahora());
+      partes.push(el("div", { class:"reloj", role:"timer", "aria-label":"Tiempo para votar" }, el("div", { class:"reloj-barra" }, barra), segundosTxt));
+    }
+    partes.push(el("h1", { class:"pregunta-texto" }, f.item.text));
+    if (online) {
+      const yaVoto = f.respuestas[f.yo] !== undefined;
+      const disponible = !yaVoto && f.ahora() < f.finaliza;
+      partes.push(el("p", {}, yaVoto ? "Elegiste " + f.respuestas[f.yo] + ". Espera los resultados." : disponible ? "Elige una opción y confirma tu voto." : "Se acabó el tiempo. Espera los resultados."));
+      const cartas = el("div", {class:"ab-cartas", role:"group", "aria-label":"Opciones A y B"});
+      letrasAB.forEach(letra => cartas.append(tarjetaAB(f.item, letra, disponible, respuestaBinaria === letra, () => {
+        if (ocupado || f.ahora() >= f.finaliza) return;
+        respuestaBinaria = letra;
+        pintar();
+      })));
+      partes.push(cartas);
+      if (yaVoto) {
+        const enLinea = f.jugadores.filter(j => j.online);
+        partes.push(el("p", { class:"estado ok", role:"status" },
+          "Tu voto está enviado. Han votado " + enLinea.filter(j => f.respuestas[j.id] !== undefined).length + " de " + enLinea.length + "."));
+      } else if (disponible) {
+        const confirmar = botonAccion("Confirmar voto", "play", async () => {
+          if (f.ahora() >= f.finaliza || !juego.validar(respuestaBinaria, f)) return;
+          await transporte.responder(respuestaBinaria, f.q);
+        });
+        confirmar.disabled = !juego.validar(respuestaBinaria, f);
+        partes.push(confirmar, el("small", {}, "Si prefieres no votar, deja pasar el tiempo."));
+      }
+      return partes;
+    }
+    // Un solo dispositivo: todos eligen y se registran sus votos, incluidos los que pasan.
+    partes.push(el("p", {}, "Cuenten 3, 2, 1 y elijan A o B. Registra los votos de cada persona."),
+      el("div", { class:"ab-cartas", role:"group", "aria-label":"Opciones A y B" }, ...letrasAB.map(letra => tarjetaAB(f.item, letra))));
+    const registro = el("div", { class:"ab-registro", role:"group", "aria-label":"Votos del grupo" });
+    const conteo = el("p", { class:"ab-conteo", role:"status" });
+    const actualizarConteo = () => {
+      const n = Object.keys(votosAB).length;
+      conteo.textContent = n + " de " + f.jugadores.length + " votos registrados · " + (f.jugadores.length-n) + " sin respuesta";
+    };
+    for (const j of f.jugadores) {
+      const botones = letrasAB.map(letra => el("button", {
+        type:"button", class:"ab-voto " + claseAB(letra), "aria-pressed":String(votosAB[j.id] === letra),
+        "aria-label":j.name + ": votar " + letra
+      }, letra));
+      botones.forEach((b, i) => b.addEventListener("click", () => {
+        if (ocupado) return;
+        const letra = letrasAB[i];
+        if (votosAB[j.id] === letra) delete votosAB[j.id];
+        else votosAB[j.id] = letra;
+        botones.forEach((otro, k) => otro.setAttribute("aria-pressed", String(votosAB[j.id] === letrasAB[k])));
+        actualizarConteo();
+      }));
+      registro.append(el("div", { class:"ab-jugador" }, avatar(j), el("strong", {}, j.name), el("div", { class:"ab-botones" }, ...botones)));
+    }
+    actualizarConteo();
+    partes.push(registro, conteo, el("small", {}, "Toca la misma letra de nuevo para quitar un voto. Se puede dejar a alguien sin responder."),
+      botonAccion("Ver resultados", "play", () => {
+        if (juego.validar(votosAB, f)) return transporte.responder({...votosAB}, f.q);
+      }));
+    return partes;
+  }
+
+  function resumenAB(item, r) {
+    const resultados = el("div", { class:"ab-resultados" });
+    for (const [letra, votos, porcentaje, i] of [["A", r.a, r.porcentajeA, 0], ["B", r.b, r.porcentajeB, 1]]) {
+      const progreso = el("i"); progreso.style.width = porcentaje + "%";
+      resultados.append(el("div", { class:"ab-result " + claseAB(letra) },
+        el("span", { class:"ab-letra" }, letra), el("strong", {}, item.opciones[i]),
+        el("span", { class:"ab-porcentaje" }, porcentaje + "%"),
+        el("div", { class:"ab-barra", role:"img", "aria-label":porcentaje + "% de los votos" }, progreso),
+        el("small", {}, votos + (votos === 1 ? " voto" : " votos"))));
+    }
+    return resultados;
+  }
+  function mensajeAB(r) {
+    return r.mayoria === null ? "Nadie votó en esta ronda" : r.mayoria === "empate" ? "¡Empate!" : "La mayoría eligió " + r.mayoria;
+  }
+  function pintarResultadoAB(f) {
+    const r = juego.resumir(f.respuestas, f.jugadores);
+    const partes = [cabecera(f), el("h1", { class:"pregunta-texto" }, f.item.text),
+      el("p", { class:"ab-mayoria", role:"status" }, mensajeAB(r)), resumenAB(f.item, r),
+      el("p", { class:"ab-conteo" }, r.total + " votos · " + r.sinRespuesta + " sin respuesta"),
+      el("p", {}, r.total ? "¿Por qué eligieron esa opción? Comenten si quieren." : "Pueden pasar a la siguiente pregunta.")];
+    if (f.esAnfitrion) {
+      partes.push(botonAccion(f.q+1 >= f.total ? "Ver resultados finales" : "Siguiente pregunta", "play", () => transporte.siguiente(f.q)));
+      const t = el("button", { type:"button", class:"btn sec" }, confirmandoFin ? "¿Seguro? Toca otra vez para terminar" : "Terminar partida");
+      t.addEventListener("click", () => {
+        if (!confirmandoFin) { confirmandoFin = true; pintar(); clearTimeout(finT); finT = setTimeout(() => { confirmandoFin = false; pintar(); }, 4000); }
+        else { confirmandoFin = false; acciones.terminar(); }
+      });
+      partes.push(t);
+    } else partes.push(el("p", { class:"espera" }, "Esperando al anfitrión…"));
+    return partes;
+  }
+  function pintarFinalAB(f) {
+    const rondas = juego.final(f.historial, f.jugadores);
+    const total = rondas.reduce((n, r) => n + r.total, 0);
+    const empates = rondas.filter(r => r.mayoria === "empate").length;
+    const partes = [el("h1", {}, "¡Fin de la partida!"), el("p", {}, rondas.length + " dilemas completados · " + total + " votos"),
+      el("p", { class:"ab-mayoria" }, empates + (empates === 1 ? " empate" : " empates") + " en total"),
+      el("details", { class:"resumen-rondas", open:true }, el("summary", {}, "Resultados de cada pregunta"),
+        el("ol", { class:"ab-historial" }, ...rondas.map(r => el("li", {}, el("strong", {}, r.item.text),
+          resumenAB(r.item, r), el("small", {}, mensajeAB(r) + " · " + r.total + " votos · " + r.sinRespuesta + " sin respuesta")))))];
+    if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez()));
+    else partes.push(el("p", { class:"espera" }, "Esperando al anfitrión…"));
+    partes.push(botonAccion("Volver al menú", "sec", () => acciones.salirMenu()));
     return partes;
   }
 
@@ -350,7 +476,9 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     if (f.fase === "lobby") { if (acciones.alLobby) acciones.alLobby(); return; }
     const partes = f.error === "version"
       ? [el("h1", {}, "Tu versión del juego es distinta"), el("p", { role: "alert" }, "El anfitrión tiene otra versión de las preguntas. Recarga la página (Ctrl + F5) y vuelve a entrar a la sala."), botonAccion("Recargar", "play", () => location.reload())]
-      : turnos ? (f.fase === "final" ? pintarFinalTurnos(f) : pintarTurno(f)) : f.fase === "pregunta" ? (confesion ? pintarConfesion(f) : pintarPregunta(f)) : f.fase === "resultados" ? (confesion ? pintarResultadoConfesion(f) : pintarResultados(f)) : (confesion ? pintarFinalConfesion(f) : pintarFinal(f));
+      : turnos ? (f.fase === "final" ? pintarFinalTurnos(f) : pintarTurno(f))
+      : eleccion ? (f.fase === "pregunta" ? pintarPreguntaAB(f) : f.fase === "resultados" ? pintarResultadoAB(f) : pintarFinalAB(f))
+      : f.fase === "pregunta" ? (confesion ? pintarConfesion(f) : pintarPregunta(f)) : f.fase === "resultados" ? (confesion ? pintarResultadoConfesion(f) : pintarResultados(f)) : (confesion ? pintarFinalConfesion(f) : pintarFinal(f));
     if (aviso) partes.push(el("p", { class: "aviso-lobby", role: "status" }, aviso));
     caja.replaceChildren(...partes);
   }
@@ -361,7 +489,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const cambio = !anterior || f.fase !== faseVista || f.q !== qVista || f.finaliza !== anterior.finaliza || f.error !== anterior.error;
     foto = f;
     if (cambio) {
-      seleccion = []; respuestaBinaria = null; confirmandoFin = false; cuenta = null; clearInterval(cuentaT); clearTimeout(finT);
+      seleccion = []; respuestaBinaria = null; votosAB = Object.create(null); confirmandoFin = false; cuenta = null; clearInterval(cuentaT); clearTimeout(finT);
       if (pararReloj && (f.fase !== "pregunta" || f.error)) { pararReloj(); pararReloj = null; }
       faseVista = f.fase; qVista = f.q;
     }

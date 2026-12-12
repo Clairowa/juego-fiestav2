@@ -7,7 +7,7 @@ import { pintarPerfil } from "./profile.js?v=11.7";
 import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js?v=11.7";
 import { pintarCatalogo } from "./catalog.js?v=11.6.1";
 import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js?v=11.6.1";
-import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=11.6.1";
+import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=11.8";
 import { iniciarDecoracion } from "./decoration.js?v=11.6.1";
 import { explicarError } from "./connection-status.js?v=11.6.1";
 
@@ -40,9 +40,9 @@ function perezosa(ruta, funcion) {
     if (contexto.vigente()) return modulo[funcion](app, datos, contexto);
   };
 }
-registrar("lobby", perezosa("./lobby.js?v=11.6.1", "pintarLobby"));
-registrar("unirse", perezosa("./lobby.js?v=11.6.1", "pintarUnirse"));
-registrar("sala-nueva", perezosa("./lobby.js?v=11.6.1", "pintarSalaNueva"));
+registrar("lobby", perezosa("./lobby.js?v=11.8", "pintarLobby"));
+registrar("unirse", perezosa("./lobby.js?v=11.8", "pintarUnirse"));
+registrar("sala-nueva", perezosa("./lobby.js?v=11.8", "pintarSalaNueva"));
 
 // Enlace de invitación: ?sala=ABCD
 const enlaceSala = new URLSearchParams(location.search).get("sala");
