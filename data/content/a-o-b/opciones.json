@@ -1,4 +1,4805 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "ab-amigos-1-001",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué roche soportarías mejor?",
+      "opciones": [
+        "Caerte entrando a un sitio lleno",
+        "Saludar con confianza a un desconocido"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-1-002",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué borrarías para siempre de tu celular?",
+      "opciones": [
+        "Todos tus stickers",
+        "Todas tus notas de voz"
+      ],
+      "active": true,
+      "tema": "chats"
+    },
+    {
+      "id": "ab-amigos-1-003",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué tipo de amigo prefieres tener cerca?",
+      "opciones": [
+        "El que siempre te dice la verdad",
+        "El que siempre te hace reír"
+      ],
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "ab-amigos-1-004",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué sacrificio harías durante un mes?",
+      "opciones": [
+        "No comer pollo a la brasa",
+        "No comer salchipapas"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-amigos-1-005",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te tocaría en un trabajo grupal?",
+      "opciones": [
+        "Exponer sin haber practicado",
+        "Hacer las diapositivas a última hora"
+      ],
+      "active": true,
+      "tema": "estudios"
+    },
+    {
+      "id": "ab-amigos-1-006",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué poder absurdo escogerías?",
+      "opciones": [
+        "Entender a los gatos",
+        "Escuchar lo que piensan los perros"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-1-007",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué plan improvisado aceptarías?",
+      "opciones": [
+        "Viaje a la playa sin reservar nada",
+        "Paseo al campo sin señal"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-amigos-1-008",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prefieres que vean tus amigos?",
+      "opciones": [
+        "Tu peor foto de infancia",
+        "Tu foto de perfil de hace cinco años"
+      ],
+      "active": true,
+      "tema": "redes"
+    },
+    {
+      "id": "ab-amigos-1-009",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "Si ganas S/ 100, ¿qué eliges?",
+      "opciones": [
+        "Invitar algo a toda la pandilla",
+        "Guardarlo para un plan mejor"
+      ],
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "ab-amigos-1-010",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te fastidiaría menos?",
+      "opciones": [
+        "Que siempre lleguen tarde",
+        "Que siempre lleguen demasiado temprano"
+      ],
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "ab-amigos-1-011",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Con quién harías un viaje largo?",
+      "opciones": [
+        "El amigo que nunca se orienta",
+        "El amigo que no deja de hablar"
+      ],
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "ab-amigos-1-012",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué dejarías por una semana?",
+      "opciones": [
+        "Las redes sociales",
+        "Los videojuegos y las series"
+      ],
+      "active": true,
+      "tema": "tecnologia"
+    },
+    {
+      "id": "ab-amigos-1-013",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué apodo aceptarías de por vida?",
+      "opciones": [
+        "Uno sacado de una caída",
+        "Uno sacado de una confusión de nombres"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-1-014",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué talento te salvaría más veces?",
+      "opciones": [
+        "Cocinar cualquier plato",
+        "Arreglar cualquier aparato"
+      ],
+      "active": true,
+      "tema": "talentos"
+    },
+    {
+      "id": "ab-amigos-1-015",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué compartirías con todo el grupo?",
+      "opciones": [
+        "La última pizza",
+        "El último postre"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-amigos-1-016",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué reto de viaje escogerías?",
+      "opciones": [
+        "Empacar en diez minutos",
+        "Viajar con una mochila para todos tus planes"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-amigos-1-017",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué mensaje te daría menos roche?",
+      "opciones": [
+        "Enviar un sticker extraño al grupo familiar",
+        "Mandar un audio cantando al grupo de amigos"
+      ],
+      "active": true,
+      "tema": "chats"
+    },
+    {
+      "id": "ab-amigos-1-018",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué preferirías descubrir?",
+      "opciones": [
+        "Quién te dejó un regalo anónimo",
+        "Quién inventó tu apodo"
+      ],
+      "active": true,
+      "tema": "misterios"
+    },
+    {
+      "id": "ab-amigos-1-019",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué situación sería más graciosa de vivir?",
+      "opciones": [
+        "Todos vestidos igual por casualidad",
+        "Que todos hablen con el mismo acento durante una hora"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-1-020",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué compañero de equipo elegirías?",
+      "opciones": [
+        "Uno brillante pero distraído",
+        "Uno puntual pero sin ideas"
+      ],
+      "active": true,
+      "tema": "estudios"
+    },
+    {
+      "id": "ab-amigos-1-021",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué domingo te parece perfecto?",
+      "opciones": [
+        "Maratón de películas y comida",
+        "Salir todo el día sin plan definido"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-amigos-1-022",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué guardarías de tu grupo?",
+      "opciones": [
+        "Un álbum de fotos espontáneas",
+        "Un video con sus mejores anécdotas"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-amigos-1-023",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué habilidad social preferirías?",
+      "opciones": [
+        "Recordar todos los nombres",
+        "Saber iniciar conversaciones con cualquiera"
+      ],
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "ab-amigos-1-024",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué sería mejor tener gratis por un año?",
+      "opciones": [
+        "Transporte",
+        "Comida fuera de casa"
+      ],
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "ab-amigos-1-025",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prefieres que haga un amigo cuando estás mal?",
+      "opciones": [
+        "Escucharte sin dar consejos",
+        "Distraerte hasta hacerte reír"
+      ],
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "ab-amigos-1-026",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te daría más tranquilidad?",
+      "opciones": [
+        "No tener que responder mensajes nunca",
+        "No aparecer en ninguna foto sin que te consulten"
+      ],
+      "active": true,
+      "tema": "redes"
+    },
+    {
+      "id": "ab-amigos-1-027",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué cambio de voz aceptarías un día?",
+      "opciones": [
+        "Hablar como narrador de fútbol",
+        "Hablar como personaje de dibujos animados"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-1-028",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué comerías una semana si no hay otra opción?",
+      "opciones": [
+        "Arroz con pollo",
+        "Tallarín saltado"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-amigos-1-029",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué lugar explorarías con amigos?",
+      "opciones": [
+        "Un pueblo donde nadie los conoce",
+        "Una ciudad donde tienen que encontrar pistas"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-amigos-1-030",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué vale más cuando hay un problema?",
+      "opciones": [
+        "Que te defiendan en público",
+        "Que te corrijan en privado"
+      ],
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "ab-amigos-1-031",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué escucharías exclusivamente por un mes?",
+      "opciones": [
+        "Tu canción favorita",
+        "Canciones que elijan tus amigos"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-amigos-1-032",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué escenario de película vivirías?",
+      "opciones": [
+        "Quedar atrapado en una comedia de oficina",
+        "Ser extra en una película de aventuras"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-1-033",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te molestaría menos compartir?",
+      "opciones": [
+        "Tu cargador durante toda la tarde",
+        "Tu asiento favorito toda la noche"
+      ],
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "ab-amigos-1-034",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué confesarías más fácilmente?",
+      "opciones": [
+        "Un talento inútil",
+        "Un miedo ridículo"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-amigos-1-035",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué clase de salida elegirías?",
+      "opciones": [
+        "Un torneo de juegos en casa",
+        "Una búsqueda de comida por toda la ciudad"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-amigos-1-036",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué preferirías perder temporalmente?",
+      "opciones": [
+        "El GPS",
+        "Las recomendaciones de música"
+      ],
+      "active": true,
+      "tema": "tecnologia"
+    },
+    {
+      "id": "ab-amigos-1-037",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué celebración te gustaría más?",
+      "opciones": [
+        "Una sorpresa con poca gente",
+        "Una reunión grande organizada contigo"
+      ],
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "ab-amigos-1-038",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué repetirías por un día?",
+      "opciones": [
+        "Un paseo del colegio",
+        "La primera salida con tu grupo actual"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-amigos-1-039",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harías en un concurso sin ensayar?",
+      "opciones": [
+        "Contar un cuento inventado",
+        "Actuar una escena sin hablar"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-1-040",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te resulta menos pesado?",
+      "opciones": [
+        "Un examen sorpresa corto",
+        "Una exposición preparada de diez minutos"
+      ],
+      "active": true,
+      "tema": "estudios"
+    },
+    {
+      "id": "ab-amigos-1-041",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué perderías de tus pedidos para siempre?",
+      "opciones": [
+        "Las cremas",
+        "Las bebidas"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-amigos-1-042",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué rasgo ganarías al instante?",
+      "opciones": [
+        "Paciencia infinita",
+        "Memoria perfecta para detalles"
+      ],
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "ab-amigos-1-043",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prefieres al conocer gente?",
+      "opciones": [
+        "Que te presenten a todo el mundo",
+        "Ir hablando con una persona a la vez"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-amigos-1-044",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué comprarías con un presupuesto extra?",
+      "opciones": [
+        "Una buena experiencia con amigos",
+        "Algo que usarías todos los días"
+      ],
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "ab-amigos-1-045",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harías si te ponen un nombre equivocado en una reunión?",
+      "opciones": [
+        "Corregirlo delante de todos",
+        "Responder a ese nombre toda la noche"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-1-046",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué actividad de grupo harías?",
+      "opciones": [
+        "Escape room",
+        "Noche de juegos de mesa"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-amigos-1-047",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué disculpa te convence más?",
+      "opciones": [
+        "Una conversación sincera",
+        "Que demuestren el cambio con acciones"
+      ],
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "ab-amigos-1-048",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué intercambiarías con tu mejor amigo durante un día?",
+      "opciones": [
+        "Su playlist",
+        "Su rutina completa"
+      ],
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "ab-amigos-1-049",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué tipo de pérdida en un paseo aguantarías?",
+      "opciones": [
+        "Perder el itinerario",
+        "Perder la reserva original y buscar otra"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-amigos-1-050",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te gustaría saber de tus amigos?",
+      "opciones": [
+        "Su primera impresión de ti",
+        "Su recuerdo favorito contigo"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-amigos-2-001",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "Si te gusta alguien del grupo, ¿qué preferirías?",
+      "opciones": [
+        "Confesarlo tú primero",
+        "Que esa persona dé la primera señal"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-amigos-2-002",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te daría más curiosidad?",
+      "opciones": [
+        "Saber por qué tu ex volvió a escribirte",
+        "Saber qué cuenta de ti a sus amigos"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-amigos-2-003",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te conquista más rápido?",
+      "opciones": [
+        "Que te haga reír hasta llorar",
+        "Que te mire como si no hubiera nadie más"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-amigos-2-004",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué roche sería menos terrible?",
+      "opciones": [
+        "Que vean tu mensaje más coqueto",
+        "Que escuchen tu audio ensayando cómo ligar"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-amigos-2-005",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué situación te incomodaría más?",
+      "opciones": [
+        "Que tu crush salga con tu amigo",
+        "Que tu amigo sepa que te gusta y no te diga nada"
+      ],
+      "active": true,
+      "tema": "celos"
+    },
+    {
+      "id": "ab-amigos-2-006",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué chisme preferirías admitir?",
+      "opciones": [
+        "Que te gustó alguien que nadie esperaba",
+        "Que fingiste no sentir nada por alguien"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-amigos-2-007",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué sería más difícil perdonar?",
+      "opciones": [
+        "Que tu amigo cuente un secreto tuyo",
+        "Que te oculte algo importante para protegerte"
+      ],
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "ab-amigos-2-008",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "Si tu ex reaparece, ¿qué harías?",
+      "opciones": [
+        "Conversar para cerrar el tema",
+        "Dejar el pasado en paz"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-amigos-2-009",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué romance te complicaría más?",
+      "opciones": [
+        "Enamorarte de tu mejor amigo",
+        "Enamorarte de alguien que vive lejos"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-amigos-2-010",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué primera cita escogerías?",
+      "opciones": [
+        "Con química pero conversación desastrosa",
+        "Con conversación increíble pero poca química"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-amigos-2-011",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué descubrirían tus amigos antes?",
+      "opciones": [
+        "Tu historial de canciones dedicadas",
+        "Tus borradores de mensajes románticos"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-amigos-2-012",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué indirecta usarías?",
+      "opciones": [
+        "Una canción que sabes que entenderá",
+        "Un cumplido directo disfrazado de broma"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-amigos-2-013",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué red flag te costaría más ignorar?",
+      "opciones": [
+        "Que todavía tenga fotos románticas con su ex",
+        "Que le diga «amor» a todo el mundo"
+      ],
+      "active": true,
+      "tema": "redflags"
+    },
+    {
+      "id": "ab-amigos-2-014",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "Si te escribe quien te gusta, ¿qué eliges?",
+      "opciones": [
+        "Responder al momento",
+        "Esperar a pensar bien qué decir"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-amigos-2-015",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué verdad incómoda preferirías oír?",
+      "opciones": [
+        "Por qué alguien dejó de buscarte",
+        "Qué pensó de ti cuando te conoció"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-amigos-2-016",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué relación te parece más complicada?",
+      "opciones": [
+        "Dos personas muy parecidas y orgullosas",
+        "Dos personas opuestas que nunca coinciden en horarios"
+      ],
+      "active": true,
+      "tema": "parejas"
+    },
+    {
+      "id": "ab-amigos-2-017",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué encuentro sería más incómodo?",
+      "opciones": [
+        "Ver a tu ex en una fiesta",
+        "Encontrarte con tu antiguo crush en una cita"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-amigos-2-018",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres hacer ante una mala decisión de tu amigo?",
+      "opciones": [
+        "Decírselo aunque se pique",
+        "Esperar a que te pida opinión"
+      ],
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "ab-amigos-2-019",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías recibir?",
+      "opciones": [
+        "Una mirada que delata todo",
+        "Un mensaje que dice todo sin rodeos"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-amigos-2-020",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué dato te daría más vergüenza admitir?",
+      "opciones": [
+        "A quién buscaste en redes por curiosidad",
+        "A quién le dedicaste una canción sin que supiera"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-amigos-2-021",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué señal te parece más prometedora en una cita?",
+      "opciones": [
+        "Que pierdan la noción del tiempo conversando",
+        "Que quieran organizar la próxima salida"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-amigos-2-022",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harías ante una química inesperada con alguien de tu grupo?",
+      "opciones": [
+        "Hablarlo con esa persona",
+        "Darte tiempo para entender qué sientes"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-amigos-2-023",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías que te pase?",
+      "opciones": [
+        "Confundir una indirecta con una amistad",
+        "Confundir una broma con una declaración"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-amigos-2-024",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué situación resolverías primero?",
+      "opciones": [
+        "Tu pareja no se lleva con tu grupo",
+        "Tu mejor amigo no confía en tu pareja"
+      ],
+      "active": true,
+      "tema": "celos"
+    },
+    {
+      "id": "ab-amigos-2-025",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué elegirías si pudieras?",
+      "opciones": [
+        "No recordar ninguna discusión con tu ex",
+        "No volver a enterarte de su vida"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-amigos-2-026",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te dolería más?",
+      "opciones": [
+        "Que te cancelen por una nueva relación",
+        "Que ya no te cuenten nada desde que están en pareja"
+      ],
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "ab-amigos-2-027",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué estilo de conquista te atrae?",
+      "opciones": [
+        "El que va de frente",
+        "El que te sorprende poco a poco"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-amigos-2-028",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué confesión te costaría más hacerle a tu grupo?",
+      "opciones": [
+        "Me equivoqué con alguien que ustedes me advirtieron",
+        "Nunca tuve el valor de hablarle a quien me gustaba"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-amigos-2-029",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué cita a ciegas aceptarías?",
+      "opciones": [
+        "Organizada por tu mejor amigo",
+        "Con alguien que comparte tus gustos"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-amigos-2-030",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te daría más roche en una reunión con tu crush?",
+      "opciones": [
+        "Que cuenten un apodo tuyo ridículo",
+        "Que muestren una foto antigua con tu peor corte"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-amigos-2-031",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué historia sentimental escogerías vivir?",
+      "opciones": [
+        "Un amor de verano que nunca puedas olvidar",
+        "Un friends to lovers que nadie vio venir"
+      ],
+      "active": true,
+      "tema": "parejas"
+    },
+    {
+      "id": "ab-amigos-2-032",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Cómo preferirías que alguien te invite a salir?",
+      "opciones": [
+        "Con un mensaje claro",
+        "En persona cuando están a solas"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-amigos-2-033",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué aclararías primero si circula un rumor?",
+      "opciones": [
+        "Que te inventaron una relación",
+        "Que te atribuyeron una frase que nunca dijiste"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-amigos-2-034",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué secreto preferirías que saliera a la luz?",
+      "opciones": [
+        "Que dos amigos del grupo se besaron una vez",
+        "Que alguien del grupo tuvo un crush contigo"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-amigos-2-035",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué recuerdo te costaría más soltar?",
+      "opciones": [
+        "La playlist que compartían",
+        "El lugar favorito al que iban juntos"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-amigos-2-036",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué situación sería más difícil de manejar?",
+      "opciones": [
+        "Tu mejor amigo y tú tienen el mismo crush",
+        "Tu ex empieza a salir con alguien de tu pandilla"
+      ],
+      "active": true,
+      "tema": "celos"
+    },
+    {
+      "id": "ab-amigos-2-037",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué detalle te delataría al estar enamorado?",
+      "opciones": [
+        "Sonreír cada vez que llega un mensaje",
+        "Hablar de esa persona aunque no venga al caso"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-amigos-2-038",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué cita te atreverías a aceptar?",
+      "opciones": [
+        "Una organizada por tu ex, sin saber con quién",
+        "Una en la que tu mejor amigo elige a la persona"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-amigos-2-039",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres averiguar?",
+      "opciones": [
+        "Si la persona que te gusta siente lo mismo",
+        "Si alguien que no esperabas está interesado en ti"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-amigos-2-040",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Cuál de estos datos te atreverías a confesar?",
+      "opciones": [
+        "Con quién de aquí tendrías una cita a ciegas",
+        "Con quién de aquí jamás saldrías y por qué"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-amigos-2-041",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué arriesgarías menos?",
+      "opciones": [
+        "Una amistad que puede convertirse en pareja",
+        "Una relación recién empezada que podría acabar pronto"
+      ],
+      "active": true,
+      "tema": "parejas"
+    },
+    {
+      "id": "ab-amigos-2-042",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te atrae más?",
+      "opciones": [
+        "Alguien que te hace perder la compostura con una mirada",
+        "Alguien que te hace olvidar a todos tus anteriores crushes"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-amigos-2-043",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué enterarte de golpe sería más sorprendente?",
+      "opciones": [
+        "Dos amigos tuyos empezaron a salir",
+        "Alguien te confesó que le gustabas hace años"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-amigos-2-044",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué conversación tendría más sentido para ti?",
+      "opciones": [
+        "Hablar con quien rechazaste sin explicar por qué",
+        "Hablar con quien te rechazó sin explicaciones"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-amigos-2-045",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué equivocarías frente a quien te gusta?",
+      "opciones": [
+        "El nombre de una película que dicen conocer",
+        "La letra de la canción que le acabas de dedicar"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-amigos-2-046",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías que vea tu crush por accidente?",
+      "opciones": [
+        "Una captura que guardaste de su historia",
+        "El chat donde hablas de lo mucho que te gusta"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-amigos-2-047",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te daría más roche aceptar delante de tu pandilla?",
+      "opciones": [
+        "Que aún extrañas a tu ex",
+        "Que te gusta alguien que juraste que jamás te gustaría"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-amigos-2-048",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué detalle delataría mejor una atracción?",
+      "opciones": [
+        "Buscar excusas para conversar más",
+        "Ponerse nervioso al recibir un cumplido"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-amigos-2-049",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué momento te gustaría repetir si salió bien?",
+      "opciones": [
+        "La conversación después de la primera salida",
+        "La despedida que ninguno quería terminar"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-amigos-2-050",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué elegirías si te ofrecen saber una sola cosa?",
+      "opciones": [
+        "Cuántas personas de aquí te han visto como algo más",
+        "Quién de tus antiguos crushes también gustaba de ti"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-pareja-1-001",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué plan de pareja escogerían un día libre?",
+      "opciones": [
+        "Desayuno tardío y paseo",
+        "Cena casera y películas"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-1-002",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prefieren al pedir comida?",
+      "opciones": [
+        "Probar ambos platos",
+        "Elegir cada uno y no compartir"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-pareja-1-003",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué recuerdo guardarían de cada viaje?",
+      "opciones": [
+        "Una foto juntos",
+        "Un objeto pequeño del lugar"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-pareja-1-004",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué detalle te alegra más?",
+      "opciones": [
+        "Que recuerden algo que mencionaste",
+        "Que te sorprendan con tu snack favorito"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-1-005",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué fin de semana les gustaría?",
+      "opciones": [
+        "Quedarse en casa sin horarios",
+        "Salir a conocer un lugar nuevo"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-pareja-1-006",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué compartirían con más gusto?",
+      "opciones": [
+        "Cocinar juntos",
+        "Hacer compras juntos"
+      ],
+      "active": true,
+      "tema": "hogar"
+    },
+    {
+      "id": "ab-pareja-1-007",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Cómo prefieres resolver una diferencia pequeña?",
+      "opciones": [
+        "Hablarlo en ese momento con calma",
+        "Tomarse un rato y conversar después"
+      ],
+      "active": true,
+      "tema": "comunicacion"
+    },
+    {
+      "id": "ab-pareja-1-008",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harían con una playlist de pareja?",
+      "opciones": [
+        "Poner las canciones de los dos al azar",
+        "Dedicar canciones que tengan un significado"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-pareja-1-009",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te parece más tierno?",
+      "opciones": [
+        "Que te guarden el último bocado",
+        "Que te tapen cuando te quedas dormido"
+      ],
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "ab-pareja-1-010",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿A dónde se escaparían dos días?",
+      "opciones": [
+        "Una cabaña en la sierra",
+        "Una casita cerca de la playa"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-pareja-1-011",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prefieres que les pase juntos?",
+      "opciones": [
+        "Reírse en el momento menos indicado",
+        "Perderse en un lugar nuevo y encontrar algo bonito"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-pareja-1-012",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué regalo te gustaría más recibir?",
+      "opciones": [
+        "Una carta escrita a mano",
+        "Una experiencia sorpresa juntos"
+      ],
+      "active": true,
+      "tema": "regalos"
+    },
+    {
+      "id": "ab-pareja-1-013",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué valorarías más en un día ocupado?",
+      "opciones": [
+        "Una llamada breve solo para saber de ti",
+        "Una hora sin celulares al final del día"
+      ],
+      "active": true,
+      "tema": "tiempo"
+    },
+    {
+      "id": "ab-pareja-1-014",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué recrearían de su primera cita?",
+      "opciones": [
+        "El lugar donde fueron",
+        "La actividad que hicieron"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-pareja-1-015",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué actividad aprenderían juntos?",
+      "opciones": [
+        "Preparar postres",
+        "Bailar una canción completa"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-pareja-1-016",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué rincón compartirían en una casa soñada?",
+      "opciones": [
+        "Una cocina grande",
+        "Una sala cómoda para películas"
+      ],
+      "active": true,
+      "tema": "hogar"
+    },
+    {
+      "id": "ab-pareja-1-017",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué cualidad admiras más en tu pareja?",
+      "opciones": [
+        "Su paciencia",
+        "Su sentido del humor"
+      ],
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "ab-pareja-1-018",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué escogerías en un aniversario?",
+      "opciones": [
+        "Una salida distinta cada año",
+        "Volver siempre a su lugar favorito"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-1-019",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué detalle diario prefieres?",
+      "opciones": [
+        "Un mensaje de buenos días",
+        "Un mensaje de buenas noches"
+      ],
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "ab-pareja-1-020",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harían en un lugar sin internet?",
+      "opciones": [
+        "Explorar los alrededores",
+        "Jugar y conversar tranquilos"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-pareja-1-021",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prepararían juntos para una noche especial?",
+      "opciones": [
+        "Una pizza desde cero",
+        "Un postre complicado"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-pareja-1-022",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué ayuda prefieres después de un día difícil?",
+      "opciones": [
+        "Que te escuchen y abracen",
+        "Que te ayuden a ordenar tus pendientes"
+      ],
+      "active": true,
+      "tema": "comunicacion"
+    },
+    {
+      "id": "ab-pareja-1-023",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué gesto llevarías en tu memoria?",
+      "opciones": [
+        "Una sorpresa en un día común",
+        "Un cumplido espontáneo en un momento importante"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-1-024",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué les gustaría intercambiar?",
+      "opciones": [
+        "Un libro elegido por el otro",
+        "Un objeto que recuerde una anécdota"
+      ],
+      "active": true,
+      "tema": "regalos"
+    },
+    {
+      "id": "ab-pareja-1-025",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué viaje organizarían primero?",
+      "opciones": [
+        "Recorrer pueblos del Perú",
+        "Visitar una ciudad nueva del extranjero"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-pareja-1-026",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué inventarían en pareja?",
+      "opciones": [
+        "Un saludo secreto",
+        "Un apodo gracioso para sus objetos favoritos"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-pareja-1-027",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué escogerían para una tarde lluviosa?",
+      "opciones": [
+        "Café y conversación",
+        "Juegos de mesa con música"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-1-028",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harían si solo pueden decorar un espacio?",
+      "opciones": [
+        "Un rincón de recuerdos",
+        "Un rincón de hobbies compartidos"
+      ],
+      "active": true,
+      "tema": "hogar"
+    },
+    {
+      "id": "ab-pareja-1-029",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué pregunta sobre su historia responderían mejor?",
+      "opciones": [
+        "Cómo se conocieron",
+        "Cuándo se dieron cuenta de que se querían"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-pareja-1-030",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué hábito les gustaría tener?",
+      "opciones": [
+        "Una caminata semanal",
+        "Una comida juntos sin distracciones"
+      ],
+      "active": true,
+      "tema": "tiempo"
+    },
+    {
+      "id": "ab-pareja-1-031",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué reto divertido harían?",
+      "opciones": [
+        "Encontrar un plato nuevo para probar",
+        "Visitar un lugar elegido tirando una moneda"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-pareja-1-032",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te hace sentir más entendido?",
+      "opciones": [
+        "Que sepan cuándo necesitas hablar",
+        "Que sepan cuándo necesitas tranquilidad"
+      ],
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "ab-pareja-1-033",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué manía de pareja te parece más adorable?",
+      "opciones": [
+        "Robarse la manta",
+        "Inventar canciones sobre lo que están haciendo"
+      ],
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "ab-pareja-1-034",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué recuerdo musical conservarían?",
+      "opciones": [
+        "La primera canción que bailaron",
+        "La canción de su primer viaje"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-pareja-1-035",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué escogerían en un picnic?",
+      "opciones": [
+        "Pan con pollo y jugo",
+        "Postres y frutas"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-pareja-1-036",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué meta compartida les ilusiona más?",
+      "opciones": [
+        "Ahorrar para una escapada",
+        "Aprender una habilidad juntos"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-pareja-1-037",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué celebración prefieres?",
+      "opciones": [
+        "Un día completo planeado en secreto",
+        "Decidir juntos cada detalle"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-1-038",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué pequeño desastre contarían durante años?",
+      "opciones": [
+        "Quemar la cena entre los dos",
+        "Llegar tarde a una película y acabar viendo otra"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-pareja-1-039",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué tarea harían más divertida juntos?",
+      "opciones": [
+        "Ordenar fotos antiguas",
+        "Cambiar los muebles de sitio"
+      ],
+      "active": true,
+      "tema": "hogar"
+    },
+    {
+      "id": "ab-pareja-1-040",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué frase agradecerías escuchar más?",
+      "opciones": [
+        "Gracias por estar conmigo",
+        "Confío en cómo lo estás haciendo"
+      ],
+      "active": true,
+      "tema": "comunicacion"
+    },
+    {
+      "id": "ab-pareja-1-041",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te parece mejor sorprender a tu pareja con?",
+      "opciones": [
+        "Su desayuno favorito",
+        "Un tiempo libre que pueda disfrutar"
+      ],
+      "active": true,
+      "tema": "regalos"
+    },
+    {
+      "id": "ab-pareja-1-042",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué salida escogerías sin preocuparte por el precio?",
+      "opciones": [
+        "Un concierto de su artista favorito",
+        "Un restaurante con una vista increíble"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-1-043",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué transporte elegirían para un viaje bonito?",
+      "opciones": [
+        "Tren por paisajes nuevos",
+        "Carro haciendo paradas espontáneas"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-pareja-1-044",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué les gustaría crear cuando sean mayores?",
+      "opciones": [
+        "Un álbum de sus mejores momentos",
+        "Un diario de viajes y anécdotas"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-pareja-1-045",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué versión de ti te gusta más al estar en pareja?",
+      "opciones": [
+        "La que se atreve con planes nuevos",
+        "La que puede descansar sin fingir nada"
+      ],
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "ab-pareja-1-046",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué preferirías si ambos tienen poco tiempo?",
+      "opciones": [
+        "Una cita corta pero frecuente",
+        "Una salida larga cada dos semanas"
+      ],
+      "active": true,
+      "tema": "tiempo"
+    },
+    {
+      "id": "ab-pareja-1-047",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué plan reemplazaría mejor una tarde con el celular?",
+      "opciones": [
+        "Cocinar una receta nueva",
+        "Salir a caminar sin rumbo"
+      ],
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "ab-pareja-1-048",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué elegirías para recordar un día especial?",
+      "opciones": [
+        "Una foto espontánea juntos",
+        "Una nota con lo que sintieron"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-1-049",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué personaje serían en una comedia romántica?",
+      "opciones": [
+        "Los que planean todo y sale al revés",
+        "Los que improvisan y de casualidad les sale bien"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-pareja-1-050",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué tradición inventarían?",
+      "opciones": [
+        "Elegir una canción al mes",
+        "Probar un lugar nuevo cada aniversario"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-pareja-2-001",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué momento te gusta más?",
+      "opciones": [
+        "Un beso inesperado en la cocina",
+        "Un beso largo al despedirse"
+      ],
+      "active": true,
+      "tema": "besos"
+    },
+    {
+      "id": "ab-pareja-2-002",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te hace sonrojar más?",
+      "opciones": [
+        "Un cumplido al oído",
+        "Que te miren fijamente y sonrían"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-003",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué noche escogerías con tu pareja?",
+      "opciones": [
+        "Un hotel bonito con vista",
+        "Una casa para ustedes solos con música"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-2-004",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué detalle te atrae más?",
+      "opciones": [
+        "Su manera de mirarte",
+        "Su voz cuando te habla bajito"
+      ],
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "ab-pareja-2-005",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías que te preparen?",
+      "opciones": [
+        "Una cita sorpresa con un toque atrevido",
+        "Una noche planeada entre los dos sin prisas"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-2-006",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te daría más roche confesar?",
+      "opciones": [
+        "Lo primero que te atrajo de tu pareja",
+        "La cantidad de veces que pensaste en su primer beso"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-pareja-2-007",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué escena romántica elegirías?",
+      "opciones": [
+        "Besarse bajo la lluvia",
+        "Besarse en un mirador de noche"
+      ],
+      "active": true,
+      "tema": "besos"
+    },
+    {
+      "id": "ab-pareja-2-008",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué mensaje prefieres recibir a mitad de un día común?",
+      "opciones": [
+        "No sabes las ganas que tengo de verte",
+        "Hoy te tengo preparada una sorpresa"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-009",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te gustaría que te dijeran más seguido?",
+      "opciones": [
+        "Lo que les encanta de ti",
+        "Lo que quieren probar contigo"
+      ],
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "ab-pareja-2-010",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué aspecto te importa más en una salida romántica?",
+      "opciones": [
+        "La privacidad del lugar",
+        "El ambiente y la música"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-2-011",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te parece más irresistible?",
+      "opciones": [
+        "Que te abracen por detrás",
+        "Que te tomen de la mano y te acerquen"
+      ],
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "ab-pareja-2-012",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres al despertar juntos?",
+      "opciones": [
+        "Quedarse abrazados un buen rato",
+        "Empezar el día preparando algo especial"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-2-013",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué verdad te gustaría escuchar sobre su historia?",
+      "opciones": [
+        "Cuándo quisieron besarte por primera vez",
+        "Cuándo sintieron que eras alguien especial"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-pareja-2-014",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué forma de ligar entre ustedes conservarías para siempre?",
+      "opciones": [
+        "Las indirectas que solo entienden ustedes",
+        "Los cumplidos sin filtro cuando están a solas"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-015",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué elegirías en una despedida?",
+      "opciones": [
+        "Un abrazo que dura demasiado",
+        "Un último beso que se convierte en dos"
+      ],
+      "active": true,
+      "tema": "besos"
+    },
+    {
+      "id": "ab-pareja-2-016",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué pregunta te daría más curiosidad hacerle a tu pareja?",
+      "opciones": [
+        "¿Alguna vez te pusiste celoso y no me dijiste?",
+        "¿Alguien de tu pasado te sigue buscando?"
+      ],
+      "active": true,
+      "tema": "celos"
+    },
+    {
+      "id": "ab-pareja-2-017",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué salida nocturna les tienta más?",
+      "opciones": [
+        "Bailar juntos con luces bajas",
+        "Conversar muy cerca en una terraza tranquila"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-2-018",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué sensación te parece más emocionante?",
+      "opciones": [
+        "Las mariposas de una primera cita",
+        "La confianza de conocerse de memoria"
+      ],
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "ab-pareja-2-019",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué recuerdo secreto de pareja guardarías?",
+      "opciones": [
+        "Un mensaje especial que nadie más leyó",
+        "Una foto que solo significa algo para ustedes"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-2-020",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué confesarías primero a tu pareja?",
+      "opciones": [
+        "El momento en que no podías dejar de pensar en ella",
+        "Qué parte de tu personalidad intentaste ocultar al comienzo"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-pareja-2-021",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres que haga tu pareja cuando están en público?",
+      "opciones": [
+        "Buscar tu mirada entre toda la gente",
+        "Dejarte un mensaje que solo tú puedas leer"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-022",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué beso recordarías con más cariño?",
+      "opciones": [
+        "El primero, con todos los nervios",
+        "Uno de reconciliación después de hablar las cosas"
+      ],
+      "active": true,
+      "tema": "besos"
+    },
+    {
+      "id": "ab-pareja-2-023",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué admitirías antes?",
+      "opciones": [
+        "Que te conquistó un detalle físico",
+        "Que te conquistó algo que dijo sin darse cuenta"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-pareja-2-024",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres cuando quieren intentar algo nuevo juntos?",
+      "opciones": [
+        "Hablarlo y ponerse de acuerdo antes",
+        "Ir surgiendo naturalmente, preguntando en el momento"
+      ],
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "ab-pareja-2-025",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué gesto te atrae más de tu pareja?",
+      "opciones": [
+        "Que se arregle con un estilo que te encanta",
+        "Que esté en confianza, sin intentar impresionar"
+      ],
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "ab-pareja-2-026",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué plan les sacaría más de la rutina?",
+      "opciones": [
+        "Vestirse elegante para una cena inesperada",
+        "Hacer de turistas anónimos en otra ciudad"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-2-027",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te gustaría recibir sin motivo?",
+      "opciones": [
+        "Un mensaje diciendo todo lo que le gustas",
+        "Una cita improvisada solo para ustedes"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-2-028",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué reto de conversación elegirían?",
+      "opciones": [
+        "Decirse tres cosas que les parecen irresistibles",
+        "Intentar conquistar al otro como si recién se conocieran"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-029",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te haría sentir más querido en un momento íntimo?",
+      "opciones": [
+        "Que sepan escuchar lo que necesitas",
+        "Que te hagan sentir libre de ser tú"
+      ],
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "ab-pareja-2-030",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres después de una cita perfecta?",
+      "opciones": [
+        "Alargar el paseo hasta tarde",
+        "Volver a casa y seguir conversando abrazados"
+      ],
+      "active": true,
+      "tema": "besos"
+    },
+    {
+      "id": "ab-pareja-2-031",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te conquista del otro en un plan casual?",
+      "opciones": [
+        "Su risa cuando se olvida de todo",
+        "La forma en que se acerca para contarte algo"
+      ],
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "ab-pareja-2-032",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué anécdota de sus comienzos te daría más roche contar?",
+      "opciones": [
+        "Un intento de coqueteo que salió mal",
+        "Una excusa que inventaste para verlo otra vez"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-pareja-2-033",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué escapada de pareja elegirían?",
+      "opciones": [
+        "Ver el amanecer junto al mar",
+        "Pasar una noche viendo estrellas desde una cabaña"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-2-034",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías resolver con una conversación honesta?",
+      "opciones": [
+        "Una comparación con el pasado",
+        "Una expectativa que nunca se dijeron"
+      ],
+      "active": true,
+      "tema": "celos"
+    },
+    {
+      "id": "ab-pareja-2-035",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué recuerdo romántico repetirías si pudieras?",
+      "opciones": [
+        "La noche en que se quedaron hablando hasta tarde",
+        "El día en que descubrieron que se atraían"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-2-036",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué broma coqueta te gusta más?",
+      "opciones": [
+        "Hacerse el difícil por unos minutos",
+        "Actuar como si se estuvieran conociendo otra vez"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-037",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué momento escogerías para robarse un beso mutuamente?",
+      "opciones": [
+        "Mientras preparan la cena",
+        "Antes de que empiece su canción favorita"
+      ],
+      "active": true,
+      "tema": "besos"
+    },
+    {
+      "id": "ab-pareja-2-038",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres notar en alguien que te quiere?",
+      "opciones": [
+        "Que se pone nervioso cuando lo halagas",
+        "Que se ilumina cuando llegas"
+      ],
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "ab-pareja-2-039",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué juego de conquista probarías con tu pareja?",
+      "opciones": [
+        "Una cita sin decirse sus nombres como dos desconocidos",
+        "Intercambiar mensajes coquetos desde distintas habitaciones"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-040",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías saber de tu pareja?",
+      "opciones": [
+        "Qué gesto tuyo nunca deja de gustarle",
+        "Qué momento juntos le provoca nostalgia"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-pareja-2-041",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué ambiente te parece más seductor?",
+      "opciones": [
+        "Música suave y luces cálidas",
+        "Una vista nocturna con viento fresco"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-2-042",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres que te regalen en una fecha especial?",
+      "opciones": [
+        "Una noche de sorpresas pensadas para ti",
+        "Una carta que diga lo que no suele decir en voz alta"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-pareja-2-043",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué escogerías en un juego de pareja?",
+      "opciones": [
+        "Adivinar qué detalle le atrae más de ti",
+        "Adivinar cuál es su cita soñada"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-044",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué momento entre ustedes te provoca más mariposas?",
+      "opciones": [
+        "Que te susurre algo coqueto cuando nadie está mirando",
+        "Que de pronto te bese y se quede sonriendo contigo"
+      ],
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "ab-pareja-2-045",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué estilo de acercamiento te gusta más?",
+      "opciones": [
+        "Que te pregunte directamente si quieres un beso",
+        "Que se acerque despacio y espere tu señal"
+      ],
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "ab-pareja-2-046",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te resultaría más difícil responder?",
+      "opciones": [
+        "Qué momento te hizo enamorarte",
+        "Qué detalle físico te llama más la atención"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-pareja-2-047",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harían si tienen toda una noche libre y sin pendientes?",
+      "opciones": [
+        "Salir preparados para una cita elegante",
+        "Armar su propio ambiente romántico en casa"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-pareja-2-048",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué reto de sinceridad sería más difícil?",
+      "opciones": [
+        "Decir cuál fue tu primera impresión real de tu pareja",
+        "Contar en qué momento te sentiste más celoso sin decirlo"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-pareja-2-049",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te provoca una sonrisa más rápido?",
+      "opciones": [
+        "Que te digan que te extrañan",
+        "Que te digan que todavía sienten nervios contigo"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-pareja-2-050",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué cierre elegirías para la noche?",
+      "opciones": [
+        "Un baile lento aunque no sepan bailar",
+        "Una conversación bajita hasta quedarse dormidos"
+      ],
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "ab-fiesta-1-001",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué canción abriría mejor la fiesta?",
+      "opciones": [
+        "Un reguetón de los antiguos",
+        "Una salsa que todo el mundo conozca"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-fiesta-1-002",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué papel te tocaría en la reunión?",
+      "opciones": [
+        "El DJ que recibe veinte pedidos",
+        "El que toma todas las fotos"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-fiesta-1-003",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué fiesta prefieres?",
+      "opciones": [
+        "Una en casa con tu grupo",
+        "Una al aire libre con música en vivo"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-fiesta-1-004",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harías si suena tu canción favorita?",
+      "opciones": [
+        "Bailar aunque nadie más se pare",
+        "Cantarla con todos desde tu asiento"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-1-005",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué salvaría una fiesta sin bocaditos?",
+      "opciones": [
+        "Una ronda de pizzas",
+        "Una mesa de piqueos peruanos"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-fiesta-1-006",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Con quién conversarías primero?",
+      "opciones": [
+        "Con alguien que llega sin conocer a nadie",
+        "Con quien tiene las anécdotas más locas"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-1-007",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué concurso aceptarías?",
+      "opciones": [
+        "Baile con pasos inventados",
+        "Karaoke con la letra equivocada"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-fiesta-1-008",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Quién tendría derecho a controlar la música toda la noche?",
+      "opciones": [
+        "El amigo con mejor playlist",
+        "El invitado que conozca más géneros"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-fiesta-1-009",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué temática escogerías?",
+      "opciones": [
+        "Fiesta de los 2000",
+        "Fiesta con disfraces que nadie adivine"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-fiesta-1-010",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué conservarías de esta reunión?",
+      "opciones": [
+        "Una sola foto perfecta del grupo",
+        "Veinte videos espontáneos y graciosos"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-fiesta-1-011",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué salida improvisada aceptarías después de la fiesta?",
+      "opciones": [
+        "Ir por comida a un sitio nuevo",
+        "Caminar por una zona animada con el grupo"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-fiesta-1-012",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué actuación aguantarías hacer?",
+      "opciones": [
+        "Imitar a un cantante famoso",
+        "Presentar una entrega de premios inventada"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-fiesta-1-013",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué aprenderías de inmediato?",
+      "opciones": [
+        "Un paso de salsa espectacular",
+        "Una coreografía de reguetón completa"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-1-014",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué pedirían para cerrar la noche?",
+      "opciones": [
+        "Pan con chicharrón",
+        "Aeropuerto"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-fiesta-1-015",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué invitación te ilusiona más?",
+      "opciones": [
+        "Conocer al grupo de otro amigo",
+        "Reunir a personas que no ven hace años"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-1-016",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué estilo sonaría toda la noche?",
+      "opciones": [
+        "Cumbia peruana",
+        "Música de fiesta de los 2010"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-fiesta-1-017",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harías en una fiesta temática?",
+      "opciones": [
+        "Llegar vestido como alguien del grupo",
+        "Llegar vestido como un meme reconocible"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-fiesta-1-018",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿En qué gastarías el presupuesto de la fiesta?",
+      "opciones": [
+        "Buena música y luces",
+        "Comida y un espacio cómodo"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-fiesta-1-019",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué torneo organizarías?",
+      "opciones": [
+        "Mario Kart o carreras similares",
+        "Juegos de preguntas entre amigos"
+      ],
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "ab-fiesta-1-020",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué historia querrías que se repita?",
+      "opciones": [
+        "La fiesta donde todos terminaron bailando",
+        "La reunión donde nadie dejó de reír"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-fiesta-1-021",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harías si te retan en la pista?",
+      "opciones": [
+        "Inventar un paso y que lo copien",
+        "Hacer una batalla amistosa de baile"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-1-022",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué tipo de invitado te caería mejor?",
+      "opciones": [
+        "El que incluye a todos en la conversación",
+        "El que siempre propone juegos nuevos"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-1-023",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué no puede faltar en tu mesa?",
+      "opciones": [
+        "Cancha y chifles",
+        "Tequeños y wantanes"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-fiesta-1-024",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué versión de tu canción favorita escucharías?",
+      "opciones": [
+        "Un remix inesperado",
+        "Una versión acústica"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-fiesta-1-025",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué objeto ganaría el premio a mejor accesorio de fiesta?",
+      "opciones": [
+        "Unos lentes gigantes",
+        "Un sombrero ridículo"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-fiesta-1-026",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué fiesta organizarías si tuvieras un local por una noche?",
+      "opciones": [
+        "Noche de arcade y torneos",
+        "Noche de karaoke y mini conciertos"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-fiesta-1-027",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué regla agregarías a un juego de grupo?",
+      "opciones": [
+        "Cambiar de equipo cada ronda",
+        "Que haya categorías sorpresa"
+      ],
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "ab-fiesta-1-028",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harías si eres nuevo en una reunión?",
+      "opciones": [
+        "Presentarte a un grupo pequeño",
+        "Unirte al primer juego que empiece"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-1-029",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué preferirías que se vuelva viral?",
+      "opciones": [
+        "Un paso de baile tuyo que salió perfecto",
+        "Un chiste del grupo que nadie pudo olvidar"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-fiesta-1-030",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué elegirías si solo puedes bailar una vez?",
+      "opciones": [
+        "La canción que te trae recuerdos",
+        "La que descubres hoy y te encanta"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-1-031",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué escogerías de un carrito de comida para fiestas?",
+      "opciones": [
+        "Hamburguesas pequeñas",
+        "Anticuchos"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-fiesta-1-032",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué época musical escogerías para una fiesta?",
+      "opciones": [
+        "Los éxitos de tu infancia",
+        "Los éxitos actuales"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-fiesta-1-033",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué confusión sería más graciosa?",
+      "opciones": [
+        "Llegar a la fiesta con el código de vestimenta equivocado",
+        "Llegar con un regalo para la persona equivocada"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-fiesta-1-034",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué preferirías un sábado con presupuesto limitado?",
+      "opciones": [
+        "Una reunión creativa en casa",
+        "Salir a un evento gratuito juntos"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-fiesta-1-035",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prueba aceptarías en equipo?",
+      "opciones": [
+        "Adivinar películas por mímica",
+        "Reconocer canciones en tres segundos"
+      ],
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "ab-fiesta-1-036",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué tipo de anfitrión te gusta?",
+      "opciones": [
+        "El que organiza actividades para romper el hielo",
+        "El que deja que la reunión fluya sola"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-1-037",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué plan harías durante una fiesta de barrio?",
+      "opciones": [
+        "Recorrer los puestos con amigos",
+        "Buscar una zona con música y bailar"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-fiesta-1-038",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué escogerías para una tradición anual?",
+      "opciones": [
+        "Recrear una foto de todo el grupo",
+        "Hacer una lista de las mejores historias del año"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-fiesta-1-039",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué ritmo elegirías aprender con la pandilla?",
+      "opciones": [
+        "Bachata",
+        "Merengue"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-1-040",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué snack desaparecería primero de la mesa?",
+      "opciones": [
+        "Papas con salsas",
+        "Galletas y brownies"
+      ],
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "ab-fiesta-1-041",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué actuación verías en una fiesta pequeña?",
+      "opciones": [
+        "Un amigo cantando con guitarra",
+        "Un mini set de DJ hecho por alguien del grupo"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-fiesta-1-042",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué premio ficticio te gustaría ganar?",
+      "opciones": [
+        "El mejor chiste de la noche",
+        "El mejor paso improvisado"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-fiesta-1-043",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prefieres si los planes cambian a última hora?",
+      "opciones": [
+        "Mover la fiesta a otro lugar",
+        "Convertirla en una reunión más pequeña"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-fiesta-1-044",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harías en una mesa donde no conoces a nadie?",
+      "opciones": [
+        "Preguntar por sus historias de viajes",
+        "Iniciar una ronda de preguntas graciosas"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-1-045",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué formato de concurso te parece más divertido?",
+      "opciones": [
+        "Cada quien compite por sí mismo",
+        "Equipos que cambian en cada juego"
+      ],
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "ab-fiesta-1-046",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué salida de grupo escogerías cuando amanezca?",
+      "opciones": [
+        "Ver el mar con desayuno",
+        "Ir a un mercado a comer algo juntos"
+      ],
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ab-fiesta-1-047",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué anécdota prefieres escuchar?",
+      "opciones": [
+        "Cómo se conocieron dos amigos",
+        "Cómo terminó alguien en un plan inesperado"
+      ],
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "ab-fiesta-1-048",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué papel escogerías en un video grupal?",
+      "opciones": [
+        "El que dirige como si fuera una película",
+        "El que hace una aparición absurda de tres segundos"
+      ],
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "ab-fiesta-1-049",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué permitirías elegir al azar?",
+      "opciones": [
+        "El género de la siguiente canción",
+        "La persona que crea una playlist de cinco canciones"
+      ],
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "ab-fiesta-1-050",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué final de fiesta te gusta más?",
+      "opciones": [
+        "Última canción cantada por todos",
+        "Charla tranquila con los que se quedaron"
+      ],
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "ab-fiesta-2-001",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "En una fiesta, ¿qué te animaría más a acercarte?",
+      "opciones": [
+        "Una mirada que se repite",
+        "Que te inviten a bailar"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-fiesta-2-002",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué roche prefieres pasar delante de alguien que te atrae?",
+      "opciones": [
+        "Que te equivoques con su nombre",
+        "Que te olvides de la frase con la que ibas a ligar"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-fiesta-2-003",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué elegirías si aparece tu crush en la fiesta?",
+      "opciones": [
+        "Ir a saludar sin esperar más",
+        "Esperar a que se dé una conversación natural"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-fiesta-2-004",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué encuentro te incomodaría más?",
+      "opciones": [
+        "Tu ex en el mismo grupo de conversación",
+        "Tu crush hablando muy animadamente con tu ex"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-fiesta-2-005",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Cómo ligarías si ambos tienen ganas de bailar?",
+      "opciones": [
+        "Con una bachata lenta",
+        "Con un duelo de pasos de reguetón"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-2-006",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué noticia sorprendería más a esta mesa?",
+      "opciones": [
+        "Dos personas de aquí llevan tiempo saliendo",
+        "Dos personas de aquí se gustaban antes de conocerse bien"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-fiesta-2-007",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué plan aceptarías después de conocer a alguien interesante?",
+      "opciones": [
+        "Ir juntos por algo de comer otro día",
+        "Intercambiar números y armar un plan con calma"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-fiesta-2-008",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te daría más roche que alguien del grupo revele?",
+      "opciones": [
+        "A quién le echaste el ojo al llegar",
+        "A quién ya conocías y fingiste no conocer"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-fiesta-2-009",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres que tus amigos descubran?",
+      "opciones": [
+        "Que practicaste una frase para ligar",
+        "Que te cambiaste de ropa tres veces pensando en alguien"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-fiesta-2-010",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué impresión te atrae más en la primera conversación?",
+      "opciones": [
+        "El humor descarado sin ser pesado",
+        "La seguridad tranquila sin necesidad de presumir"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-fiesta-2-011",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué señal darías a alguien que te gusta?",
+      "opciones": [
+        "Pedirle que te acompañe a buscar algo",
+        "Invitarle a conversar donde se escuche mejor"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-fiesta-2-012",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías que se aclare durante la fiesta?",
+      "opciones": [
+        "Un rumor que involucra a tu grupo",
+        "Una historia de una cita que todos cuentan distinto"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-fiesta-2-013",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "Si tu ex te saluda cordialmente, ¿qué harías?",
+      "opciones": [
+        "Responder y seguir con tus amigos",
+        "Conversar un rato si ambos quieren"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-fiesta-2-014",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué sería más inesperado al final de la noche?",
+      "opciones": [
+        "Terminar coqueteando con quien juraste que no era tu tipo",
+        "Descubrir que alguien que te parecía indiferente estaba interesado en ti"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-fiesta-2-015",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué tipo de persona puede cambiarte la noche?",
+      "opciones": [
+        "La que llega y hace sentir cómodos a todos",
+        "La que te plantea una conversación que nunca habías tenido"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-2-016",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué momento te pondría más nervioso?",
+      "opciones": [
+        "Que te saquen a bailar delante de todos",
+        "Que alguien te pida enseñarle un paso a solas"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-2-017",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué admitirías en una ronda picante?",
+      "opciones": [
+        "Que fuiste a una reunión por una persona en específico",
+        "Que aceptaste un plan solo porque alguien te parecía atractivo"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-fiesta-2-018",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué cumplido preferirías recibir?",
+      "opciones": [
+        "Me encanta cómo te ríes",
+        "Tienes una energía que me llama la atención"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-fiesta-2-019",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué mala interpretación perdonarías más fácilmente?",
+      "opciones": [
+        "Que crean que estabas coqueteando cuando eras amable",
+        "Que crean que eras indiferente cuando estabas nervioso"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-fiesta-2-020",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué prefieres que te cuenten después de la fiesta?",
+      "opciones": [
+        "Quién preguntó por ti",
+        "Quién quiso invitarte a bailar pero no se atrevió"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-fiesta-2-021",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te llamaría más la atención de alguien nuevo?",
+      "opciones": [
+        "Que se sepa todas las canciones que te gustan",
+        "Que recuerde tu nombre desde la primera conversación"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-fiesta-2-022",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harías si alguien pregunta por tu antigua relación?",
+      "opciones": [
+        "Responder brevemente y cambiar de tema",
+        "Decir que prefieres no hablar de eso"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-fiesta-2-023",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué pregunta harías con más curiosidad?",
+      "opciones": [
+        "Quién hizo el primer movimiento entre cierta pareja",
+        "Cómo se conocieron dos personas que parecían incompatibles"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-fiesta-2-024",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué escenario aceptarías como primera cita?",
+      "opciones": [
+        "Karaoke para reírse sin presión",
+        "Una terraza donde puedan conversar tranquilos"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-fiesta-2-025",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te daría más vergüenza al día siguiente?",
+      "opciones": [
+        "Un video tuyo cantando una canción romántica",
+        "Una foto en la que sales mirando demasiado a alguien"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-fiesta-2-026",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías en una fiesta temática?",
+      "opciones": [
+        "Alguien que te reconoce por tu disfraz favorito",
+        "Alguien que te sigue la broma toda la noche"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-fiesta-2-027",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué pareja de baile te gustaría?",
+      "opciones": [
+        "Alguien que no sabe bailar pero se ríe contigo",
+        "Alguien que baila bien y te guía con paciencia"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-2-028",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué situación te dejaría sin palabras?",
+      "opciones": [
+        "Que tu crush te pregunte de frente si te gusta",
+        "Que dos amigos tuyos te hagan barra delante de tu crush"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-fiesta-2-029",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué elegirías que sepan tus amigos?",
+      "opciones": [
+        "Con quién te diste tu último beso",
+        "Con quién te gustaría tener el próximo"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-fiesta-2-030",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías que pase antes de irte?",
+      "opciones": [
+        "Que la persona que te gusta te pida el número",
+        "Que te proponga directamente volver a verse"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-fiesta-2-031",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué conversación te haría quedarte hasta más tarde?",
+      "opciones": [
+        "Una sobre experiencias raras de la vida",
+        "Una sobre amores que empezaron de forma inesperada"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-2-032",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué error sentimental te daría más vergüenza?",
+      "opciones": [
+        "Decir el nombre de tu ex mientras ligas",
+        "Mandarle a tu crush el mensaje que era para tu amigo"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-fiesta-2-033",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué gesto notarías primero?",
+      "opciones": [
+        "Que alguien se acuerde exactamente de lo que tomaste o comiste",
+        "Que alguien te guarde un sitio a su lado"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-fiesta-2-034",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué verdad te costaría más contarle al grupo?",
+      "opciones": [
+        "Que te gustó alguien que ya estaba en una relación",
+        "Que alguien te gustó más después de que te rechazó"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "ab-fiesta-2-035",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué chisme no quisieras enterarte en plena fiesta?",
+      "opciones": [
+        "Tu ex habló de ti con su nueva pareja",
+        "Tu antiguo crush te buscó justo cuando empezaste otra relación"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-fiesta-2-036",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harías si ves a alguien que te interesa pero está con amigos?",
+      "opciones": [
+        "Saludar al grupo y presentarte",
+        "Esperar a un momento en que la conversación sea más fácil"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-fiesta-2-037",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué historia te gustaría escuchar de tus amigos?",
+      "opciones": [
+        "La indirecta más obvia que nunca entendieron",
+        "El encuentro más inesperado con alguien que les gustaba"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-fiesta-2-038",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué reto elegirías si la otra persona está de acuerdo?",
+      "opciones": [
+        "Bailar juntos una canción que escoja el grupo",
+        "Inventar una coreografía de veinte segundos"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-2-039",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué señal sería más difícil de ignorar?",
+      "opciones": [
+        "Que alguien te busque para despedirse personalmente",
+        "Que alguien te pregunte cuándo vuelves a salir"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-fiesta-2-040",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué error de coqueteo preferirías cometer?",
+      "opciones": [
+        "Mandar un cumplido demasiado cursi",
+        "Decir un chiste que no hace reír a nadie"
+      ],
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "ab-fiesta-2-041",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué tipo de química prefieres en una reunión?",
+      "opciones": [
+        "Conversar como si se conocieran hace años",
+        "Intercambiar bromas y miradas sin parar"
+      ],
+      "active": true,
+      "tema": "social"
+    },
+    {
+      "id": "ab-fiesta-2-042",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué confesión te gustaría oír si es voluntaria?",
+      "opciones": [
+        "Quién fue su crush más inesperado",
+        "Qué cita terminó de una forma totalmente distinta a lo planeado"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-fiesta-2-043",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harías si alguien te dedica una canción?",
+      "opciones": [
+        "Responder con otra canción",
+        "Ir a hablarle y preguntarle por qué la eligió"
+      ],
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ab-fiesta-2-044",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías descubrir al terminar la fiesta?",
+      "opciones": [
+        "Que alguien de aquí se arregló pensando en ti",
+        "Que alguien te buscó en redes antes de llegar"
+      ],
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ab-fiesta-2-045",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harías si hay química y ambos tienen ganas?",
+      "opciones": [
+        "Dar un beso esa misma noche",
+        "Dejar las ganas para la próxima cita"
+      ],
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "ab-fiesta-2-046",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué encuentro parecería de telenovela?",
+      "opciones": [
+        "Que lleguen tus dos ex a la misma fiesta",
+        "Que tu ex y tu crush se conozcan y se caigan bien"
+      ],
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "ab-fiesta-2-047",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué pareja imaginaria te daría más curiosidad ver?",
+      "opciones": [
+        "Dos personas de aquí que siempre se molestan",
+        "Dos personas de aquí que casi nunca se hablan"
+      ],
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "ab-fiesta-2-048",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "Si hay química, ¿qué recuerdo preferirías llevarte?",
+      "opciones": [
+        "Un baile que ninguno olvidará",
+        "Una conversación que terminó siendo el mejor momento"
+      ],
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "ab-fiesta-2-049",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te alegraría más al volver a casa?",
+      "opciones": [
+        "Recibir un «avísame cuando llegues» de alguien que te gusta",
+        "Recibir una invitación concreta para volver a verse"
+      ],
+      "active": true,
+      "tema": "crush"
+    },
+    {
+      "id": "ab-fiesta-2-050",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué sería más bomba para cerrar la noche?",
+      "opciones": [
+        "Que dos personas de aquí se confiesen que se gustan",
+        "Que alguien admita que vino a esta fiesta por otra persona de aquí"
+      ],
+      "active": true,
+      "tema": "confesiones"
+    }
+  ]
 }
