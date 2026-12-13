@@ -163,7 +163,7 @@
       "nombre": "Fiesta Cards",
       "descripcion": "Descarta cartas, activa eventos aleatorios, ataca y defiéndete. Juega en modo Normal o Fiesta.",
       "color": "#9D6BFF",
-      "estado": "proximamente",
+      "estado": "disponible",
       "modalidades": [
         "online"
       ],
@@ -173,7 +173,7 @@
       "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"rotate(-14 36 48)\"><rect x=\"12\" y=\"10\" width=\"47\" height=\"67\" rx=\"8\" fill=\"#70e3f7\" stroke=\"#211831\" stroke-width=\"3\"/><text x=\"20\" y=\"27\" font-family=\"sans-serif\" font-weight=\"800\" font-size=\"14\" fill=\"#211831\">3</text><path d=\"M29 34a14 14 0 1 0 15 19 14 14 0 0 1-15-19Z\" fill=\"#211831\"/></g><g transform=\"rotate(12 81 47)\"><rect x=\"57\" y=\"10\" width=\"48\" height=\"67\" rx=\"8\" fill=\"#ff80ad\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m81 25-14 23h12l-3 18 17-27H81z\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><path d=\"M108 8v14M101 15h14M10 68v13M4 74h12\" stroke=\"#fff8ed\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>",
       "guia": {
         "jugadores": "2–8",
-        "tiempo": "25 s por turno (previsto)",
+        "tiempo": "25 s por turno",
         "objetivo": "Sé la primera persona en quedarte sin cartas, combinando estrategia y eventos aleatorios.",
         "pasos": [
           "Se reparte una mano inicial de cinco cartas y se coloca una carta en el centro.",
@@ -182,15 +182,15 @@
           "Al resolver la última carta, el jugador sin cartas gana."
         ],
         "reglas": [
-          "Dos modos previstos: Normal, centrado en estrategia, y Fiesta, con más eventos de azar.",
-          "Una sola pila central, robo, ataques, protecciones, rebotes y cartas de acción.",
-          "Se prevé una ventana de ocho segundos para responder a ataques. No se permiten rebotes infinitos.",
-          "Las fichas de shot son simbólicas; beber es opcional y no afecta la partida."
+          "Modo Normal: los ataques hacen robar cartas. Modo Fiesta: fichas virtuales; cada 3 fichas hacen robar una carta.",
+          "80 cartas por modalidad. Una mano de cinco cartas y una sola pila central.",
+          "Ocho segundos para bloquear o devolver un ataque. Los rebotes no se encadenan.",
+          "Las fichas son simbólicas; no representan instrucciones de consumo."
         ],
-        "online": "Las manos serán privadas y cada jugador utilizará su propio dispositivo.",
+        "online": "Cada jugador dispone de su propia mano privada. El anfitrión coordina la partida.",
         "extra": {
-          "titulo": "Cartas previstas",
-          "texto": "¡Te toca!, ¡Todos!, Ruleta, Mala suerte, Escudo, Rebote, Salvavidas, Regalo y Doble jugada. El equilibrio definitivo se probará antes del lanzamiento."
+          "titulo": "Cartas especiales",
+          "texto": "¡Te toca!, ¡Todos!, Ruleta, Mala suerte, Escudo, Rebote, Salvavidas, Regalo, Doble jugada y otras sorpresas."
         }
       }
     },
