@@ -16,7 +16,7 @@
           },
           "state": {
             ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true && data.val() === 'question' && newData.val() === 'results' && ((root.child('rooms/' + $code + '/meta/game').val() === 'verdad-o-reto' && root.child('rooms/' + $code + '/meta/turn').val() === auth.uid) || (root.child('rooms/' + $code + '/meta/game').val() !== 'verdad-o-reto' && root.child('rooms/' + $code + '/meta/endsAt').isNumber() && root.child('rooms/' + $code + '/meta/endsAt').val() <= now))",
-            ".validate": "newData.isString() && (newData.val() === 'lobby' || newData.val() === 'question' || newData.val() === 'results' || newData.val() === 'final')"
+            ".validate": "newData.isString() && (newData.val() === 'lobby' || newData.val() === 'question' || newData.val() === 'results' || newData.val() === 'final' || newData.val() === 'cards')"
           },
           "q": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100"
@@ -55,6 +55,9 @@
           },
           "$other": {
             ".validate": false
+          },
+          "cardsMode": {
+            ".validate": "newData.val() === 'normal' || newData.val() === 'fiesta'"
           }
         },
         "players": {
@@ -115,6 +118,34 @@
               "$other": {
                 ".validate": false
               }
+            }
+          }
+        },
+        "cards": {
+          ".write": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid && !newData.exists()",
+          "private": {
+            ".read": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid",
+            ".write": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid",
+            ".validate": "newData.hasChildren(['match','rev','body']) && newData.child('match').isString() && newData.child('rev').isNumber() && newData.child('body').isString() && newData.child('body').val().length <= 150000 && ((root.child('rooms/' + $code + '/meta/state').val() === 'lobby' && newData.child('rev').val() === 0) || (root.child('rooms/' + $code + '/meta/state').val() === 'cards' && newData.child('match').val() === data.child('match').val() && newData.child('rev').val() === data.child('rev').val() + 1))"
+          },
+          "public": {
+            ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
+            ".write": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid",
+            ".validate": "newData.hasChildren(['match','rev','body']) && newData.child('match').isString() && newData.child('rev').isNumber() && newData.child('body').isString() && newData.child('body').val().length <= 150000 && newData.child('seq').isNumber()"
+          },
+          "hands": {
+            ".write": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid",
+            "$uid": {
+              ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists() && auth.uid === $uid",
+              ".validate": "newData.hasChildren(['match','rev','body']) && newData.child('match').isString() && newData.child('rev').isNumber() && newData.child('body').isString() && newData.child('body').val().length <= 150000"
+            }
+          },
+          "inbox": {
+            ".read": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid",
+            ".write": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid && !newData.exists()",
+            "$uid": {
+              ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists() && auth.uid === $uid && root.child('rooms/' + $code + '/meta/state').val() === 'cards'",
+              ".validate": "newData.hasChildren(['id','match','seq','type','data']) && newData.child('id').isString() && newData.child('id').val().length <= 80 && newData.child('match').val() === root.child('rooms/' + $code + '/cards/public/match').val() && newData.child('seq').val() === root.child('rooms/' + $code + '/cards/public/seq').val() && newData.child('type').isString() && newData.child('type').val().length <= 12 && newData.child('data').isString() && newData.child('data').val().length <= 256"
             }
           }
         }
