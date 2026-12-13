@@ -11,6 +11,8 @@ import * as T from "./transport-online.js?v=11.6.1";
 import * as E from "./game-engine.js?v=11.6.1";
 import { cargarContenido, filtrar, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=11.6.1";
 
+import { iniciarCards, fijarModalidad } from "./cards-online.js?v=12.2";
+const CARDS = "fiesta-cards";
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
   "no-existe": ["No encontramos esa sala", "Revisa el código. Puede que la sala ya se haya cerrado."],
@@ -134,7 +136,7 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
 
   /* --- pintado --- */
   function pintarJugadores(est) {
-    const clave = JSON.stringify([est.meta.host, est.jugadores]);
+    const clave = JSON.stringify([est.meta.host, est.meta.game, est.jugadores]);
     if (claveJugadores === clave) return;
     claveJugadores = clave;
     lista.replaceChildren();
@@ -154,7 +156,7 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
       lista.append(li);
     });
     const enLinea = est.jugadores.filter(j => j.online).length, faltan = Math.max(0, S.MIN_JUGADORES - enLinea);
-    conteo.textContent = `${est.jugadores.length} de ${S.MAX_JUGADORES} jugadores` + (faltan ? ` · faltan ${faltan} conectado${faltan > 1 ? "s" : ""} para empezar` : "");
+    conteo.textContent = `${est.jugadores.length} de ${est.meta.game===CARDS?8:S.MAX_JUGADORES} jugadores` + (faltan ? ` · faltan ${faltan} conectado${faltan > 1 ? "s" : ""} para empezar` : "");
   }
 
   function pintarModo(est) {
@@ -178,6 +180,17 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
       filas.append(fila);
     });
     modoCaja.append(filas);
+    if (elegido?.id === CARDS) {
+      const modo = est.meta.cardsMode === "normal" ? "normal" : "fiesta";
+      const opcionesCards = el("div",{class:"fila-botones"});
+      for (const [valor,nombre] of [["normal","Normal"],["fiesta","Fiesta"]]) {
+        const b=el("button",{type:"button",class:"btn "+(modo===valor?"play":"sec"),disabled:!est.esAnfitrion||iniciando||guardando,"aria-pressed":String(modo===valor)},nombre);
+        b.addEventListener("click",async()=>{guardando=true;pintarModo(ultimo);pintarAcciones(ultimo);try{await fijarModalidad(codigo,valor)}catch{anunciar("No se pudo cambiar la modalidad.")}finally{guardando=false;if(contexto.vigente()){pintarModo(ultimo);pintarAcciones(ultimo)}}});
+        opcionesCards.append(b);
+      }
+      modoCaja.append(el("h3",{},"Modalidad de cartas"),opcionesCards,el("p",{},"Solo en línea · 2–8 jugadores. "+(modo==="normal"?"Los ataques hacen robar cartas.":"Dado y fichas virtuales.")));
+      return;
+    }
     if (elegido && ajustes) modoCaja.append(selectorAjustes(ajustes, opciones(est.meta), est.esAnfitrion && !guardando && !iniciando, async nuevo => {
       if (guardando || iniciando) return;
       guardando = true;
@@ -203,7 +216,7 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
   async function cargarInfo(est) {
     if (!modos || !contexto.vigente()) return;
     const modo = modos.find(m => m.id === est.meta.game);
-    if (!modo || modo.estado !== "disponible" || info?.id === modo.id || cargandoInfo?.id === modo.id) return;
+    if (!modo || modo.id === CARDS || modo.estado !== "disponible" || info?.id === modo.id || cargandoInfo?.id === modo.id) return;
     const solicitud = { id: modo.id }; cargandoInfo = solicitud;
     try {
       const items = await cargarContenido(modo);
@@ -223,16 +236,17 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
     const enLinea = est.jugadores.filter(j => j.online).length, faltan = Math.max(0, S.MIN_JUGADORES - enLinea);
     if (est.esAnfitrion) {
       const modo = modos && modos.find(m => m.id === est.meta.game);
-      const listo = !faltan && !!modo && modo.estado === "disponible" && !!ajustes && !guardando && !iniciando && !!info && info.id === modo.id && capacidad(filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" })) > 0;
+      const listo = !faltan && !!modo && modo.estado === "disponible" && !guardando && !iniciando && (modo.id === CARDS ? enLinea <= 8 : !!ajustes && !!info && info.id === modo.id && capacidad(filtrar(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" })) > 0);
       const iniciar = el("button", { type: "button", class: "btn play", "aria-disabled": String(!listo) }, "Iniciar partida");
       iniciar.addEventListener("click", async () => {
         if (faltan) return anunciar(`Faltan ${faltan} jugador${faltan > 1 ? "es conectados" : " conectado"} para empezar.`);
         if (!est.meta.game) return anunciar("Elige primero un modo de juego.");
-        if (!listo) return anunciar("Ese modo todavía no está listo.");
+        if (!listo) return anunciar(modo?.id===CARDS&&enLinea>8?"Fiesta Cards admite como máximo 8 jugadores conectados.":"Ese modo todavía no está listo.");
         if (guardando || iniciando) return;
         iniciando = true;
         iniciar.setAttribute("aria-disabled", "true"); pintarModo(est);
         try {
+          if (modo.id === CARDS) { await iniciarCards(codigo,est); return; }
           const items = await cargarContenido(modo), utiles = filtrar(items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" });
           const rondas = E.limitarRondas(est.meta.rounds == null ? (modo.id === "verdad-o-reto" ? Math.max(10,est.jugadores.filter(j=>j.online).length) : E.rondasIniciales(capacidad(utiles))) : est.meta.rounds, capacidad(utiles));
           const juego = (await import(`../${modo.modulo}?v=${modo.id === "a-o-b" ? "11.8" : "11.6.1"}`)).default;
@@ -275,7 +289,7 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
     alCambiar: est => {
       if (!contexto.vigente()) return;
       ultimo = est;
-      if (est.meta.state !== "lobby") { if (!redirigido) { redirigido = true; ir("partida", { codigo }, { reemplazar: true }); } return; } // la partida empezó (o ya estaba en curso)
+      if (est.meta.state !== "lobby") { if (!redirigido) { redirigido = true; ir(est.meta.game === CARDS ? "fiesta-cards" : "partida", { codigo }, { reemplazar: true }); } return; } // la partida empezó (o ya estaba en curso)
       pintarJugadores(est); pintarModo(est); pintarAcciones(est); revisar(est); cargarInfo(est);
     },
     alSalir: motivo => {

@@ -41,9 +41,10 @@ function perezosa(ruta, funcion) {
     if (contexto.vigente()) return modulo[funcion](app, datos, contexto);
   };
 }
-registrar("lobby", perezosa("./lobby.js?v=11.8", "pintarLobby"));
-registrar("unirse", perezosa("./lobby.js?v=11.8", "pintarUnirse"));
-registrar("sala-nueva", perezosa("./lobby.js?v=11.8", "pintarSalaNueva"));
+registrar("fiesta-cards", perezosa("./cards-ui.js?v=12.2", "pintarCards"));
+registrar("lobby", perezosa("./lobby.js?v=12.2", "pintarLobby"));
+registrar("unirse", perezosa("./lobby.js?v=12.2", "pintarUnirse"));
+registrar("sala-nueva", perezosa("./lobby.js?v=12.2", "pintarSalaNueva"));
 
 // Enlace de invitación: ?sala=ABCD
 const enlaceSala = new URLSearchParams(location.search).get("sala");
