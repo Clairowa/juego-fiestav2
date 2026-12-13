@@ -13,3 +13,25 @@
 @media(max-width:820px){.fc-layout{grid-template-columns:minmax(0,1fr)}.fc-side{grid-template-columns:1fr 1fr}.fc-feed{max-height:110px}}
 @media(max-width:520px){#app:has(.fc-root){padding:max(10px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}.fc-root{width:100%}.fc-brand{font-size:17px}.fc-head-actions{gap:5px}.fc-head-actions .fc-btn{padding:6px 9px;min-height:36px;font-size:12px}.fc-table,.fc-hand-region,.fc-panel{padding:8px;border-radius:11px}.fc-seats{gap:4px;margin-bottom:9px}.fc-seat{grid-template-columns:28px minmax(0,1fr);flex:1 1 84px;max-width:115px;padding:4px}.fc-seat .fc-avatar{width:28px;height:32px}.fc-seat b{font-size:10px}.fc-seat small{font-size:9px}.fc-table-mid{min-height:142px;gap:17px;padding:9px}.fc-deck{width:75px;height:105px}.fc-card{width:78px;height:112px;padding:6px;gap:3px;border-radius:8px}.fc-card .fc-symbol{font-size:29px}.fc-card.normal .fc-symbol{font-size:37px}.fc-cardname{font-size:8.5px}.fc-corner{font-size:10px}.fc-kind{font-size:7px}.fc-turnbar{margin:8px 0 6px}.fc-turn{font-size:12px}.fc-status{font-size:11px;min-height:26px;padding:6px}.fc-card.picked{transform:translateY(-3px)}.fc-hand{min-height:125px;gap:6px}.fc-hint{font-size:11px;min-height:24px;margin-bottom:5px}.fc-hand-region{margin-top:8px}.fc-actions{gap:6px}.fc-actions .fc-btn{min-height:42px;padding:8px;font-size:12px}.fc-side{grid-template-columns:1fr}.fc-legend{display:none}.fc-feed{max-height:75px}.fc-overlay{place-items:end center;padding:8px 8px max(8px,env(safe-area-inset-bottom))}.fc-dialog{width:100%;max-height:76dvh;padding:14px;gap:10px;border-radius:18px}.fc-event-content h3{font-size:20px}.fc-die b{font-size:67px}.fc-targets .fc-btn{min-height:46px}}
 @media(prefers-reduced-motion:reduce){.fc-root *{animation:none!important;transition:none!important}}
+
+/* Movimiento corto, informativo y sin bloquear las interacciones. */
+.fc-wake{font-size:11px;line-height:1.35;padding:5px 8px;margin:0 0 7px!important;background:#30263d;border-left:3px solid #b49aff;border-radius:5px}
+.fc-wake .fc-btn{min-height:30px;padding:3px 7px;font-size:10px;box-shadow:none}
+.fc-card.fc-arrive{animation:fc-card-arrive .28s ease-out}
+.fc-card.fc-drawn{animation:fc-card-drawn .26s ease-out}
+.fc-die{animation:none}
+.fc-die.fc-die-new{animation:fc-die .32s ease-out}
+.fc-roulette{display:grid;justify-items:center;gap:9px;padding:7px 0 1px;overflow:hidden}
+.fc-wheel-wrap{position:relative;width:min(100%,256px,36dvh);aspect-ratio:1;margin:10px auto 0;border:5px solid #ead6ff;border-radius:50%;box-shadow:0 5px 0 #130c20,0 0 0 3px #53406e;background:#2b1e40}
+.fc-wheel{position:absolute;inset:0;border-radius:50%;overflow:hidden;animation:fc-spin 2.6s cubic-bezier(.12,.76,.18,1) both;transform:rotate(var(--fc-spin));box-shadow:inset 0 0 0 1px #271735}
+.fc-wheel-player{position:absolute;transform:translate(-50%,-50%);width:15%;height:15%;display:grid;place-items:center;background:#23172dba;border:1px solid #fff8ed;border-radius:50%;padding:2px}
+.fc-wheel-player .fc-avatar{width:100%;height:100%}
+.fc-wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:21%;aspect-ratio:1;background:#20152f;border:3px solid #fff8ed;border-radius:50%;font-size:18px;color:#ffd24b;font-weight:1000}
+.fc-wheel-pointer{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid #fff8ed;filter:drop-shadow(0 2px 0 #221837)}
+.fc-wheel-result{display:flex;gap:8px;align-items:center;padding:4px 14px;border:1px solid #a681dd;border-radius:12px;color:#fff8ed;background:#392657;font-size:16px;font-weight:900;animation:fc-reveal 3.0s both}
+.fc-wheel-result .fc-avatar{width:32px;height:36px}
+@keyframes fc-spin{from{transform:rotate(0deg)}to{transform:rotate(var(--fc-spin))}}
+@keyframes fc-reveal{0%,85%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
+@keyframes fc-card-arrive{from{opacity:.55;transform:translateY(-10px) rotate(-5deg)}to{opacity:1;transform:none}}
+@keyframes fc-card-drawn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.fc-wheel{animation:none!important;transform:rotate(var(--fc-spin))}.fc-wheel-result{animation:none!important;opacity:1}}
