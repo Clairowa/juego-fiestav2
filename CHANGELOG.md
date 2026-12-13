@@ -1,0 +1,30 @@
+# Cambios de Fiesta Party
+
+## 12.3.0 — Estabilidad, ruleta y mantenimiento
+- Fase sincronizada de ruleta, con avatares, giro y selección del jugador antes de la defensa.
+- Transiciones cortas al robar y descartar, dado sin reinicios por repintados, soporte de movimiento reducido.
+- Wake Lock solo para anfitrión activo, aviso y liberación al salir.
+- Comprobar plazo y comandos obsoletos antes de clonar el modelo; reglas de juego y defensa compartidas por UI y motor.
+- Una versión común para importaciones y hojas de estilo, desde package.json.
+- README actualizado; restauración de tests, validación de contenido, simulación reproducible y GitHub Actions.
+- No cambia configuración, contenido de preguntas, ni reglas de Firebase.
+- Requiere actualizar todos los clientes antes de crear una sala nueva.
+
+## 12.2.1
+- Corregida sincronización del reloj mediante listener local de Firebase.
+- Mensajes de error más específicos al iniciar Fiesta Cards.
+
+## 12.2
+- Fiesta Cards online: Normal y Fiesta, manos por jugador, ataques, defensa, acciones, temporizador y ventanas emergentes.
+
+## 11.9
+- Guía detallada de modos, disponibles y próximos.
+
+## 11.8
+- A o B, local y online; banco de opciones separado.
+
+## 11.7
+- Renovación de menú, logo y vestidor.
+
+## 11.6.1
+- Mantenimiento y optimizaciones de estabilidad en los modos existentes.
