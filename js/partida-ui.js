@@ -1,17 +1,17 @@
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=11.6.1";
-import { el, conSvg } from "./dom.js?v=11.6.1";
-import { ir, alSalir } from "./navigation.js?v=11.6.1";
-import { estado, olvidarSala } from "./state.js?v=11.6.1";
-import { svg } from "./characters.js?v=11.6.1";
-import { cargarModos } from "./catalog.js?v=11.6.1";
-import { cargarContenido, filtrar, iniciarConMazo, capacidad } from "./content-manager.js?v=11.6.1";
-import { crearTransporteLocal } from "./transport-local.js?v=11.8";
-import { explicarError } from "./connection-status.js?v=11.6.1";
-import * as E from "./game-engine.js?v=11.6.1";
+import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=12.3.0";
+import { el, conSvg } from "./dom.js?v=12.3.0";
+import { ir, alSalir } from "./navigation.js?v=12.3.0";
+import { estado, olvidarSala } from "./state.js?v=12.3.0";
+import { svg } from "./characters.js?v=12.3.0";
+import { cargarModos } from "./catalog.js?v=12.3.0";
+import { cargarContenido, filtrar, iniciarConMazo, capacidad } from "./content-manager.js?v=12.3.0";
+import { crearTransporteLocal } from "./transport-local.js?v=12.3.0";
+import { explicarError } from "./connection-status.js?v=12.3.0";
+import * as E from "./game-engine.js?v=12.3.0";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=${modo.id === "a-o-b" ? "11.8" : "11.6.1"}`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=12.3.0`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => ir(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -90,7 +90,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=11.6.1"), import("./rooms.js?v=11.6.1")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=12.3.0"), import("./rooms.js?v=12.3.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;

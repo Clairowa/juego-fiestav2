@@ -1,8 +1,8 @@
 // RTDB: manos por uid; la baraja completa es accesible sólo al anfitrión de confianza.
 import {ref,get,set,update,onValue} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import {getDb,getUid} from './firebase.js?v=11.6.1';
-import * as S from './rooms.js?v=11.6.1';
-import {nueva,vistas,aplicar,decode,encode,GAME} from './cards-protocol.js?v=12.2';
+import {getDb,getUid} from './firebase.js?v=12.3.0';
+import * as S from './rooms.js?v=12.3.0';
+import {nueva,vistas,aplicar,decode,encode,GAME} from './cards-protocol.js?v=12.3.0';
 const path=(codigo,s='')=>ref(getDb(),'rooms/'+codigo+(s?'/'+s:''));
 // .info es un nodo local del SDK; no se consulta con get() al servidor.
 function leerDesfase(){
@@ -55,7 +55,7 @@ export function conectarCards(codigo,{alCambiar,alSalir,alError}){
    next=aplicar(model,u,{...raw,data},now());
    if(next)break;
   }
-  if(!next)next=aplicar(model,null,{type:'timeout'},now());
+  if(!next&&now()>=model.deadline)next=aplicar(model,null,{type:'timeout'},now());
   if(!next)return;
   busy=true;
   try{

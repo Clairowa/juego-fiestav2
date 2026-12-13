@@ -1,7 +1,7 @@
 // Protocolo independiente de Firebase. El anfitrión valida comandos y publica vistas sin manos ajenas.
-import {createGame,FAMILIAS} from '../games/fiesta-cards.js?v=12.2';
+import {createGame,puedeJugar,puedeDefender} from '../games/fiesta-cards.js?v=12.3.0';
 export const GAME='fiesta-cards', MAX=8;
-export const duration=p=>p==='defense'?8000:25000;
+export const duration=p=>p==='roulette'?3600:p==='defense'?8000:25000;
 export const encode=JSON.stringify, decode=v=>v?.body?JSON.parse(v.body):null;
 const clone=x=>JSON.parse(JSON.stringify(x));
 const RPS=['piedra','papel','tijera'];
@@ -14,18 +14,19 @@ export function nueva(mode,players,now,match,rng=Math.random){
 }
 export function vistas(model){
  const {state:s,match,rev,deadline,people,choices,question}=model;
- const {target,max,type,n,source}=s.pending||{};
- const pending=s.pending?{target,max,type,n,source}:null;
+ const {target,max,type,n,source,reflected}=s.pending||{};
+ const pending=s.pending?{target,max,type,n,source,reflected}:null;
  const pub={match,rev,seq:s.seq,mode:s.mode,deadline,people,players:s.players.map(p=>({count:p.hand.length,shots:p.shots,marks:p.marks})),turn:s.turn,phase:s.phase,pending,top:s.top,family:s.family,deckCount:s.deck.length,extra:s.extra,logs:s.logs,winners:s.winners,duelReady:Object.keys(choices),question};
  const wrap=body=>({match,rev,body:encode(body)});
  return {private:wrap(model),public:{...wrap(pub),seq:s.seq},hands:Object.fromEntries(people.map((p,i)=>[p.uid,wrap(s.players[i].hand)]))};
 }
 export function aplicar(model,uid,cmd,now,rng=Math.random){
  if(!model||model.state.phase==='over')return null;
- const m=clone(model),g=createGame(m.state.mode,[],rng,m.state),s=g.s,actor=m.people.findIndex(p=>p.uid===uid),p=s.phase;
  const timeout=cmd?.type==='timeout';
- if(timeout&&now<m.deadline)return null;
- if(!timeout&&(actor<0||cmd.match!==m.match||cmd.seq!==s.seq||now>m.deadline))return null;
+ if(timeout&&now<model.deadline)return null; // no clonar el mazo en cada tick
+ const actor=timeout?-1:model.people.findIndex(p=>p.uid===uid);
+ if(!timeout&&(actor<0||cmd?.match!==model.match||cmd.seq!==model.state.seq||now>=model.deadline))return null;
+ const m=clone(model),g=createGame(m.state.mode,[],rng,m.state),s=g.s,p=s.phase;
  let ok=false;const a=cmd?.data;
  if(timeout){
    if(p==='turn'||p==='extra'||p==='question')ok=g.pass();
@@ -51,11 +52,9 @@ export function aplicar(model,uid,cmd,now,rng=Math.random){
  if(s.seq!==model.state.seq){m.deadline=s.phase==='over'?0:now+duration(s.phase);m.choices={};m.question=s.phase==='question'?pick(questions,rng):null}
  return m;
 }
-export function legal(p,hand,i){
- if(!p||p.turn!==i||!['turn','extra'].includes(p.phase))return [];
- return hand.filter(c=>c.kind==='normal'?(c.family===p.family||Math.abs(c.rank-p.top.rank)===1):p.phase==='turn'&&(!['regalo','manos','cambio'].includes(c.type)||hand.length>=2));
+export function legal(p, hand, i) {
+  return p ? hand.filter(c => puedeJugar(p, hand, i, c)) : [];
 }
-export function defensas(p,hand,i){
- if(!p||p.phase!=='defense')return [];
- return hand.filter(c=>c.kind==='defensa'&&(p.pending.target===i||c.type==='salvavidas')&&!(c.type==='rebote'&&p.pending.source===p.pending.target));
+export function defensas(p, hand, i) {
+  return p ? hand.filter(c => puedeDefender(p, i, c)) : [];
 }
