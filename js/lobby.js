@@ -11,7 +11,7 @@ import * as T from "./transport-online.js?v=11.6.1";
 import * as E from "./game-engine.js?v=11.6.1";
 import { cargarContenido, filtrar, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=11.6.1";
 
-import { iniciarCards, fijarModalidad } from "./cards-online.js?v=12.2";
+import { iniciarCards, fijarModalidad } from "./cards-online.js?v=12.2.1";
 const CARDS = "fiesta-cards";
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -255,7 +255,11 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
             if (!contexto.vigente() || !metaActual || metaActual.state !== "lobby" || ["host", "game", "category", "intensity", "rounds"].some(k => metaActual[k] !== est.meta[k])) throw new Error("La sala ya cambió.");
             await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: orden.map(i => i.id), rondas, version: firma(items), segundos: juego.segundos, turno: juego.tipoRespuesta === "turno" ? est.jugadores.find(j => j.online)?.uid : undefined });
           });
-        } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar("No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; if (contexto.vigente() && ultimo) { pintarModo(ultimo); pintarAcciones(ultimo); } }
+        } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar(modo.id===CARDS
+            ? (/permission.denied|permission_denied/i.test(String(err?.code)+" "+String(err?.message))
+              ? "Firebase rechazó el inicio de Fiesta Cards. Comprueba que publicaste las reglas v12.2 en Realtime Database."
+              : "Fiesta Cards: "+(err?.message||"No se pudo iniciar. Inténtalo otra vez."))
+            : "No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; if (contexto.vigente() && ultimo) { pintarModo(ultimo); pintarAcciones(ultimo); } }
       });
       acciones.append(iniciar);
     } else {

@@ -3,7 +3,7 @@ import {svg,desdeSala} from './characters.js?v=11.6.1';
 import {ir} from './navigation.js?v=11.6.1';
 import {olvidarSala} from './state.js?v=11.6.1';
 import * as S from './rooms.js?v=11.6.1';
-import {conectarCards,reiniciarCards} from './cards-online.js?v=12.2';
+import {conectarCards,reiniciarCards} from './cards-online.js?v=12.2.1';
 import {legal,defensas} from './cards-protocol.js?v=12.2';
 import {FAMILIAS,SPECS,FILTROS,cardLabel} from '../games/fiesta-cards.js?v=12.2';
 const node=(tag,cls,...kids)=>el(tag,{class:cls},...kids);
