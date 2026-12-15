@@ -31,7 +31,7 @@ body {
   background: var(--cream);
   color: var(--ink);
 }
-#app:not(.paper):not(.club-active) {
+#app:not(.paper) {
   padding: calc(18px + env(safe-area-inset-top)) 16px
     calc(32px + env(safe-area-inset-bottom));
 }
@@ -610,56 +610,6 @@ button.ab-carta[aria-pressed="true"] {
     flex-wrap: wrap;
   }
 }
-/* Vestidor clásico */
-#app .fp-club {
-  --y: var(--sun);
-  --v: var(--mint);
-  --panel: white;
-  color: var(--ink);
-  background: var(--cream);
-  font-family: PartyBody;
-}
-#app .fp-club :is(h1, h2, strong, small, span, p, label, summary, footer) {
-  color: var(--ink);
-  letter-spacing: normal;
-}
-#app
-  .fp-club
-  :is(
-    .wardrobe,
-    .dressing-desc,
-    .name-field,
-    input,
-    button,
-    .dressing-tag,
-    .closet-count
-  ) {
-  border: var(--edge);
-  background: white;
-  color: var(--ink);
-  box-shadow: 0 2px var(--ink);
-}
-#app .fp-club .dressing {
-  background: var(--mint);
-  border: var(--edge);
-  box-shadow: var(--lift);
-}
-#app .fp-club .dressing:before,
-#app .fp-club .dressing:after,
-#app .fp-club .dressing-floor,
-#app .fp-club .ward-brand {
-  display: none;
-}
-#app .fp-club :is(.play, [aria-pressed="true"], [aria-selected="true"]) {
-  background: var(--sun);
-}
-#app .fp-club .ward-back {
-  font: 30px var(--title);
-}
-#app .fp-club .ward-save {
-  background: white;
-}
-
 .ajustes-partida > button[aria-pressed="true"] {
   background: var(--pink);
   color: var(--ink);

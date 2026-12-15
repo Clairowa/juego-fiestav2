@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 14.4.0 — Avatares, animaciones y limpieza del menú
+- Se reutilizan hasta 48 dibujos de retratos. Cada nombre se escapa por separado.
+- Los finales y las misiones comparten el confeti, que se retira al terminar la animación. Los efectos de reacciones cancelan sus temporizadores al cambiar de fase o salir.
+- Se retiraron los estilos y controles del menú y vestidor antiguos. Se mantiene la compatibilidad con perfiles anteriores.
+
 ## 14.3.0 — Votaciones y relojes
 - Las tres votaciones comparten una barra de tiempo. La cuenta se actualiza al cambiar el segundo visible y respeta el movimiento reducido.
 - Cuando responde otra persona se actualiza su indicador sin reconstruir los avatares. Los cambios en la lista de jugadores siguen actualizando toda la lista.

@@ -1,5 +1,5 @@
-import { el, conSvg } from "./dom.js?v=14.3.0";
-import { svg } from "./characters.js?v=14.3.0";
+import { el, conSvg } from "./dom.js?v=14.4.0";
+import { svg } from "./characters.js?v=14.4.0";
 
 export function retrato(personaje, nombre) {
   return conSvg(
@@ -8,23 +8,25 @@ export function retrato(personaje, nombre) {
     svg(personaje, nombre),
   );
 }
-export function celebrar() {
+export function celebrar(cantidad = 32, pausa = 60) {
   const lluvia = el("div", { class: "papelitos", "aria-hidden": "true" });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for (let i = 0; i < 32; i++)
+    for (let i = 0; i < cantidad; i++)
       lluvia.append(
         el("i", {
           style:
             "left:" +
             ((i * 37) % 100) +
             "%;animation-delay:" +
-            (i % 8) * 60 +
+            (i % 8) * pausa +
             "ms;--x:" +
             (((i * 17) % 81) - 40) +
             "px",
         }),
       );
-    setTimeout(() => lluvia.remove(), 2600);
+    // El octavo papel comparte el mayor retraso de la secuencia.
+    const ultimo = lluvia.children[7] || lluvia.lastElementChild;
+    ultimo?.addEventListener("animationend", () => lluvia.remove(), { once: true });
   }
   return lluvia;
 }

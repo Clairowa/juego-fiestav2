@@ -1,6 +1,6 @@
-import { alarma } from "./ciclo.js?v=14.3.0";
-import { el, conSvg } from "./dom.js?v=14.3.0";
-import { svg } from "./characters.js?v=14.3.0";
+import { alarma } from "./ciclo.js?v=14.4.0";
+import { el, conSvg } from "./dom.js?v=14.4.0";
+import { svg } from "./characters.js?v=14.4.0";
 
 const arte = [
   [
@@ -168,6 +168,22 @@ export function instalar({
         ),
       );
   }
+  // Cada efecto tiene un dueño. Al reemplazarlo o cambiar de fase se cancela su cierre.
+  const cierres = new Map();
+  function cancelar(nodo) {
+    clearTimeout(cierres.get(nodo));
+    cierres.delete(nodo);
+  }
+  function despues(nodo, ms, cerrar) {
+    cancelar(nodo);
+    cierres.set(nodo, setTimeout(() => {
+      cierres.delete(nodo);
+      cerrar();
+    }, ms));
+  }
+  function limpiarEfectos() {
+    for (const nodo of cierres.keys()) cancelar(nodo);
+  }
   function recibir(icon, nombre, id, at) {
     const t = ahora(),
       j = lista.find((x) => x.id === id && x.online !== false);
@@ -185,6 +201,7 @@ export function instalar({
     votos.set(id, { icon, at });
     const { ganador } = recuento(votos, activos(), t);
     if (ganador >= 0) {
+      for (const nodo of capa.children) cancelar(nodo);
       bloqueo = at + 4000;
       votos.clear();
       gente.replaceChildren();
@@ -203,14 +220,17 @@ export function instalar({
         show.replaceChildren(icono(ganador), el("strong", {}, texto));
         show.hidden = false;
         window.fiestaSound?.play("combo" + ganador);
-        setTimeout(() => (show.hidden = true), 2300);
+        despues(show, 2300, () => (show.hidden = true));
       }
     } else if (!document.hidden) {
       const g = el("span", {}, icono(icon), el("small", {}, nombre));
       if (j.personaje) g.prepend(conSvg("div", {}, svg(j.personaje, j.name)));
-      if (capa.childElementCount >= 3) capa.firstChild.remove();
+      if (capa.childElementCount >= 3) {
+        cancelar(capa.firstChild);
+        capa.firstChild.remove();
+      }
       capa.append(g);
-      setTimeout(() => g.remove(), 1600);
+      despues(g, 1600, () => g.remove());
       window.fiestaSound?.play("reaccion");
     }
     pintar();
@@ -224,7 +244,7 @@ export function instalar({
     mas.close();
     if (ahora() < bloqueo) {
       aviso.textContent = "Espera un momento para volver a reaccionar.";
-      setTimeout(() => (aviso.textContent = ""), 1200);
+      despues(aviso, 1200, () => (aviso.textContent = ""));
       return;
     }
     if (conexion) {
@@ -287,6 +307,7 @@ export function instalar({
   barra.append(mas, gente, estado, show);
   contexto.alSalir(() => {
     fin = true;
+    limpiarEfectos();
     caducidad.parar();
     conexion?.cerrar();
     mas.close();
@@ -297,6 +318,7 @@ export function instalar({
     nivel = [2, 3].includes(intensidad) ? intensidad : 1;
     const clave = [f.q, f.fase, f.item?.id, ...activos().sort()].join("-");
     if (fase !== clave) {
+      limpiarEfectos();
       fase = clave;
       desde = ahora() - 150;
       votos.clear();
