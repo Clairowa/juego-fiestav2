@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 15.1.0 — Modo noche Carbón
+- En Ajustes puedes elegir Día, Noche o Automático. Por defecto, el juego sigue el tema del celular.
+- La elección se guarda en el dispositivo y se aplica desde la primera pantalla, tanto en línea como en un solo celular.
+
 ## 15.0.0 — Sorpresas según el resultado
 - Los cuatro juegos de preguntas suman 30 propuestas para improvisar en grupo según el resultado de la ronda.
 - Los eventos siguen siendo opcionales cada tres rondas. Se conservan las ocho propuestas originales para dar variedad o si falla la carga.

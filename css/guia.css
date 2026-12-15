@@ -54,14 +54,14 @@
   color: inherit;
 }
 .guia-hero .guia-arte {
-  background: #fff;
+  background: var(--panel);
 }
 .guia-datos > div {
   flex: 1;
   padding: 10px;
   border: var(--edge);
   border-radius: 14px;
-  background: white;
+  background: var(--panel);
 }
 .guia-datos small {
   display: block;
@@ -94,7 +94,7 @@
   height: 30px;
 }
 .guia-modalidad {
-  background: #fff;
+  background: var(--panel);
   border: var(--edge);
   padding: 12px 15px;
   border-radius: 14px;
@@ -109,3 +109,5 @@
 .guia-lista li {
   margin-bottom: 9px;
 }
+
+:root[data-theme="dark"] .guia-num { color: var(--acento-texto); }

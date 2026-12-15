@@ -48,7 +48,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 15.0.0
+## Novedades de la versión 15.1.0
 
-- Los cuatro juegos de preguntas suman 30 propuestas para improvisar en grupo según el resultado de la ronda.
-- Los eventos siguen siendo opcionales cada tres rondas. Se conservan las ocho propuestas originales para dar variedad o si falla la carga.
+- En Ajustes puedes elegir Día, Noche o Automático. Por defecto, el juego sigue el tema del celular.
+- La elección se guarda en el dispositivo y se aplica desde la primera pantalla, tanto en línea como en un solo celular.

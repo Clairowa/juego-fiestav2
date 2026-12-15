@@ -1,4 +1,36 @@
 :root {
+  --radio: 12px;
+  --rayos: #b49aff35;
+  --negro: #000;
+  --tinta-carta: #171321;
+  --linea-voto: #181021;
+  --brillo: #ffc53588;
+  --sirena-roja: #ff385d88;
+  --sirena-azul: #317fff99;
+  --trazo-local: #100d18;
+  --sombra-local: #0b0812;
+  --trazo-carta: #110c19;
+  --linea-local: #171321;
+  --tinta-voto: #181021;
+  --base-voto: #191324;
+  --sombra-avatar: #21152f;
+  --detalle-local: #241a38;
+  --panel-local: #30243f;
+  --destacado-local: #402e55;
+  --base-avatar: #4c3765;
+  --borde-local: #514064;
+  --borde-resultado: #554064;
+  --borde-voto: #625176;
+  --celeste-local: #69def5;
+  --sombra-pregunta: #7d55b6;
+  --verde-local: #89e7ab;
+  --lila-local: #b49aff;
+  --suave-local: #d4c9e6;
+  --rosa-local: #ff76a3;
+  --sol-local: #ffd04a;
+  --papel-local: #fff6df;
+  --anillo-local: #fff8ed;
+  --icono-local: #100d1820;
   --ink: #111933;
   --cream: #fff3d6;
   --sun: #ffca36;
@@ -6,30 +38,136 @@
   --red: #ff6652;
   --blue: #3054df;
   --pink: #ff90ba;
-  --edge: 2px solid var(--ink);
-  --lift: 0 4px var(--ink);
+  --linea: var(--ink);
+  --sobre-color: var(--ink);
+  --pagina: var(--cream);
+  --marco: var(--ink);
+  --edge: 2px solid var(--linea);
+  --lift: 0 4px var(--linea);
   --title: PartyTitle, system-ui;
   --bg: var(--cream);
   --texto: var(--ink);
   --suave: #333953;
-  --borde: var(--ink);
+  --borde: var(--linea);
   --input: white;
   --tarjeta: var(--cream);
   --panel: white;
   --btn2: white;
-  --btn2-texto: var(--ink);
+  --btn2-texto: var(--texto);
   --acento: var(--sun);
-  --acento-texto: var(--ink);
+  --acento-texto: var(--sobre-color);
   --activo: var(--sun);
   --ok: #006353;
   --error: #ac2339;
+  --foco: var(--blue);
+  --pista: #62677c;
+  --seleccion: #b5f8eb;
+  --quitar: #ffb8bc;
+  --inactivo: #fff9eb;
+  --velo: #111933cf;
+  --premios: #ffe899;
+  --premio: #862455;
+  --sorpresa: #ffd54a;
+  --buzon: #cfacff;
+  --beneficio: #def9ef;
+  --lider: #9ef2df;
+  --acierto: #173f38;
+  --vidas: #b31746;
+  --eliminado: #efe9db;
+  --ausente: #665f70;
+  --equipo: #ccb6ff;
+  --veto: #ffdfdf;
+  --prohibido: #71142a;
+  --clave: #cdf5f1;
+  --rol: #ffcbde;
+  --comun: #58e4ba;
+  --epica: #bc8bff;
+  --legendaria: #ffce34;
+  --dialogo: var(--cream);
+  --marcador: var(--cream);
+  --marca: #ff5946;
+  --individual: #ff7965;
+  --enlace: #2752bc;
+  --blanco: white;
+  --corazon: #b52143;
+  --linea-premios: #151731;
+  --texto-premios: #151731;
+  --linea-veto: #942740;
+  --velo-logro: #141737bb;
+  --foco-estudio: #8265ed;
+  --anillo: #1c1835;
+  --opcion-a: #41ddc7;
+  --opcion-b: #ff92b8;
+  --mazo-a: #2446cd;
+  --mazo-b: #3057ef;
+}
+:root[data-theme="dark"] {
+  --trazo-local: var(--linea);
+  --linea-local: var(--linea);
+  --sombra-local: var(--linea);
+  --sombra-avatar: var(--linea);
+  --sombra-pregunta: var(--linea);
+  --trazo-carta: var(--linea);
+  --linea-voto: var(--linea);
+  --borde-voto: var(--marco);
+  --borde-local: var(--marco);
+  --borde-resultado: var(--marco);
+  --base-voto: var(--panel);
+  --base-avatar: var(--panel);
+  --panel-local: var(--panel);
+  --papel-local: var(--panel);
+  --destacado-local: var(--seleccion);
+  --suave-local: var(--suave);
+  --sol-local: var(--sun);
+  --anillo-local: var(--sun);
+  --rayos: transparent;
+  --pagina: #0c0c10;
+  --bg: #17181d;
+  --panel: #262830;
+  --tarjeta: var(--panel);
+  --input: var(--panel);
+  --btn2: var(--panel);
+  --texto: #f4f1ea;
+  --suave: #b4b6c2;
+  --linea: #07070a;
+  --marco: #34363f;
+  --acento-texto: #1a1400;
+  --ok: #2fe0b0;
+  --error: #ff8a8a;
+  --foco: var(--sun);
+  --pista: var(--suave);
+  --seleccion: #17473f;
+  --inactivo: var(--panel);
+  --velo: #07070ad9;
+  --premios: var(--panel);
+  --premio: var(--pink);
+  --sorpresa: var(--sun);
+  --beneficio: #17473f;
+  --lider: #17473f;
+  --vidas: #ff91ad;
+  --eliminado: var(--marco);
+  --ausente: var(--suave);
+  --veto: #49242e;
+  --prohibido: #ffdce3;
+  --clave: #17473f;
+  --rol: #4a283d;
+  --dialogo: var(--panel);
+  --marcador: var(--bg);
+  --enlace: var(--sun);
+  --corazon: #ff91ad;
+  --linea-premios: var(--linea);
+  --texto-premios: var(--texto);
+  --linea-veto: var(--error);
+  --velo-logro: var(--velo);
+  --foco-estudio: var(--sun);
+  background: var(--pagina);
 }
 body {
   font:
     16px/1.35 PartyBody,
     sans-serif;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--texto);
 }
 #app:not(.paper) {
   padding: calc(18px + env(safe-area-inset-top)) 16px
@@ -56,7 +194,7 @@ h3,
   font-family: var(--title);
   font-weight: 400;
   letter-spacing: normal;
-  color: var(--ink);
+  color: var(--texto);
 }
 h1 {
   font-size: clamp(28px, 7vw, 36px);
@@ -67,7 +205,7 @@ h2 {
   line-height: 1.15;
 }
 button:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--foco);
 }
 button {
   touch-action: manipulation;
@@ -83,9 +221,9 @@ button {
 .ab-voto {
   border: var(--edge);
   border-radius: 15px;
-  background: white;
+  background: var(--panel);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--texto);
   font: 20px var(--title);
   padding: 10px;
   cursor: pointer;
@@ -114,7 +252,7 @@ button {
   padding: 6px 13px;
   margin: 0 0 6px;
   min-height: 38px;
-  box-shadow: 0 2px var(--ink);
+  box-shadow: 0 2px var(--linea);
   border-radius: 24px;
 }
 button:active:not(:disabled) {
@@ -123,14 +261,14 @@ button:active:not(:disabled) {
 }
 input:not([type="range"]),
 select {
-  color: var(--ink);
-  background: white;
+  color: var(--texto);
+  background: var(--panel);
   border: var(--edge);
   border-radius: 14px;
   font-family: PartyBody;
 }
 input::placeholder {
-  color: #62677c;
+  color: var(--pista);
 }
 .modalidad {
   margin: 18px 0;
@@ -149,15 +287,15 @@ input::placeholder {
 }
 .modalidad span {
   font: 16px PartyBody;
-  color: var(--ink);
+  color: var(--texto);
 }
 .chip,
 .chip.suave,
 .chip.pronto,
 .chip.ok,
 .guia-chip {
-  background: white;
-  color: var(--ink);
+  background: var(--panel);
+  color: var(--texto);
   border: var(--edge);
   border-radius: 40px;
   white-space: normal;
@@ -189,7 +327,7 @@ input::placeholder {
   gap: 12px;
   border: var(--edge);
   box-shadow: var(--lift);
-  background: white;
+  background: var(--panel);
   color: inherit;
   text-align: left;
   border-radius: 17px;
@@ -242,8 +380,8 @@ input::placeholder {
   inset: 0;
 }
 .modo:has(:disabled) {
-  background: #fff9eb;
-  box-shadow: 0 2px;
+  background: var(--inactivo);
+  box-shadow: 0 2px var(--linea);
   opacity: 0.78;
 }
 .modo:has(:enabled:active) {
@@ -269,10 +407,10 @@ input::placeholder {
 .codigo,
 .carta-contenido {
   border: var(--edge);
-  color: var(--ink);
-  background: white;
+  color: var(--texto);
+  background: var(--panel);
   border-radius: 15px;
-  box-shadow: 0 3px var(--ink);
+  box-shadow: 0 3px var(--linea);
 }
 .codigo {
   background: var(--sun);
@@ -282,8 +420,8 @@ input::placeholder {
 }
 .jugador.yo,
 .mini-modo.elegido {
-  background: #b5f8eb;
-  border-color: var(--ink);
+  background: var(--seleccion);
+  border-color: var(--linea);
 }
 .jugadores-local,
 .jugadores,
@@ -313,13 +451,13 @@ input::placeholder {
   font-size: 14px;
   padding: 6px;
   min-height: 36px;
-  box-shadow: 0 2px var(--ink);
+  box-shadow: 0 2px var(--linea);
 }
 .jl .quitar,
 .expulsar {
-  color: var(--ink);
-  background: #ffb8bc;
-  border-color: var(--ink);
+  color: var(--texto);
+  background: var(--quitar);
+  border-color: var(--linea);
 }
 .jl .nombre,
 .puesto strong {
@@ -344,7 +482,7 @@ input::placeholder {
 }
 .ajustes-opciones .btn {
   padding: 8px 4px;
-  box-shadow: 0 2px var(--ink);
+  box-shadow: 0 2px var(--linea);
   font-size: clamp(14px, 4vw, 18px);
 }
 .ajustes-opciones .btn[aria-pressed="true"] {
@@ -367,8 +505,8 @@ input::placeholder {
 .partida > .cartas-eleccion + h2 {
   font: clamp(22px, 5.9vw, 29px) / 1.14 var(--title);
   text-align: left;
-  color: var(--ink);
-  background: white;
+  color: var(--texto);
+  background: var(--panel);
   box-shadow: var(--lift);
   border: var(--edge);
   border-radius: 18px;
@@ -395,7 +533,7 @@ input::placeholder {
   flex-direction: column;
   justify-content: center;
   border: var(--edge);
-  background: white;
+  background: var(--panel);
   border-radius: 16px;
   box-shadow: var(--lift);
   padding: 9px 3px;
@@ -414,7 +552,7 @@ input::placeholder {
 }
 .objetivo[aria-pressed="true"] {
   background: var(--sun);
-  border-color: var(--ink);
+  border-color: var(--linea);
 }
 .objetivo[aria-pressed="true"]:after,
 .presence .ready:after {
@@ -459,7 +597,7 @@ input::placeholder {
 .barra-voto,
 .ab-result .ab-barra {
   border: var(--edge);
-  background: white;
+  background: var(--panel);
   border-radius: 22px;
   height: 16px;
 }
@@ -524,7 +662,7 @@ input::placeholder {
   content: "♛";
   font: 44px/0.9 serif;
   color: var(--sun);
-  -webkit-text-stroke: 1px var(--ink);
+  -webkit-text-stroke: 1px var(--linea);
   transform: rotate(-9deg);
 }
 .partida .titular {
@@ -568,24 +706,24 @@ input::placeholder {
   background: var(--pink);
 }
 .ab-partida.partida {
-  --ab-a: #41ddc7;
-  --ab-b: #ff92b8;
+  --ab-a: var(--opcion-a);
+  --ab-b: var(--opcion-b);
 }
 .ab-voto,
 .ab-result .ab-porcentaje,
 .ab-conteo,
 .ab-result small,
 .ab-mayoria {
-  color: var(--ink);
+  color: var(--texto);
 }
 .ab-voto[aria-pressed="true"] {
-  box-shadow: 0 3px var(--ink);
+  box-shadow: 0 3px var(--linea);
 }
 button.ab-carta[aria-pressed="true"] {
-  border-color: var(--ink);
+  border-color: var(--linea);
   box-shadow:
     0 0 0 3px var(--sun),
-    0 6px var(--ink);
+    0 6px var(--linea);
 }
 .ab-carta strong {
   font-size: clamp(17px, 4.5vw, 22px);
@@ -612,7 +750,7 @@ button.ab-carta[aria-pressed="true"] {
 }
 .ajustes-partida > button[aria-pressed="true"] {
   background: var(--pink);
-  color: var(--ink);
+  color: var(--texto);
 }
 
 .social:not([hidden]) {
@@ -627,14 +765,14 @@ button.ab-carta[aria-pressed="true"] {
 .social button,
 .defensa button {
   appearance: none;
-  background: white;
-  color: var(--ink);
+  background: var(--panel);
+  color: var(--texto);
   font: inherit;
   font-weight: 800;
   cursor: pointer;
   border: var(--edge);
   border-radius: 12px;
-  box-shadow: 0 3px var(--ink);
+  box-shadow: 0 3px var(--linea);
   min-height: 42px;
   padding: 6px 10px;
 }
@@ -671,7 +809,7 @@ button.ab-carta[aria-pressed="true"] {
 .globos span {
   display: grid;
   text-align: center;
-  background: white;
+  background: var(--panel);
   border: var(--edge);
   box-shadow: var(--lift);
   border-radius: 20px;
@@ -690,15 +828,15 @@ button.ab-carta[aria-pressed="true"] {
   max-height: 85dvh;
   overflow: auto;
   padding: 20px;
-  color: var(--ink);
+  color: var(--texto);
   text-align: center;
-  background: var(--cream);
-  border: 3px solid var(--ink);
+  background: var(--dialogo);
+  border: 3px solid var(--linea);
   border-radius: 22px;
-  box-shadow: 0 6px var(--ink);
+  box-shadow: 0 6px var(--linea);
 }
 .secreto::backdrop {
-  background: #111933cf;
+  background: var(--velo);
 }
 .secreto button {
   margin: 6px;
@@ -731,7 +869,7 @@ button.ab-carta[aria-pressed="true"] {
   display: block;
   width: 100%;
   margin: 8px auto;
-  accent-color: var(--ink);
+  accent-color: var(--sobre-color);
 }
 @media (prefers-reduced-motion: no-preference) {
   .globos span {
@@ -790,7 +928,7 @@ button.ab-carta[aria-pressed="true"] {
 }
 .cifras > div {
   flex: 1;
-  background: white;
+  background: var(--panel);
   border: var(--edge);
   border-radius: 12px;
   padding: 6px 2px;
@@ -810,7 +948,7 @@ button.ab-carta[aria-pressed="true"] {
   grid-template-columns: 24px 40px 1fr auto;
   align-items: center;
   gap: 6px;
-  background: white;
+  background: var(--panel);
   border: var(--edge);
   margin-bottom: 6px;
   padding: 7px;
@@ -825,7 +963,7 @@ button.ab-carta[aria-pressed="true"] {
   background: var(--mint);
 }
 .partida[data-fase="final"] details {
-  background: white;
+  background: var(--panel);
   border: var(--edge);
   padding: 12px;
   border-radius: 14px;
@@ -847,7 +985,7 @@ button.ab-carta[aria-pressed="true"] {
   width: 9px;
   height: 15px;
   background: var(--pink);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--linea);
   animation: caer 1.9s ease-in both;
 }
 .papelitos i:nth-child(3n) {
@@ -899,33 +1037,33 @@ button.ab-carta[aria-pressed="true"] {
   display: grid;
   gap: 5px;
   text-align: center;
-  border: 2px solid #151731;
+  border: 2px solid var(--linea-premios);
   border-radius: 16px;
   padding: 12px;
-  box-shadow: 0 3px #151731;
-  color: #151731;
-  background: #fff;
+  box-shadow: 0 3px var(--linea-premios);
+  color: var(--texto-premios);
+  background: var(--panel);
   overflow-wrap: anywhere;
 }
 .sorpresa {
-  background: #ffd54a;
+  background: var(--sorpresa);
 }
 .sorpresa strong {
   font-size: 1.35rem;
 }
 .premios {
-  background: #ffe899;
+  background: var(--premios);
   gap: 9px;
 }
 .premios div {
   display: grid;
   padding: 7px;
   border-radius: 10px;
-  background: white;
+  background: var(--panel);
   gap: 3px;
 }
 .premios b {
-  color: #862455;
+  color: var(--premio);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sorpresa {
@@ -979,7 +1117,7 @@ button.ab-carta[aria-pressed="true"] {
   padding: 6px 1px;
   width: 100%;
   font-size: 13px;
-  background: white;
+  background: var(--panel);
 }
 .firmas:not(:empty) {
   display: flex;
@@ -1013,24 +1151,24 @@ button.ab-carta[aria-pressed="true"] {
   display: grid;
   align-content: center;
   justify-items: center;
-  background: radial-gradient(transparent 55%, #ffc53588);
+  background: radial-gradient(transparent 55%, var(--brillo));
   padding: 12px;
 }
 .estallido[data-icon="1"] {
   background: linear-gradient(
     100deg,
-    #ff385d88,
+    var(--sirena-roja),
     transparent 35% 65%,
-    #317fff99
+    var(--sirena-azul)
   );
 }
 .estallido svg {
   width: min(36vw, 165px);
-  filter: drop-shadow(0 6px white);
+  filter: drop-shadow(0 6px var(--panel));
 }
 .estallido strong {
   font: clamp(23px, 6vw, 36px) var(--title);
-  color: var(--ink);
+  color: var(--texto);
   text-transform: uppercase;
   text-align: center;
   background: var(--sun);
@@ -1107,25 +1245,25 @@ button.ab-carta[aria-pressed="true"] {
 .misiones button,
 .misiones summary {
   cursor: pointer;
-  color: var(--ink);
+  color: var(--texto);
   font: 18px var(--title);
   padding: 9px 12px;
   border: var(--edge);
   border-radius: 13px;
-  box-shadow: 0 3px var(--ink);
+  box-shadow: 0 3px var(--linea);
   background: var(--sun);
   min-height: 44px;
 }
 .misiones .buzon button {
   width: 100%;
-  background: #cfacff;
+  background: var(--buzon);
 }
 .misiones .privado button {
   width: 94%;
   margin: 6px;
 }
 .misiones .privado button:last-child {
-  background: white;
+  background: var(--panel);
 }
 .privado small,
 .logro small {
@@ -1134,30 +1272,30 @@ button.ab-carta[aria-pressed="true"] {
   font-weight: 800;
 }
 .privado .beneficio {
-  background: #def9ef;
-  border: 2px solid var(--ink);
+  background: var(--beneficio);
+  border: 2px solid var(--linea);
   padding: 10px;
   border-radius: 12px;
 }
 .privado .disco {
   width: min(180px, 49vw);
   aspect-ratio: 1;
-  border: 4px solid var(--ink);
+  border: 4px solid var(--linea);
   border-radius: 50%;
   margin: 0 auto 15px;
   display: grid;
   place-items: center;
   background:
-    repeating-conic-gradient(#1c1835 0deg 1.5deg, transparent 1.5deg 36deg),
-    conic-gradient(#58e4ba 60%, #bc8bff 60% 90%, #ffce34 90%);
-  box-shadow: 0 4px var(--ink);
+    repeating-conic-gradient(var(--anillo) 0deg 1.5deg, transparent 1.5deg 36deg),
+    conic-gradient(var(--comun) 60%, var(--epica) 60% 90%, var(--legendaria) 90%);
+  box-shadow: 0 4px var(--linea);
   position: relative;
 }
 .disco strong {
   border-radius: 50%;
   font-size: 29px;
-  background: var(--cream);
-  border: 3px solid var(--ink);
+  background: var(--marcador);
+  border: 3px solid var(--linea);
   width: 48px;
   height: 48px;
   display: grid;
@@ -1176,7 +1314,7 @@ button.ab-carta[aria-pressed="true"] {
   margin: auto;
   width: min(90vw, 370px);
   background: var(--sun);
-  color: var(--ink);
+  color: var(--texto);
   border: var(--edge);
   box-shadow: var(--lift);
   padding: 16px;
@@ -1189,7 +1327,7 @@ button.ab-carta[aria-pressed="true"] {
   font: 25px var(--title);
 }
 .logro button {
-  background: white;
+  background: var(--panel);
 }
 @media (prefers-reduced-motion: no-preference) {
   .logro[open],
@@ -1223,10 +1361,10 @@ button.ab-carta[aria-pressed="true"] {
   text-align: left;
 }
 .mesa-carta {
-  background: white;
+  background: var(--panel);
   border: var(--edge);
   border-radius: 22px;
-  box-shadow: 0 5px var(--ink);
+  box-shadow: 0 5px var(--linea);
   padding: 20px 14px;
   border-top: 12px solid var(--mesa);
 }
@@ -1252,7 +1390,7 @@ button.ab-carta[aria-pressed="true"] {
   min-width: 0;
   padding: 12px;
   font-size: 17px;
-  background: white;
+  background: var(--panel);
   border: var(--edge);
   border-radius: 14px;
 }
@@ -1329,10 +1467,10 @@ button.ab-carta[aria-pressed="true"] {
 .ficha-rol,
 .bando,
 .clave-final {
-  background: white;
-  border: 2px solid var(--ink);
+  background: var(--panel);
+  border: 2px solid var(--linea);
   border-radius: 16px;
-  box-shadow: 0 3px var(--ink);
+  box-shadow: 0 3px var(--linea);
   padding: 7px 10px;
 }
 .fila-mesa,
@@ -1351,7 +1489,7 @@ button.ab-carta[aria-pressed="true"] {
   line-height: 1.1;
 }
 .fila-mesa.lider {
-  background: #9ef2df;
+  background: var(--lider);
 }
 .fila-mesa .posicion {
   width: 23px;
@@ -1360,10 +1498,10 @@ button.ab-carta[aria-pressed="true"] {
 }
 .fila-mesa .puntaje,
 .bando b {
-  border: 2px solid var(--ink);
+  border: 2px solid var(--linea);
   border-radius: 11px;
   padding: 3px 8px;
-  background: var(--cream);
+  background: var(--dialogo);
   font: 22px var(--title);
   white-space: nowrap;
 }
@@ -1375,8 +1513,8 @@ button.ab-carta[aria-pressed="true"] {
   margin-left: 4px;
 }
 .acierto {
-  background: #173f38;
-  color: white;
+  background: var(--acierto);
+  color: var(--blanco);
   border-radius: 50%;
   padding: 5px;
   font-size: 13px;
@@ -1384,11 +1522,11 @@ button.ab-carta[aria-pressed="true"] {
 .corazones {
   font-size: 22px;
   letter-spacing: 1px;
-  color: #b31746;
+  color: var(--vidas);
 }
 .fuera {
-  background: #efe9db;
-  color: #665f70;
+  background: var(--eliminado);
+  color: var(--ausente);
 }
 .fuera .corazones {
   font-size: 13px;
@@ -1422,7 +1560,7 @@ button.ab-carta[aria-pressed="true"] {
   margin-top: 0;
 }
 .bando:nth-child(2) > div:first-child {
-  background: #ccb6ff;
+  background: var(--equipo);
 }
 .bando .rostro-mini svg {
   width: 30px;
@@ -1430,7 +1568,7 @@ button.ab-carta[aria-pressed="true"] {
 }
 .bando.juega {
   box-shadow:
-    0 3px var(--ink),
+    0 3px var(--linea),
     0 0 0 3px var(--mint);
 }
 .vetos {
@@ -1446,10 +1584,10 @@ button.ab-carta[aria-pressed="true"] {
   letter-spacing: 2px;
 }
 .vetos span {
-  background: #ffdfdf;
-  border: 2px solid #942740;
+  background: var(--veto);
+  border: 2px solid var(--linea-veto);
   border-radius: 9px;
-  color: #71142a;
+  color: var(--prohibido);
   padding: 4px 9px;
   font-weight: 900;
 }
@@ -1459,14 +1597,14 @@ button.ab-carta[aria-pressed="true"] {
 }
 .clave-final {
   display: grid;
-  background: #cdf5f1;
+  background: var(--clave);
 }
 .clave-final strong {
   font: 32px var(--title);
 }
 .ficha-rol {
   justify-content: center;
-  background: #ffcbde;
+  background: var(--rol);
   font-size: 20px;
 }
 .ficha-rol svg {
@@ -1541,7 +1679,7 @@ button.ab-carta[aria-pressed="true"] {
 .rareza,
 .parada[data-tipo] {
   display: inline-block;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--linea);
   border-radius: 16px;
   background: var(--nivel);
   padding: 4px 8px;
@@ -1551,13 +1689,13 @@ button.ab-carta[aria-pressed="true"] {
   font-size: 12px;
 }
 [data-tipo="0"] {
-  --nivel: #58e4ba;
+  --nivel: var(--comun);
 }
 [data-tipo="1"] {
-  --nivel: #bc8bff;
+  --nivel: var(--epica);
 }
 [data-tipo="2"] {
-  --nivel: #ffce34;
+  --nivel: var(--legendaria);
 }
 .parada {
   font: 23px var(--title);
@@ -1568,16 +1706,16 @@ button.ab-carta[aria-pressed="true"] {
 }
 .misiones .logro[open] {
   inset: 0;
-  background: var(--cream);
+  background: var(--dialogo);
   max-height: 88dvh;
-  color: var(--ink);
+  color: var(--texto);
   overflow-wrap: anywhere;
   border-width: 3px;
-  box-shadow: 0 6px var(--ink);
+  box-shadow: 0 6px var(--linea);
   border-top: 12px solid var(--nivel);
 }
 .logro::backdrop {
-  background: #141737bb;
+  background: var(--velo-logro);
 }
 .logro .rostro-mini svg {
   height: 92px;
@@ -1593,9 +1731,9 @@ button.ab-carta[aria-pressed="true"] {
 .misiones .premio-publico,
 .misiones details section {
   padding: 10px 12px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--linea);
   border-radius: 14px;
-  background: var(--nivel, var(--cream));
+  background: var(--nivel, var(--dialogo));
   margin: 9px auto;
 }
 .premio-publico small {
@@ -1612,3 +1750,69 @@ button.ab-carta[aria-pressed="true"] {
     animation: premiar 0.5s ease-out;
   }
 }
+
+/* Tinta fija en superficies de color. Los paneles interiores recuperan
+   el color de lectura, también cuando se abren dentro de un diálogo. */
+:root[data-theme="dark"] :is(
+  .modalidad, .modalidad strong, .modalidad span, .modo .btn,
+  .chip.pronto, .chip.ok, .guia-pendiente, .guia-disponible,
+  .expulsar, .jl .quitar, .agregar, .icono,
+  .confesion-dato:first-child, .confesion-dato:nth-child(2),
+  .confesion-dato:nth-child(-n+2) strong,
+  .objetivo[aria-pressed="true"],
+  .reloj span, .cartas-eleccion .btn,
+  .puesto-2 .base, .puesto-3 .base, .ab-carta strong,
+  .ab-voto[aria-pressed="true"], .ajustes-partida > button[aria-pressed="true"],
+  .firmas button[aria-pressed="true"], .social .suma, .defensa, .defensa p,
+  .tabla-final .destacado, .sorpresa, .sorpresa strong,
+  .misiones .buzon button, .misiones .logro button, .elenco > button:last-child,
+  .bando > div:first-child, .leyenda span, .rareza, .parada[data-tipo],
+  .premio-publico, .misiones details section[data-tipo]
+) {
+  color: var(--sobre-color);
+}
+:root[data-theme="dark"] :is(
+  .btn.play, .codigo, .chip.pronto, .partida .shot-lateral,
+  .ajustes-opciones .btn[aria-pressed="true"], .social > button,
+  .cierre, .cierre h1, .estallido strong, .misiones button, .misiones summary,
+  .mesa .gran-final, .gran-final h1, .gran-final p, .lider .puntaje
+) {
+  color: var(--acento-texto);
+}
+:root[data-theme="dark"] :is(
+  .cifras > div, .premios div, .misiones .privado button:last-child,
+  .bando b, .fila-mesa, .mesa-carta:not(.gran-final), .disco strong
+) {
+  color: var(--texto);
+}
+:root[data-theme="dark"] :is(.premio-publico, .misiones details section[data-tipo]) :is(p,h2,h3) {
+  color: var(--sobre-color);
+}
+:root[data-theme="dark"] :is(.mini-modo.elegido, .jugador.yo) {
+  border-color: var(--mint);
+}
+:root[data-theme="dark"] :is(input:not([type="range"]), select, .btn.sec:not([aria-pressed="true"]), .volver) {
+  border-color: var(--marco);
+}
+:root[data-theme="dark"] :focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+:root[data-theme="dark"] :is(#deco, .rayos) { display: none; }
+:root[data-theme="dark"] .estallido:not([hidden]) { background: var(--velo); }
+:root[data-theme="dark"] .estallido[data-icon="1"]:not([hidden]) {
+  box-shadow: inset 7px 0 var(--red), inset -7px 0 var(--mint);
+}
+
+/* Diez sectores planos reutilizan los ángulos de la ruleta. */
+:root[data-theme="dark"] .privado .disco {
+  background: var(--linea);
+  overflow: hidden;
+}
+:root[data-theme="dark"] .disco span {
+  color: var(--sobre-color);
+  background: var(--comun);
+  clip-path: polygon(34% 0, 66% 0, 50% 50%);
+}
+:root[data-theme="dark"] .disco span:nth-of-type(n+7) { background: var(--epica); }
+:root[data-theme="dark"] .disco span:last-of-type { background: var(--legendaria); }

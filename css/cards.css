@@ -3,7 +3,7 @@
   margin: auto;
   padding: 12px;
   text-align: center;
-  color: var(--ink);
+  color: var(--texto);
   overflow-wrap: anywhere;
 }
 .fiesta .cab,
@@ -19,12 +19,12 @@
 }
 .fiesta .fpaccion,
 .fiesta input {
-  background: white;
+  background: var(--panel);
   border: var(--edge);
   box-shadow: var(--lift);
   border-radius: 14px;
   padding: 10px;
-  color: var(--ink);
+  color: var(--texto);
   font: 19px var(--title);
   min-height: 44px;
   cursor: pointer;
@@ -40,7 +40,7 @@
   margin: 15px 0;
 }
 .fiesta .asientos > div {
-  background: white;
+  background: var(--panel);
   border: var(--edge);
   border-radius: 12px;
   padding: 3px;
@@ -60,7 +60,7 @@
   overflow: hidden;
 }
 .fiesta .asientos span:last-child {
-  color: #b52143;
+  color: var(--corazon);
   font-size: 16px;
   letter-spacing: 1px;
 }
@@ -78,7 +78,7 @@
   align-content: center;
   border: var(--edge);
   border-radius: 22px;
-  background: white;
+  background: var(--panel);
   box-shadow: var(--lift);
   padding: 14px;
   min-height: 300px;
@@ -110,24 +110,24 @@
   margin: 12px;
   background: repeating-linear-gradient(
     135deg,
-    #2446cd 0 12px,
-    #3057ef 12px 24px
+    var(--mazo-a) 0 12px,
+    var(--mazo-b) 12px 24px
   );
   width: 143px;
   height: 183px;
   box-shadow:
-    3px 4px white,
-    5px 6px var(--ink),
+    3px 4px var(--panel),
+    5px 6px var(--linea),
     8px 10px var(--mint),
-    10px 12px var(--ink);
+    10px 12px var(--linea);
   font: 40px var(--title);
-  color: white;
-  text-shadow: 2px 3px var(--ink);
+  color: var(--blanco);
+  text-shadow: 2px 3px var(--linea);
   opacity: 1;
 }
 .mazofp span {
   background: var(--sun);
-  color: var(--ink);
+  color: var(--texto);
   font-size: 24px;
   padding: 0 9px;
   border-radius: 8px;
@@ -206,4 +206,16 @@
   width: calc(25% - 5px);
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-theme="dark"] .fiesta .mazofp {
+  background: var(--marco);
+  border-color: var(--sun);
+}
+:root[data-theme="dark"] .fiesta :is(.asientos > div.activo, .sol, .tiempo, .mazofp span) {
+  color: var(--acento-texto);
+}
+:root[data-theme="dark"] .fiesta .asientos .activo span:last-child { color: var(--sobre-color); }
+:root[data-theme="dark"] .fiesta :is(.elecciones button, .sorteo) {
+  color: var(--sobre-color);
 }

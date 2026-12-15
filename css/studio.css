@@ -2,10 +2,7 @@
   box-sizing: border-box;
 }
 :host {
-  --ink: #111933;
-  --border: 2px solid var(--ink);
-  --yellow: #ffca36;
-  color: var(--ink);
+  color: var(--texto);
   font:
     16px PartyBody,
     sans-serif;
@@ -39,10 +36,10 @@ header {
 button,
 input {
   appearance: none;
-  background: white;
+  background: var(--panel);
   color: inherit;
-  border: var(--border);
-  box-shadow: 0 4px var(--ink);
+  border: var(--edge);
+  box-shadow: 0 4px var(--linea);
   border-radius: 16px;
   padding: 13px 6px;
   font:
@@ -64,7 +61,7 @@ button:active {
 }
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #8265ed;
+  outline: 3px solid var(--foco-estudio);
 }
 button:disabled {
   opacity: 0.4;
@@ -81,20 +78,20 @@ nav > * {
   flex: 1;
 }
 .y {
-  background: var(--yellow);
+  background: var(--sun);
 }
 .t {
-  background: #1ecbb9;
+  background: var(--mint);
 }
 .b {
-  color: white;
-  background: #3054df;
+  color: var(--blanco);
+  background: var(--blue);
 }
 .playNow {
   font-size: 34px;
 }
 .single {
-  background: #ff7965;
+  background: var(--individual);
 }
 .guide {
   text-align: left;
@@ -103,7 +100,7 @@ nav > * {
 .guide:after {
   content: "● ● ●  ›";
   float: right;
-  color: #2752bc;
+  color: var(--enlace);
 }
 .face {
   display: block;
@@ -149,26 +146,26 @@ svg {
 .logo {
   text-align: center;
   font: clamp(74px, 22vw, 102px) / 0.95 PartyTitle;
-  color: #ff5946;
+  color: var(--marca);
   letter-spacing: -3px;
-  -webkit-text-stroke: 1px var(--ink);
-  text-shadow: 0 6px var(--ink);
+  -webkit-text-stroke: 1px var(--linea);
+  text-shadow: 0 6px var(--linea);
   margin: 3vh auto 12px;
 }
 .logo span {
   display: block;
   width: max-content;
   margin: 5px auto;
-  color: var(--ink);
-  background: var(--yellow);
+  color: var(--sobre-color);
+  background: var(--sun);
   transform: rotate(-5deg);
   font: 42px PartyTitle;
   letter-spacing: 0;
   text-shadow: none;
   padding: 0 15px;
-  border: 3px solid;
+  border: 3px solid var(--linea);
   border-radius: 12px;
-  box-shadow: 0 5px;
+  box-shadow: 0 5px var(--linea);
 }
 .group {
   gap: 0;
@@ -179,7 +176,7 @@ svg {
 }
 nav {
   margin: auto -16px calc(-20px - env(safe-area-inset-bottom));
-  border-top: var(--border);
+  border-top: var(--edge);
   gap: 0;
 }
 nav button {
@@ -198,7 +195,7 @@ nav button {
 .back,
 .kinds button {
   padding: 6px 12px;
-  box-shadow: 0 2px;
+  box-shadow: 0 2px var(--linea);
 }
 .stage {
   position: relative;
@@ -206,7 +203,7 @@ nav button {
 .stage .face {
   width: clamp(112px, 20svh, 176px);
   border-radius: 50%;
-  box-shadow: 0 3px;
+  box-shadow: 0 3px var(--linea);
 }
 .stage button {
   position: absolute;
@@ -221,7 +218,7 @@ nav button {
 .opts button {
   position: relative;
   padding: 4px;
-  box-shadow: 0 2px;
+  box-shadow: 0 2px var(--linea);
 }
 .opts button .face {
   width: min(7.4svh, 62px);
@@ -231,8 +228,8 @@ nav button {
   position: absolute;
   right: -4px;
   top: -6px;
-  background: #1ecbb9;
-  border: var(--border);
+  background: var(--mint);
+  border: var(--edge);
   border-radius: 50%;
   width: 20px;
   font: 14px PartyBody;
@@ -342,3 +339,6 @@ small:empty {
  .group .face:nth-child(2n) .ojitos{animation-delay:-1.5s}
  .stage .gesto{animation:sonreir .48s ease-out}
 }
+
+.y, .t, .single, .pick:after { color: var(--sobre-color); }
+.y { color: var(--acento-texto); }

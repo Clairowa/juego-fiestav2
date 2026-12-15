@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { recuento } from "../js/reacciones.js?v=15.0.0";
+import { recuento } from "../js/reacciones.js?v=15.1.0";
 test("Mayoría estricta para grupos de dos a quince", () => {
   for (let n = 2; n <= 15; n++) {
     const ids = Array.from({ length: n }, (_, i) => i);

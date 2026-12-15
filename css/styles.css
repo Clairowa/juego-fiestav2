@@ -1,22 +1,4 @@
-/* Estilos base de Fiesta Party. Todos los colores viven en variables: para cambiar el tema solo se edita :root. */
-:root {
-  --bg: radial-gradient(circle at 50% 0, #1E4A9A, #0F2147 62%);   /* azul noche */
-  --tarjeta: #16306A;
-  --panel: #21408A;
-  --texto: #FFF6E8;
-  --suave: #BFD0F5;
-  --borde: #2f58b0;
-  --input: #10265a;
-  --btn2: #2f58b0;
-  --btn2-texto: #FFF6E8;
-  --acento: #FFC83D;
-  --acento-texto: #2a1f00;
-  --activo: #FFC83D;
-  --rayos: rgba(255, 255, 255, .13);
-  --ok: #5be3a1;
-  --error: #ff8a98;
-  --radio: 22px;
-}
+/* Base compartida. La paleta se define en party.css. */
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
@@ -62,7 +44,7 @@ p { color: var(--suave); line-height: 1.45; margin: .5rem 0; }
 .rayos {
   position: absolute; inset: -14px; border-radius: 50%;
   background: repeating-conic-gradient(var(--rayos) 0 9deg, transparent 9deg 18deg);
-  -webkit-mask: radial-gradient(circle, #000 52%, transparent 71%); mask: radial-gradient(circle, #000 52%, transparent 71%);
+  -webkit-mask: radial-gradient(circle, var(--negro) 52%, transparent 71%); mask: radial-gradient(circle, var(--negro) 52%, transparent 71%);
 }
 .grande { position: absolute; inset: 0; margin: auto; width: 190px; height: 204px; display: grid; place-items: center; background: var(--panel); border-radius: 50%; overflow: hidden; }
 .grande svg { width: 92%; height: 92%; }
@@ -278,6 +260,6 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 @media(prefers-reduced-motion:reduce) { .shot-animado { animation: none; } }
 @font-face{font-family:PartyTitle;src:url(../assets/fonts/title.woff2) format("woff2");font-display:swap}
 @font-face{font-family:PartyBody;src:url(../assets/fonts/body.woff2) format("woff2");font-display:swap}
-#app.paper{padding:0;background:#fff3d6;align-items:flex-start}
+#app.paper{padding:0;background:var(--bg);align-items:flex-start}
 .studio-host{width:min(100%,450px);margin:auto}
 body:has(.paper) #deco{display:none}

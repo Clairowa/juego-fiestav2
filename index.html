@@ -4,19 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff3d6">
+  <!-- Antes de cargar las hojas de estilo, incluso si el almacenamiento está bloqueado. -->
+  <script id="tema">
+    (() => {
+      const clave = "fiesta-tema";
+      const sistema = window.matchMedia?.("(prefers-color-scheme: dark)");
+      const raiz = document.documentElement;
+      const barra = document.querySelector('meta[name="theme-color"]');
+      const validar = valor => valor === "light" || valor === "dark" ? valor : "auto";
+      let opcion = "auto";
+      try { opcion = validar(localStorage.getItem(clave)); } catch {}
+
+      function aplicar() {
+        const oscuro = opcion === "auto" ? !!sistema?.matches : opcion === "dark";
+        const tema = oscuro ? "dark" : "light";
+        raiz.dataset.theme = tema;
+        raiz.style.colorScheme = tema;
+        barra.content = oscuro ? "#17181d" : "#fff3d6";
+      }
+      aplicar();
+      const actualizar = () => { if (opcion === "auto") aplicar(); };
+      if (sistema?.addEventListener) sistema.addEventListener("change", actualizar);
+      else sistema?.addListener?.(actualizar);
+
+      window.fiestaTema = {
+        get opcion() { return opcion; },
+        elegir(valor) {
+          opcion = validar(valor);
+          aplicar();
+          try { localStorage.setItem(clave, opcion); } catch {}
+        }
+      };
+    })();
+  </script>
   <title>Fiesta Party</title>
-  <link rel="icon" href="assets/logo-club.svg?v=15.0.0">
-  <link rel="stylesheet" href="css/styles.css?v=15.0.0">
-  <link rel="stylesheet" href="css/animations.css?v=15.0.0">
-  <link rel="stylesheet" href="css/responsive.css?v=15.0.0">
-  <link rel="stylesheet" href="css/pocket.css?v=15.0.0">
-  <link rel="stylesheet" id="estilo-general" href="css/party.css?v=15.0.0">
+  <link rel="icon" href="assets/logo-club.svg?v=15.1.0">
+  <link rel="stylesheet" href="css/styles.css?v=15.1.0">
+  <link rel="stylesheet" href="css/animations.css?v=15.1.0">
+  <link rel="stylesheet" href="css/responsive.css?v=15.1.0">
+  <link rel="stylesheet" href="css/pocket.css?v=15.1.0">
+  <link rel="stylesheet" id="estilo-general" href="css/party.css?v=15.1.0">
 </head>
 <body>
   <div id="deco" aria-hidden="true"></div>
   <main id="app"></main>
   <noscript><p style="padding:1rem">Fiesta Party necesita JavaScript para funcionar.</p></noscript>
-  <script src="js/pocket-sound.js?v=15.0.0" defer></script>
-  <script type="module" src="js/app.js?v=15.0.0"></script>
+  <script src="js/pocket-sound.js?v=15.1.0" defer></script>
+  <script type="module" src="js/app.js?v=15.1.0"></script>
 </body>
 </html>
