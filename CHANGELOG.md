@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 14.5.0 — Carga inicial más ligera
+- El perfil y el menú se abren sin descargar los módulos de las partidas.
+- La guía y Fiesta Cards cargan sus estilos al abrirse.
+- El README reúne las pautas de desarrollo y muestra automáticamente los cambios de la última versión.
+
 ## 14.4.0 — Avatares, animaciones y limpieza del menú
 - Se reutilizan hasta 48 dibujos de retratos. Cada nombre se escapa por separado.
 - Los finales y las misiones comparten el confeti, que se retira al terminar la animación. Los efectos de reacciones cancelan sus temporizadores al cambiar de fase o salir.

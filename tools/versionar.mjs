@@ -22,3 +22,20 @@ for (const file of files) {
 }
 if (check && differences) process.exitCode=1;
 else console.log(check?'Versiones consistentes: '+version:'Versión '+version+' · '+differences+' archivo(s) actualizado(s).');
+
+// La primera sección del historial es la fuente del resumen de publicación.
+const historial = readFileSync(root + 'CHANGELOG.md', 'utf8');
+const ultima = historial.split(/^## /m)[1]?.trim();
+if (!ultima?.startsWith(version + ' — ')) throw Error('Falta la versión ' + version + ' en CHANGELOG.md');
+const notas = ultima.split('\n').filter(linea => linea.startsWith('- ')).slice(0, 4);
+if (!notas.length) throw Error('Añade las novedades como viñetas en CHANGELOG.md');
+const archivo = root + 'README.md';
+const actual = readFileSync(archivo, 'utf8');
+const marca = '<!-- novedades -->';
+const partes = actual.split(marca);
+if (partes.length !== 2) throw Error('Se necesita una sola marca de novedades en README.md');
+const nuevo = partes[0] + marca + '\n## Novedades de la versión ' + version + '\n\n' + notas.join('\n') + '\n';
+if (actual !== nuevo) {
+  if (check) throw Error('Resumen desactualizado. Ejecuta npm run versionar');
+  writeFileSync(archivo, nuevo);
+}

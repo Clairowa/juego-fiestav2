@@ -18,7 +18,7 @@ globalThis.window = { history, addEventListener(_, fn) { popstate = fn; } };
 globalThis.matchMedia = () => ({matches: true});
 const app = { classList: {remove() {}}, dataset: {}, replaceChildren() {} };
 globalThis.document = {getElementById: () => app};
-const {ir, registrar, regresar} = await import("../js/navigation.js?v=14.4.0");
+const {ir, registrar, regresar} = await import("../js/navigation.js?v=14.5.0");
 for (const nombre of ["menu", "catalogo", "local-jugadores", "sala-nueva", "modalidad"]) {
   registrar(nombre, (_, datos) => { app.datos = datos; });
 }
