@@ -1,0 +1,49 @@
+{
+  "grupo": [
+    "Consigue que alguien diga «eso no cuenta».",
+    "Haz que dos personas digan la misma palabra a la vez. Si son dos, tú también cuentas.",
+    "Logra que te pregunten «¿por qué?» dos veces.",
+    "Consigue que alguien te copie un gesto o una reacción.",
+    "Haz que alguien te corrija un dato absurdo que inventes.",
+    "Cuela la palabra «ornitorrinco» sin que nadie te pregunte por ella.",
+    "Inventa un apodo amable y consigue que otra persona lo use.",
+    "Haz que alguien defienda una comida que odias.",
+    "Consigue que te respondan con el título de una canción.",
+    "Logra que alguien diga «te lo dije».",
+    "Consigue que otra persona te pida una pista.",
+    "Introduce una teoría ridícula y consigue que alguien la apoye.",
+    "Haz que alguien te dé la razón sin usar la palabra «sí».",
+    "Consigue que alguien recuerde una anécdota divertida del grupo.",
+    "Haz que alguien te acuse de tener una misión y convéncele de que es otra."
+  ],
+  "quien-es-mas-probable": [
+    "Antes de un resultado, predice en secreto quién ganará y acierta dos veces.",
+    "Consigue que alguien se declare inocente sin acusarlo directamente.",
+    "Haz que alguien pida un recuento en broma.",
+    "Convence al grupo de que un resultado merece un discurso de aceptación."
+  ],
+  "yo-nunca-nunca": [
+    "Consigue que alguien diga «eso depende» antes de responder.",
+    "Celebra una coincidencia y logra que te devuelvan el gesto.",
+    "Consigue que alguien proponga una frase para la próxima partida.",
+    "Predice en silencio si la próxima frase tendrá algún sí y acierta dos veces."
+  ],
+  "verdad-o-reto": [
+    "Consigue que alguien anuncie tu turno como si fueras una celebridad.",
+    "Incorpora el nombre de un planeta a una respuesta o actuación.",
+    "Haz que alguien aplauda un reto sin pedir aplausos.",
+    "Adivina en secreto si la próxima persona elegirá Verdad o Reto."
+  ],
+  "a-o-b": [
+    "Defiende la opción que no elegiste hasta que alguien diga que tiene sentido.",
+    "Consigue que alguien invente una opción C.",
+    "Predice en secreto qué opción ganará antes de dos resultados.",
+    "Consigue que alguien cambie de opinión después de ver un resultado."
+  ],
+  "fiesta-cards": [
+    "Juega dos cartas de la misma familia en turnos distintos.",
+    "Haz que alguien celebre una defensa ajena.",
+    "Adivina en secreto la familia de tu próxima carta robada.",
+    "Logra quedarte con dos cartas sin anunciar cuántas tienes."
+  ]
+}

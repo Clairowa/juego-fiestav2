@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createGame,deckFor} from '../games/fiesta-cards.js?v=12.3.4';
+import {createGame,deckFor} from '../games/fiesta-cards.js?v=12.4.0';
 const rounds=Number(process.argv[2]||2800);
 if(!Number.isInteger(rounds)||rounds<1||rounds>50000)throw Error('Cantidad de partidas inválida');
 function rngFor(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;}}

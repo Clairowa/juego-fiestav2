@@ -3,11 +3,11 @@
 //                         rooms/{CODIGO}/players/{uid} { name, character, online, joinedAt }
 // Este archivo solo habla con Firebase; la pantalla vive en lobby.js. Se carga cuando se necesita una sala.
 import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { connect, getDb, getUid } from "./firebase.js?v=12.3.4";
-import { guardarSala, olvidarSala } from "./state.js?v=12.3.4";
-import { paraSala } from "./characters.js?v=12.3.4";
+import { connect, getDb, getUid } from "./firebase.js?v=12.4.0";
+import { guardarSala, olvidarSala } from "./state.js?v=12.4.0";
+import { paraSala } from "./characters.js?v=12.4.0";
 
-import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=12.3.4";
+import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=12.4.0";
 export { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico };
 export const RELEVO_MS = 6000;
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ"; // sin I, L ni O para que no se confundan con 1 y 0
@@ -203,4 +203,26 @@ export async function expulsarCaducado(codigo, uid, ahora = Date.now()) {
   return runTransaction(R(codigo, `players/${uid}`), j =>
     j && j.online === false && typeof j.offlineSince === "number" && ahora - j.offlineSince >= GRACIA_OFFLINE_MS ? null : undefined,
     { applyLocally: false });
+}
+
+// Un único gesto efímero por participante. Nunca se envía la misión.
+export function canalReacciones(codigo) {
+  return (recibir, sinConexion) => {
+    const uid = getUid(), vistos = new Map();
+    let inicial = true, nombres = {};
+    const dejarJugadores = onValue(R(codigo, "players"), s => { nombres = s.val() || {}; }, sinConexion);
+    const dejar = onValue(R(codigo, "reactions"), s => {
+      for (const [id, gesto] of Object.entries(s.val() || {})) {
+        if (!inicial && id !== uid && nombres[id]?.online && gesto.at > (vistos.get(id) || 0)) {
+          recibir(gesto.icon, nombres[id].name);
+        }
+        vistos.set(id, gesto.at);
+      }
+      inicial = false;
+    }, sinConexion);
+    return {
+      enviar: icon => set(R(codigo, "reactions/" + uid), {icon, at:serverTimestamp()}),
+      cerrar() { dejar(); dejarJugadores(); }
+    };
+  };
 }

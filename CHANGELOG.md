@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 12.4.0 — Sonido y dinámicas de grupo
+- Sonidos por evento, 35 misiones opcionales y cinco reacciones en los juegos disponibles.
+- ¡Defiéndete! con reloj compartido de 20 segundos y sin cambios de puntuación.
+- Rondas completas en Verdad o reto con rotación del mazo. Recarga todos los dispositivos antes de iniciar una sala nueva.
+- Compartir reacciones requiere publicar el bloque de Firebase descrito en el README.
+
 ## 12.3.4 — Retos nuevos
 - Reescribimos los 90 retos de Normal y Picante sin cambiar sus IDs ni las verdades.
 - Añadimos 45 retos +18 opcionales con confirmación de edad y 15 retos por categoría. Todos los participantes deben recargar para usar el mismo mazo.

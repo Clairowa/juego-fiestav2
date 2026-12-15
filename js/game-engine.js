@@ -5,6 +5,11 @@ export const rondasMaximas = disponibles => Math.max(1, Math.min(RONDAS_MAX, dis
 export const rondasIniciales = disponibles => Math.min(RONDAS_POR_DEFECTO, rondasMaximas(disponibles));
 export const limitarRondas = (n, disponibles) => Math.min(rondasMaximas(disponibles), Math.max(1, Math.round(Number(n) || 1)));
 
+// En línea, las claves de votes y meta/q admiten índices del 0 al 99.
+export const maxVueltas = jugadores => Math.min(15, Math.floor(100 / Math.max(1, jugadores)));
+export const rondaActual = (q, total, grupo = 1) =>
+  `Ronda ${1 + Math.floor(q / grupo)} / ${Math.ceil(total / grupo)}`;
+
 // "Ana", "Ana y Beto", "Ana, Beto y Cami"
 export function listaNombres(ids, jugadores) {
   const n = ids.map(id => (jugadores.find(j => j.id === id) || {}).name).filter(Boolean);

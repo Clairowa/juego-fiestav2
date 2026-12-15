@@ -29,6 +29,7 @@
         ],
         "reglas": [
           "Según la carta, puedes elegir hasta tres personas distintas. Con dos jugadores solo aparecen preguntas de una elección.",
+          "Si una sola persona gana, se puede activar ¡Defiéndete! en la primera pregunta y cada tres después. Tiene 20 segundos para defenderse o puede pasar. Los votos se mantienen.",
           "Los empates se muestran como tales.",
           "El ranking suma los votos recibidos durante todas las rondas."
         ],
@@ -102,13 +103,13 @@
         "tiempo": "Por turnos",
         "objetivo": "Escoge si quieres responder una verdad, cumplir un reto o pasar tu turno.",
         "pasos": [
-          "Elijan la categoría, intensidad y cantidad de turnos.",
+          "Elijan la categoría, intensidad y cantidad de rondas. Cada persona juega una vez por ronda.",
           "Cuando te toque, elige Verdad o Reto.",
           "Se revela la pregunta o desafío correspondiente. Completa el turno o pasa si no quieres hacerlo.",
-          "Continúen hasta completar todos los turnos."
+          "Continúen hasta completar las rondas. Si se agota el mazo se vuelve a barajar."
         ],
         "reglas": [
-          "Cada turno ofrece una verdad y un reto distintos.",
+          "En cada turno puedes elegir entre una verdad y un reto.",
           "Retos +18 es opcional y solo para grupos de adultos que estén de acuerdo. Combina verdades de Picante con retos exclusivos. Las llamadas y mensajes se simulan.",
           "Puedes pasar o terminar un turno sin penalización ni obligación de contar algo.",
           "El salvavidas Shot permite saltar un turno con una tirada simbólica. Hay uno por persona, o dos si la partida supera diez turnos."

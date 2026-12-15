@@ -1,4 +1,4 @@
-# Fiesta Party — v12.3.4
+# Fiesta Party — v12.4.0
 
 Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS y módulos JavaScript sin frameworks; GitHub Pages y Firebase Realtime Database.
 
@@ -17,6 +17,14 @@ El impostor, Bomba de palabras, ¿Cuánto me conoces? y Palabra prohibida perman
 Los cuatro juegos de preguntas tienen **993 ítems activos**. Hay 948 de Normal (1) y Picante (2), más 45 retos opcionales para adultos (3). Las categorías son Amigos, Pareja y Fiesta.
 
 En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picante. En local, quien maneja el teléfono confirma la edad y el acuerdo del grupo. En línea, el anfitrión confirma el acuerdo antes de iniciar y cada dispositivo acepta antes de ver cartas. La sala no espera una votación unánime. Es una declaración voluntaria y los JSON de GitHub Pages son públicos. Al volver al lobby desde +18 se restablece Normal.
+
+## Dinámicas opcionales
+
+- El botón de sonido del inicio activa efectos de cartas, votos, resultados, ruleta y cuenta atrás. La preferencia queda guardada en el dispositivo.
+- En los cinco juegos, toca Misión. En local elige el nombre y pasa el teléfono antes de revelar. Pulsa Ocultar antes de devolverlo. Cada jugador en línea recibe una misión en su navegador. No se envían misiones ni se suman puntos. Se editan en `data/content/misiones.json`.
+- En ¿Quién es más probable? el anfitrión puede ofrecer 20 segundos de defensa en la primera pregunta y cada tres después, si hay una sola persona ganadora. Se puede avanzar de inmediato.
+- En Verdad o reto cada ronda incluye una elección por persona con el grupo conectado al inicio. Se empieza con tres rondas. La partida local admite hasta 15 rondas y la sala en línea limita las rondas completas a un máximo de 100 turnos en total por las reglas de Firebase. Si alguien se desconecta se salta a la siguiente persona disponible. Tras agotar el mazo se baraja de nuevo.
+- Los gestos funcionan en el propio celular. Para compartirlos en línea, en Firebase Console → Realtime Database → Reglas, incorpora el bloque `reactions` de `firebase/database.rules.json` dentro de `rooms/$code`, junto a `votes`, y publica. Conserva las demás reglas de producción. Sin ese permiso se indica que las reacciones son locales. Solo se guarda el último gesto por jugador con la hora, sin texto libre.
 
 ## Estructura
 
@@ -68,8 +76,8 @@ El simulador de cartas admite un número de partidas: `npm run simular -- 5000`.
 
 ## Seguridad y mantenimiento pendiente
 
-No se modifican las reglas de Firebase en v12.3. Los códigos siguen siendo de cuatro letras. Los votos son legibles para miembros de la sala, incluso antes de la revelación. No se ha añadido App Check ni restricciones API porque requieren configuración y verificación con el proyecto real. Tampoco se eliminan salas abandonadas automáticamente: hacerlo bien requiere comprobar tiempo de inactividad y evitar borrar salas durante reconexiones.
+Los códigos siguen siendo de cuatro letras. Los votos son legibles para miembros de la sala, incluso antes de la revelación. No se ha añadido App Check ni restricciones API porque requieren configuración y verificación con el proyecto real. Tampoco se eliminan salas abandonadas automáticamente: hacerlo bien requiere comprobar tiempo de inactividad y evitar borrar salas durante reconexiones.
 
-Se planifica una migración independiente de códigos, permisos, validación en emulador y limpieza de salas. La regla de intensidad debe ajustarse de 1–3 a 1–2 en esa revisión.
+Se planifica una migración independiente de códigos, permisos, validación en emulador y limpieza de salas. El nivel 3 se reserva para los retos opcionales de adultos.
 
 Consulta CHANGELOG.md para los cambios recientes.

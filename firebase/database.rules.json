@@ -88,6 +88,16 @@
             }
           }
         },
+        "reactions": {
+          ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true && root.child('rooms/' + $code + '/meta/state').val() !== 'lobby' && newData.exists() && (!data.exists() || now >= data.child('at').val() + 1000)",
+            ".validate": "newData.hasChildren(['icon','at'])",
+            "icon": { ".validate": "newData.isNumber() && (newData.val() === 0 || newData.val() === 1 || newData.val() === 2 || newData.val() === 3 || newData.val() === 4)" },
+            "at": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        },
         "votes": {
           ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
           ".write": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid && !newData.exists()",

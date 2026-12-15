@@ -1,10 +1,91 @@
-/* Efectos originales sintetizados; opt-in, sin descargas ni interferencia con la partida. */
+// Pequeños motivos originales. El audio se desbloquea con un gesto del usuario.
 (() => {
- let enabled=false, ctx;
- try{enabled=localStorage.getItem('fiesta-pocket-sound')==='1'}catch{}
- window.fiestaSound={enabled:()=>enabled,toggle(){enabled=!enabled;try{localStorage.setItem('fiesta-pocket-sound',enabled?'1':'0')}catch{}}};
- document.addEventListener('click',e=>{
-  if(!enabled||!e.target.closest?.('button:not(:disabled):not([aria-disabled="true"])'))return;
-  try{const AC=window.AudioContext||window.webkitAudioContext;ctx ||= new AC();ctx.resume().catch(()=>{});const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.setValueAtTime(610,t);o.frequency.exponentialRampToValueAtTime(320,t+.09);g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.13)}catch{}
- },{passive:true});
+  let enabled = false,
+    ctx,
+    bus,
+    last = 0;
+  try {
+    enabled = localStorage.getItem("fiesta-pocket-sound") === "1";
+  } catch {}
+  const sonidos = {
+    tap: [510],
+    voto: [659, 988],
+    carta: [392, 587, 784],
+    ronda: [440, 659],
+    resultado: [523, 659, 784, 1047],
+    final: [523, 784, 988, 1047, 1319],
+    reloj: [880],
+    defensa: [330, 330, 494, 659],
+    fin: [659, 523],
+    mision: [494, 740, 698],
+    reaccion: [880, 1175],
+    ruleta: [392, 494, 587, 784, 988, 1175],
+    dado: [240, 300, 260, 440],
+    turno: [784, 988],
+  };
+  function preparar() {
+    if (!enabled) return;
+    try {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        bus = ctx.createGain();
+        bus.connect(ctx.destination);
+      }
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    } catch {}
+  }
+  function play(nombre) {
+    if (!enabled || !bus || document.hidden || !sonidos[nombre]) return;
+    const t = ctx.currentTime;
+    if (nombre === "tap" && t - last < 0.09) return;
+    last = t;
+    const corto = ["tap", "reloj", "dado"].includes(nombre);
+    sonidos[nombre].forEach((hz, i) => {
+      const inicio = t + i * (corto ? 0.048 : 0.078);
+      const fin = inicio + (corto ? 0.08 : 0.22);
+      const o = ctx.createOscillator(),
+        g = ctx.createGain();
+      o.type = nombre === "defensa" || nombre === "dado" ? "triangle" : "sine";
+      o.frequency.setValueAtTime(hz * (corto ? 1.35 : 0.96), inicio);
+      o.frequency.exponentialRampToValueAtTime(hz, inicio + 0.025);
+      g.gain.setValueAtTime(0, inicio);
+      g.gain.linearRampToValueAtTime(corto ? 0.045 : 0.075, inicio + 0.007);
+      g.gain.exponentialRampToValueAtTime(0.0001, fin);
+      o.connect(g).connect(bus);
+      o.start(inicio);
+      o.stop(fin + 0.01);
+    });
+  }
+  window.fiestaSound = {
+    enabled: () => enabled,
+    play,
+    toggle() {
+      enabled = !enabled;
+      try {
+        localStorage.setItem("fiesta-pocket-sound", enabled ? "1" : "0");
+      } catch {}
+      preparar();
+      if (bus) bus.gain.value = enabled ? 1 : 0;
+      if (enabled) play("resultado");
+    },
+  };
+  document.addEventListener("pointerdown", preparar, { passive: true });
+  document.addEventListener(
+    "click",
+    (e) => {
+      const b = e.composedPath().find((n) => n.tagName === "BUTTON");
+      if (!b || b.disabled || b.getAttribute("aria-disabled") === "true")
+        return;
+      preparar();
+      if (
+        b.matches(".objetivo,.ab-voto") ||
+        /confirmar voto/i.test(b.textContent)
+      )
+        play("voto");
+      else if (b.matches(".fc-card,.carta-verdad,.carta-reto")) play("carta");
+      else if (b.matches(".shot-lateral")) play("dado");
+      else play("tap");
+    },
+    true,
+  );
 })();

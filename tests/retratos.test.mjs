@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cast, encode, decode, limits } from "../js/portrait.js?v=12.3.4";
+import { cast, encode, decode, limits } from "../js/portrait.js?v=12.4.0";
 import {
   normalizar,
   paraSala,
   desdeSala,
   svg,
-} from "../js/characters.js?v=12.3.4";
+} from "../js/characters.js?v=12.4.0";
 test("Piezas de retrato conservadas en el perfil y la sala", () => {
   for (const base of cast)
     for (const [k, n] of Object.entries(limits))

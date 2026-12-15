@@ -1,12 +1,13 @@
-import {el,conSvg} from './dom.js?v=12.3.4';
-import {svg,desdeSala} from './characters.js?v=12.3.4';
-import {ir} from './navigation.js?v=12.3.4';
-import {olvidarSala} from './state.js?v=12.3.4';
-import * as S from './rooms.js?v=12.3.4';
-import {conectarCards,reiniciarCards} from './cards-online.js?v=12.3.4';
-import {legal,defensas} from './cards-protocol.js?v=12.3.4';
-import {FAMILIAS,SPECS,FILTROS,cardLabel} from '../games/fiesta-cards.js?v=12.3.4';
-import {crearPantallaActiva} from './wake-lock.js?v=12.3.4';
+import {barraSocial} from './social.js?v=12.4.0';
+import {el,conSvg} from './dom.js?v=12.4.0';
+import {svg,desdeSala} from './characters.js?v=12.4.0';
+import {ir} from './navigation.js?v=12.4.0';
+import {olvidarSala} from './state.js?v=12.4.0';
+import * as S from './rooms.js?v=12.4.0';
+import {conectarCards,reiniciarCards} from './cards-online.js?v=12.4.0';
+import {legal,defensas} from './cards-protocol.js?v=12.4.0';
+import {FAMILIAS,SPECS,FILTROS,cardLabel} from '../games/fiesta-cards.js?v=12.4.0';
+import {crearPantallaActiva} from './wake-lock.js?v=12.4.0';
 const node=(tag,cls,...kids)=>el(tag,{class:cls},...kids);
 function button(t,fn,cls='alt',disabled=false){const b=el('button',{type:'button',class:'fc-btn '+cls,disabled},t);b.addEventListener('click',fn);return b}
 function avatar(p){return conSvg('span',{class:'fc-avatar','aria-hidden':'true'},svg(desdeSala(p.character),p.name))}
@@ -64,6 +65,8 @@ export function pintarCards(app,{codigo},ctx){
  const table=node('section','fc-table',seats,node('div','fc-table-mid',node('div','fc-pack',deck,node('small','','MAZO')),node('div','fc-pack',top,active)),node('div','fc-turnbar',turn,clock),status);
  const handRegion=node('section','fc-hand-region',node('div','fc-hand-head',node('h2','','Tu mano'),handCount),hand,hint,actions);
  root.append(header,wakeStatus,notice,node('div','fc-layout',node('div','fc-main',table,handRegion),node('aside','fc-side',node('section','fc-panel',node('h2','','Lo que acaba de pasar'),feed),node('section','fc-panel fc-legend',node('h2','','Tipos de carta'),node('p','','🟣 Normal · 🩷 Ataque · 💚 Defensa · 🩵 Acción')))),overlay,rules);
+ const social=barraSocial({juego:'fiesta-cards',contexto:ctx,canal:S.canalReacciones?.(codigo)});
+ handRegion.append(social.barra);
  app.append(root);status.textContent='Conectando con la mesa…';
  function flash(t){notice.textContent=t;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{notice.textContent=''},4000)}
  // Guardar el scroll de la mano y del selector emergente al tocar una carta.
@@ -126,7 +129,12 @@ export function pintarCards(app,{codigo},ctx){
  function tick(){if(!view||disposed)return;const p=view.p,left=Math.max(0,Math.ceil((p.deadline-transport.now())/1000));clock.hidden=p.phase==='over';clock.textContent=left+' s';eventClock.textContent=left+' s'}
  const transport=conectarCards(codigo,{alCambiar:v=>{
   if(!ctx.vigente())return;
-  if(v.p.match!==match||v.p.seq!==seq){selected=null;targets=[];seq=v.p.seq;match=v.p.match;busy=false}
+  if(v.p.match!==match||v.p.seq!==seq){
+   const sonido = {roulette:'ruleta',defense:'defensa',over:'final'}[v.p.phase];
+   window.fiestaSound?.play(sonido || (v.p.turn===v.me?'turno':'carta'));
+   if (overlay.hidden === false || !['turn','extra'].includes(v.p.phase)) social.barra.querySelector('dialog')?.close();
+   social.actualizar(v.me < 0 ? [] : [{id:String(v.me),name:v.p.people[v.me].name}],codigo+':'+v.p.match+':'+v.me);
+   selected=null;targets=[];seq=v.p.seq;match=v.p.match;busy=false}
   if(v.p.rev!==revision){revision=v.p.rev;busy=false;clearTimeout(releaseTimer)}
   view=v;wake.actualizar(v.room.esAnfitrion&&v.p.phase!=='over');render();
  },alSalir:motivo=>{if(!ctx.vigente())return;if(motivo==='lobby'){ir('lobby',{codigo},{reemplazar:true});return}olvidarSala();S.detenerPresencia();ir('pronto',{titulo:'Saliste de la sala',texto:'La sala se cerró o ya no perteneces a ella.',sinChip:true})},alError:e=>{console.warn(e);flash('Problemas de conexión. Si persiste, vuelve a tu sala.')}});

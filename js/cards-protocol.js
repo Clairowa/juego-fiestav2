@@ -1,5 +1,5 @@
 // Protocolo independiente de Firebase. El anfitrión valida comandos y publica vistas sin manos ajenas.
-import {createGame,puedeJugar,puedeDefender} from '../games/fiesta-cards.js?v=12.3.4';
+import {createGame,puedeJugar,puedeDefender} from '../games/fiesta-cards.js?v=12.4.0';
 export const GAME='fiesta-cards', MAX=8;
 export const duration=p=>p==='roulette'?3600:p==='defense'?8000:25000;
 export const encode=JSON.stringify, decode=v=>v?.body?JSON.parse(v.body):null;

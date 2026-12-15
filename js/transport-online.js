@@ -2,10 +2,10 @@
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=12.3.4";
-import { ordenar } from "./rooms.js?v=12.3.4";
-import { desdeSala } from "./characters.js?v=12.3.4";
-import { firma } from "./content-manager.js?v=12.3.4";
+import { getDb, getUid } from "./firebase.js?v=12.4.0";
+import { ordenar } from "./rooms.js?v=12.4.0";
+import { desdeSala } from "./characters.js?v=12.4.0";
+import { firma } from "./content-manager.js?v=12.4.0";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
@@ -30,14 +30,16 @@ function leerDesfase() {
 export async function leerMeta(codigo) { return (await get(R(codigo, "meta"))).val(); }
 
 // El anfitrión empieza la partida: un solo cambio atómico de la sala. Fija el orden de las preguntas (por id) y la versión del contenido.
-export async function iniciarPartidaOnline(codigo, meta, { ids, rondas, version, segundos, turno }) {
+export async function iniciarPartidaOnline(codigo, meta, { ids, rondas, grupo, version, segundos, turno }) {
   const desfase = await leerDesfase(), uid = getUid();
   const resultado = await runTransaction(R(codigo, "meta"), actual => {
     if (!actual || actual.state !== "lobby" || actual.host !== uid ||
       ["host", "game", "rounds"].some(k => actual[k] !== meta[k]) || (actual.category ?? "amigos") !== (meta.category ?? "amigos") || (actual.intensity ?? 1) !== (meta.intensity ?? 1)) return;
+    // El mazo de Verdad o reto guarda dos cartas por turno. Su longitud es la
+    // fuente del total. rounds conserva el umbral de Shot y admite hasta 50.
     return { ...actual, category: meta.category ?? "amigos", intensity: meta.intensity ?? 1,
-      state: "question", q: 0, order: ids, rounds: rondas, contentVersion: version,
-      ...(turno ? { turn: turno } : {}), endsAt: Date.now() + desfase + segundos * 1000 };
+      state: "question", q: 0, order: ids, rounds: Math.min(50, rondas), contentVersion: version,
+      ...(turno ? { turn: turno, phase: "vr:" + grupo } : {}), endsAt: Date.now() + desfase + segundos * 1000 };
   }, { applyLocally: false });
   if (!resultado.committed) throw new Error("La sala cambió antes de iniciar.");
 }
@@ -56,7 +58,9 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     const fase = { lobby: "lobby", question: "pregunta", results: "resultados", final: "final" }[meta.state] || "lobby";
     const base = { modalidad: "online", fase, jugadores, yo: uid, esAnfitrion: meta.host === uid, ahora, sala };
     if (fase === "lobby") return base;
-    const order = lista(meta.order), total = meta.rounds || order.length;
+    const order = lista(meta.order), total = turnos ? order.length / 2 : meta.rounds || order.length;
+    const grupo = Number(meta.phase?.split(":")[1]);
+    if (turnos && (!Number.isInteger(grupo) || grupo < 2 || grupo > 15 || !total || total % grupo)) return {...base, error:"version"};
     // Si el contenido de este celular no coincide con el del anfitrión (página en caché), no se puede jugar bien.
     if (meta.contentVersion !== version || order.some(id => !porId.has(id)) || (turnos && (!meta.turn || order.length !== total*2 || order.some((id,i) => porId.get(id)?.type !== (i%2 ? "dare" : "truth"))))) return { ...base, error: "version" };
     if (turnos && order.some(id => {
@@ -70,7 +74,7 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     const usos = Object.values(salvavidas?.[meta.turn] || {});
     const dado = usos.find(u=>u.q===q)?.dado || null;
     const propias = turnos ? { [meta.turn]: respuestas(q)[meta.turn] } : respuestas(q);
-    return { ...base, q, total, item: turnos ? juego.elegir(propias, pareja(q)) : porId.get(order[q]), ...(turnos ? { pareja: pareja(q), turno: meta.turn, salvavidas: Math.max(0,(total>10?2:1)-usos.length), dado } : {}), finaliza: meta.endsAt, respuestas: propias,
+    return { ...base, q, total, defensa: meta.phase === "defensa" ? meta.endsAt : null, item: turnos ? juego.elegir(propias, pareja(q)) : porId.get(order[q]), ...(turnos ? { grupo, pareja: pareja(q), turno: meta.turn, salvavidas: Math.max(0,(total>10?2:1)-usos.length), dado } : {}), finaliza: meta.endsAt, respuestas: propias,
       historial: Array.from({ length: hechas }, (_, i) => ({ q: i, item: turnos ? juego.elegir(respuestas(i), pareja(i)) : porId.get(order[i]), respuestas: respuestas(i) })) };
   }
   let pendiente = false;
@@ -128,6 +132,13 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
         catch (e) { if (!esPermiso(e) || turnos) throw e; }
       }
     },
+    async defender(q) {
+      if (juego.id !== "quien-es-mas-probable") return;
+      await runTransaction(R(codigo, "meta"), m => {
+        if (!m || m.q !== q || m.host !== uid || m.state !== "results" || m.phase === "defensa") return;
+        return { ...m, phase: "defensa", endsAt: ahora() + 20000 };
+      }, {applyLocally: false});
+    },
     // El anfitrión avanza exactamente la ronda que está viendo.
     async siguiente(qEsperada = ultimaMeta?.q) {
       const m = ultimaMeta;
@@ -139,9 +150,9 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
         const turno = jugadores.map((_,i) => jugadores[(pos+i+1)%jugadores.length]).find(j => j.online)?.uid || m.host;
         await runTransaction(R(codigo, "meta"), actual => {
           if (!actual || actual.host !== uid || actual.state !== "results" || actual.q !== qEsperada || actual.endsAt !== m.endsAt) return;
-          const total = actual.rounds || lista(actual.order).length;
+          const total = turnos ? lista(actual.order).length / 2 : actual.rounds || lista(actual.order).length;
           if (actual.q + 1 >= total) return { ...actual, state: "final" };
-          return { ...actual, ...(turnos ? { turn: turno } : {}), state: "question", q: actual.q + 1, endsAt: ahora() + juego.segundos * 1000 };
+          return { ...actual, ...(turnos ? { turn: turno } : { phase: null }), state: "question", q: actual.q + 1, endsAt: ahora() + juego.segundos * 1000 };
         }, { applyLocally: false });
       } finally { avanzando = false; }
     },
@@ -152,7 +163,7 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
       reiniciando = true;
       const base = { host: m.host, state: "lobby", created: m.created };
       if (m.category) base.category = m.category; if (m.intensity) base.intensity = m.intensity === 3 ? 1 : m.intensity;
-      if (m.game) base.game = m.game; if (m.rounds) base.rounds = m.rounds;
+      if (m.game) base.game = m.game; if (m.rounds) base.rounds = turnos ? lista(m.order).length / 2 / Number(m.phase.split(":")[1]) : m.rounds;
       try { await update(ref(getDb(), `rooms/${codigo}`), { meta: base, votes: null, salvavidas: null }); }
       finally { reiniciando = false; }
     }

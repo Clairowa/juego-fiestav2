@@ -3,8 +3,8 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { validar } from "./content-schema.js?v=12.3.4";
-export { validar } from "./content-schema.js?v=12.3.4";
+import { validar } from "./content-schema.js?v=12.4.0";
+export { validar } from "./content-schema.js?v=12.4.0";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
@@ -65,7 +65,12 @@ function leerMazo(juego) {
 }
 export function registrarOrden(items) {
   if (!items.length) return;
-  const juego = items[0].game, ids = new Set(items.map(i => i.id));
+  const juego = items[0].game, ids = new Set();
+  // En partidas largas, ordenar por la última aparición de cada carta.
+  for (const { id } of items) {
+    ids.delete(id);
+    ids.add(id);
+  }
   const historial = [...leerMazo(juego).filter(id => !ids.has(id)), ...ids];
   memoria.set(juego, historial);
   try { localStorage.setItem(claveMazo(juego), JSON.stringify(historial)); sinPersistir.delete(juego); } catch { sinPersistir.add(juego); }
@@ -111,8 +116,20 @@ export function elegirOrden(items, n, azar = Math.random) {
 export const capacidad = items => items[0]?.game === "verdad-o-reto"
   ? Math.min(items.filter(i => i.type === "truth").length, items.filter(i => i.type === "dare").length) : items.length;
 export function elegirParejas(items, n) {
-  const v = elegirOrden(items.filter(i => i.type === "truth"), n);
-  const r = elegirOrden(items.filter(i => i.type === "dare"), n);
+  if (!capacidad(items)) return [];
+  const ciclos = tipo => {
+    const banco = items.filter(i => i.type === tipo);
+    const cartas = elegirOrden(banco, n);
+    while (cartas.length < n) {
+      const lote = barajar(banco, Math.random);
+      // Priorizar las menos recientes también al cruzar dos lotes.
+      const recientes = cartas.slice(-Math.floor(banco.length / 2));
+      lote.sort((a,b) => Number(recientes.includes(a)) - Number(recientes.includes(b)));
+      cartas.push(...lote.slice(0, n - cartas.length));
+    }
+    return cartas;
+  };
+  const v = ciclos("truth"), r = ciclos("dare");
   return v.slice(0,r.length).flatMap((i,k) => [i,r[k]]);
 }
 
@@ -140,5 +157,5 @@ export function firma(items) {
   let h = 5381;
   const contenido = canonico([...items].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   for (let i = 0; i < contenido.length; i++) h = ((h * 33) ^ contenido.charCodeAt(i)) >>> 0;
-  return `${items[0]?.game === "verdad-o-reto" ? "v3" : "v2"}-${items.length}-${h.toString(36)}`;
+  return `${items[0]?.game === "verdad-o-reto" ? "v4" : "v2"}-${items.length}-${h.toString(36)}`;
 }
