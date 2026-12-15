@@ -1,3 +1,4 @@
+import { alarma } from "./ciclo.js?v=14.3.0";
 // Motor general de juegos (Etapa 6): rondas, reloj, quién respondió y ranking. No sabe de Firebase ni de ningún juego concreto:
 // cada modo aporta sus reglas (games/<modo>.js) y cada modalidad su transporte (transport-online.js / transport-local.js).
 export const RONDAS_POR_DEFECTO = 10, RONDAS_MAX = 30;
@@ -37,15 +38,19 @@ export function ranking(juego, historial, jugadores) {
 }
 
 // Reloj de cuenta regresiva sobre una hora de fin (la hora del servidor en línea). Devuelve una función para pararlo.
-export function crearReloj({ finaliza, ahora, alTick, alTerminar, cada = 250 }) {
-  let hecho = false;
-  const paso = () => {
+export function crearReloj({ finaliza, ahora, alTick, alTerminar, cada = 1000, programar, cancelar }) {
+  const reloj = alarma(ahora, programar, cancelar);
+  let parado = false;
+  function paso() {
     const restante = Math.max(0, finaliza - ahora());
-    alTick && alTick(restante);
-    if (restante <= 0 && !hecho) { hecho = true; clearInterval(id); alTerminar && alTerminar(); }
-  };
-  const id = setInterval(paso, cada); paso();
-  return () => clearInterval(id);
+    alTick?.(restante);
+    if (parado) return;
+    if (!restante) return alTerminar?.();
+    // Despertar cuando cambie el número visible, incluso al reconectar a mitad de segundo.
+    reloj.hasta(finaliza - (Math.ceil(restante / cada) - 1) * cada, paso);
+  }
+  paso();
+  return () => { parado = true; reloj.parar(); };
 }
 
 // Reintenta solo la misma ronda, sin escrituras simultáneas ni temporizadores al salir.

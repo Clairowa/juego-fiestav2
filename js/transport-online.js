@@ -1,13 +1,13 @@
-import {leerDesfase} from "./reloj-sala.js?v=14.2.0";
-import {repartir} from "./sorteo.js?v=14.2.0";
+import {leerDesfase} from "./reloj-sala.js?v=14.3.0";
+import {repartir} from "./sorteo.js?v=14.3.0";
 // Transporte en línea (Etapa 6): la partida vive en Firebase y todos los celulares ven lo mismo.
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=14.2.0";
-import { ordenar } from "./rooms.js?v=14.2.0";
-import { desdeSala } from "./characters.js?v=14.2.0";
-import { firma } from "./content-manager.js?v=14.2.0";
+import { getDb, getUid } from "./firebase.js?v=14.3.0";
+import { ordenar } from "./rooms.js?v=14.3.0";
+import { desdeSala } from "./characters.js?v=14.3.0";
+import { firma } from "./content-manager.js?v=14.3.0";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
@@ -53,9 +53,15 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
   let meta, jugadoresCrudos, votos, ultimaMeta = null, salvavidas = turnos ? undefined : {}, gastando = false, avanzando = false, reiniciando = false;
   const escuchas = new Set();
 
+  // Firebase entrega una nueva instantánea al cambiar players. Un voto no cambia los retratos.
+  let origen, participantes, jugadores;
   function foto() {
-    const sala = { meta, jugadores: ordenar(jugadoresCrudos) };
-    const jugadores = sala.jugadores.map(j => ({ id: j.uid, name: j.name, personaje: desdeSala(j.character), online: j.online }));
+    if (origen !== jugadoresCrudos) {
+      origen = jugadoresCrudos;
+      participantes = ordenar(origen);
+      jugadores = participantes.map(j => ({ id: j.uid, name: j.name, personaje: desdeSala(j.character), online: j.online }));
+    }
+    const sala = { meta, jugadores: participantes };
     const fase = { lobby: "lobby", question: "pregunta", results: "resultados", final: "final" }[meta.state] || "lobby";
     const base = { modalidad: "online", fase, jugadores, yo: uid, esAnfitrion: meta.host === uid, ahora, sala };
     if (fase === "lobby") return base;
@@ -71,12 +77,15 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     })) return { ...base, error: "version" };
     const q = meta.q || 0, hechas = fase === "final" ? total : q;
     const pareja = i => order.slice(i*2,i*2+2).map(id => porId.get(id));
-    const respuestas = i => en(votos,i) || {};
+    // Conservar los votos de esta foto aunque se consulte el historial más tarde.
+    const recibidos = votos;
+    const respuestas = i => en(recibidos, i) || {};
+    let historial;
     const usos = Object.values(salvavidas?.[meta.turn] || {});
     const dado = usos.find(u=>u.q===q)?.dado || null;
     const propias = turnos ? { [meta.turn]: respuestas(q)[meta.turn] } : respuestas(q);
     return { ...base, q, total, defensa: meta.phase === "defensa" ? meta.endsAt : null, item: turnos ? juego.elegir(propias, pareja(q)) : porId.get(order[q]), ...(turnos ? { grupo, pareja: pareja(q), turno: meta.turn, salvavidas: Math.max(0,(total>10?2:1)-usos.length), dado } : {}), finaliza: meta.endsAt, respuestas: propias,
-      historial: Array.from({ length: hechas }, (_, i) => ({ q: i, item: turnos ? juego.elegir(respuestas(i), pareja(i)) : porId.get(order[i]), respuestas: respuestas(i) })) };
+      get historial() { return historial ??= Array.from({ length: hechas }, (_, i) => ({ q: i, item: turnos ? juego.elegir(respuestas(i), pareja(i)) : porId.get(order[i]), respuestas: respuestas(i) })); } };
   }
   let pendiente = false;
   const emitir = () => {

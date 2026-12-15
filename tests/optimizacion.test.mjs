@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { alarma, cicloPartida } from "../js/ciclo.js?v=14.2.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=14.2.0";
-import { mover } from "../js/mesa.js?v=14.2.0";
-import bomba from "../games/bomba-de-palabras.js?v=14.2.0";
+import { alarma, cicloPartida } from "../js/ciclo.js?v=14.3.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=14.3.0";
+import { mover } from "../js/mesa.js?v=14.3.0";
+import bomba from "../games/bomba-de-palabras.js?v=14.3.0";
 
 test("Repetir y salir retira cada escucha una sola vez", () => {
   const salidas = [];
@@ -92,4 +92,42 @@ test("Solo el jugador activo recibe los términos privados", () => {
   );
   assert.match(vistas.a, /secreto/);
   assert.doesNotMatch(vistas.e, /secreto/);
+});
+
+import { crearReloj } from "../js/game-engine.js?v=14.3.0";
+
+test("La cuenta regresiva despierta al cambiar de segundo y omite segundos perdidos", () => {
+  let tiempo = 450, aviso, finales = 0;
+  const pasos = [];
+  const parar = crearReloj({
+    finaliza: 3000,
+    ahora: () => tiempo,
+    programar: (fn, ms) => (aviso = { fn, ms }),
+    cancelar: () => {},
+    alTick: (ms) => pasos.push(ms),
+    alTerminar: () => finales++,
+  });
+  assert.equal(aviso.ms, 550);
+  tiempo = 1000;
+  aviso.fn();
+  assert.equal(aviso.ms, 1000);
+  tiempo = 3600;
+  aviso.fn();
+  parar();
+  assert.deepEqual(pasos, [2550, 2000, 0]);
+  assert.equal(finales, 1);
+});
+
+test("Salir antes del cierre impide revelar la ronda desde un aviso pendiente", () => {
+  let aviso, tiempo = 0;
+  const parar = crearReloj({
+    finaliza: 1000,
+    ahora: () => tiempo,
+    programar: (fn) => (aviso = fn),
+    cancelar: () => {},
+    alTerminar: () => assert.fail("Se reveló una ronda cerrada"),
+  });
+  parar();
+  tiempo = 1000;
+  aviso();
 });

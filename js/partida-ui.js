@@ -1,20 +1,20 @@
-import {crearMisiones} from "./misiones.js?v=14.2.0";
-import { premios, sorpresa } from "./dinamica.js?v=14.2.0";
+import {crearMisiones} from "./misiones.js?v=14.3.0";
+import { premios, sorpresa } from "./dinamica.js?v=14.3.0";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=14.2.0";
-import { el, conSvg } from "./dom.js?v=14.2.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=14.2.0";
-import { estado, olvidarSala } from "./state.js?v=14.2.0";
-import { svg } from "./characters.js?v=14.2.0";
-import { cargarModos } from "./catalog.js?v=14.2.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=14.2.0";
-import { crearTransporteLocal } from "./transport-local.js?v=14.2.0";
-import { explicarError } from "./connection-status.js?v=14.2.0";
-import { barraSocial } from "./social.js?v=14.2.0";
-import * as E from "./game-engine.js?v=14.2.0";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=14.3.0";
+import { el, conSvg } from "./dom.js?v=14.3.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=14.3.0";
+import { estado, olvidarSala } from "./state.js?v=14.3.0";
+import { svg } from "./characters.js?v=14.3.0";
+import { cargarModos } from "./catalog.js?v=14.3.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=14.3.0";
+import { crearTransporteLocal } from "./transport-local.js?v=14.3.0";
+import { explicarError } from "./connection-status.js?v=14.3.0";
+import { barraSocial } from "./social.js?v=14.3.0";
+import * as E from "./game-engine.js?v=14.3.0";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=14.2.0`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=14.3.0`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -33,7 +33,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}
   try {
     modo = (await cargarModos()).find(m => m.id === modoId);
     [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=14.2.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
+    if(modo.mesa)return await (await import("./mesa-ui.js?v=14.3.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
     utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
 
@@ -95,14 +95,14 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=14.2.0"), import("./rooms.js?v=14.2.0")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=14.3.0"), import("./rooms.js?v=14.3.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
     if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
     const modo = (await cargarModos()).find(m => m.id === meta.game);
     if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=14.2.0")).jugarMesa(app,codigo,modo,contexto);
+    if(modo.mesa)return await (await import("./mesa-online.js?v=14.3.0")).jugarMesa(app,codigo,modo,contexto);
     const [items, juego] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
     if (!contexto.vigente()) return;
     const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);
@@ -135,7 +135,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   const social = barraSocial({juego:modo.id, contexto, canal:acciones.canal});
   const misiones=crearMisiones({canal:acciones.misiones,contexto,turnos});
   app.append(misiones.zona,caja, social.barra);
-  let finDefensa, segundoAnterior;
+  let finDefensa, segundoAnterior, animacionReloj;
   let votosAB = Object.create(null);
   let foto = null, seleccion = [], respuestaBinaria = null, faseVista = null, qVista = -1, aviso = "", confirmandoFin = false, cuenta = null, cuentaT = null, pararReloj = null, barra = null, segundosTxt = null, avisoT = null, finT = null, ocupado = false, cerrado = false;
   const nombres = ids => E.listaNombres(ids, foto.jugadores);
@@ -159,8 +159,20 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const segundo = Math.ceil(ms/1000);
     if (segundo !== segundoAnterior && segundo > 0 && segundo <= 3) window.fiestaSound?.play("reloj");
     segundoAnterior = segundo;
-    if (barra) barra.style.width = `${Math.max(0, Math.min(100, ms / (juego.segundos * 1000) * 100))}%`;
+    if (barra && !animacionReloj) barra.style.width = `${Math.max(0, Math.min(100, ms / (juego.segundos * 1000) * 100))}%`;
     if (segundosTxt) segundosTxt.textContent = String(Math.ceil(Math.max(0, ms) / 1000));
+  }
+  function relojPregunta(f, etiqueta) {
+    barra = el("i");
+    segundosTxt = el("span", {}, "");
+    const ms = Math.max(0, f.finaliza - f.ahora());
+    actualizarReloj(ms);
+    if (ms && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      barra.style.transformOrigin = "left";
+      animacionReloj = barra.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: ms, fill: "forwards" });
+    }
+    return el("div", { class: "reloj", role: "timer", "aria-label": etiqueta },
+      el("div", { class: "reloj-barra" }, barra), segundosTxt);
   }
   function arrancarReloj(f) {
     if (pararReloj) pararReloj();
@@ -171,11 +183,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
 
   function pintarConfesion(f) {
     const partes = [cabecera(f)];
-    if (online) {
-      barra = el("i"); segundosTxt = el("span", {}, "");
-      actualizarReloj(f.finaliza - f.ahora());
-      partes.push(el("div", { class: "reloj", role: "timer", "aria-label": "Tiempo para responder" }, el("div", { class: "reloj-barra" }, barra), segundosTxt));
-    }
+    if (online) partes.push(relojPregunta(f, "Tiempo para responder"));
     partes.push(el("h1", { class: "pregunta-texto" }, f.item.text));
     if (online) {
       if (f.respuestas[f.yo] !== undefined) {
@@ -276,11 +284,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
 
   function pintarPreguntaAB(f) {
     const partes = [cabecera(f)];
-    if (online) {
-      barra = el("i"); segundosTxt = el("span", {}, "");
-      actualizarReloj(f.finaliza - f.ahora());
-      partes.push(el("div", { class:"reloj", role:"timer", "aria-label":"Tiempo para votar" }, el("div", { class:"reloj-barra" }, barra), segundosTxt));
-    }
+    if (online) partes.push(relojPregunta(f, "Tiempo para votar"));
     partes.push(el("h1", { class:"pregunta-texto" }, f.item.text));
     if (online) {
       const yaVoto = f.respuestas[f.yo] !== undefined;
@@ -385,13 +389,25 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     return partes;
   }
 
-  function presencia(f) {
-    const grupo=el("div",{class:"presence","aria-label":"Estado de respuestas"});
-    for(const j of f.jugadores.filter(j=>j.online)){
-      const listo=f.respuestas[j.id]!==undefined;
-      const estado=j.name+(listo?" ya respondió":" sigue pensando");
-      grupo.append(el("span",{class:listo?"ready":"",role:"img",title:estado,"aria-label":estado},avatar(j),el("small",{},j.name)));
+  function actualizarPresencia(grupo, f) {
+    if (!grupo) return;
+    let indice = 0;
+    for (const j of f.jugadores) {
+      if (!j.online) continue;
+      const ficha = grupo.children[indice++];
+      const listo = f.respuestas[j.id] !== undefined;
+      if (ficha.title && ficha.classList.contains("ready") === listo) continue;
+      ficha.classList.toggle("ready", listo);
+      ficha.title = j.name + (listo ? " ya respondió" : " sigue pensando");
+      ficha.setAttribute("aria-label", ficha.title);
     }
+  }
+  function presencia(f) {
+    const grupo = el("div", { class: "presence", "aria-label": "Estado de respuestas" });
+    for (const j of f.jugadores) {
+      if (j.online) grupo.append(el("span", { role: "img" }, avatar(j), el("small", {}, j.name)));
+    }
+    actualizarPresencia(grupo, f);
     return grupo;
   }
   function pintarPregunta(f) {
@@ -410,7 +426,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       rejilla.append(b);
     });
     const partes = [cabecera(f)];
-    if (online) { barra = el("i"); segundosTxt = el("span", {}, ""); actualizarReloj(f.finaliza - f.ahora()); partes.push(el("div", { class: "reloj", role: "timer", "aria-label": "Tiempo para votar" }, el("div", { class: "reloj-barra" }, barra), segundosTxt)); }
+    if (online) partes.push(relojPregunta(f, "Tiempo para votar"));
     partes.push(el("h1", { class: "pregunta-texto" }, f.item.text), el("p", {}, online ? juego.textos.instruccionOnline(n) : juego.textos.instruccionLocal(n)));
     if (!online) {
       const c = el("button", { type: "button", class: "btn sec" }, "Cuenta regresiva");
@@ -564,6 +580,8 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   function pintar() {
     const f = foto; if (!f || cerrado || !contexto.vigente()) return;
     finDefensa?.();
+    animacionReloj?.cancel();
+    animacionReloj = barra = segundosTxt = null;
     if (f.fase === "lobby") { if (acciones.alLobby) acciones.alLobby(); return; }
     if (online && !aceptaAdultos && !f.error &&
         (f.sala?.meta?.intensity === 3 || f.pareja?.some(i => i.intensity === 3))) {
@@ -613,10 +631,10 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     }
     // Mientras votan los demás, no reconstruir personajes ni controles.
     const soloVotos = online && !turnos && !cambio && !f.error && f.fase === "pregunta" &&
-      anterior.esAnfitrion === f.esAnfitrion && JSON.stringify(anterior.jugadores) === JSON.stringify(f.jugadores) &&
+      anterior.esAnfitrion === f.esAnfitrion && anterior.jugadores === f.jugadores &&
       JSON.stringify(anterior.respuestas[f.yo]) === JSON.stringify(f.respuestas[f.yo]);
     if (soloVotos) {
-      caja.querySelector(".presence")?.replaceWith(presencia(f));
+      actualizarPresencia(caja.querySelector(".presence"), f);
       const estadoVoto = caja.querySelector(".estado.ok");
       if (estadoVoto && f.respuestas[f.yo] !== undefined) {
         const enLinea = f.jugadores.filter(j => j.online);
@@ -632,5 +650,5 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     if (online) { revisarReveal(); if (acciones.relevo) acciones.relevo.revisar(f.sala); }
   };
   const dejar = transporte.suscribir(alFoto, online ? { alSalir: acciones.alSalir } : undefined);
-  contexto.alSalir(() => { cerrado = true; finDefensa?.(); dejar(); revelador?.detener(); if (pararReloj) pararReloj(); clearInterval(cuentaT); clearTimeout(avisoT); clearTimeout(finT); if (acciones.relevo) acciones.relevo.detener(); });
+  contexto.alSalir(() => { cerrado = true; finDefensa?.(); animacionReloj?.cancel(); dejar(); revelador?.detener(); if (pararReloj) pararReloj(); clearInterval(cuentaT); clearTimeout(avisoT); clearTimeout(finT); if (acciones.relevo) acciones.relevo.detener(); });
 }

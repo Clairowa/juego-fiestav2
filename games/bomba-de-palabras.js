@@ -1,4 +1,4 @@
-import { azar, limpia } from "../js/mesa.js?v=14.2.0";
+import { azar, limpia } from "../js/mesa.js?v=14.3.0";
 function siguiente(s) {
   const otros = s.names.map((_, i) => i).filter((i) => s.lives[i] && i !== s.i);
   s.i =

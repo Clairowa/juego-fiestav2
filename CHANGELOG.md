@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 14.3.0 — Votaciones y relojes
+- Las tres votaciones comparten una barra de tiempo. La cuenta se actualiza al cambiar el segundo visible y respeta el movimiento reducido.
+- Cuando responde otra persona se actualiza su indicador sin reconstruir los avatares. Los cambios en la lista de jugadores siguen actualizando toda la lista.
+- En los cuatro juegos de preguntas online el historial se prepara al consultarlo y se reutiliza dentro de cada actualización.
+
 ## 14.2.0 — Optimización interna
 - Al repetir una partida local de mesa se retiran las escuchas y los temporizadores anteriores.
 - Los cuatro juegos de mesa sincronizan el mazo y los participantes al iniciar y actualizan solo las vistas que cambian. El anfitrión puede recuperar salas de la versión anterior.
