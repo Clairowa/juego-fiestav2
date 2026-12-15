@@ -1,5 +1,8 @@
 # Cambios de Fiesta Party
 
+## 15.1.1 — Cambio rápido de tema
+- Toca la luna o el sol junto al sonido para cambiar entre Día y Noche. Puedes volver a Automático desde Ajustes.
+
 ## 15.1.0 — Modo noche Carbón
 - En Ajustes puedes elegir Día, Noche o Automático. Por defecto, el juego sigue el tema del celular.
 - La elección se guarda en el dispositivo y se aplica desde la primera pantalla, tanto en línea como en un solo celular.

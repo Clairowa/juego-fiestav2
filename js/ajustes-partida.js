@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=15.1.0";
+import { el } from "./dom.js?v=15.1.1";
 
 let carga;
 export function cargarAjustes() {

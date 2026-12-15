@@ -48,7 +48,6 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 15.1.0
+## Novedades de la versión 15.1.1
 
-- En Ajustes puedes elegir Día, Noche o Automático. Por defecto, el juego sigue el tema del celular.
-- La elección se guarda en el dispositivo y se aplica desde la primera pantalla, tanto en línea como en un solo celular.
+- Toca la luna o el sol junto al sonido para cambiar entre Día y Noche. Puedes volver a Automático desde Ajustes.
