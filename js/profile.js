@@ -1,10 +1,12 @@
+import {studio,button} from "./studio.js?v=12.3.1";
+import {decode} from "./portrait.js?v=12.3.1";
 // Perfil / Vestidor Club. Conserva el catálogo, los datos guardados y la entrada a las salas.
-import { el, conSvg } from "./dom.js?v=12.3.0";
-import { ir } from "./navigation.js?v=12.3.0";
-import { estado, guardarPerfil } from "./state.js?v=12.3.0";
-import * as P from "./characters.js?v=12.3.0";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=12.3.0";
-import { club, icon, accion } from "./menu.js?v=12.3.0";
+import { el, conSvg } from "./dom.js?v=12.3.1";
+import { ir } from "./navigation.js?v=12.3.1";
+import { estado, guardarPerfil } from "./state.js?v=12.3.1";
+import * as P from "./characters.js?v=12.3.1";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=12.3.1";
+import { club, icon, accion } from "./menu.js?v=12.3.1";
 
 const TABS = [
   ["listos", "Personajes", "star"], ["cuerpo", "Cuerpo", "body"], ["color", "Color", "palette"],
@@ -17,6 +19,8 @@ export function pintarPerfil(app, datos = {}, contexto) {
   const editando = !!datos.volver;
   const cat = P.catalogo();
   let sel = P.normalizar(estado.perfil && estado.perfil.personaje) || P.azarListo();
+  if(!datos.clasico)return studio(app,datos,contexto);
+  if(decode(sel))sel=P.azarListo();
   let tab = "listos";
   const shell = club(app, contexto, "ward-shell");
   const grande = el("div", { class: "dressing-avatar" });
@@ -119,8 +123,6 @@ export function pintarPerfil(app, datos = {}, contexto) {
 
   const azar = el("button", { type:"button", class:"dressing-shuffle" }, icon("dice"), "Al azar");
   azar.addEventListener("click", () => { sel = P.azarSel(); pintarGrande(true); pintarOpciones(); });
-  const atras = el("button", { type:"button", class:"ward-back", "aria-label":"Volver al menú sin guardar" }, icon("right"));
-  atras.addEventListener("click", () => ir("menu"));
   entrada.addEventListener("input", actualizarNombre);
   entrada.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) jugar(); });
 
@@ -138,11 +140,11 @@ export function pintarPerfil(app, datos = {}, contexto) {
     el("div", { class:"ward-save" }, accion({ id:"save", titulo:editando ? "¡LISTO!" : "¡A JUGAR!",
       sub:editando ? "Guardar y volver al menú" : "Guardar mi personaje y continuar", ico:"check", flecha:true, abrir:jugar })));
   shell.append(
-    el("header", { class:"ward-top" }, ...(editando ? [atras] : []),
+    el("header", { class:"ward-top" }, button("‹",()=>ir("perfil",{volver:editando}),"ward-back"),
       el("div", { class:"ward-heading" }, el("span", {}, "Tu estilo, tus reglas"), el("h1", {}, editando ? "Mi personaje" : "Crea tu personaje")),
-      el("img", { class:"ward-brand", src:"assets/logo-club.svg?v=12.3.0", alt:"Fiesta Party" })),
+      el("img", { class:"ward-brand", src:"assets/logo-club.svg?v=12.3.1", alt:"Fiesta Party" })),
     el("div", { class:"ward-grid" }, el("div", { class:"ward-left" }, escenario, nombreCampo), vestidor),
-    el("footer", { class:"ward-foot" }, el("span", {}, "Fiesta Party · Vestidor Club"), el("span", {}, "v11.7")));
+    el("footer", { class:"ward-foot" }, el("span", {}, "Fiesta Party · Vestidor Club"), el("span", {}, "v12.3.1")));
   actualizarNombre();
   cambiarTab("listos");
   pintarGrande(false);

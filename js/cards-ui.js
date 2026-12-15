@@ -1,12 +1,12 @@
-import {el,conSvg} from './dom.js?v=12.3.0';
-import {svg,desdeSala} from './characters.js?v=12.3.0';
-import {ir} from './navigation.js?v=12.3.0';
-import {olvidarSala} from './state.js?v=12.3.0';
-import * as S from './rooms.js?v=12.3.0';
-import {conectarCards,reiniciarCards} from './cards-online.js?v=12.3.0';
-import {legal,defensas} from './cards-protocol.js?v=12.3.0';
-import {FAMILIAS,SPECS,FILTROS,cardLabel} from '../games/fiesta-cards.js?v=12.3.0';
-import {crearPantallaActiva} from './wake-lock.js?v=12.3.0';
+import {el,conSvg} from './dom.js?v=12.3.1';
+import {svg,desdeSala} from './characters.js?v=12.3.1';
+import {ir} from './navigation.js?v=12.3.1';
+import {olvidarSala} from './state.js?v=12.3.1';
+import * as S from './rooms.js?v=12.3.1';
+import {conectarCards,reiniciarCards} from './cards-online.js?v=12.3.1';
+import {legal,defensas} from './cards-protocol.js?v=12.3.1';
+import {FAMILIAS,SPECS,FILTROS,cardLabel} from '../games/fiesta-cards.js?v=12.3.1';
+import {crearPantallaActiva} from './wake-lock.js?v=12.3.1';
 const node=(tag,cls,...kids)=>el(tag,{class:cls},...kids);
 function button(t,fn,cls='alt',disabled=false){const b=el('button',{type:'button',class:'fc-btn '+cls,disabled},t);b.addEventListener('click',fn);return b}
 function avatar(p){return conSvg('span',{class:'fc-avatar','aria-hidden':'true'},svg(desdeSala(p.character),p.name))}

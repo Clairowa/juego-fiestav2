@@ -1,3 +1,4 @@
+import {encode,decode,portrait} from "./portrait.js?v=12.3.1";
 // Personajes (Etapa 2): carga del catálogo (data/characters.json) y dibujo de un personaje armado por piezas.
 // Un personaje ("sel") es { cuerpo, color, ropa, sombrero, cara, objeto }: ids del catálogo, o null para "sin pieza".
 const CAMPOS = ["cuerpo", "color", "ropa", "sombrero", "cara", "objeto"];
@@ -41,12 +42,13 @@ function validar(d) {
 
 /* ---------- selección ---------- */
 export const igual = (a, b) => CAMPOS.every(k => (a[k] || null) === (b[k] || null)
-  || (k === "ropa" && !datos.cuerpos[a.cuerpo].ropa && !datos.cuerpos[b.cuerpo].ropa));
+  || (k === "ropa" && datos.cuerpos[a.cuerpo]?.ropa === false && datos.cuerpos[b.cuerpo]?.ropa === false));
 export const listoDe = sel => datos.listos.find(l => igual(l.sel, sel)) || null;
 const azar = a => a[Math.floor(Math.random() * a.length)];
 
 // Devuelve el personaje guardado si sigue siendo válido con el catálogo actual; si no, null.
 export function normalizar(sel) {
+  if (decode(sel)) return encode(decode(sel));
   if (!sel || problemas(datos, sel)) return null;
   return Object.fromEntries(CAMPOS.map(k => [k, sel[k] ?? null]));
 }
@@ -64,6 +66,7 @@ export function azarSel() {
 }
 
 export function resumen(sel) {
+  if (decode(sel)) return "Retrato personalizado";
   const nombre = (col, id) => id && datos[col][id] ? datos[col][id].nombre : "—";
   const cuerpo = datos.cuerpos[sel.cuerpo];
   return `${cuerpo.nombre} · ${datos.colores.find(c => c.id === sel.color).nombre} · Ropa: ${cuerpo.ropa ? nombre("ropas", sel.ropa) : "no aplica"} · Sombrero: ${nombre("sombreros", sel.sombrero)} · Cara: ${nombre("caras", sel.cara)} · Objeto: ${nombre("objetos", sel.objeto)}`;
@@ -72,7 +75,7 @@ export function resumen(sel) {
 /* ---------- dibujo ---------- */
 // El título (a menudo el nombre de otro jugador) se escapa: entra en un atributo HTML y no debe poder cerrarlo ni agregar código.
 const escapar = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-export const svg = (sel, titulo = "Personaje") => `<svg viewBox="0 0 120 130" role="img" aria-label="${escapar(titulo)}">${dibujo(sel)}</svg>`;
+export const svg = (sel, titulo = "Personaje") => decode(sel) ? portrait(decode(sel)).replace("<svg ", () => `<svg role="img" aria-label="${escapar(titulo)}" `) : `<svg viewBox="0 0 120 130" role="img" aria-label="${escapar(titulo)}">${dibujo(sel)}</svg>`;
 
 let sequence=0;function shade(hex,k){return '#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('')}
 function avatarPocket(sel,exp='normal',mode='',still=false,id='FP_AVATAR_ID'){

@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 12.3.1 — Inicio y retratos
+- Acceso directo a Un solo celular, retratos por piezas y seis diseños de polo. Los perfiles antiguos conservan su personaje en Clásicos.
+- Dos pruebas nuevas de retratos. Para verlos en salas, todos deben recargar la página.
+
 ## 12.3.0 — Estabilidad, ruleta y mantenimiento
 - Fase sincronizada de ruleta, con avatares, giro y selección del jugador antes de la defensa.
 - Transiciones cortas al robar y descartar, dado sin reinicios por repintados, soporte de movimiento reducido.

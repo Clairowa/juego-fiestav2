@@ -276,3 +276,8 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .shot-animado { animation: shot-giro .55s ease-out; }
 @keyframes shot-giro { 0% { transform: rotate(-120deg) scale(.65); opacity: .4; } 100% { transform: rotate(0) scale(1); opacity: 1; } }
 @media(prefers-reduced-motion:reduce) { .shot-animado { animation: none; } }
+@font-face{font-family:PartyTitle;src:url(../assets/fonts/title.ttf);font-display:swap}
+@font-face{font-family:PartyBody;src:url(../assets/fonts/body.ttf);font-display:swap}
+#app.paper{padding:0;background:#fff3d6;align-items:flex-start}
+.studio-host{width:min(100%,450px);margin:auto}
+body:has(.paper) #deco{display:none}

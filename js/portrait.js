@@ -1,0 +1,226 @@
+export const colors = [
+  "#ff604c",
+  "#1ac6ae",
+  "#ff84b1",
+  "#3258e4",
+  "#9ee34f",
+  "#ffc637",
+  "#b391ed",
+  "#fe9840",
+];
+export const palettes = {
+  skin: ["#ffdaaf", "#f5a971", "#c4774e", "#945338", "#713c31", "#ffe6d9"],
+  fur: ["#f69b1d", "#faf3df", "#bc8052", "#776689", "#ff9fba", "#74bbdf"],
+  dye: ["#322439", "#814130", "#dd7335", "#ffd05f", "#ec709c", "#7060bf"],
+  shirt: colors,
+  bg: colors,
+};
+const preset = (pet, style, hue, eye, mouth, hat, lens, shirt, bg) => ({
+  pet,
+  style,
+  skin: hue,
+  fur: hue,
+  dye: hue,
+  eye,
+  mouth,
+  hat,
+  lens,
+  shirt,
+  bg,
+  print: shirt % 6,
+});
+export const cast = [
+  preset(1, 0, 0, 0, 0, 1, 0, 6, 6),
+  preset(0, 1, 2, 1, 1, 0, 0, 5, 1),
+  preset(1, 1, 1, 2, 2, 0, 1, 3, 2),
+  preset(0, 2, 3, 0, 3, 3, 0, 0, 3),
+  preset(1, 2, 2, 3, 0, 2, 0, 2, 4),
+  preset(0, 0, 1, 4, 1, 0, 2, 1, 5),
+];
+
+// Orden estable del formato retrato1. Solo índices de paleta y piezas, nunca SVG desde la sala.
+export const limits = {
+  pet: 2,
+  style: 6,
+  skin: 6,
+  fur: 6,
+  dye: 6,
+  eye: 6,
+  mouth: 6,
+  hat: 6,
+  lens: 4,
+  shirt: 8,
+  bg: 8,
+  print: 6,
+};
+export const encode = (o) => ({
+  cuerpo: "retrato1",
+  color: Object.keys(limits)
+    .map((k) => o[k])
+    .join(""),
+});
+export function decode(sel) {
+  if (
+    sel?.cuerpo !== "retrato1" ||
+    typeof sel.color !== "string" ||
+    !/^\d{12}$/.test(sel.color)
+  )
+    return null;
+  const o = {};
+  for (const [i, k] of Object.keys(limits).entries()) {
+    const v = Number(sel.color[i]);
+    if (v >= limits[k]) return null;
+    o[k] = v;
+  }
+  return o;
+}
+const ink = "#281c36";
+export function portrait(o) {
+  const { pet, style: s, eye, mouth, hat, lens } = o,
+    f = pet ? palettes.fur[o.fur] : palettes.skin[o.skin],
+    h = palettes.dye[o.dye];
+  const path = (d, c = "none", sw = 2.6) =>
+      '<path d="' + d + '" fill="' + c + '" stroke-width="' + sw + '"/>',
+    oval = (x, y, r, t, c, sw = 0) =>
+      '<ellipse cx="' +
+      x +
+      '" cy="' +
+      y +
+      '" rx="' +
+      r +
+      '" ry="' +
+      t +
+      '" fill="' +
+      c +
+      '" stroke-width="' +
+      sw +
+      '"/>',
+    pair = (el) =>
+      el + '<g transform="translate(120 0) scale(-1 1)">' + el + "</g>";
+  let behind = "",
+    front = "";
+  if (pet) {
+    behind = pair(
+      [
+        path("M16 56 Q8 36 12 19 Q33 23 43 40Z", f) +
+          path("M19 46L18 29L34 38Z", "#ffafa5", 0),
+        oval(28, 34, 11, 28, f, 3) + oval(28, 34, 5, 21, "#ffb5bb"),
+        oval(26, 37, 16, 16, f, 3) + oval(26, 37, 9, 9, "#723c34"),
+        path("M17 39Q0 49 11 76Q20 87 36 45Z", "#8f5036"),
+        oval(27, 37, 16, 16, ink),
+        oval(22, 49, 17, 19, f, 3) + oval(20, 49, 10, 12, "#ffcccf"),
+      ][s],
+    );
+    front =
+      pair(oval(46, 80, 26, 13, "#fff0d7")) + oval(60, 84, 28, 11, "#fff0d7");
+    if (s === 4) front += pair(oval(41, 61, 14, 15, "#59465a"));
+    if (s === 0)
+      front += pair(path("M24 61l8 3-9 1M25 69l7 1-5 3", "#bd561b", 0));
+  } else {
+    behind = pair(oval(22, 63, 8, 10, f, 3));
+    if ([1, 3, 4].includes(s))
+      behind =
+        path("M18 91Q8 21 57 19Q111 15 102 91Q89 107 18 91Z", h) + behind;
+    if (s === 4) behind += pair(oval(28, 28, 15, 15, h, 3));
+    front =
+      path(
+        [
+          "M20 59Q9 30 34 25L29 18Q44 22 53 16Q88 3 97 39L101 38L96 61L84 40Q66 52 44 45L52 36L29 45Z",
+          "M19 61Q7 17 57 16Q104 12 100 65Q80 55 72 32Q56 52 30 47L22 64Z",
+          "M20 55Q7 52 14 36Q9 20 30 22Q32 8 48 15Q61 2 74 15Q94 9 96 27Q111 33 98 54L88 44Q75 50 66 41Q54 51 42 42Q33 49 26 44Z",
+          "M18 62Q9 18 59 16Q110 16 101 61L88 46H60L54 32L51 46H30Z",
+          "M19 60Q10 17 59 18Q106 13 100 60Q70 49 60 31Q45 51 22 57Z",
+          "M20 54Q12 13 60 17Q107 19 99 57Q95 30 61 31Q29 28 20 54Z",
+        ][s],
+        h,
+      ) + path("M32 30Q37 25 46 25", "none", 0);
+  }
+  let dot = oval(42, 62, 4.7, 7.2, ink) + oval(43, 59, 1.6, 2, "white"),
+    wink = path("M36 63Q42 55 48 63", "none", 3.6);
+  let eyes = [
+    pair(dot),
+    dot + path("M72 63Q78 55 84 63", "none", 3.6),
+    pair(wink),
+    pair(path("M36 60H48", "none", 3.8) + oval(43, 63, 4, 4, ink)),
+    pair(oval(42, 62, 7, 8, "white", 2) + oval(44, 63, 4, 5, ink)),
+    pair(path("M42 69Q24 55 42 57Q59 51 42 69Z", "#fb4964", 2)),
+  ][eye];
+  let lip = path(
+    [
+      "M52 79Q60 89 68 79",
+      "M50 77H70Q62 97 50 77Z",
+      "M50 79Q56 85 60 78Q65 85 70 79",
+      "M53 81Q63 84 69 77",
+      "M56 81a4 5 0 1 0 8 0a4 5 0 1 0-8 0",
+      "M52 81H68",
+    ][mouth],
+    mouth === 1 ? "white" : mouth === 4 ? "#fa7996" : "none",
+    2.9,
+  );
+  if (pet && s === 3)
+    front += pair(path("M23 39Q3 45 12 76Q20 87 29 45Z", "#955537"));
+  if (pet && s === 5) front += oval(60, 69, 7, 8, ink);
+  let glasses = lens
+    ? pair(
+        lens === 1
+          ? oval(41, 62, 14, 14, "#fff2", 2.7)
+          : path(
+              "M26 54H55L52 67Q39 81 28 66Z",
+              lens === 2 ? "#28223b" : "#ff79896b",
+            ) + (lens === 2 ? path("M33 64L39 58M40 66L48 58", "#fff", 0) : ""),
+      ) + path("M55 60Q60 57 65 60")
+    : "";
+  let cap = [
+    "",
+    path("M35 34L60 7L85 34Z", "#ffca36") +
+      path("M49 20H71L66 15H54ZM40 30H80L75 25H45Z", "#ff679c", 0) +
+      path("M34 34H86", "none", 4) +
+      oval(60, 8, 4.7, 4.7, "#ffca36", 2.5),
+    path("M38 35L32 13L51 23L60 7L70 23L88 13L82 35Z", "#ffcb35") +
+      oval(60, 27, 4, 4, "#ff647e"),
+    path("M21 41Q21 10 61 10Q94 10 99 41Z", "#f95e45") +
+      path("M17 40Q65 29 104 40Q114 51 77 46H17Z", "#ff8062") +
+      path("M54 29L61 17L68 29Z", "white", 0),
+    pair(path("M60 25Q23 0 33 39Q43 44 60 25Z", "#ff5884")) +
+      oval(60, 25, 8, 8, "#ffb4cc", 2.6),
+    path("M21 63C3 1 117 1 99 63", "none", 6) +
+      pair(oval(19, 62, 9, 17, "#6455de", 3) + oval(17, 62, 4, 10, "#a4a4ff")),
+  ][hat];
+  const design = [
+    "",
+    path("M32 103H88L92 107H28ZM40 114H80L70 118H50Z", "white", 0),
+    path(
+      "M60 99L64 106L73 106L66 112L68 120L60 115L52 120L54 112L47 106L56 106Z",
+      "#ffdc45",
+      2,
+    ),
+    path("M57 99H69L62 108H69L52 121L56 111H50Z", "white", 2),
+    path("M30 104L41 96L60 108L79 96L90 104L60 120Z", "white", 1.5),
+    path("M34 101Q60 135 86 101L81 96Q60 121 39 96Z", ink, 1) +
+      pair(path("M47 108L46 118", "white", 3)),
+  ][o.print];
+  return (
+    '<svg style="clip-path:circle(50%)" viewBox="0 0 120 120" stroke="' +
+    ink +
+    '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"> <circle cx="60" cy="60" r="59" fill="' +
+    colors[o.bg] +
+    '" stroke-width="2"/>' +
+    behind +
+    path("M26 108Q32 90 60 90Q88 90 94 108Q60 131 26 108Z", colors[o.shirt]) +
+    design +
+    path("M40 96Q60 110 80 96", "none", 2) +
+    path("M20 62C20 14 100 14 100 62C100 109 20 109 20 62Z", f, 3.3) +
+    front +
+    pair(oval(33, 72, 6, 3, "#f968786e")) +
+    eyes +
+    (pet && s === 5
+      ? ""
+      : pet
+        ? path("M56 71Q60 69 64 71L60 74Z", ink)
+        : path("M59 68l-2 3h4", "none", 2)) +
+    lip +
+    glasses +
+    cap +
+    "</svg>"
+  );
+}
