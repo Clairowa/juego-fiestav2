@@ -803,3 +803,8 @@ button.ab-carta[aria-pressed="true"] {
   border: 2px solid var(--ink);
   border-radius: 8px;
 }
+
+.ajustes-partida > button[aria-pressed="true"] {
+  background: var(--pink);
+  color: var(--ink);
+}

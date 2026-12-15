@@ -3,8 +3,8 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { validar } from "./content-schema.js?v=12.3.3";
-export { validar } from "./content-schema.js?v=12.3.3";
+import { validar } from "./content-schema.js?v=12.3.4";
+export { validar } from "./content-schema.js?v=12.3.4";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
@@ -39,6 +39,16 @@ export const filtrar = (items, { categoria, intensidad, modalidad, jugadores }) 
   && (jugadores !== 2 || (it.votos || 1) === 1)
   && (it.category === "todas" || it.category.includes(categoria)) && it.intensity === intensidad
   && (!it.modalidades || !modalidad || it.modalidades.includes(modalidad)));
+
+// El complemento +18 sustituye únicamente los retos de Picante.
+export function mazoPartida(items, opciones) {
+  if (opciones.intensidad !== 3) return filtrar(items, opciones);
+  const juego = items.filter(i => i.game === "verdad-o-reto");
+  return [
+    ...filtrar(juego, { ...opciones, intensidad: 2 }).filter(i => i.type === "truth"),
+    ...filtrar(juego, opciones).filter(i => i.type === "dare")
+  ];
+}
 
 // Mazo persistente por juego: los IDs no usados tienen prioridad; después, los más antiguos.
 const memoria = new Map(), sinPersistir = new Set();

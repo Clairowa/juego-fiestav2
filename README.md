@@ -1,4 +1,4 @@
-# Fiesta Party — v12.3.3
+# Fiesta Party — v12.3.4
 
 Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS y módulos JavaScript sin frameworks; GitHub Pages y Firebase Realtime Database.
 
@@ -14,7 +14,9 @@ Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS
 
 El impostor, Bomba de palabras, ¿Cuánto me conoces? y Palabra prohibida permanecen en Próximamente.
 
-Los cuatro juegos de preguntas tienen **948 ítems activos** en el banco. Las categorías son Amigos, Pareja y Fiesta, con intensidades Normal (1) y Picante (2).
+Los cuatro juegos de preguntas tienen **993 ítems activos**. Hay 948 de Normal (1) y Picante (2), más 45 retos opcionales para adultos (3). Las categorías son Amigos, Pareja y Fiesta.
+
+En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picante. En local, quien maneja el teléfono confirma la edad y el acuerdo del grupo. En línea, el anfitrión confirma el acuerdo antes de iniciar y cada dispositivo acepta antes de ver cartas. La sala no espera una votación unánime. Es una declaración voluntaria y los JSON de GitHub Pages son públicos. Al volver al lobby desde +18 se restablece Normal.
 
 ## Estructura
 

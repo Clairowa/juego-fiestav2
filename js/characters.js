@@ -1,4 +1,4 @@
-import {encode,decode,portrait} from "./portrait.js?v=12.3.3";
+import {encode,decode,portrait} from "./portrait.js?v=12.3.4";
 // Personajes (Etapa 2): carga del catálogo (data/characters.json) y dibujo de un personaje armado por piezas.
 // Un personaje ("sel") es { cuerpo, color, ropa, sombrero, cara, objeto }: ids del catálogo, o null para "sin pieza".
 const CAMPOS = ["cuerpo", "color", "ropa", "sombrero", "cara", "objeto"];

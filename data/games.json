@@ -94,7 +94,8 @@
       "estilo": "turnos",
       "contenido": [
         "verdades.json",
-        "retos.json"
+        "retos.json",
+        "retos-adultos.json"
       ],
       "guia": {
         "jugadores": "2–15",
@@ -108,6 +109,7 @@
         ],
         "reglas": [
           "Cada turno ofrece una verdad y un reto distintos.",
+          "Retos +18 es opcional y solo para grupos de adultos que estén de acuerdo. Combina verdades de Picante con retos exclusivos. Las llamadas y mensajes se simulan.",
           "Puedes pasar o terminar un turno sin penalización ni obligación de contar algo.",
           "El salvavidas Shot permite saltar un turno con una tirada simbólica. Hay uno por persona, o dos si la partida supera diez turnos."
         ],

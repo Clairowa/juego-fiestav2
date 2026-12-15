@@ -19,7 +19,10 @@ export function validar(json, juego, ruta = "contenido") {
     else if (vistos.has(it.id)) error("ID repetido"); else vistos.add(it.id);
     if (it.game !== juego) error("game debe ser " + juego);
     if (!(it.category === "todas" || (Array.isArray(it.category) && it.category.length && new Set(it.category).size===it.category.length && it.category.every(c => CATEGORIAS.includes(c))))) error("categoría inválida");
-    if (!INTENSIDADES.includes(it.intensity)) error("intensidad debe ser 1 o 2");
+    const adulto = juego === "verdad-o-reto" && ruta.endsWith("/retos-adultos.json");
+    if (adulto) {
+      if (it.intensity !== 3 || it.type !== "dare") error("solo retos +18 en este archivo");
+    } else if (!INTENSIDADES.includes(it.intensity)) error("intensidad debe ser 1 o 2");
     if (!TIPOS[juego]?.includes(it.type)) error("tipo inválido para el juego");
     if (typeof it.text !== "string" || !it.text.trim()) error("falta texto");
     if (typeof it.active !== "boolean") error("active debe ser true o false");

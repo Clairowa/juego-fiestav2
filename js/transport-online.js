@@ -2,10 +2,10 @@
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=12.3.3";
-import { ordenar } from "./rooms.js?v=12.3.3";
-import { desdeSala } from "./characters.js?v=12.3.3";
-import { firma } from "./content-manager.js?v=12.3.3";
+import { getDb, getUid } from "./firebase.js?v=12.3.4";
+import { ordenar } from "./rooms.js?v=12.3.4";
+import { desdeSala } from "./characters.js?v=12.3.4";
+import { firma } from "./content-manager.js?v=12.3.4";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
@@ -59,6 +59,11 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     const order = lista(meta.order), total = meta.rounds || order.length;
     // Si el contenido de este celular no coincide con el del anfitrión (página en caché), no se puede jugar bien.
     if (meta.contentVersion !== version || order.some(id => !porId.has(id)) || (turnos && (!meta.turn || order.length !== total*2 || order.some((id,i) => porId.get(id)?.type !== (i%2 ? "dare" : "truth"))))) return { ...base, error: "version" };
+    if (turnos && order.some(id => {
+      const carta = porId.get(id);
+      const nivel = meta.intensity === 3 && carta.type === "truth" ? 2 : (meta.intensity ?? 1);
+      return carta.intensity !== nivel;
+    })) return { ...base, error: "version" };
     const q = meta.q || 0, hechas = fase === "final" ? total : q;
     const pareja = i => order.slice(i*2,i*2+2).map(id => porId.get(id));
     const respuestas = i => en(votos,i) || {};
@@ -146,7 +151,7 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
       if (reiniciando || !m || m.host !== uid || m.state === "lobby") return;
       reiniciando = true;
       const base = { host: m.host, state: "lobby", created: m.created };
-      if (m.category) base.category = m.category; if (m.intensity) base.intensity = m.intensity;
+      if (m.category) base.category = m.category; if (m.intensity) base.intensity = m.intensity === 3 ? 1 : m.intensity;
       if (m.game) base.game = m.game; if (m.rounds) base.rounds = m.rounds;
       try { await update(ref(getDb(), `rooms/${codigo}`), { meta: base, votes: null, salvavidas: null }); }
       finally { reiniciando = false; }

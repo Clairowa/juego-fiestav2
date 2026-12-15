@@ -1,15 +1,15 @@
 // Arranque de Fiesta Party. El perfil no necesita Firebase: la conexión se prueba solo cuando se pide (Etapa 4 la usará para las salas).
-import { el } from "./dom.js?v=12.3.3";
-import { cargarCatalogo, normalizar } from "./characters.js?v=12.3.3";
-import { cargarPerfil, estado } from "./state.js?v=12.3.3";
-import { registrar, ir, regresar } from "./navigation.js?v=12.3.3";
-import { pintarPerfil } from "./profile.js?v=12.3.3";
-import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js?v=12.3.3";
-import { pintarCatalogo } from "./catalog.js?v=12.3.3";
-import { pintarGuiaModos } from "./guia-modos.js?v=12.3.3";
-import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js?v=12.3.3";
-import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=12.3.3";
-import { explicarError } from "./connection-status.js?v=12.3.3";
+import { el } from "./dom.js?v=12.3.4";
+import { cargarCatalogo, normalizar } from "./characters.js?v=12.3.4";
+import { cargarPerfil, estado } from "./state.js?v=12.3.4";
+import { registrar, ir, regresar } from "./navigation.js?v=12.3.4";
+import { pintarPerfil } from "./profile.js?v=12.3.4";
+import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js?v=12.3.4";
+import { pintarCatalogo } from "./catalog.js?v=12.3.4";
+import { pintarGuiaModos } from "./guia-modos.js?v=12.3.4";
+import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js?v=12.3.4";
+import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=12.3.4";
+import { explicarError } from "./connection-status.js?v=12.3.4";
 
 registrar("perfil", pintarPerfil);
 registrar("menu", pintarMenu);
@@ -40,10 +40,10 @@ function perezosa(ruta, funcion) {
     if (contexto.vigente()) return modulo[funcion](app, datos, contexto);
   };
 }
-registrar("fiesta-cards", perezosa("./cards-ui.js?v=12.3.3", "pintarCards"));
-registrar("lobby", perezosa("./lobby.js?v=12.3.3", "pintarLobby"));
-registrar("unirse", perezosa("./lobby.js?v=12.3.3", "pintarUnirse"));
-registrar("sala-nueva", perezosa("./lobby.js?v=12.3.3", "pintarSalaNueva"));
+registrar("fiesta-cards", perezosa("./cards-ui.js?v=12.3.4", "pintarCards"));
+registrar("lobby", perezosa("./lobby.js?v=12.3.4", "pintarLobby"));
+registrar("unirse", perezosa("./lobby.js?v=12.3.4", "pintarUnirse"));
+registrar("sala-nueva", perezosa("./lobby.js?v=12.3.4", "pintarSalaNueva"));
 
 // Enlace de invitación: ?sala=ABCD
 const enlaceSala = new URLSearchParams(location.search).get("sala");

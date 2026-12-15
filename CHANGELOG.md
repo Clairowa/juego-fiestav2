@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 12.3.4 — Retos nuevos
+- Reescribimos los 90 retos de Normal y Picante sin cambiar sus IDs ni las verdades.
+- Añadimos 45 retos +18 opcionales con confirmación de edad y 15 retos por categoría. Todos los participantes deben recargar para usar el mismo mazo.
+
 ## 12.3.3 — Navegación
 - Volver respeta el acceso desde Inicio, Jugar o la ficha de reglas. Cambiar jugadores y volver desde los ajustes conserva el recorrido original.
 - Los botones de regreso reutilizan el historial para evitar que Atrás vuelva a abrir la pantalla que se acaba de cerrar.

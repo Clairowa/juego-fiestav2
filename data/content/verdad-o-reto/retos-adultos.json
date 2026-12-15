@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "vr-adulto-001",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "chat",
+      "text": "Simula una llamada a quien buscarías para una noche sin compromiso. No digas nombres. Termina pidiendo que te preste su cargador."
+    },
+    {
+      "id": "vr-adulto-002",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "humor negro",
+      "text": "Tu historial de búsquedas va a declarar ante un juez. Negocia su silencio en dos frases sin abrir el celular."
+    },
+    {
+      "id": "vr-adulto-003",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "deseo",
+      "text": "Describe algo cotidiano que te parece sexy sin nombrarlo. Que el resto lo adivine en dos intentos."
+    },
+    {
+      "id": "vr-adulto-004",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "duelo",
+      "text": "Alguien elige una palabra que mata el deseo. Úsala en la frase más seductora que puedas improvisar."
+    },
+    {
+      "id": "vr-adulto-005",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "ex",
+      "text": "Tu ex te escribe «¿repetimos?». Da la respuesta que darías con sueño y la que darías con amor propio."
+    },
+    {
+      "id": "vr-adulto-006",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "actuación",
+      "text": "Haz de recepcionista de hotel cuando dos amantes piden discreción y aparece un familiar en la fila."
+    },
+    {
+      "id": "vr-adulto-007",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "ingenio",
+      "text": "Diseña una señal secreta para pedirle ayuda a un amigo cuando tu cita propone un trío y tú quieres irte a casa."
+    },
+    {
+      "id": "vr-adulto-008",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "chat",
+      "text": "Dicta un mensaje de madrugada que deje claro que buscas sexo casual y que un «no» está bien. No lo envíes."
+    },
+    {
+      "id": "vr-adulto-009",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "duelo",
+      "text": "Pide al grupo un oficio. Improvisa una frase de doble sentido usando solo vocabulario de ese trabajo."
+    },
+    {
+      "id": "vr-adulto-010",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "humor negro",
+      "text": "Despide con honores a la ropa interior que guardabas para una ocasión especial y nunca salió del cajón."
+    },
+    {
+      "id": "vr-adulto-011",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "actuación",
+      "text": "Finge que quieres comprar preservativos y la persona de la caja anuncia por altavoz que falta el precio."
+    },
+    {
+      "id": "vr-adulto-012",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "deseo",
+      "text": "Haz un ranking de tres cosas que pueden encender una cita sin tocar a nadie. Defiende el primer lugar."
+    },
+    {
+      "id": "vr-adulto-013",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "ingenio",
+      "text": "Crea un lema para una app de encuentros que solo funciona cuando ya superaste a tu ex."
+    },
+    {
+      "id": "vr-adulto-014",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "grupo",
+      "text": "Organiza una rueda de prensa para desmentir un romance ficticio. Acepta dos preguntas y acaba confirmándolo por accidente."
+    },
+    {
+      "id": "vr-adulto-015",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "chat",
+      "text": "Lee en voz alta una respuesta inventada a «¿qué llevas puesto?» que empiece provocadora y acabe en desastre doméstico."
+    },
+    {
+      "id": "vr-adulto-016",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "deseo",
+      "text": "Dile a tu pareja una forma de hacerte sentir deseado que no implique desvestirse. Dale un ejemplo concreto."
+    },
+    {
+      "id": "vr-adulto-017",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "cita",
+      "text": "Diseña una noche íntima en tres pasos. Tu pareja puede sustituir uno por algo que le apetezca más."
+    },
+    {
+      "id": "vr-adulto-018",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "duelo",
+      "text": "Propón dos fantasías inventadas, una romántica y otra atrevida. Que tu pareja adivine cuál te da más curiosidad."
+    },
+    {
+      "id": "vr-adulto-019",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "chat",
+      "text": "Improvisa un audio de diez segundos para tentar a tu pareja a irse antes de una fiesta. Deja el final en suspenso."
+    },
+    {
+      "id": "vr-adulto-020",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "actuación",
+      "text": "Interpreta a dos desconocidos que se reconocen en el bar de un hotel. Tu pareja decide qué secreto comparten."
+    },
+    {
+      "id": "vr-adulto-021",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "deseo",
+      "text": "Explica cómo te gustaría que te pidieran un beso en un momento de tensión. Di la frase mirando a tu pareja si acepta."
+    },
+    {
+      "id": "vr-adulto-022",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "ingenio",
+      "text": "Inventa una palabra clave para proponer intimidad y otra para pedir solo abrazos. Úsalas en una conversación de supermercado."
+    },
+    {
+      "id": "vr-adulto-023",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "cita",
+      "text": "Elige música, luz y un detalle inesperado para una noche juntos. Que tu pareja adivine qué ambiente buscas."
+    },
+    {
+      "id": "vr-adulto-024",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "duelo",
+      "text": "Describe una escena sensual de película en cinco palabras. Tu pareja tiene otras cinco para convertirla en comedia."
+    },
+    {
+      "id": "vr-adulto-025",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "actuación",
+      "text": "Haz un tutorial de cómo seducirte cuando llevas doce horas de trabajo. Incluye un error que arruinaría el plan."
+    },
+    {
+      "id": "vr-adulto-026",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "deseo",
+      "text": "Completa en voz alta «Me da curiosidad probar…» y «Para sentirme a gusto necesitaría…». Puede ser una cita imaginaria."
+    },
+    {
+      "id": "vr-adulto-027",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "chat",
+      "text": "Convierte un recordatorio de tareas domésticas en una invitación con doble sentido para tu pareja."
+    },
+    {
+      "id": "vr-adulto-028",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "cita",
+      "text": "Propón un juego de roles para una cita. Presenta a tu personaje y deja que tu pareja elija si entra en escena."
+    },
+    {
+      "id": "vr-adulto-029",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "ingenio",
+      "text": "Ponle título a una novela erótica inspirada en una costumbre de ustedes. Lee la primera línea como si fuera un audiolibro."
+    },
+    {
+      "id": "vr-adulto-030",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "deseo",
+      "text": "Haz un menú íntimo con algo que te gusta, algo que conversarías primero y algo que prefieres dejar fuera."
+    },
+    {
+      "id": "vr-adulto-031",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "presentación",
+      "text": "Escribe en el aire el título de tu perfil de citas para adultos. Léelo y añade una condición innegociable."
+    },
+    {
+      "id": "vr-adulto-032",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "humor negro",
+      "text": "Tu libido ha renunciado por malas condiciones laborales. Lee su carta y ofrece un beneficio para que regrese."
+    },
+    {
+      "id": "vr-adulto-033",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "grupo",
+      "text": "El grupo te da dos ingredientes. Inventa el nombre de una película para adultos y cuenta su trama en una frase."
+    },
+    {
+      "id": "vr-adulto-034",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "duelo",
+      "text": "Reta a alguien a darte una frase de oficina. Conviértela en una indirecta de dormitorio sin cambiar una palabra."
+    },
+    {
+      "id": "vr-adulto-035",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "actuación",
+      "text": "Interpreta la mañana después de una aventura ficticia. Intenta averiguar el nombre de tu cita sin preguntárselo."
+    },
+    {
+      "id": "vr-adulto-036",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "ingenio",
+      "text": "Vende una cama que cruje como una ventaja para una pareja apasionada. Responde a una objeción del público."
+    },
+    {
+      "id": "vr-adulto-037",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "chat",
+      "text": "Inventa un mensaje para aclarar si «ver una peli» significa película, besos o algo más. Hazlo sin romper el encanto."
+    },
+    {
+      "id": "vr-adulto-038",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "deseo",
+      "text": "Elige entre voz, perfume y mirada. Defiende tu favorito como si fuera el secreto universal de la atracción sexual."
+    },
+    {
+      "id": "vr-adulto-039",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "humor negro",
+      "text": "Te toca explicar por qué tu juguete íntimo se encendió en la maleta. Improvisa la conversación con el personal del aeropuerto."
+    },
+    {
+      "id": "vr-adulto-040",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "cita",
+      "text": "Diseña una cita de una noche en una ciudad donde nadie te conoce. Di qué harías antes de decidir si sigues."
+    },
+    {
+      "id": "vr-adulto-041",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "actuación",
+      "text": "Eres la voz del ascensor de un hotel para parejas. Anuncia tres pisos con servicios cada vez más extravagantes."
+    },
+    {
+      "id": "vr-adulto-042",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "duelo",
+      "text": "Haz que adivinen que estás proponiendo una noche de pasión usando solo nombres de platos de restaurante."
+    },
+    {
+      "id": "vr-adulto-043",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "grupo",
+      "text": "Presenta una ley absurda para mejorar los encuentros casuales. Deja que el grupo proponga una enmienda y voten."
+    },
+    {
+      "id": "vr-adulto-044",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "ingenio",
+      "text": "Da un consejo sobre sexo seguro como si fueras comentarista en la final de un mundial."
+    },
+    {
+      "id": "vr-adulto-045",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "active": true,
+      "tema": "coqueteo",
+      "text": "Improvisa una invitación atrevida para un personaje ficticio. El grupo elige si te responde su pareja, su asistente o su loro."
+    }
+  ]
+}

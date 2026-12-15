@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "vr-dare-001",
@@ -9,9 +9,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Imita a un presentador de noticias.",
+      "text": "Imita cómo entra alguien de aquí cuando llega tarde. A ver cuánto tardan en reconocerse.",
       "active": true,
-      "tema": "humor"
+      "tema": "imitación"
     },
     {
       "id": "vr-dare-002",
@@ -21,9 +21,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Habla como robot durante diez segundos.",
+      "text": "Guarda cinco segundos de silencio por el dinero que se fue en delivery. Di sus últimas palabras.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "humor negro"
     },
     {
       "id": "vr-dare-003",
@@ -33,9 +33,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz una pose de superhéroe.",
+      "text": "Te acusan de comerte lo último de la refri. Defiéndete usando tres palabras que elijan los demás.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-004",
@@ -45,9 +45,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Inventa un anuncio para un calcetín.",
+      "text": "Cuenta una anécdota del grupo cambiando un detalle. Que descubran qué inventaste.",
       "active": true,
-      "tema": "secretos"
+      "tema": "memoria"
     },
     {
       "id": "vr-dare-005",
@@ -57,9 +57,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Canta una frase como ópera.",
+      "text": "Reta a alguien a mirarse sin reír. Solo pueden decir «qué lamentable» durante diez segundos.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-006",
@@ -69,9 +69,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Dibuja un gato con los ojos cerrados.",
+      "text": "Subasta el objeto más inútil que tengas cerca. Arranca en un millón y justifica el precio.",
       "active": true,
-      "tema": "humor"
+      "tema": "publicidad"
     },
     {
       "id": "vr-dare-007",
@@ -81,9 +81,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Cuenta un chiste malo.",
+      "text": "Tararea una canción como si estuvieras llorando. Da dos intentos para adivinarla.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "música"
     },
     {
       "id": "vr-dare-008",
@@ -93,9 +93,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Imita a un animal sin decir cuál.",
+      "text": "Reparte los papeles de una fuga de zombis. Di quién conduce y por qué tú no deberías llevar el mapa.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-009",
@@ -105,9 +105,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz una estatua durante diez segundos.",
+      "text": "Actúa los tres segundos entre saludar con ganas y descubrir que saludaban a otra persona.",
       "active": true,
-      "tema": "secretos"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-010",
@@ -117,9 +117,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Describe una pizza como si fuera un tesoro.",
+      "text": "Convierte el nombre de alguien de aquí en una contraseña imposible de olvidar. Dila como narrador de fútbol.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-011",
@@ -129,9 +129,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Improvisa una frase de conquista absurda.",
+      "text": "Simula una llamada a tu ex para pedirle algo absurdo que dejaste en su casa. Alguien hace de ex.",
       "active": true,
-      "tema": "humor"
+      "tema": "ex"
     },
     {
       "id": "vr-dare-012",
@@ -141,9 +141,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Actúa una cita desastrosa sin mencionar nombres.",
+      "text": "Lánzale una indirecta a un crush imaginario usando la última comida que pediste.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "coqueteo"
     },
     {
       "id": "vr-dare-013",
@@ -153,9 +153,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz una declaración de amor a una silla.",
+      "text": "Entierra tu dignidad tras mandar un «¿sigues despierto?» a las 3 a. m. Dedícale un epitafio.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "humor negro"
     },
     {
       "id": "vr-dare-014",
@@ -165,9 +165,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Inventa un poema dramático sobre un helado.",
+      "text": "Alguien dice «te veo como amistad». Responde en cinco segundos sin decir «yo también».",
       "active": true,
-      "tema": "secretos"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-015",
@@ -177,9 +177,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Simula una llamada de una celebridad enamorada.",
+      "text": "Di dos motivos por los que tardas en contestar. Uno tiene que ser mentira. Que voten.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "confesión"
     },
     {
       "id": "vr-dare-016",
@@ -189,9 +189,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Vende una camiseta imaginaria como objeto de lujo.",
+      "text": "Recrea cómo disimulas cuando te preguntan por alguien que sí te gusta.",
       "active": true,
-      "tema": "humor"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-017",
@@ -201,9 +201,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Cuenta una historia inventada con final inesperado.",
+      "text": "Elige a tu cómplice para salir de una cita horrible. Inventen una emergencia en diez segundos.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-018",
@@ -213,9 +213,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Interpreta a un villano de telenovela.",
+      "text": "Dicta el audio que mandarías tras darle me gusta a una foto de hace cinco años. No lo envíes.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "chat"
     },
     {
       "id": "vr-dare-019",
@@ -225,9 +225,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz un discurso de disculpas a una planta.",
+      "text": "Haz un cumplido sincero a alguien de aquí sin mencionar su físico. Remata con una pésima frase de conquista.",
       "active": true,
-      "tema": "secretos"
+      "tema": "coqueteo"
     },
     {
       "id": "vr-dare-020",
@@ -237,9 +237,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Baila diez segundos como si protagonizaras un videoclip.",
+      "text": "Te descubrieron viendo historias desde una cuenta llamada Recetas de la Abuela. Explica tu misión.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-021",
@@ -249,9 +249,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Inventa un apodo cariñoso ficticio.",
+      "text": "Recrea un momento de los dos sin hablar. Tu pareja tiene dos intentos para reconocerlo.",
       "active": true,
-      "tema": "humor"
+      "tema": "memoria"
     },
     {
       "id": "vr-dare-022",
@@ -261,9 +261,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Describe una cita ideal en tres palabras.",
+      "text": "Agradece un gesto pequeño de tu pareja que creías que nunca ibas a notar.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "cariño"
     },
     {
       "id": "vr-dare-023",
@@ -273,9 +273,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Escribe un microrrelato romántico improvisado.",
+      "text": "Arma una cita con lo que hay en la habitación y cero presupuesto. Tu pareja decide la hora.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-024",
@@ -285,9 +285,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz un corazón con las manos.",
+      "text": "Cuenten hasta tres y digan a la vez el lugar al que se escaparían. Une los dos destinos en un solo viaje.",
       "active": true,
-      "tema": "secretos"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-025",
@@ -297,9 +297,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Recita un cumplido creativo sin señalar a nadie.",
+      "text": "Imita la cara de tu pareja cuando dice que no tiene hambre y llegan tus papas.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-026",
@@ -309,9 +309,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Imita una escena de película romántica.",
+      "text": "Ponle una letra de dos versos a la rutina más aburrida que comparten.",
       "active": true,
-      "tema": "humor"
+      "tema": "música"
     },
     {
       "id": "vr-dare-027",
@@ -321,9 +321,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Inventa un menú para una cita.",
+      "text": "Narra un domingo juntos a los 80 años. Incluye la discusión más ridícula que seguirán teniendo.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "futuro"
     },
     {
       "id": "vr-dare-028",
@@ -333,9 +333,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Dibuja un corazón sin mirar.",
+      "text": "Describe la sonrisa de tu pareja como si se la explicaras a alguien que nunca la ha visto.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "cariño"
     },
     {
       "id": "vr-dare-029",
@@ -345,9 +345,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Narra un encuentro romántico imaginario.",
+      "text": "Inventen un saludo secreto de tres pasos. Enséñalo y luego intenten repetirlo al doble de velocidad.",
       "active": true,
-      "tema": "secretos"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-030",
@@ -357,9 +357,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Crea un eslogan de una comedia romántica.",
+      "text": "Dibuja en el aire un regalo que le harías. Da una pista si no lo adivina.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "memoria"
     },
     {
       "id": "vr-dare-031",
@@ -369,9 +369,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Improvisa una invitación a una cita de película.",
+      "text": "Vuelve a conquistar a tu pareja como si se acabaran de conocer en la cola de una farmacia.",
       "active": true,
-      "tema": "humor"
+      "tema": "coqueteo"
     },
     {
       "id": "vr-dare-032",
@@ -381,9 +381,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Di un cumplido a un personaje ficticio.",
+      "text": "Repite una frase de tu pareja que te puso nervioso alguna vez. Revela lo que pensaste en silencio.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "memoria"
     },
     {
       "id": "vr-dare-033",
@@ -393,9 +393,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz una escena de seducción cómica hacia un objeto.",
+      "text": "Sostén la mirada diez segundos mientras tu pareja intenta distraerte con preguntas absurdas.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-034",
@@ -405,9 +405,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Describe una cita secreta imaginaria.",
+      "text": "Improvisa un mensaje de buenas noches que deje clarísimo que aún no quieres dormir.",
       "active": true,
-      "tema": "secretos"
+      "tema": "chat"
     },
     {
       "id": "vr-dare-035",
@@ -417,9 +417,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Interpreta a un galán exageradamente nervioso.",
+      "text": "Invita a tu pareja a una cita sin usar las palabras «salir», «quiero», «tú» ni «yo».",
       "active": true,
-      "tema": "creatividad"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-036",
@@ -429,9 +429,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Inventa una frase romántica con tres palabras al azar.",
+      "text": "Dile a tu pareja qué gesto suyo te desconcentra. Pídele que adivine cuándo lo notaste.",
       "active": true,
-      "tema": "humor"
+      "tema": "coqueteo"
     },
     {
       "id": "vr-dare-037",
@@ -441,9 +441,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Susurra una frase dramática como un actor de cine.",
+      "text": "Haz de tu voz interior cuando tu pareja se arregla y tú finges que ya estás listo para salir.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-038",
@@ -453,9 +453,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz una pose de portada de novela romántica.",
+      "text": "Propón dos planes a solas para esta noche. Vende el más sencillo como si fuera clandestino.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "cita"
     },
     {
       "id": "vr-dare-039",
@@ -465,9 +465,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Improvisa una serenata sin mencionar nombres.",
+      "text": "Intercambien piropos cada vez más exagerados durante diez segundos. Empieza tú.",
       "active": true,
-      "tema": "secretos"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-040",
@@ -477,9 +477,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Cuenta un final romántico alternativo para un cuento.",
+      "text": "Traduce «ven cuando puedas» a lo que en realidad quisieras decir un viernes por la noche.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "chat"
     },
     {
       "id": "vr-dare-041",
@@ -489,9 +489,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz un paso de baile inventado.",
+      "text": "Preséntate con un dato real y un talento inventado. Que el resto separe la verdad del cuento.",
       "active": true,
-      "tema": "humor"
+      "tema": "presentación"
     },
     {
       "id": "vr-dare-042",
@@ -501,9 +501,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Presenta la fiesta como un evento deportivo.",
+      "text": "Has llegado a tu propio funeral y la música es pésima. Interrumpe al DJ y pide una canción.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "humor negro"
     },
     {
       "id": "vr-dare-043",
@@ -513,9 +513,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Imita a un DJ sin música.",
+      "text": "Elige rival. Alternen nombres de cosas que jamás llevarían a una boda hasta que alguien dude tres segundos.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-044",
@@ -525,9 +525,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Inventa un lema para esta fiesta.",
+      "text": "Inventa un cóctel sin alcohol que resuma tu personalidad. Ponle nombre y una advertencia.",
       "active": true,
-      "tema": "secretos"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-045",
@@ -537,9 +537,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz una pasarela de diez segundos.",
+      "text": "Busca algo que tengas en común con otra persona en quince segundos. No valen el lugar ni la ropa.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-046",
@@ -549,9 +549,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Nombra cinco snacks rápidamente.",
+      "text": "Interpreta tu peor hábito en cámara lenta para que los demás lo adivinen.",
       "active": true,
-      "tema": "humor"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-047",
@@ -561,9 +561,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Interpreta a un mimo.",
+      "text": "Haz la entrada triunfal de una estrella. Que el grupo improvise tu música de fondo.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "música"
     },
     {
       "id": "vr-dare-048",
@@ -573,9 +573,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Imita un efecto de sonido de videojuego.",
+      "text": "Pregunta a alguien su comida favorita y crea un titular de prensa que lo acuse de robarla.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "memoria"
     },
     {
       "id": "vr-dare-049",
@@ -585,9 +585,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz una coreografía con las manos.",
+      "text": "Tu fantasma solo puede aparecer en un lugar bastante inútil. Di dónde y cómo asustarías a alguien.",
       "active": true,
-      "tema": "secretos"
+      "tema": "humor negro"
     },
     {
       "id": "vr-dare-050",
@@ -597,9 +597,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Cuenta una historia de tres frases.",
+      "text": "Organiza una expedición a Marte. Elige a quien llevarías y dale un cargo para el que nadie está preparado.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-051",
@@ -609,9 +609,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Actúa como si acabaras de ganar un premio absurdo.",
+      "text": "Usa una frase para romper el hielo que nunca te atreverías a decir en serio. Que el grupo la puntúe.",
       "active": true,
-      "tema": "humor"
+      "tema": "coqueteo"
     },
     {
       "id": "vr-dare-052",
@@ -621,9 +621,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Improvisa un brindis con una bebida imaginaria.",
+      "text": "Alguien te dará un lugar insólito. Improvisa una primera cita allí y consigue una segunda en diez segundos.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-053",
@@ -633,9 +633,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz una confesión ficticia de villano.",
+      "text": "Finge mandar un audio coqueto y darte cuenta a mitad de frase de que estás en el chat familiar. Sálvalo.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "chat"
     },
     {
       "id": "vr-dare-054",
@@ -645,9 +645,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Inventa una historia de fiesta con giro dramático.",
+      "text": "Elige a tu representante para una cita a ciegas. Dale cinco segundos para venderte y corrige su peor mentira.",
       "active": true,
-      "tema": "secretos"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-055",
@@ -657,9 +657,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Imita a un influencer promocionando aire.",
+      "text": "Tu vida amorosa acaba de dar señales de vida. Haz el anuncio médico y explica el milagro.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "humor negro"
     },
     {
       "id": "vr-dare-056",
@@ -669,9 +669,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz un baile de celebración exagerado.",
+      "text": "Interpreta dos versiones de ti cuando entra alguien que te gusta. Primero la de tu cabeza y luego la real.",
       "active": true,
-      "tema": "humor"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-057",
@@ -681,9 +681,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Interpreta una escena de espionaje sin levantarte.",
+      "text": "Describe tu tipo ideal como anuncio de alquiler. Incluye un requisito absurdo y qué gastos cubres.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-058",
@@ -693,9 +693,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz un anuncio de una discoteca imaginaria.",
+      "text": "Convierte una queja que tengas de esta fiesta en una excusa para invitar a alguien a bailar.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "coqueteo"
     },
     {
       "id": "vr-dare-059",
@@ -705,9 +705,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Crea un personaje de fiesta y preséntalo.",
+      "text": "Cuenta la peor excusa para dejar una cita que hayas oído o inventado. El grupo decide si te dejaría ir.",
       "active": true,
-      "tema": "secretos"
+      "tema": "confesión"
     },
     {
       "id": "vr-dare-060",
@@ -717,9 +717,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Cuenta una anécdota ficticia como si fuera un escándalo de televisión.",
+      "text": "Alguien hará de cita que solo dice «depende». Descubre en tres preguntas si habrá segunda cita.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-061",
@@ -729,9 +729,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz una rima con tu nombre.",
+      "text": "Pronuncia el discurso de despedida de un chat grupal que murió por culpa de un «hay que vernos».",
       "active": true,
-      "tema": "humor"
+      "tema": "humor negro"
     },
     {
       "id": "vr-dare-062",
@@ -741,9 +741,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Imita una alarma despertadora.",
+      "text": "Alguien te hará una pregunta fácil. Responde mal tres veces seguidas sin repetir respuesta.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-063",
@@ -753,9 +753,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Describe un día normal como película de acción.",
+      "text": "Bautiza al grupo como banda musical y canta el título de su peor éxito.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-064",
@@ -765,9 +765,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Inventa un saludo extraterrestre.",
+      "text": "Explica por qué llegaste a casa con un cono de tránsito. Cada «¿seguro?» te obliga a cambiar la historia.",
       "active": true,
-      "tema": "secretos"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-065",
@@ -777,9 +777,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Dibuja una cara sin levantar el lápiz.",
+      "text": "Cierra los ojos y describe un detalle del avatar de otra persona. Que te ponga nota.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "memoria"
     },
     {
       "id": "vr-dare-066",
@@ -789,9 +789,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Cuenta una cita ficticia como reportero de chismes.",
+      "text": "Imagina que tu ex y tu crush te saludan a la vez. Enséñanos cómo sales del apuro sin fingir un desmayo.",
       "active": true,
-      "tema": "humor"
+      "tema": "ex"
     },
     {
       "id": "vr-dare-067",
@@ -801,9 +801,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Interpreta un coqueteo fallido con una almohada.",
+      "text": "Convence a alguien de que «jajaja» era una declaración de amor. Tiene derecho a una objeción.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-068",
@@ -813,9 +813,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Improvisa una explicación absurda para llegar tarde a una cita.",
+      "text": "Cuenta tu última ilusión amorosa con tres emojis hablados. Deja que inventen el final.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "chat"
     },
     {
       "id": "vr-dare-069",
@@ -825,9 +825,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz una escena de celos por una hamburguesa.",
+      "text": "Escenifica el momento en que tu crush dice «te quiero presentar a alguien» y señala a tu mejor amigo.",
       "active": true,
-      "tema": "secretos"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-070",
@@ -837,9 +837,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Di una frase de conquista con voz de villano.",
+      "text": "Da un premio a quien mejor te cubriría si una cita sale mal. Cuenta qué mentira jamás debería improvisar.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-071",
@@ -849,9 +849,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Inventa un nombre para un restaurante romántico.",
+      "text": "Lee el testamento de la última porción de pizza. Decide quién la heredó y quién impugnará el reparto.",
       "active": true,
-      "tema": "humor"
+      "tema": "humor negro"
     },
     {
       "id": "vr-dare-072",
@@ -861,9 +861,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Describe el regalo ideal sin decir su nombre.",
+      "text": "Intenta hacer reír a tu pareja en diez segundos sin tocarla ni hacer cosquillas.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-073",
@@ -873,9 +873,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz una mini entrevista a una pareja imaginaria.",
+      "text": "Interpreta a un guía turístico que enseña el rincón favorito de ustedes como si fuera una maravilla mundial.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-074",
@@ -885,9 +885,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Recita una promesa divertida a tu comida favorita.",
+      "text": "Inventa un apodo cariñoso combinando una manía de tu pareja y un postre. Deja que lo apruebe.",
       "active": true,
-      "tema": "secretos"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-075",
@@ -897,9 +897,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Dibuja dos estrellas entrelazadas.",
+      "text": "Pide una canción para tu pareja como si llamaras a la radio. Incluye una dedicatoria que solo ustedes entiendan.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "cariño"
     },
     {
       "id": "vr-dare-076",
@@ -909,9 +909,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Crea una carta de amor de una sola frase.",
+      "text": "Dedica una mirada de película a tu pareja. Que elija si la escena es de romance, sospecha o hambre.",
       "active": true,
-      "tema": "humor"
+      "tema": "coqueteo"
     },
     {
       "id": "vr-dare-077",
@@ -921,9 +921,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Actúa como protagonista de una cita a ciegas ficticia.",
+      "text": "Cuenta cómo habría sido su primer encuentro si hubieras dicho todo lo que pensabas. Puedes inventar el final.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "memoria"
     },
     {
       "id": "vr-dare-078",
@@ -933,9 +933,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Describe un beso de película sin actuarlo.",
+      "text": "Haz una lista de tres motivos para cancelar los planes y quedarse juntos. El último debe ser indefendible.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-079",
@@ -945,9 +945,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Inventa una escena romántica con un paraguas.",
+      "text": "Presenta un informe del clima sobre la tensión entre ustedes. Incluye una alerta de último minuto.",
       "active": true,
-      "tema": "secretos"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-080",
@@ -957,9 +957,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz un anuncio de perfume imaginario.",
+      "text": "Describe una sorpresa romántica dando solo pistas de sonido y olor. Que tu pareja intente adivinarla.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "cita"
     },
     {
       "id": "vr-dare-081",
@@ -969,9 +969,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz un ritmo dando palmas.",
+      "text": "El grupo elige un objeto. En diez segundos inventa una superstición sobre él y cómo romper la maldición.",
       "active": true,
-      "tema": "humor"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-082",
@@ -981,9 +981,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Inventa una canción sobre una papa.",
+      "text": "Elige a alguien para un duelo de doblaje. Mueve los labios sin hablar y deja que invente tu excusa por llegar tarde.",
       "active": true,
-      "tema": "aventuras"
+      "tema": "duelo"
     },
     {
       "id": "vr-dare-083",
@@ -993,9 +993,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Actúa como comentarista de un baile imaginario.",
+      "text": "Véndete como compañero de viaje. Incluye dos ventajas y una queja probable de tu compañero de cuarto.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "presentación"
     },
     {
       "id": "vr-dare-084",
@@ -1005,9 +1005,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Describe un sombrero invisible.",
+      "text": "Representa tu reacción al ganar la lotería y luego descubrir que el boleto era de ayer.",
       "active": true,
-      "tema": "secretos"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-085",
@@ -1017,9 +1017,9 @@
       ],
       "intensity": 1,
       "type": "dare",
-      "text": "Haz una imitación de un teléfono antiguo.",
+      "text": "Da un brindis imaginario por alguien que acabas de conocer. Incluye una predicción disparatada sobre su futuro.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-086",
@@ -1029,9 +1029,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Inventa un rumor absurdo sobre un personaje ficticio.",
+      "text": "Haz de cupido entre dos objetos de la sala. Di por qué se atraen y qué los separaría mañana.",
       "active": true,
-      "tema": "humor"
+      "tema": "grupo"
     },
     {
       "id": "vr-dare-087",
@@ -1041,9 +1041,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Simula una entrevista después de ganar un concurso ridículo.",
+      "text": "Lee «llegué bien» de tres formas. Que adivinen cuál significa «invítame a volver».",
       "active": true,
-      "tema": "aventuras"
+      "tema": "chat"
     },
     {
       "id": "vr-dare-088",
@@ -1053,9 +1053,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Haz un monólogo de telenovela sobre perder un zapato.",
+      "text": "Recibe un premio por confundir amabilidad con coqueteo. Agradece a quienes alimentaron la ilusión.",
       "active": true,
-      "tema": "personalidad"
+      "tema": "actuación"
     },
     {
       "id": "vr-dare-089",
@@ -1065,9 +1065,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Presenta una alfombra roja imaginaria.",
+      "text": "Propón un nombre de perfume inspirado en tu mayor defecto al ligar. Haz el anuncio en voz baja.",
       "active": true,
-      "tema": "secretos"
+      "tema": "ingenio"
     },
     {
       "id": "vr-dare-090",
@@ -1077,9 +1077,9 @@
       ],
       "intensity": 2,
       "type": "dare",
-      "text": "Improvisa una excusa divertida para una salida desastrosa.",
+      "text": "Con alguien que acepte, improvisa una despedida en la que los dos intentan quedarse un rato más. Empieza tú.",
       "active": true,
-      "tema": "creatividad"
+      "tema": "coqueteo"
     }
   ]
 }
