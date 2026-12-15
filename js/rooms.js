@@ -3,11 +3,11 @@
 //                         rooms/{CODIGO}/players/{uid} { name, character, online, joinedAt }
 // Este archivo solo habla con Firebase; la pantalla vive en lobby.js. Se carga cuando se necesita una sala.
 import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { connect, getDb, getUid } from "./firebase.js?v=12.4.1";
-import { guardarSala, olvidarSala } from "./state.js?v=12.4.1";
-import { paraSala } from "./characters.js?v=12.4.1";
+import { connect, getDb, getUid } from "./firebase.js?v=13.0.0";
+import { guardarSala, olvidarSala } from "./state.js?v=13.0.0";
+import { paraSala } from "./characters.js?v=13.0.0";
 
-import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=12.4.1";
+import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=13.0.0";
 export { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico };
 export const RELEVO_MS = 6000;
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ"; // sin I, L ni O para que no se confundan con 1 y 0
@@ -187,7 +187,7 @@ export function exceso(jugadores, anfitrion) {
 }
 export const tomarAnfitrion = codigo => set(R(codigo, "meta/host"), getUid());
 export const elegirJuego = (codigo, id, intensidad) => update(R(codigo, "meta"),
-  intensidad === 3 ? { game: id, intensity: 1 } : { game: id });
+  {game:id,phase:null,cardsMode:null,...(id==="fiesta-cards"||intensidad===3?{intensity:1}:{})});
 export const expulsar = (codigo, uid) => remove(R(codigo, `players/${uid}`));
 
 export const fijarAjustes = (codigo, opciones) => update(R(codigo, "meta"), { category: opciones.categoria, intensity: opciones.intensidad, rounds: null });

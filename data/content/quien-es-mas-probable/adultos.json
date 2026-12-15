@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "qp-adultos-001",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que pida consejo sobre sexo y termine dando una charla?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "qp-adultos-002",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que vaya a comprar preservativos y salga con media farmacia por vergüenza?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "qp-adultos-003",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que invente una cita para escapar de una propuesta de trío?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "qp-adultos-004",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que reconozca un juguete íntimo por el sonido?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "qp-adultos-005",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que le ponga un apodo ridículo a su aventura de una noche?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "qp-adultos-006",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que prepare una lista de música para la intimidad y olvide quitar los anuncios?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "qp-adultos-007",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que proponga jugar a ser desconocidos en un bar?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "qp-adultos-008",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que se duerma en medio de un masaje sensual?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "qp-adultos-009",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que escriba un relato erótico inspirado en una anécdota de los dos?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "qp-adultos-010",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que convierta una discusión sobre las sábanas en una invitación a estrenarlas?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "qp-adultos-011",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que ligue en una despedida de soltero y termine invitado a la boda?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "qp-adultos-012",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que dé un discurso sobre consentimiento en mitad de una canción de reguetón?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "qp-adultos-013",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que mande un mensaje atrevido y active el modo avión por los nervios?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "qp-adultos-014",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que organice una cita a ciegas para dos amigos con mucha química?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "qp-adultos-015",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién es más probable que pregunte las intenciones de una cita antes de saber su apellido?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    }
+  ]
+}

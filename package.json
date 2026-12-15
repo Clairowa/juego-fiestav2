@@ -1,7 +1,7 @@
 {
   "type": "module",
   "name": "fiesta-party",
-  "version": "12.4.1",
+  "version": "13.0.0",
   "private": true,
   "scripts": {
     "versionar": "node tools/versionar.mjs",

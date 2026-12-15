@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ab-adultos-001",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué preferirías explicar en una cena?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ],
+      "opciones": [
+        "Una compra íntima inesperada",
+        "Una marca de beso en el cuello"
+      ]
+    },
+    {
+      "id": "ab-adultos-002",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿A quién pedirías consejo antes de un encuentro casual?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ],
+      "opciones": [
+        "A tu amistad más directa",
+        "A alguien que acaba de vivir lo mismo"
+      ]
+    },
+    {
+      "id": "ab-adultos-003",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te daría más risa en un momento íntimo?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ],
+      "opciones": [
+        "Que suene el himno nacional",
+        "Que el asistente de voz pregunte si necesitas ayuda"
+      ]
+    },
+    {
+      "id": "ab-adultos-004",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué guardarías bajo llave?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ],
+      "opciones": [
+        "Tu diario de fantasías",
+        "Tu colección de mensajes de madrugada"
+      ]
+    },
+    {
+      "id": "ab-adultos-005",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué contarías en un podcast anónimo?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ],
+      "opciones": [
+        "Tu peor intento de seducción",
+        "Tu duda más rara sobre sexo"
+      ]
+    },
+    {
+      "id": "ab-adultos-006",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Cómo te gustaría hablar de fantasías?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ],
+      "opciones": [
+        "Con cartas de preguntas",
+        "En una conversación a oscuras"
+      ]
+    },
+    {
+      "id": "ab-adultos-007",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué elegirías para una noche a solas?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ],
+      "opciones": [
+        "Un masaje por turnos",
+        "Una cita con personajes inventados"
+      ]
+    },
+    {
+      "id": "ab-adultos-008",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué prefieres recibir en mitad del día?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ],
+      "opciones": [
+        "Una nota atrevida escrita a mano",
+        "Un audio coqueto con una pista para la noche"
+      ]
+    },
+    {
+      "id": "ab-adultos-009",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te parece más íntimo?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ],
+      "opciones": [
+        "Hablar de lo que te da vergüenza pedir",
+        "Decir qué te hace sentir deseado"
+      ]
+    },
+    {
+      "id": "ab-adultos-010",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué sería más difícil disimular?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ],
+      "opciones": [
+        "Una sorpresa romántica en la maleta",
+        "Una sonrisa tras un mensaje picante"
+      ]
+    },
+    {
+      "id": "ab-adultos-011",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué elegirías en una fiesta para solteros?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ],
+      "opciones": [
+        "Una cita rápida sin ver a la otra persona",
+        "Un baile sin decir una palabra"
+      ]
+    },
+    {
+      "id": "ab-adultos-012",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué rompe más la tensión sexual?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ],
+      "opciones": [
+        "Que te llamen por otro nombre",
+        "Que aparezca tu jefe en la pista"
+      ]
+    },
+    {
+      "id": "ab-adultos-013",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué preferirías ganar en un sorteo de adultos?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ],
+      "opciones": [
+        "Una noche en un hotel temático",
+        "Una clase de baile sensual"
+      ]
+    },
+    {
+      "id": "ab-adultos-014",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Cómo dejarías claras tus intenciones?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ],
+      "opciones": [
+        "Preguntar si busca algo casual",
+        "Decir primero qué estás buscando"
+      ]
+    },
+    {
+      "id": "ab-adultos-015",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te gustaría que una cita recordara al día siguiente?",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ],
+      "opciones": [
+        "El beso de despedida",
+        "La frase que le susurraste"
+      ]
+    }
+  ]
+}

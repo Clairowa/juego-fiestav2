@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ynn-adultos-001",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he ensayado con un amigo cómo decir que solo buscaba algo casual.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "ynn-adultos-002",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca me he reído leyendo las instrucciones de un producto íntimo.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "ynn-adultos-003",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he buscado en internet el significado de una fantasía que alguien mencionó.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "ynn-adultos-004",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido una llamada de rescate para salir de una cita incómoda.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "ynn-adultos-005",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he evitado una escena de sexo en una película por estar con mi familia.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "amigos"
+      ]
+    },
+    {
+      "id": "ynn-adultos-006",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he usado una palabra clave con mi pareja para proponer intimidad.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "ynn-adultos-007",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he cambiado de opinión sobre una fantasía después de hablarla.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "ynn-adultos-008",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he puesto una alarma para tener la casa a solas.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "ynn-adultos-009",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he sentido más química en una conversación que en un beso.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "ynn-adultos-010",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he planeado una sorpresa íntima que terminó en un ataque de risa.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "pareja"
+      ]
+    },
+    {
+      "id": "ynn-adultos-011",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he salido de una fiesta para tener una cita improvisada.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "ynn-adultos-012",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he bailado con alguien sin saber si me atraía la persona o la canción.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "ynn-adultos-013",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he confundido una invitación a dormir con una propuesta sexual.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "ynn-adultos-014",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he usado un juego de fiesta para lanzar una indirecta atrevida.",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    },
+    {
+      "id": "ynn-adultos-015",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he preguntado si podía besar a alguien y me han respondido «por fin».",
+      "active": true,
+      "intensity": 3,
+      "category": [
+        "fiesta"
+      ]
+    }
+  ]
+}

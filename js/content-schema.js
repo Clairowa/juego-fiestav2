@@ -22,6 +22,8 @@ export function validar(json, juego, ruta = "contenido") {
     const adulto = juego === "verdad-o-reto" && ruta.endsWith("/retos-adultos.json");
     if (adulto) {
       if (it.intensity !== 3 || it.type !== "dare") error("solo retos +18 en este archivo");
+    } else if (ruta.endsWith("/adultos.json") && juego !== "verdad-o-reto") {
+      if (it.intensity !== 3) error("nivel +18 obligatorio en este archivo");
     } else if (!INTENSIDADES.includes(it.intensity)) error("intensidad debe ser 1 o 2");
     if (!TIPOS[juego]?.includes(it.type)) error("tipo inválido para el juego");
     if (typeof it.text !== "string" || !it.text.trim()) error("falta texto");

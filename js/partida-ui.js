@@ -1,18 +1,18 @@
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=12.4.1";
-import { el, conSvg } from "./dom.js?v=12.4.1";
-import { ir, alSalir, regresar } from "./navigation.js?v=12.4.1";
-import { estado, olvidarSala } from "./state.js?v=12.4.1";
-import { svg } from "./characters.js?v=12.4.1";
-import { cargarModos } from "./catalog.js?v=12.4.1";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=12.4.1";
-import { crearTransporteLocal } from "./transport-local.js?v=12.4.1";
-import { explicarError } from "./connection-status.js?v=12.4.1";
-import { barraSocial } from "./social.js?v=12.4.1";
-import * as E from "./game-engine.js?v=12.4.1";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.0.0";
+import { el, conSvg } from "./dom.js?v=13.0.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=13.0.0";
+import { estado, olvidarSala } from "./state.js?v=13.0.0";
+import { svg } from "./characters.js?v=13.0.0";
+import { cargarModos } from "./catalog.js?v=13.0.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.0.0";
+import { crearTransporteLocal } from "./transport-local.js?v=13.0.0";
+import { explicarError } from "./connection-status.js?v=13.0.0";
+import { barraSocial } from "./social.js?v=13.0.0";
+import * as E from "./game-engine.js?v=13.0.0";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=12.4.1`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.0.0`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -83,7 +83,7 @@ export function pintarPartidaLocal(app, { modo: modoId } = {}, contexto = { vige
   const p = estado.local && estado.local.partida;
   if (!p || p.modoId !== modoId) return tarjetaError(app, "No encontramos la partida", "Elige el modo otra vez para empezar.", "Elegir un modo", () => ir("catalogo", { modalidad: "local" }));
   const salir = () => { estado.local.partida = null; ir("menu"); };
-  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, contexto, acciones: { terminar: salir, salirMenu: salir, otraVez: () => confirmarGrupo({ intensidad: p.todos.find(i => i.type === "dare")?.intensity }) && iniciarConMazo(p.todos, p.n, orden => p.transporte.reiniciar(orden)) } });
+  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, contexto, acciones: { terminar: salir, salirMenu: salir, otraVez: () => confirmarGrupo({ intensidad: p.todos.some(i => i.intensity === 3) ? 3 : 1 }) && iniciarConMazo(p.todos, p.n, orden => p.transporte.reiniciar(orden)) } });
 }
 
 /* ---------- En línea: la partida ---------- */
@@ -92,7 +92,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=12.4.1"), import("./rooms.js?v=12.4.1")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.0.0"), import("./rooms.js?v=13.0.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
@@ -519,10 +519,10 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const f = foto; if (!f || cerrado || !contexto.vigente()) return;
     finDefensa?.();
     if (f.fase === "lobby") { if (acciones.alLobby) acciones.alLobby(); return; }
-    if (turnos && online && !aceptaAdultos && !f.error &&
+    if (online && !aceptaAdultos && !f.error &&
         (f.sala?.meta?.intensity === 3 || f.pareja?.some(i => i.intensity === 3))) {
-      caja.replaceChildren(el("h1", {}, "Retos +18"),
-        el("p", {}, "Esta partida incluye temas sexuales y verdades de Picante. Puedes pasar cualquier turno."),
+      caja.replaceChildren(el("h1", {}, turnos ? "Retos +18" : "Preguntas +18"),
+        el("p", {}, "Esta partida incluye temas sexuales. Puedes pasar sin dar explicaciones."),
         botonAccion("Tengo 18 años o más y acepto", "play", () => { aceptaAdultos = true; pintar(); }),
         botonAccion(f.esAnfitrion ? "Volver a la sala" : "Salir de la sala", "sec",
           f.esAnfitrion ? acciones.terminar : acciones.rechazarAdultos));

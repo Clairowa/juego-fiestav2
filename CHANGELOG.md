@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 13.0.0 — Fiesta Cards con mazo central
+- Se sustituye el juego de manos por tres vidas, minijuegos simultáneos, fantasmas, escudos y una final al mejor de tres. Dinamismo añade pruebas presenciales opcionales.
+- Normal, Fiesta y +18. El nivel adulto de Fiesta Cards requiere aceptación de todos los dispositivos.
+- 45 cartas +18 opcionales para los tres juegos de preguntas restantes. Se actualizan las misiones y se incorporan pruebas automáticas en GitHub.
+- Termina cualquier partida antigua, recarga en todos los dispositivos y crea una sala nueva.
+
 ## 12.4.1 — Personajes
 - Se retira el vestidor clásico. Los perfiles antiguos reciben un retrato editable y conservan su nombre. Los grupos grandes también usan retratos.
 

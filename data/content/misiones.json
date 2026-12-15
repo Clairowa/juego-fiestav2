@@ -41,9 +41,11 @@
     "Consigue que alguien cambie de opinión después de ver un resultado."
   ],
   "fiesta-cards": [
-    "Juega dos cartas de la misma familia en turnos distintos.",
-    "Haz que alguien celebre una defensa ajena.",
-    "Adivina en secreto la familia de tu próxima carta robada.",
-    "Logra quedarte con dos cartas sin anunciar cuántas tienes."
+    "Acierta dos pruebas de memoria o de intrusos.",
+    "Predice a quién elegirá la ruleta antes de que se detenga.",
+    "Consigue que otra persona responda a tu reacción con otra idéntica.",
+    "Acierta dos veces qué opción será la favorita en A o B.",
+    "Ajusta el pulso a menos de medio segundo del objetivo.",
+    "Termina tres cartas seguidas sin perder una vida."
   ]
 }

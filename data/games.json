@@ -15,7 +15,8 @@
       "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"24\" cy=\"64\" r=\"17\" fill=\"#FFC83D\"/><circle cx=\"18\" cy=\"61\" r=\"4\" fill=\"#fff\"/><circle cx=\"30\" cy=\"61\" r=\"4\" fill=\"#fff\"/><circle cx=\"19\" cy=\"62\" r=\"2\" fill=\"#241a3d\"/><circle cx=\"31\" cy=\"62\" r=\"2\" fill=\"#241a3d\"/><path d=\"M18 69 Q24 75 30 69\" fill=\"none\" stroke=\"#241a3d\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"64\" r=\"17\" fill=\"#3DDC97\"/><circle cx=\"54\" cy=\"61\" r=\"4\" fill=\"#fff\"/><circle cx=\"66\" cy=\"61\" r=\"4\" fill=\"#fff\"/><circle cx=\"55\" cy=\"62\" r=\"2\" fill=\"#241a3d\"/><circle cx=\"67\" cy=\"62\" r=\"2\" fill=\"#241a3d\"/><path d=\"M54 69 Q60 75 66 69\" fill=\"none\" stroke=\"#241a3d\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"96\" cy=\"64\" r=\"17\" fill=\"#4CC9F0\"/><circle cx=\"90\" cy=\"61\" r=\"4\" fill=\"#fff\"/><circle cx=\"102\" cy=\"61\" r=\"4\" fill=\"#fff\"/><circle cx=\"91\" cy=\"62\" r=\"2\" fill=\"#241a3d\"/><circle cx=\"103\" cy=\"62\" r=\"2\" fill=\"#241a3d\"/><path d=\"M90 69 Q96 75 102 69\" fill=\"none\" stroke=\"#241a3d\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"64\" r=\"22\" fill=\"none\" stroke=\"#FFC83D\" stroke-width=\"3\" stroke-dasharray=\"4 4\"/><path d=\"M60 6 V30\" stroke=\"#FFC83D\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M44 26 L60 44 L76 26Z\" fill=\"#FFC83D\" stroke=\"#FFC83D\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>",
       "estilo": "grupal",
       "contenido": [
-        "preguntas.json"
+        "preguntas.json",
+        "adultos.json"
       ],
       "guia": {
         "jugadores": "2–15",
@@ -31,7 +32,8 @@
           "Según la carta, puedes elegir hasta tres personas distintas. Con dos jugadores solo aparecen preguntas de una elección.",
           "Si una sola persona gana, se puede activar ¡Defiéndete! en la primera pregunta y cada tres después. Tiene 20 segundos para defenderse o puede pasar. Los votos se mantienen.",
           "Los empates se muestran como tales.",
-          "El ranking suma los votos recibidos durante todas las rondas."
+          "El ranking suma los votos recibidos durante todas las rondas.",
+          "El nivel +18 es opcional y solo para grupos de adultos que estén de acuerdo."
         ],
         "online": "Cada persona vota desde su dispositivo, con 20 segundos para responder.",
         "local": "Cuenten 3, 2, 1 y señalen. Registren en el celular a la persona o personas más señaladas.",
@@ -55,7 +57,8 @@
       "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"30\" y=\"46\" width=\"9\" height=\"26\" rx=\"4.5\" fill=\"#FFD9B0\" transform=\"rotate(-30 34 60)\"/><rect x=\"42\" y=\"38\" width=\"36\" height=\"44\" rx=\"16\" fill=\"#FFD9B0\"/><rect x=\"42\" y=\"14\" width=\"9\" height=\"34\" rx=\"4.5\" fill=\"#FFD9B0\"/><rect x=\"52\" y=\"8\" width=\"9\" height=\"40\" rx=\"4.5\" fill=\"#FFD9B0\"/><rect x=\"62\" y=\"10\" width=\"9\" height=\"38\" rx=\"4.5\" fill=\"#FFD9B0\"/><rect x=\"71\" y=\"18\" width=\"8\" height=\"30\" rx=\"4\" fill=\"#FFD9B0\"/><rect x=\"40\" y=\"76\" width=\"40\" height=\"12\" rx=\"4\" fill=\"#FF5DA2\"/><rect x=\"12\" y=\"16\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#FF5DA2\" transform=\"rotate(30 16 18)\"/><circle cx=\"100\" cy=\"16\" r=\"4\" fill=\"#4CC9F0\"/><rect x=\"100\" y=\"48\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#FFC83D\" transform=\"rotate(-25 104 50)\"/><circle cx=\"14\" cy=\"58\" r=\"4\" fill=\"#3DDC97\"/><circle cx=\"96\" cy=\"76\" r=\"3.5\" fill=\"#FF5DA2\"/><rect x=\"18\" y=\"78\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#9D6BFF\" transform=\"rotate(20 22 80)\"/></svg>",
       "estilo": "grupal",
       "contenido": [
-        "frases.json"
+        "frases.json",
+        "adultos.json"
       ],
       "guia": {
         "jugadores": "2–15",
@@ -70,7 +73,8 @@
         "reglas": [
           "No hay respuestas correctas ni ganadores.",
           "En línea puedes dejar pasar la ronda sin responder.",
-          "Contar detalles personales es opcional; beber no es un requisito."
+          "Contar detalles personales es opcional; beber no es un requisito.",
+          "El nivel +18 es opcional y solo para grupos de adultos que estén de acuerdo."
         ],
         "online": "Cada jugador marca «Sí lo hice» o «Nunca lo hice» y confirma.",
         "local": "Marquen juntos a quienes sí lo hicieron; el resto cuenta como «Nunca lo hizo».",
@@ -136,7 +140,8 @@
       "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"35\" y=\"50\" width=\"4\" height=\"34\" rx=\"2\" fill=\"#8E9BB5\"/><rect x=\"81\" y=\"50\" width=\"4\" height=\"34\" rx=\"2\" fill=\"#8E9BB5\"/><rect x=\"14\" y=\"8\" width=\"42\" height=\"44\" rx=\"9\" fill=\"#4CC9F0\"/><text x=\"35\" y=\"42\" font-size=\"30\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"sans-serif\">A</text><rect x=\"64\" y=\"8\" width=\"42\" height=\"44\" rx=\"9\" fill=\"#FF5DA2\"/><text x=\"85\" y=\"42\" font-size=\"30\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#fff\" font-family=\"sans-serif\">B</text><circle cx=\"60\" cy=\"30\" r=\"12\" fill=\"#FFC83D\" stroke=\"#241a3d\" stroke-width=\"2\"/><text x=\"60\" y=\"35\" font-size=\"12\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#241a3d\" font-family=\"sans-serif\">VS</text></svg>",
       "estilo": "grupal",
       "contenido": [
-        "opciones.json"
+        "opciones.json",
+        "adultos.json"
       ],
       "guia": {
         "jugadores": "2–15",
@@ -151,7 +156,8 @@
         "reglas": [
           "No hay respuestas correctas ni puntuaciones individuales.",
           "El porcentaje se calcula solamente sobre los votos emitidos.",
-          "Si ambas opciones tienen los mismos votos, se muestra un empate."
+          "Si ambas opciones tienen los mismos votos, se muestra un empate.",
+          "El nivel +18 es opcional y solo para grupos de adultos que estén de acuerdo."
         ],
         "online": "Cada jugador elige desde su celular; dispone de 25 segundos.",
         "local": "Todos eligen en voz alta y registran A o B por persona. Tocar la misma letra de nuevo quita el voto.",
@@ -164,7 +170,7 @@
     {
       "id": "fiesta-cards",
       "nombre": "Fiesta Cards",
-      "descripcion": "Descarta cartas, activa eventos aleatorios, ataca y defiéndete. Juega en modo Normal o Fiesta.",
+      "descripcion": "Toca el mazo, supera pruebas con tus amigos y gana el duelo final.",
       "color": "#9D6BFF",
       "estado": "disponible",
       "modalidades": [
@@ -176,24 +182,25 @@
       "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"rotate(-14 36 48)\"><rect x=\"12\" y=\"10\" width=\"47\" height=\"67\" rx=\"8\" fill=\"#70e3f7\" stroke=\"#211831\" stroke-width=\"3\"/><text x=\"20\" y=\"27\" font-family=\"sans-serif\" font-weight=\"800\" font-size=\"14\" fill=\"#211831\">3</text><path d=\"M29 34a14 14 0 1 0 15 19 14 14 0 0 1-15-19Z\" fill=\"#211831\"/></g><g transform=\"rotate(12 81 47)\"><rect x=\"57\" y=\"10\" width=\"48\" height=\"67\" rx=\"8\" fill=\"#ff80ad\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m81 25-14 23h12l-3 18 17-27H81z\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><path d=\"M108 8v14M101 15h14M10 68v13M4 74h12\" stroke=\"#fff8ed\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>",
       "guia": {
         "jugadores": "2–8",
-        "tiempo": "25 s por turno",
-        "objetivo": "Sé la primera persona en quedarte sin cartas, combinando estrategia y eventos aleatorios.",
+        "tiempo": "Partida rápida · según el ritmo del grupo",
+        "objetivo": "Conserva tus vidas y gana dos puntos en el duelo final.",
         "pasos": [
-          "Se reparte una mano inicial de cinco cartas y se coloca una carta en el centro.",
-          "En tu turno, juega una carta compatible por familia o número consecutivo, o activa una especial. Si robas, pasa el turno.",
-          "Los eventos pueden elegir objetivos al azar y activar fichas de shot. Utiliza defensas cuando te corresponda.",
-          "Al resolver la última carta, el jugador sin cartas gana."
+          "Elige Normal, Fiesta o +18. Activa Dinamismo para incluir retos presenciales.",
+          "Cada persona empieza con tres vidas. Toca el mazo en tu turno o espera la revelación automática.",
+          "Sigue la instrucción en pantalla. Vota, busca al intruso, memoriza, calcula el tiempo o prueba suerte.",
+          "Cuando queden dos, gana quien se lleve dos pruebas de la final. Si empiezan dos, la final llega al quedar una vida a cualquiera."
         ],
         "reglas": [
-          "Modo Normal: los ataques hacen robar cartas. Modo Fiesta: fichas virtuales; cada 3 fichas hacen robar una carta.",
-          "80 cartas por modalidad. Una mano de cinco cartas y una sola pila central.",
-          "Ocho segundos para bloquear o devolver un ataque. Los rebotes no se encadenan.",
-          "Las fichas son simbólicas; no representan instrucciones de consumo."
+          "En habilidad pierde una vida quien peor lo haga. Un fallo pesa más que tardar. Si empatan decide el azar.",
+          "En votaciones pierde quien reciba más votos. En A o B pierde alguien al azar de la minoría. Un empate no resta vidas.",
+          "Los escudos bloquean una pérdida. Con cero vidas eres fantasma. Puedes votar y revivir una vez si superas a todos en habilidad antes de la final.",
+          "Al agotar el mazo, alcanzar 32 cartas o cumplir ocho minutos, pasan los dos con más vidas. Los empates se sortean.",
+          "En Fiesta y +18 los shots son opcionales y pueden ser sin alcohol. El modo +18 requiere que todos sean adultos y acepten."
         ],
-        "online": "Cada jugador dispone de su propia mano privada. El anfitrión coordina la partida.",
+        "online": "Cada persona juega desde su celular. El anfitrión debe mantener la pestaña activa.",
         "extra": {
-          "titulo": "Cartas especiales",
-          "texto": "¡Te toca!, ¡Todos!, Ruleta, Mala suerte, Escudo, Rebote, Salvavidas, Regalo, Doble jugada y otras sorpresas."
+          "titulo": "Dinamismo",
+          "texto": "Añade pruebas físicas voluntarias. Quien saca la carta marca el resultado o pulsa Pasar."
         }
       }
     },

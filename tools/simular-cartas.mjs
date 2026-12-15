@@ -1,26 +1,89 @@
-import assert from 'node:assert/strict';
-import {createGame,deckFor} from '../games/fiesta-cards.js?v=12.4.1';
-const rounds=Number(process.argv[2]||2800);
-if(!Number.isInteger(rounds)||rounds<1||rounds>50000)throw Error('Cantidad de partidas inválida');
-function rngFor(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;}}
-let longest=0,sum=0,wheels=0;
-for(let i=0;i<rounds;i++){
-  const mode=i%2?'normal':'fiesta', count=2+Math.floor(i/2)%7;
-  const rng=rngFor(i+1),g=createGame(mode,Array.from({length:count},(_,k)=>'J'+k),rng);
-  const expected=new Set(deckFor(mode).map(c=>c.id));
-  let turns=0;
-  while(g.s.phase!=='over'&&turns<3500){
-    if(g.s.phase==='roulette')wheels++;
-    assert(g.auto(),'Acción atascada, semilla '+(i+1)+' fase '+g.s.phase);
-    ++turns;
-    const cards=[...g.s.deck,...g.s.discard,g.s.top,...g.s.players.flatMap(p=>p.hand)];
-    assert.equal(cards.length,expected.size,'Pérdida de cartas, semilla '+(i+1));
-    const ids=new Set(cards.map(c=>c.id));
-    assert.equal(ids.size,expected.size,'Carta duplicada, semilla '+(i+1));
-    assert([...ids].every(id=>expected.has(id)),'Carta ajena al mazo');
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {
+  nueva,
+  aplicar,
+  participantes,
+  vivos,
+} from "../games/fiesta-cards.js?v=13.0.0";
+const datos = JSON.parse(
+  readFileSync(
+    new URL("../data/content/fiesta-cards/mazo.json", import.meta.url),
+  ),
+);
+const partidas = Number(process.argv[2] || 2800);
+let semilla = 746,
+  acciones = 0,
+  max = 0,
+  min = Infinity,
+  duracion = 0;
+const rng = () =>
+  (semilla = (Math.imul(1664525, semilla) + 1013904223) >>> 0) / 4294967296;
+for (let k = 0; k < partidas; k++) {
+  const people = Array.from({ length: 2 + (k % 7) }, (_, i) => ({
+    name: "P" + i,
+    uid: "u" + i,
+  }));
+  let now = 0,
+    m = nueva(
+      ["normal", "fiesta", "adultos"][k % 3],
+      people,
+      now,
+      "abc",
+      datos,
+      k % 2 === 0,
+      rng,
+    );
+  while (m.state.phase !== "over") {
+    const s = m.state;
+    assert.ok(
+      s.seq < 130 && s.hp.every((h) => Number.isInteger(h) && h >= 0 && h <= 3),
+    );
+    assert.ok(vivos(s).length >= 2);
+    const cmd = { seq: s.seq, type: "timeout" };
+    let i = -1;
+    if (s.phase === "consent") {
+      i = s.ready.length;
+      cmd.type = "accept";
+    }
+    if (s.phase === "draw" && rng() > 0.15) {
+      i = s.turn;
+      cmd.type = "draw";
+      now += 1500;
+    }
+    if (s.phase === "play") {
+      const j = participantes(s).find((i) => !s.ready.includes(i));
+      if (j != null && rng() > 0.08) {
+        i = j;
+        now = Math.max(now, s.start + 500) + Math.floor(rng() * 600);
+        const t = s.card.tipo;
+        cmd.type = "answer";
+        cmd.data =
+          t === "voto"
+            ? vivos(s).find((x) => x !== i)
+            : t === "fisica"
+              ? s.turn
+              : t === "memoria"
+                ? m.key
+                : t === "pulso"
+                  ? 0
+                  : Math.floor(rng() * s.card.options.length);
+      }
+    }
+    if (i === -1) now = m.deadline;
+    m = aplicar(m, i === -1 ? null : people[i].uid, cmd, now, rng);
+    assert.ok(m);
+    acciones++;
   }
-  assert.equal(g.s.phase,'over','Partida no finalizada, semilla '+(i+1));
-  assert(g.s.winners.length>0);
-  longest=Math.max(longest,turns);sum+=turns;
+  assert.equal(m.state.wins[m.state.winner], 2);
+  max = Math.max(max, now);
+  min = Math.min(min, now);
+  duracion += now;
 }
-console.log(JSON.stringify({partidas:rounds,acciones:sum,maxAcciones:longest,ruletas:wheels,resultado:'Todas finalizaron; 80 cartas conservadas en cada acción.'},null,2));
+console.log({
+  partidas,
+  acciones,
+  min,
+  max,
+  mediaSegundos: duracion / partidas / 1000,
+});

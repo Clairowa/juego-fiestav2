@@ -1,4 +1,4 @@
-# Fiesta Party — v12.4.1
+# Fiesta Party — v13.0.0
 
 Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS y módulos JavaScript sin frameworks; GitHub Pages y Firebase Realtime Database.
 
@@ -14,7 +14,7 @@ Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS
 
 El impostor, Bomba de palabras, ¿Cuánto me conoces? y Palabra prohibida permanecen en Próximamente.
 
-Los cuatro juegos de preguntas tienen **993 ítems activos**. Hay 948 de Normal (1) y Picante (2), más 45 retos opcionales para adultos (3). Las categorías son Amigos, Pareja y Fiesta.
+Los cuatro juegos de preguntas tienen **1038 ítems activos**. Hay 948 de Normal (1) y Picante (2), más 45 retos y 45 preguntas opcionales para adultos (3). Las categorías son Amigos, Pareja y Fiesta.
 
 En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picante. En local, quien maneja el teléfono confirma la edad y el acuerdo del grupo. En línea, el anfitrión confirma el acuerdo antes de iniciar y cada dispositivo acepta antes de ver cartas. La sala no espera una votación unánime. Es una declaración voluntaria y los JSON de GitHub Pages son públicos. Al volver al lobby desde +18 se restablece Normal.
 
@@ -50,7 +50,7 @@ npm run simular
 npm run check
 ```
 
-El simulador de cartas admite un número de partidas: `npm run simular -- 5000`. Usa semillas reproducibles, ambas modalidades, 2–8 jugadores y comprueba conservación de las 80 cartas tras cada acción. Las pruebas online emplean un Firebase simulado; las reglas no se han validado todavía en el emulador oficial. Las ventanas se prueban con DOM simulado, no son capturas de navegador.
+El simulador admite otra cantidad de partidas con `npm run simular -- 5000`. Comprueba las tres modalidades, grupos de 2 a 8 personas, vidas válidas y final con dos victorias. Los tiempos simulados dependen del ritmo de respuesta.
 
 ## Publicar una actualización
 
@@ -64,15 +64,13 @@ El simulador de cartas admite un número de partidas: `npm run simular -- 5000`.
 
 ## Fiesta Cards
 
-- Solo online, 2–8 jugadores, mano inicial de cinco cartas y 80 cartas por modo.
-- Normal: atacar produce robo de cartas. Fiesta: fichas virtuales; cada tres provocan el robo de una carta.
-- Una pila central, familias o número consecutivo; las especiales activan ataques, defensas o acciones.
-- Ruleta: resultado elegido por el anfitrión y publicado una sola vez; todos ven el giro de 3,6 s. Luego empieza la defensa de 8 s (no se consume durante la animación).
-- Elección de rivales, regalos, duelo, dado y defensas en ventanas emergentes.
-- El anfitrión solicita pantalla activa (Wake Lock) mientras juega si el navegador lo admite. Si no, aparece aviso. No garantiza que el juego siga funcionando si cambia de aplicación o se pierde la conexión.
-- El anfitrión coordina la baraja completa y las revisiones. Cada invitado recibe su mano mediante una ruta privada en RTDB. Es un juego entre amigos de confianza, no un sistema competitivo a prueba de trampas del anfitrión.
-- Todas las personas deben usar la misma versión y crear una sala nueva; v12.3 introduce la fase roulette.
-- El reloj de la sala y el relevo toleran parte de las desconexiones, pero están pendientes las pruebas reales con móviles, pestañas suspendidas y redes intermitentes.
+Solo en línea para 2–8 personas. Todos empiezan con tres vidas. Al tocar el mazo se revela una prueba en todos los dispositivos. El anfitrión procesa los comandos, guarda el mazo privado y comparte los resultados. El reloj usa el desfase de Firebase. El tiempo de respuesta incluye latencia, así que las pruebas rápidas son para grupos de confianza.
+
+- Dinamismo está apagado inicialmente. Añade retos presenciales que se pueden pasar. Los textos se editan en `data/content/fiesta-cards/mazo.json`.
+- Normal no incluye shots. En Fiesta y +18 son opcionales y pueden ser sin alcohol. En +18 se cancelará la partida si alguien rechaza o no acepta en 30 segundos.
+- Con cero vidas puedes votar y revivir una vez al superar al resto en una prueba de habilidad antes de la final.
+- Si quedan dos personas se activa el duelo al mejor de tres. Si la partida comienza con dos, se activa cuando alguna llegue a una vida. Al alcanzar ocho minutos, 32 cartas o el fin del mazo, se seleccionan los dos con más vidas y se sortean empates. La duración depende del ritmo y tamaño del grupo.
+- Se reutilizan las rutas de Firebase de Fiesta Cards. Los campos de manos de versiones viejas ya no se utilizan. Recarga todos los dispositivos y crea una sala nueva. Se mantienen el relevo del anfitrión y la petición de pantalla activa donde esté disponible.
 
 ## Seguridad y mantenimiento pendiente
 
