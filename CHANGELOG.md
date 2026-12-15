@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 15.0.0 — Sorpresas según el resultado
+- Los cuatro juegos de preguntas suman 30 propuestas para improvisar en grupo según el resultado de la ronda.
+- Los eventos siguen siendo opcionales cada tres rondas. Se conservan las ocho propuestas originales para dar variedad o si falla la carga.
+
 ## 14.6.0 — Tipografías y guía de juego
 - Las dos fuentes del juego pasan de 152 a 54 KB en formato WOFF2 y conservan todos sus caracteres.
 - El README explica cómo empezar, las reglas de los nueve juegos y las dinámicas opcionales.

@@ -30,6 +30,7 @@ Los cuatro juegos de preguntas tienen **1038 ítems activos**. Hay 948 de Normal
 En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picante. En local, quien maneja el teléfono confirma la edad y el acuerdo del grupo. En línea, el anfitrión confirma el acuerdo antes de iniciar y cada dispositivo acepta antes de ver cartas. La sala no espera una votación unánime. Es una declaración voluntaria y los JSON de GitHub Pages son públicos. Al volver al lobby desde +18 se restablece Normal.
 
 ## Dinámicas opcionales
+- Cada tres rondas completas de los cuatro juegos de preguntas se propone una actividad opcional. En Verdad o reto cuenta la última elección de la vuelta. Si se pasa, se ofrece una actividad neutral. Los textos están en `data/content/eventos.json`. Al agotar una categoría se usan las propuestas generales. No se envían respuestas adicionales a Firebase.
 
 - El botón de sonido del inicio activa efectos de cartas, votos, resultados, ruleta y cuenta atrás. La preferencia queda guardada en el dispositivo.
 - En los cuatro juegos de preguntas la primera ruleta llega en la ronda 2 o 3. Con dos rondas llega en la segunda y con una no hay misiones. Una ronda de Verdad o reto incluye un turno por participante. Hay dos destinatarios desde seis personas y uno en grupos más pequeños. El reparto alterna jugadores hasta dar una oportunidad a todos.

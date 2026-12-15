@@ -1,0 +1,52 @@
+{
+  "empate-ab": [
+    ["Plan C", "Inventen una opción C tan mala que de pronto A y B parezcan un lujo."],
+    ["Cambio de camiseta", "Defiendan la opción que descartaron como si les pagaran por venderla."],
+    ["Fusión imposible", "Junten A y B en una sola situación. ¿Cómo explican ese desastre al llegar a casa?"]
+  ],
+  "mayoria-ab": [
+    ["Publicidad engañosa", "Vendan la opción menos votada como un viaje de lujo. Al final, lean la letra pequeña."],
+    ["Se acepta soborno", "¿Qué tendrían que regalarles para que cambien de bando? Empiecen con el presupuesto de un pan con queso."],
+    ["Reseña de una estrella", "Inventen la peor reseña posible de la opción ganadora. Que empiece con «Todo iba bien hasta que…»."]
+  ],
+  "acuerdo-ab": [
+    ["Oferta sospechosa", "Nadie votó por la otra opción. ¿Qué detalle absurdo la volvería irresistible?"],
+    ["Arrepentimiento grupal", "Imaginen que ya eligieron y suena una alarma. ¿Qué decía la letra pequeña?"],
+    ["Mente colmena", "A la cuenta de tres, digan una palabra que explique su elección. ¿Coincidieron otra vez?"]
+  ],
+  "empate-quien": [
+    ["Socios del desastre", "Las personas empatadas fundan una empresa dedicada a esto. Inventen el nombre y el eslogan."],
+    ["Coartada compartida", "Inventen una excusa que sirva para todas las personas empatadas. Debe incluir una llama y un taxi."],
+    ["Póster de película", "Pongan título a la película que protagonizarían quienes empataron. ¿Comedia o documental de crímenes?"]
+  ],
+  "ganador-quien": [
+    ["El comunicado", "El grupo hace de equipo de prensa. Terminen la frase «Mi cliente jamás haría eso sin antes…»."],
+    ["Prueba pericial", "Inventen la prueba más ridícula del caso. Solo se admite como evidencia algo que quepa en un bolsillo."],
+    ["Biografía oficial", "Si esta ronda fuera un capítulo de la vida de la persona más votada, ¿cómo se llamaría?"]
+  ],
+  "coinciden-nunca": [
+    ["Universo paralelo", "Inventen cómo sería este grupo si la respuesta hubiera sido la contraria."],
+    ["Pacto sospechoso", "Hagan de detectives. ¿Qué pista absurda les haría dudar de tanta coincidencia?"],
+    ["Lema del club", "Bauticen el club de quienes respondieron igual. ¿Qué frase iría en la camiseta?"]
+  ],
+  "mezcla-nunca": [
+    ["Excusa de película", "Inventen cómo acabaría en esta situación un espía en su primer día de trabajo."],
+    ["Manual de emergencia", "Propongan el peor consejo posible para un personaje de comedia que se mete en esta situación."],
+    ["Parte policial", "Cuenten una versión ficticia de lo ocurrido desde el punto de vista de una paloma testigo."]
+  ],
+  "truth": [
+    ["Fuente poco fiable", "Inventen la respuesta que daría un villano de telenovela a esa misma pregunta."],
+    ["Rueda de prensa", "¿Cómo esquivaría esa pregunta un político que acaba de descubrir que el micrófono sigue encendido?"],
+    ["Horóscopo barato", "Conviertan la pregunta en una predicción para mañana. Incluyan un número de la suerte."]
+  ],
+  "dare": [
+    ["Doble de riesgo", "¿Qué objeto de casa contratarían como doble para este reto? Expliquen su experiencia laboral."],
+    ["Narración deportiva", "Narren el reto como el último minuto de una final. El resto puede hacer de tribuna."],
+    ["Presupuesto agotado", "Imaginen que hay que filmar el reto con presupuesto cero. ¿Qué usarían como efecto especial?"]
+  ],
+  "pausa": [
+    ["Banda sonora", "Inventen entre todos el sonido que debería hacer el juego al cambiar de ronda."],
+    ["Se busca mascota", "Elijan una mascota para el grupo y denle un nombre de señor que cobra alquiler."],
+    ["Mensaje del futuro", "Un mensaje llega desde el final de la partida. Solo dice «Por favor, no…». ¿Cómo termina?"]
+  ]
+}

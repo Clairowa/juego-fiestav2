@@ -35,7 +35,8 @@ Todos funcionan en ambas modalidades salvo **Fiesta Cards**, que solo se juega e
 ## Qué puede pasar entre rondas
 
 - En los cuatro juegos de preguntas, una misión secreta puede llegar desde la segunda ronda. La ruleta revela su recompensa antes de aceptar. Al confirmar el logro, todo el grupo ve la misión y el premio.
-- Si más de la mitad del grupo coincide en una reacción en ocho segundos, aparece una animación colectiva. También hay eventos sorpresa y premios al final.
+- Si más de la mitad del grupo coincide en una reacción en ocho segundos, aparece una animación colectiva. Al terminar se entregan premios.
+- Cada tres rondas aparece una sorpresa opcional según el resultado. Por ejemplo, si A o B termina en empate, pueden inventar una opción C. Pueden seguir de inmediato sin perder puntos.
 - En ¿Quién es más probable?, **¡Defiéndete!** ofrece 20 segundos para explicar el resultado cuando hay una sola persona ganadora en una ronda habilitada.
 
 ## Cómo crece el juego
@@ -47,8 +48,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 14.6.0
+## Novedades de la versión 15.0.0
 
-- Las dos fuentes del juego pasan de 152 a 54 KB en formato WOFF2 y conservan todos sus caracteres.
-- El README explica cómo empezar, las reglas de los nueve juegos y las dinámicas opcionales.
-- Las instrucciones técnicas pasan a una guía de desarrollo independiente.
+- Los cuatro juegos de preguntas suman 30 propuestas para improvisar en grupo según el resultado de la ronda.
+- Los eventos siguen siendo opcionales cada tres rondas. Se conservan las ocho propuestas originales para dar variedad o si falla la carga.

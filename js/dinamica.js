@@ -33,7 +33,24 @@ const eventos = [
   ],
 ];
 
-export function sorpresa(f, turnos) {
+// Cada grupo usa el resumen público del propio juego. Nunca leemos nombres
+// ni identificamos a quienes contestaron en Yo nunca nunca.
+function categoria(juego, ronda, jugadores) {
+  if (juego.tipoRespuesta === "turno") return ronda.item?.type ?? "pausa";
+  const r = juego.resumir(ronda.respuestas, jugadores);
+  if (!r.total) return "pausa";
+  switch (juego.id) {
+    case "a-o-b":
+      if (r.mayoria === "empate") return "empate-ab";
+      return r.a && r.b ? "mayoria-ab" : "acuerdo-ab";
+    case "quien-es-mas-probable":
+      return r.ganadores.length > 1 ? "empate-quien" : "ganador-quien";
+    case "yo-nunca-nunca":
+      return r.si && r.no ? "mezcla-nunca" : "coinciden-nunca";
+  }
+}
+
+export function sorpresa(f, turnos, juego, catalogo) {
   const paso = 3 * (turnos ? f.grupo || f.jugadores.length : 1);
   if (f.fase !== "resultados" || (f.q + 1) % paso) return null;
   // Misma secuencia al reconectar, incluso si se pasó una carta.
@@ -41,7 +58,30 @@ export function sorpresa(f, turnos) {
     f.sala?.meta?.order?.[0] ?? f.historial.find((h) => h.item)?.item?.id ?? "";
   let n = 0;
   for (const c of String(inicio)) n = (31 * n + c.charCodeAt(0)) >>> 0;
-  return eventos[(n + (f.q + 1) / paso) % eventos.length];
+  const numero = (f.q + 1) / paso;
+  if (!juego || !catalogo) return eventos[(n + numero) % eventos.length];
+
+  // Reconstruir la selección a partir de las rondas cerradas permite volver
+  // a una sala sin guardar sorteos en Firebase ni sincronizar contadores.
+  const usos = new Map();
+  let generales = 0;
+  for (let q = paso - 1; q <= f.q; q += paso) {
+    const ronda = q === f.q ? f : f.historial[q];
+    if (!ronda) continue;
+    const clave = categoria(juego, ronda, f.jugadores);
+    const lista = catalogo[clave];
+    const usados = usos.get(clave) || 0;
+    if (Array.isArray(lista) && usados < lista.length) {
+      usos.set(clave, usados + 1);
+      const par = lista[(n + usados) % lista.length];
+      if (Array.isArray(par) && par.length === 2 && par.every(t => typeof t === "string" && t)) {
+        if (q === f.q) return par;
+        continue;
+      }
+    }
+    if (q === f.q) return eventos[(n + generales) % eventos.length];
+    generales++;
+  }
 }
 
 export function premios(juego, { historial, jugadores }) {
