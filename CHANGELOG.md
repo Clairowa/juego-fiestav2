@@ -1,5 +1,8 @@
 # Cambios de Fiesta Party
 
+## 13.2.1 — Avance manual
+- Se retira el modo rápido. Los resultados siguen visibles hasta que el grupo decida continuar.
+
 ## 13.2.0 — Ritmo y premios
 - Los cuatro juegos de preguntas suman 16 misiones, ocho eventos opcionales y premios sin puntos.
 - El anfitrión puede activar el modo rápido durante la partida. Los resultados duran cinco segundos o quince con sorpresa. La defensa conserva el avance manual.

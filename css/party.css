@@ -835,7 +835,7 @@ button.ab-carta[aria-pressed="true"] {
 @keyframes parpadeo{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.06)}}
 @keyframes sonreir{40%{transform:scale(1.22,1.4)}}
 
-.partida .ritmo,.sorpresa,.premios {
+.sorpresa,.premios {
   display:grid;
   gap:5px;
   text-align:center;
@@ -847,8 +847,6 @@ button.ab-carta[aria-pressed="true"] {
   background:#fff;
   overflow-wrap:anywhere;
 }
-.partida .ritmo {font:inherit;font-weight:800;width:100%;cursor:pointer;min-height:44px}
-.partida .ritmo[aria-pressed=true]{background:#27ddcd}
 .sorpresa{background:#ffd54a}
 .sorpresa strong{font-size:1.35rem}
 .premios{background:#ffe899;gap:9px}
