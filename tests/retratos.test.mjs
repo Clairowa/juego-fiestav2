@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cast, encode, decode, limits } from "../js/portrait.js?v=12.4.0";
+import { cast, encode, decode, limits } from "../js/portrait.js?v=12.4.1";
 import {
   normalizar,
   paraSala,
   desdeSala,
   svg,
-} from "../js/characters.js?v=12.4.0";
+} from "../js/characters.js?v=12.4.1";
 test("Piezas de retrato conservadas en el perfil y la sala", () => {
   for (const base of cast)
     for (const [k, n] of Object.entries(limits))
@@ -32,4 +32,17 @@ test("Rechaza índices fuera de rango y texto arbitrario", () => {
     0,
   ])
     assert.equal(decode({ cuerpo: "retrato1", color }), null);
+});
+
+import { personajeAlAzar } from "../js/local-game.js?v=12.4.1";
+test("Los perfiles antiguos y las salas usan el mismo retrato moderno", () => {
+  const viejo = {cuerpo:"gato",color:"naranja",objeto:null};
+  assert.equal(decode(normalizar(viejo)).pet,1);
+  assert.deepEqual(paraSala(viejo),desdeSala({cuerpo:"gato",color:"naranja"}));
+});
+test("Quince jugadores reciben retratos distintos", () => {
+  const lista = [];
+  while (lista.length < 15) lista.push(personajeAlAzar(lista,()=>0));
+  assert.ok(lista.every(decode));
+  assert.equal(new Set(lista.map(x=>x.color)).size,15);
 });

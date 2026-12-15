@@ -1,14 +1,14 @@
-import { el, conSvg } from "./dom.js?v=12.4.0";
+import { el, conSvg } from "./dom.js?v=12.4.1";
 import {
   estado,
   guardarPerfil,
   guardarListaLocal,
   cargarListaLocal,
-} from "./state.js?v=12.4.0";
-import { ir, regresar } from "./navigation.js?v=12.4.0";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=12.4.0";
-import { svg, normalizar, igual } from "./characters.js?v=12.4.0";
-import { limits, cast, palettes, encode, decode } from "./portrait.js?v=12.4.0";
+} from "./state.js?v=12.4.1";
+import { ir, regresar } from "./navigation.js?v=12.4.1";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=12.4.1";
+import { svg, normalizar, igual } from "./characters.js?v=12.4.1";
+import { limits, cast, palettes, encode, decode } from "./portrait.js?v=12.4.1";
 export function frame(app, ctx) {
   app.classList.add("paper");
   ctx.alSalir(() => app.classList.remove("paper"));
@@ -16,7 +16,7 @@ export function frame(app, ctx) {
     root = host.attachShadow({ mode: "open" }),
     panel = el("section");
   root.append(
-    el("link", { rel: "stylesheet", href: "css/studio.css?v=12.4.0" }),
+    el("link", { rel: "stylesheet", href: "css/studio.css?v=12.4.1" }),
     panel,
   );
   app.append(host);
@@ -36,7 +36,6 @@ export function studio(app, datos, ctx) {
     legacy = normalizar(old?.personaje);
   let d = decode(legacy) || cast[0],
     key = "style",
-    classic = !!legacy && !decode(legacy),
     history = [];
   const name = el("input", {
     maxlength: MAX_NOMBRE,
@@ -53,7 +52,7 @@ export function studio(app, datos, ctx) {
       name.focus();
       return;
     }
-    const personaje = classic ? legacy : encode(d);
+    const personaje = encode(d);
     const list = estado.local?.jugadores ?? cargarListaLocal();
     const own =
       legacy &&
@@ -79,7 +78,6 @@ export function studio(app, datos, ctx) {
     "header",
     {},
     el("h2", {}, old ? "Mi personaje" : "Crea tu personaje"),
-    button("Clásicos", () => ir("perfil", { ...datos, clasico: true }), "tag"),
   );
   if (datos.volver) title.prepend(button("‹", () => regresar("menu"), "back"));
   panel.append(
@@ -107,9 +105,8 @@ export function studio(app, datos, ctx) {
     ),
   );
   function change(p) {
-    history.push({ d, classic });
+    history.push(d);
     if (history.length > 60) history.shift();
-    classic = false;
     d = { ...d, ...p };
     render();
   }
@@ -140,14 +137,14 @@ export function studio(app, datos, ctx) {
     const undo = button(
       "↶",
       () => {
-        ({ d, classic } = history.pop());
+        d = history.pop();
         render();
       },
       "back",
     );
     undo.disabled = !history.length;
     undo.ariaLabel = "Deshacer";
-    const current = classic ? legacy : encode(d);
+    const current = encode(d);
     const see = button(
       "Ver al grupo",
       () =>
@@ -171,22 +168,12 @@ export function studio(app, datos, ctx) {
           button(
             t,
             () => change({ pet: i }),
-            !classic && d.pet === i ? "y" : "",
+            d.pet === i ? "y" : "",
           ),
         ),
       ),
       el("div", { class: "stage" }, face(current, 176), undo),
     );
-    if (classic) {
-      area.append(
-        el(
-          "small",
-          {},
-          "Conservas tu personaje clásico. Elige Persona o Animal para crear un retrato.",
-        ),
-      );
-      return;
-    }
     area.append(
       el(
         "div",

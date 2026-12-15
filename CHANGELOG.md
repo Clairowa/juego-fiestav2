@@ -1,5 +1,8 @@
 # Cambios de Fiesta Party
 
+## 12.4.1 — Personajes
+- Se retira el vestidor clásico. Los perfiles antiguos reciben un retrato editable y conservan su nombre. Los grupos grandes también usan retratos.
+
 ## 12.4.0 — Sonido y dinámicas de grupo
 - Sonidos por evento, 35 misiones opcionales y cinco reacciones en los juegos disponibles.
 - ¡Defiéndete! con reloj compartido de 20 segundos y sin cambios de puntuación.
