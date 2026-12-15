@@ -269,10 +269,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién tiene más pinta de haber mandado una foto atrevida y después arrepentirse?",
+      "text": "¿Quién subiría una historia para que la vea una sola persona y la borraría apenas la vea?",
       "active": true,
       "votos": 1,
-      "tema": "secretos"
+      "tema": "redes"
     },
     {
       "id": "rev71-65",
@@ -295,10 +295,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién aceptaría una invitación a pasar la noche con alguien que acaba de conocer?",
+      "text": "¿Quién saldría con alguien que hasta ayer le gustaba a su mejor amigo?",
       "active": true,
       "votos": 1,
-      "tema": "aventuras"
+      "tema": "lealtad"
     },
     {
       "id": "rev71-67",
@@ -334,10 +334,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién tiene más pinta de ser un peligro cuando está soltero?",
+      "text": "¿Quién sería capaz de ser infiel y terminar llorando más que la persona engañada?",
       "active": true,
       "votos": 1,
-      "tema": "coqueteo"
+      "tema": "contradicciones"
     },
     {
       "id": "rev71-70",
@@ -373,10 +373,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién sería capaz de escaparse de su casa para verse con alguien?",
+      "text": "¿Quién diría «yo jamás haría eso» y terminaría haciéndolo esa misma noche?",
       "active": true,
       "votos": 1,
-      "tema": "secretos"
+      "tema": "contradicciones"
     },
     {
       "id": "rev71-73",
@@ -386,10 +386,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién tiene más pinta de ser inocente, pero de inocente no tiene nada?",
+      "text": "¿Quién diría «Dios tiene un plan» después de tomar la peor decisión de su vida?",
       "active": true,
       "votos": 1,
-      "tema": "secretos"
+      "tema": "humor"
     },
     {
       "id": "rev71-74",
@@ -438,10 +438,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién tiene más pinta de haber tenido algo con alguien que nadie se imaginaría?",
+      "text": "¿Quién se inventaría una relación para darle celos a alguien?",
       "active": true,
       "votos": 1,
-      "tema": "secretos"
+      "tema": "celos"
     },
     {
       "id": "rev71-78",
@@ -477,10 +477,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que tenga una aplicación de citas a escondidas?",
+      "text": "¿Quién se hace el huevón cuando toca pagar, pero nunca cuando toca comer?",
       "active": true,
       "votos": 1,
-      "tema": "secretos"
+      "tema": "dinero"
     },
     {
       "id": "rev71-81",
@@ -503,10 +503,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién tiene más pinta de haber tenido un encuentro romántico en un lugar público?",
+      "text": "¿Quién revisaría los perfiles de todos los invitados antes de ir a una reunión?",
       "active": true,
       "votos": 1,
-      "tema": "aventuras"
+      "tema": "curiosidad"
     },
     {
       "id": "rev71-83",
@@ -516,7 +516,7 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién es más probable que salga con alguien mucho mayor que él o ella?",
+      "text": "¿A quién se le iría el gusto por alguien apenas lo escuche decir una estupidez?",
       "active": true,
       "votos": 1,
       "tema": "atraccion"
@@ -555,10 +555,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién tiene más pinta de tener una historia picante que nunca le ha contado al grupo?",
+      "text": "¿Quién se enteraría de una infidelidad y pasaría tres días decidiendo si contarla?",
       "active": true,
       "votos": 1,
-      "tema": "confianza"
+      "tema": "lealtad"
     },
     {
       "id": "rev71-87",
@@ -568,10 +568,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién de aquí podría hacerte dudar de tu soltería?",
+      "text": "¿Quién perdonaría unos cachos porque «ya compramos las entradas»?",
       "active": true,
       "votos": 1,
-      "tema": "atraccion"
+      "tema": "contradicciones"
     },
     {
       "id": "rev71-88",
@@ -607,10 +607,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién sería capaz de tener algo con su vecino o vecina?",
+      "text": "¿Quién intentaría hacer un amarre y preguntaría si aceptan Yape?",
       "active": true,
       "votos": 1,
-      "tema": "aventuras"
+      "tema": "humor"
     },
     {
       "id": "rev71-91",
@@ -659,10 +659,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos podrían terminar siendo amigos con derechos?",
+      "text": "¿Qué dos se contarían absolutamente todo y delante del grupo fingirían no saber nada?",
       "active": true,
       "votos": 2,
-      "tema": "compatibilidad"
+      "tema": "secretos"
     },
     {
       "id": "rev71-95",
@@ -672,10 +672,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos tienen más pinta de ser una pareja tóxica?",
+      "text": "¿Qué dos terminarían bloqueándose si compartieran depa un mes?",
       "active": true,
       "votos": 2,
-      "tema": "celos"
+      "tema": "convivencia"
     },
     {
       "id": "rev71-96",
@@ -698,10 +698,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos harían una pareja que nadie se esperaba?",
+      "text": "¿Qué dos hablarían mal de alguien y después lo saludarían con un abrazo?",
       "active": true,
       "votos": 2,
-      "tema": "compatibilidad"
+      "tema": "chismes"
     },
     {
       "id": "rev71-98",
@@ -724,10 +724,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos podrían enamorarse después de jurar que solo son amigos?",
+      "text": "¿Qué dos pondrían en riesgo su amistad por ganar una partida de cartas?",
       "active": true,
       "votos": 2,
-      "tema": "compatibilidad"
+      "tema": "competencia"
     },
     {
       "id": "rev71-100",
@@ -737,7 +737,7 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos tendrían una relación a escondidas del grupo?",
+      "text": "¿Qué dos tendrían que borrar su conversación antes de prestar el celular?",
       "active": true,
       "votos": 2,
       "tema": "secretos"
@@ -802,10 +802,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos se atreverían a presentarse mutuamente a sus familias en una cita doble?",
+      "text": "¿Qué dos se irían de viaje juntos y regresarían con versiones distintas de lo que pasó?",
       "active": true,
       "votos": 2,
-      "tema": "dilemas"
+      "tema": "aventuras"
     },
     {
       "id": "rev71-106",
@@ -828,10 +828,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos serían la pareja más celosa del grupo?",
+      "text": "¿Qué dos averiguarían hasta el colegio de alguien con solo un nombre y una foto borrosa?",
       "active": true,
       "votos": 2,
-      "tema": "celos"
+      "tema": "curiosidad"
     },
     {
       "id": "rev71-108",
@@ -854,10 +854,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos tendrían la relación más intensa?",
+      "text": "¿Qué dos empezarían un negocio juntos y se pelearían por los primeros diez soles?",
       "active": true,
       "votos": 2,
-      "tema": "compatibilidad"
+      "tema": "dinero"
     },
     {
       "id": "rev71-110",
@@ -867,10 +867,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos podrían terminar enamorándose durante un viaje juntos?",
+      "text": "¿Qué dos acabarían confesándose media vida en la cocina de una fiesta?",
       "active": true,
       "votos": 2,
-      "tema": "compatibilidad"
+      "tema": "confianza"
     },
     {
       "id": "rev71-111",
@@ -893,10 +893,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos tendrían la negociación más larga para elegir dónde cenar en una cita?",
+      "text": "¿Qué dos se darían los peores consejos posibles y encima se harían caso?",
       "active": true,
       "votos": 2,
-      "tema": "personalidad"
+      "tema": "consejos"
     },
     {
       "id": "rev71-21",
@@ -1270,7 +1270,7 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién tiene pinta de haber trabajado en algo que jamás le adivinarías?",
+      "text": "¿Quién tiene pinta de haber terminado en una fiesta a la que nadie lo invitó?",
       "active": true,
       "votos": 1,
       "tema": "aventuras"
@@ -1504,10 +1504,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién tiene más probabilidades de guardar bolsas dentro de otra bolsa durante años?",
+      "text": "¿Quién llegaría tarde hasta a su propio funeral?",
       "active": true,
       "votos": 1,
-      "tema": "costumbres"
+      "tema": "humor"
     },
     {
       "id": "v73-117",
@@ -1517,10 +1517,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién devolvería una billetera aunque estuviera llegando tarde?",
+      "text": "¿Quién fingiría su muerte para evitar pagar una deuda de cinco soles?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "humor"
     },
     {
       "id": "v73-118",
@@ -1608,10 +1608,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién sobreviviría mejor una semana sin internet?",
+      "text": "¿Quién moriría primero en una película de terror por ir a investigar el ruido?",
       "active": true,
       "votos": 1,
-      "tema": "personalidad"
+      "tema": "humor"
     },
     {
       "id": "v73-125",
@@ -1673,10 +1673,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién se llevaría un tupper enorme a una reunión por si sobra comida?",
+      "text": "¿Quién te pediría que le devuelvas por Yape hasta los cincuenta céntimos?",
       "active": true,
       "votos": 1,
-      "tema": "costumbres"
+      "tema": "dinero"
     },
     {
       "id": "v73-130",
@@ -1738,10 +1738,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién elegiría perder una apuesta antes que admitir que no sabe bailar?",
+      "text": "¿Quién discutiría con un niño de ocho años porque está haciendo trampa en un juego?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "competencia"
     },
     {
       "id": "v73-135",
@@ -1790,7 +1790,7 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Qué dos serían los peores detectives siguiendo pistas falsas?",
+      "text": "¿Qué dos acabarían expulsados de un velorio por no aguantarse la risa?",
       "active": true,
       "votos": 2,
       "tema": "humor"
@@ -1803,10 +1803,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién se apuntaría a una clase de cocina solo para comerse lo que preparen?",
+      "text": "¿Quién se gastaría sus ahorros celebrando que por fin logró ahorrar?",
       "active": true,
       "votos": 1,
-      "tema": "aventuras"
+      "tema": "dinero"
     },
     {
       "id": "v73-140",
@@ -1842,10 +1842,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién elegiría vivir un mes sin música antes que sin memes?",
+      "text": "¿Quién sería capaz de perder una discusión contra ChatGPT?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "humor"
     },
     {
       "id": "v73-143",
@@ -1959,10 +1959,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos se darían cuenta antes que nadie de un romance secreto?",
+      "text": "¿Qué dos nos convencerían de una mentira absurda sin ponerse de acuerdo antes?",
       "active": true,
       "votos": 2,
-      "tema": "chismes"
+      "tema": "complicidad"
     },
     {
       "id": "v73-152",
@@ -1972,7 +1972,7 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién confundiría el nombre de su cita con el de un personaje de una serie?",
+      "text": "¿Quién diría «ya fue, mano» mientras se le desarma la vida?",
       "active": true,
       "votos": 1,
       "tema": "humor"
@@ -1998,10 +1998,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién aceptaría una cita en un lugar elegido al azar?",
+      "text": "¿Quién se ilusionaría con alguien que simplemente recordó su nombre?",
       "active": true,
       "votos": 1,
-      "tema": "aventuras"
+      "tema": "coqueteo"
     },
     {
       "id": "v73-155",
@@ -2024,10 +2024,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos serían los mejores dando consejos amorosos que jamás aplican?",
+      "text": "¿Qué dos deberían hacerse una prueba de ADN por la cantidad de estupideces que tienen en común?",
       "active": true,
       "votos": 2,
-      "tema": "confianza"
+      "tema": "humor"
     },
     {
       "id": "v73-157",
@@ -2063,10 +2063,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién preferiría escuchar una verdad incómoda sobre su cita antes que quedar en ridículo?",
+      "text": "¿Quién le daría otra oportunidad a alguien solo porque se puso más guapo?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "atraccion"
     },
     {
       "id": "v73-160",
@@ -2102,10 +2102,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos serían los mejores anfitriones de un programa de citas desastrosas?",
+      "text": "¿Qué dos dirían «ya nos vamos a dormir» y aparecerían en las historias de otra fiesta?",
       "active": true,
       "votos": 2,
-      "tema": "aventuras"
+      "tema": "fiesta"
     },
     {
       "id": "v73-163",
@@ -2206,10 +2206,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién cedería la última porción de pizza aunque tenga mucha hambre?",
+      "text": "¿Quién diría «no quiero papas» y terminaría comiéndose la mitad de las del otro?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "comida"
     },
     {
       "id": "v73-171",
@@ -2271,10 +2271,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién pregunta primero cómo estuvo el día del otro?",
+      "text": "¿Quién diría «hoy sí dormimos temprano» y seguiría mostrando videos a las tres de la mañana?",
       "active": true,
       "votos": 1,
-      "tema": "confianza"
+      "tema": "costumbres"
     },
     {
       "id": "v73-176",
@@ -2297,10 +2297,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién preferiría arreglar algo roto antes que comprar uno nuevo?",
+      "text": "¿Quién compraría algo que jamás va a usar porque tenía 70 % de descuento?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "dinero"
     },
     {
       "id": "v73-178",
@@ -2375,10 +2375,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién recordaría una promesa graciosa que hicieron al comienzo?",
+      "text": "¿Quién amanecería molesto con el otro por algo que hizo en un sueño?",
       "active": true,
       "votos": 1,
-      "tema": "recuerdos"
+      "tema": "humor"
     },
     {
       "id": "v73-184",
@@ -2479,10 +2479,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién se atrevería a cambiar de ciudad por un proyecto compartido?",
+      "text": "¿Quién convertiría una historia de dos minutos en una serie de tres temporadas?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "humor"
     },
     {
       "id": "v73-192",
@@ -2557,10 +2557,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién se pondría más nervioso al recibir un cumplido en público?",
+      "text": "¿Quién se picaría más si al otro le llegara un mensaje que dice «soñé contigo»?",
       "active": true,
       "votos": 1,
-      "tema": "humor"
+      "tema": "celos"
     },
     {
       "id": "v73-198",
@@ -2609,10 +2609,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién tiene más facilidad para decir lo que le gusta de la relación?",
+      "text": "¿Quién diría «no me pasa nada» esperando que el otro adivine exactamente qué le pasa?",
       "active": true,
       "votos": 1,
-      "tema": "personalidad"
+      "tema": "comunicacion"
     },
     {
       "id": "v73-202",
@@ -2700,10 +2700,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién recuerda mejor la primera vez que el otro le hizo sentir especial?",
+      "text": "¿Quién tendría más que explicar si pudiéramos oír lo que pensó el día que se conocieron?",
       "active": true,
       "votos": 1,
-      "tema": "recuerdos"
+      "tema": "secretos"
     },
     {
       "id": "v73-209",
@@ -2804,10 +2804,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién contaría con más detalles cómo fue su primera despedida después de una cita?",
+      "text": "¿Quién empezaría una discusión solo porque extraña que el otro le preste atención?",
       "active": true,
       "votos": 1,
-      "tema": "recuerdos"
+      "tema": "atencion"
     },
     {
       "id": "v73-217",
@@ -2960,10 +2960,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién dejaría la mejor silla para alguien que acaba de llegar?",
+      "text": "¿Quién desaparecería media hora y volvería con comida para todos?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "comida"
     },
     {
       "id": "v73-229",
@@ -2986,10 +2986,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién tendría la mejor historia sobre una fiesta infantil?",
+      "text": "¿Quién preguntaría si hay comida antes de decidir si va a un velorio?",
       "active": true,
       "votos": 1,
-      "tema": "recuerdos"
+      "tema": "humor"
     },
     {
       "id": "v73-231",
@@ -3038,10 +3038,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién participaría en un concurso de baile improvisado?",
+      "text": "¿Quién acabaría de protagonista en un video viral sin saber que lo estaban grabando?",
       "active": true,
       "votos": 1,
-      "tema": "aventuras"
+      "tema": "humor"
     },
     {
       "id": "v73-235",
@@ -3155,10 +3155,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién tendría más facilidad para romper el hielo entre desconocidos?",
+      "text": "¿Quién diría «algo tranqui» y aparecería al día siguiente en otra provincia?",
       "active": true,
       "votos": 1,
-      "tema": "personalidad"
+      "tema": "humor"
     },
     {
       "id": "v73-244",
@@ -3168,10 +3168,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién cambiaría de sitio para incluir a alguien que llegó tarde?",
+      "text": "¿Quién fingiría conocer a alguien porque ya le da demasiado roche preguntarle su nombre?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "roche"
     },
     {
       "id": "v73-245",
@@ -3181,10 +3181,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién improvisaría una búsqueda del tesoro con objetos de la fiesta?",
+      "text": "¿Quién podría colarse en una boda y salir siendo parte de la familia?",
       "active": true,
       "votos": 1,
-      "tema": "aventuras"
+      "tema": "humor"
     },
     {
       "id": "v73-246",
@@ -3285,10 +3285,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién se atrevería a rechazar una cita delante de sus amigos con educación?",
+      "text": "¿Quién se cree inalcanzable y en realidad nadie lo está intentando?",
       "active": true,
       "votos": 1,
-      "tema": "dilemas"
+      "tema": "humor"
     },
     {
       "id": "v73-254",
@@ -3402,10 +3402,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Qué dos protagonizarían la mejor comedia romántica ambientada en esta fiesta?",
+      "text": "¿Qué dos se irían juntos de esta fiesta diciendo que «justo vivimos por el mismo camino»?",
       "active": true,
       "votos": 2,
-      "tema": "atraccion"
+      "tema": "coqueteo"
     },
     {
       "id": "v73-263",
@@ -3428,10 +3428,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién organizaría una cita doble sin tener idea de dónde ir?",
+      "text": "¿Quién presume de dar consejos de amor y tiene toda la pinta de ser tremendo migajero?",
       "active": true,
       "votos": 1,
-      "tema": "aventuras"
+      "tema": "humor"
     },
     {
       "id": "v73-265",
@@ -3545,10 +3545,10 @@
       ],
       "intensity": 2,
       "type": "question",
-      "text": "¿Quién se haría famoso por contar las citas más raras sin revelar nombres?",
+      "text": "¿Quién vino sin expectativas y ya tiene a alguien fichado?",
       "active": true,
       "votos": 1,
-      "tema": "chismes"
+      "tema": "atraccion"
     },
     {
       "id": "v73-274",
@@ -3844,10 +3844,10 @@
       ],
       "intensity": 1,
       "type": "question",
-      "text": "¿Quién recordaría el cumpleaños de todos después de conocerlos una sola vez?",
+      "text": "¿Quién tiene pinta de tener una anécdota que empieza con «todo iba bien hasta que llegó la policía»?",
       "active": true,
       "votos": 1,
-      "tema": "personalidad"
+      "tema": "aventuras"
     },
     {
       "id": "v73-297",
