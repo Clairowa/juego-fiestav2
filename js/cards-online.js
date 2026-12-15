@@ -1,8 +1,8 @@
 // RTDB: manos por uid; la baraja completa es accesible sólo al anfitrión de confianza.
 import {ref,get,set,update,onValue} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import {getDb,getUid} from './firebase.js?v=12.3.2';
-import * as S from './rooms.js?v=12.3.2';
-import {nueva,vistas,aplicar,decode,encode,GAME} from './cards-protocol.js?v=12.3.2';
+import {getDb,getUid} from './firebase.js?v=12.3.3';
+import * as S from './rooms.js?v=12.3.3';
+import {nueva,vistas,aplicar,decode,encode,GAME} from './cards-protocol.js?v=12.3.3';
 const path=(codigo,s='')=>ref(getDb(),'rooms/'+codigo+(s?'/'+s:''));
 // .info es un nodo local del SDK; no se consulta con get() al servidor.
 function leerDesfase(){

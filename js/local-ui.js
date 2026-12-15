@@ -1,16 +1,16 @@
 // Pantallas de un solo celular (Etapa 5): quiénes juegan y a quién le toca. No usa Firebase.
 // La lógica está en local-game.js; la tarjeta de contenido de la partida la llenará el motor de juegos (Etapa 6).
-import { el, conSvg } from "./dom.js?v=12.3.2";
-import { ir, alSalir } from "./navigation.js?v=12.3.2";
-import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=12.3.2";
-import { svg, normalizar } from "./characters.js?v=12.3.2";
-import { cargarModos } from "./catalog.js?v=12.3.2";
-import * as L from "./local-game.js?v=12.3.2";
-import { MAX_NOMBRE } from "./players.js?v=12.3.2";
+import { el, conSvg } from "./dom.js?v=12.3.3";
+import { ir, alSalir, regresar } from "./navigation.js?v=12.3.3";
+import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=12.3.3";
+import { svg, normalizar } from "./characters.js?v=12.3.3";
+import { cargarModos } from "./catalog.js?v=12.3.3";
+import * as L from "./local-game.js?v=12.3.3";
+import { MAX_NOMBRE } from "./players.js?v=12.3.3";
 
 const botonVolver = (destino, datos, texto = "← Volver") => {
   const b = el("button", { type: "button", class: "volver" }, texto);
-  b.addEventListener("click", () => ir(destino, datos));
+  b.addEventListener("click", () => regresar(destino, datos));
   return b;
 };
 
@@ -38,6 +38,9 @@ export function pintarLocalJugadores(app, datos = {}) {
   const conteo = el("p", { class: "conteo" });
   const ul = el("ul", { class: "jugadores-local", "aria-label": "Jugadores" });
   const aviso = el("p", { class: "aviso-lobby", role: "status" });
+  const regreso = volverA ? botonVolver(volverA, { modo: datos.modo }, "← Volver a la partida")
+    : datos.juegoGuia ? botonVolver("catalogo", { consulta: true, reglas: datos.juegoGuia })
+    : botonVolver(datos.desdeModalidad ? "modalidad" : "menu");
   const continuar = el("button", { type: "button", class: "btn play" }, volverA ? "Guardar y volver a la partida" : "Continuar");
   const mezclar = el("button", { type: "button", class: "btn sec" }, "Mezclar el orden");
   const desdeCero = el("button", { type: "button", class: "btn sec" }, "Empezar desde cero");
@@ -90,12 +93,12 @@ export function pintarLocalJugadores(app, datos = {}) {
     if (volverA) {
       if (sesion.turnos && L.sincronizarTurnos(sesion.turnos, lista).eraActual) sesion.turnos.siguiente();
       ir(volverA, { modo: datos.modo });
-    } else { estado.modalidad = "local"; if(datos.juegoGuia)ir("partida-ajustes",{modo:datos.juegoGuia});else ir("catalogo", { modalidad: "local" }); }
+    } else { estado.modalidad = "local"; if(datos.juegoGuia)ir("partida-ajustes", { modo: datos.juegoGuia, desdeGuia: true });else ir("catalogo", { modalidad: "local" }); }
   });
   alSalir(() => clearTimeout(avisoT));
 
   app.append(el("section", { class: "tarjeta ancho" },
-    volverA ? botonVolver(volverA, { modo: datos.modo }, "← Volver a la partida") : botonVolver("modalidad"),
+    regreso,
     el("h1", {}, "¿Quiénes juegan?"),
     el("p", {}, `Escribe el nombre de cada persona (de ${L.MIN_JUGADORES} a ${L.MAX_JUGADORES}). Cada una recibe un personaje al azar.`),
     el("div", { class: "fila-agregar" }, el("label", { for: "nuevo-jugador", class: "solo-lectores" }, "Nombre del jugador"), entrada, agregar),

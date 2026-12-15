@@ -1,17 +1,17 @@
 // Pantallas de las salas (Etapa 4): crear sala, unirse con código y lobby. La parte de Firebase está en rooms.js.
-import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=12.3.2";
-import { el, conSvg } from "./dom.js?v=12.3.2";
-import { ir, alSalir } from "./navigation.js?v=12.3.2";
-import { estado, olvidarSala } from "./state.js?v=12.3.2";
-import { svg, desdeSala } from "./characters.js?v=12.3.2";
-import { cargarModos } from "./catalog.js?v=12.3.2";
-import { explicarError } from "./connection-status.js?v=12.3.2";
-import * as S from "./rooms.js?v=12.3.2";
-import * as T from "./transport-online.js?v=12.3.2";
-import * as E from "./game-engine.js?v=12.3.2";
-import { cargarContenido, filtrar, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=12.3.2";
+import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=12.3.3";
+import { el, conSvg } from "./dom.js?v=12.3.3";
+import { ir, alSalir, regresar } from "./navigation.js?v=12.3.3";
+import { estado, olvidarSala } from "./state.js?v=12.3.3";
+import { svg, desdeSala } from "./characters.js?v=12.3.3";
+import { cargarModos } from "./catalog.js?v=12.3.3";
+import { explicarError } from "./connection-status.js?v=12.3.3";
+import * as S from "./rooms.js?v=12.3.3";
+import * as T from "./transport-online.js?v=12.3.3";
+import * as E from "./game-engine.js?v=12.3.3";
+import { cargarContenido, filtrar, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=12.3.3";
 
-import { iniciarCards, fijarModalidad } from "./cards-online.js?v=12.3.2";
+import { iniciarCards, fijarModalidad } from "./cards-online.js?v=12.3.3";
 const CARDS = "fiesta-cards";
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -27,7 +27,7 @@ function explicar(err) {
 }
 const botonVolver = (destino, datos, texto = "← Volver") => {
   const b = el("button", { type: "button", class: "volver" }, texto);
-  b.addEventListener("click", () => ir(destino, datos));
+  b.addEventListener("click", () => regresar(destino, datos));
   return b;
 };
 
@@ -249,7 +249,7 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
           if (modo.id === CARDS) { await iniciarCards(codigo,est); return; }
           const items = await cargarContenido(modo), utiles = filtrar(items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" });
           const rondas = E.limitarRondas(est.meta.rounds == null ? (modo.id === "verdad-o-reto" ? Math.max(10,est.jugadores.filter(j=>j.online).length) : E.rondasIniciales(capacidad(utiles))) : est.meta.rounds, capacidad(utiles));
-          const juego = (await import(`../${modo.modulo}?v=12.3.2`)).default;
+          const juego = (await import(`../${modo.modulo}?v=12.3.3`)).default;
           await iniciarConMazo(utiles, rondas, async orden => {
             const metaActual = await T.leerMeta(codigo);
             if (!contexto.vigente() || !metaActual || metaActual.state !== "lobby" || ["host", "game", "category", "intensity", "rounds"].some(k => metaActual[k] !== est.meta[k])) throw new Error("La sala ya cambió.");

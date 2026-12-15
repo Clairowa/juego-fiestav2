@@ -1,15 +1,15 @@
 // Arranque de Fiesta Party. El perfil no necesita Firebase: la conexión se prueba solo cuando se pide (Etapa 4 la usará para las salas).
-import { el } from "./dom.js?v=12.3.2";
-import { cargarCatalogo, normalizar } from "./characters.js?v=12.3.2";
-import { cargarPerfil, estado } from "./state.js?v=12.3.2";
-import { registrar, ir } from "./navigation.js?v=12.3.2";
-import { pintarPerfil } from "./profile.js?v=12.3.2";
-import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js?v=12.3.2";
-import { pintarCatalogo } from "./catalog.js?v=12.3.2";
-import { pintarGuiaModos } from "./guia-modos.js?v=12.3.2";
-import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js?v=12.3.2";
-import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=12.3.2";
-import { explicarError } from "./connection-status.js?v=12.3.2";
+import { el } from "./dom.js?v=12.3.3";
+import { cargarCatalogo, normalizar } from "./characters.js?v=12.3.3";
+import { cargarPerfil, estado } from "./state.js?v=12.3.3";
+import { registrar, ir, regresar } from "./navigation.js?v=12.3.3";
+import { pintarPerfil } from "./profile.js?v=12.3.3";
+import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js?v=12.3.3";
+import { pintarCatalogo } from "./catalog.js?v=12.3.3";
+import { pintarGuiaModos } from "./guia-modos.js?v=12.3.3";
+import { pintarLocalJugadores, pintarLocalPartida } from "./local-ui.js?v=12.3.3";
+import { pintarPartidaAjustes, pintarPartidaLocal, pintarPartidaOnline } from "./partida-ui.js?v=12.3.3";
+import { explicarError } from "./connection-status.js?v=12.3.3";
 
 registrar("perfil", pintarPerfil);
 registrar("menu", pintarMenu);
@@ -32,18 +32,18 @@ function perezosa(ruta, funcion) {
       if (!contexto.vigente()) return;
       console.error("[Fiesta Party] No se pudo cargar", ruta, err);
       const { titulo, ayuda } = explicarError({ code: "no-carga-firebase", detail: err && err.message });
-      const volver = el("button", { class: "btn play", type: "button" }, "Volver al menú");
-      volver.addEventListener("click", () => ir("menu"));
+      const volver = el("button", { class: "btn play", type: "button" }, app.dataset.screen === "sala-nueva" ? "Volver" : "Volver al menú");
+      volver.addEventListener("click", () => regresar("menu"));
       app.append(el("section", { class: "tarjeta error", role: "alert" }, el("h1", {}, titulo), el("p", {}, ayuda), volver));
       return;
     }
     if (contexto.vigente()) return modulo[funcion](app, datos, contexto);
   };
 }
-registrar("fiesta-cards", perezosa("./cards-ui.js?v=12.3.2", "pintarCards"));
-registrar("lobby", perezosa("./lobby.js?v=12.3.2", "pintarLobby"));
-registrar("unirse", perezosa("./lobby.js?v=12.3.2", "pintarUnirse"));
-registrar("sala-nueva", perezosa("./lobby.js?v=12.3.2", "pintarSalaNueva"));
+registrar("fiesta-cards", perezosa("./cards-ui.js?v=12.3.3", "pintarCards"));
+registrar("lobby", perezosa("./lobby.js?v=12.3.3", "pintarLobby"));
+registrar("unirse", perezosa("./lobby.js?v=12.3.3", "pintarUnirse"));
+registrar("sala-nueva", perezosa("./lobby.js?v=12.3.3", "pintarSalaNueva"));
 
 // Enlace de invitación: ?sala=ABCD
 const enlaceSala = new URLSearchParams(location.search).get("sala");

@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {validar} from '../js/content-schema.js?v=12.3.2';
+import {validar} from '../js/content-schema.js?v=12.3.3';
 const read = path => JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
 const {modos}=read('data/games.json');
 let total=0;

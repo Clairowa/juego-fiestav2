@@ -3,8 +3,8 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { validar } from "./content-schema.js?v=12.3.2";
-export { validar } from "./content-schema.js?v=12.3.2";
+import { validar } from "./content-schema.js?v=12.3.3";
+export { validar } from "./content-schema.js?v=12.3.3";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {

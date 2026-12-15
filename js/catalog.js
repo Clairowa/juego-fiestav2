@@ -1,8 +1,8 @@
 // Catálogo de modos de juego (Etapa 3). Lee data/games.json: agregar un modo es agregar una entrada ahí,
 // su archivo en games/ y su contenido en data/content/. Este archivo y el menú no se tocan.
-import { el, conSvg } from "./dom.js?v=12.3.2";
-import { ir } from "./navigation.js?v=12.3.2";
-import { estado } from "./state.js?v=12.3.2";
+import { el, conSvg } from "./dom.js?v=12.3.3";
+import { ir, regresar } from "./navigation.js?v=12.3.3";
+import { estado } from "./state.js?v=12.3.3";
 
 const ESTADOS = { disponible: "Disponible", proximamente: "Próximamente" };
 const MODALIDADES = { online: "En línea", local: "Un solo celular" };
@@ -48,7 +48,7 @@ export function validar(json) {
 export async function pintarCatalogo(app, datos = {}, contexto = { vigente: () => true }) {
   const consulta = !!datos.consulta, modalidad = datos.modalidad || estado.modalidad;
   const volver = el("button", { type: "button", class: "volver" }, "← Volver");
-  volver.addEventListener("click", () => ir(consulta ? "menu" : modalidad === "local" ? "local-jugadores" : "modalidad"));
+  volver.addEventListener("click", () => regresar(consulta ? "menu" : modalidad === "local" ? "local-jugadores" : "modalidad"));
   const caja = el("section", { class: "tarjeta ancho" }, volver);
   app.append(caja);
 
@@ -63,7 +63,7 @@ export async function pintarCatalogo(app, datos = {}, contexto = { vigente: () =
   if (!contexto.vigente()) return;
   if (!consulta && modalidad === "local" && !(estado.local && estado.local.jugadores.length >= 2)) { // sin jugadores no hay partida
     const ir1 = el("button", { type: "button", class: "btn play" }, "Agregar jugadores");
-    ir1.addEventListener("click", () => ir("local-jugadores"));
+    ir1.addEventListener("click", () => regresar("local-jugadores"));
     caja.append(el("h1", {}, "Faltan los jugadores"), el("p", {}, "Primero dinos quiénes juegan."), ir1);
     return;
   }
@@ -71,7 +71,7 @@ export async function pintarCatalogo(app, datos = {}, contexto = { vigente: () =
   if (!consulta) caja.append(el("p", {}, "Se juega: ", el("strong", {}, MODALIDADES[modalidad] || "—")));
   if (!consulta && modalidad === "local") {
     const cambiar = el("button", { type: "button", class: "enlace" }, "Cambiar jugadores");
-    cambiar.addEventListener("click", () => ir("local-jugadores"));
+    cambiar.addEventListener("click", () => regresar("local-jugadores"));
     caja.append(el("p", { class: "resumen-jugadores" }, "Juegan: ", el("strong", {}, estado.local.jugadores.map(j => j.nombre).join(", "))), cambiar);
   }
   const rejilla = el("div", { class: "catalogo" });

@@ -1,7 +1,7 @@
 // Guía de consulta del menú. No interviene en la selección ni en las partidas.
-import { el, conSvg } from "./dom.js?v=12.3.2";
-import { ir } from "./navigation.js?v=12.3.2";
-import { cargarModos } from "./catalog.js?v=12.3.2";
+import { el, conSvg } from "./dom.js?v=12.3.3";
+import { ir, regresar } from "./navigation.js?v=12.3.3";
+import { cargarModos } from "./catalog.js?v=12.3.3";
 
 const modalidad = { online: "En línea", local: "Un solo celular" };
 const estadoTexto = m => m.estado === "disponible" ? "Disponible" : "Próximamente";
@@ -38,7 +38,7 @@ function pasos(items = []) {
 }
 function detalle(contenedor, m) {
   const g = m.guia;
-  contenedor.append(volver("Todos los juegos", () => irGuia()),
+  contenedor.append(volver("Todos los juegos", () => regresar("catalogo", { consulta: true })),
     el("section", { class:"guia-hero", style:"--modo:"+m.color },
       arte(m), el("div", {class:"guia-hero-copy"},
         el("div", {class:"guia-etiquetas"}, chip(estadoTexto(m), estadoClase(m))),
@@ -77,12 +77,12 @@ export async function pintarGuiaModos(app, datos = {}, contexto) {
   contexto?.alSalir(() => app.classList.remove("guia-activa"));
   const contenedor = el("div", { class:"guia-shell" });
   app.append(el("section", { class:"fp-guia", "aria-label":"Guía de juegos" }, contenedor));
-  contenedor.append(volver("Volver al menú", () => ir("menu")), cabecera("FIESTA PARTY", "Modos de juego", "Cargando la guía…"));
+  contenedor.append(volver("Volver al menú", () => regresar("menu")), cabecera("FIESTA PARTY", "Modos de juego", "Cargando la guía…"));
   let modos;
   try { modos = await cargarModos(); }
   catch (err) {
     if (contexto && !contexto.vigente()) return;
-    contenedor.replaceChildren(volver("Volver al menú", () => ir("menu")),
+    contenedor.replaceChildren(volver("Volver al menú", () => regresar("menu")),
       cabecera("FIESTA PARTY", "No se pudo abrir la guía", "Intenta volver a entrar."), el("p", {role:"alert"}, err.message));
     return;
   }
@@ -90,7 +90,7 @@ export async function pintarGuiaModos(app, datos = {}, contexto) {
   contenedor.replaceChildren();
   const m = datos.reglas && modos.find(x => x.id === datos.reglas);
   if (m) return detalle(contenedor, m);
-  contenedor.append(volver("Volver al menú", () => ir("menu")),
+  contenedor.append(volver("Volver al menú", () => regresar("menu")),
     cabecera("GUÍA DE LA FIESTA", "Modos de juego", "Conoce las reglas antes de empezar. Toca cualquier juego para descubrir cómo se juega."),
     el("div", {class:"guia-resumen"}, chip(modos.filter(x=>x.estado==="disponible").length + " disponibles", "guia-disponible"),
       chip(modos.filter(x=>x.estado!=="disponible").length + " próximamente", "guia-pendiente")),

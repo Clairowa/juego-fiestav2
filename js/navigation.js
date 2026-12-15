@@ -1,6 +1,6 @@
 // Cambio de pantallas con transición e historial (Etapas 2-3). Cada pantalla es una función registrada por nombre.
 // Con el historial, el botón "atrás" del celular o del navegador vuelve a la pantalla anterior en vez de salir de la página.
-import { el, conSvg } from "./dom.js?v=12.3.2";
+import { el, conSvg } from "./dom.js?v=12.3.3";
 
 const pantallas = new Map();
 let actual = null, turno = 0, primera = true, limpiezas = [];
@@ -17,10 +17,25 @@ export function alSalir(fn) { limpiezas.push(fn); }
 
 function anotarHistorial(nombre, datos, reemplazar) {
   try {
-    const marca = { n: nombre, d: JSON.parse(JSON.stringify(datos)) };
+    const anterior = primera ? null : reemplazar ? history.state?.anterior : history.state?.n;
+    const marca = { n: nombre, d: JSON.parse(JSON.stringify(datos)), anterior };
     if (primera || reemplazar) history.replaceState(marca, ""); else history.pushState(marca, "");
   } catch { /* sin historial: la app sigue funcionando */ }
   primera = false;
+}
+
+// Retroceder no debe añadir otra visita. Solo usamos Atrás si el destino
+// coincide con la entrada previa de la app, nunca para salir del sitio.
+export function regresar(destino, datos = {}) {
+  const marca = window.history?.state;
+  if (DE_PASO.has(actual) && marca && pantallas.has(marca.n)) {
+    return ir(marca.n, marca.d, { desdeHistorial: true });
+  }
+  if (marca?.n === actual && marca.anterior === destino) {
+    window.history.back();
+    return;
+  }
+  return ir(destino, datos, { reemplazar: true });
 }
 
 // sinHistorial: la pantalla se muestra pero no queda en el historial (para pasos que solo redirigen).
@@ -39,9 +54,9 @@ export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistor
   actual = nombre;
   const contexto = { vigente: () => mio === turno,
     alSalir(fn) { if (mio === turno) limpiezas.push(fn); else fn(); } };
+  if (!desdeHistorial && !sinHistorial && !DE_PASO.has(nombre)) anotarHistorial(nombre, datos, reemplazar);
   await pintar(app, datos, contexto);
   if (!contexto.vigente()) return;
-  if (!desdeHistorial && !sinHistorial && !DE_PASO.has(nombre)) anotarHistorial(nombre, datos, reemplazar);
   if (!sinMovimiento()) { app.classList.add("entra"); setTimeout(() => app.classList.remove("entra"), 400); }
   if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
 }

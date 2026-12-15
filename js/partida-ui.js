@@ -1,18 +1,18 @@
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=12.3.2";
-import { el, conSvg } from "./dom.js?v=12.3.2";
-import { ir, alSalir } from "./navigation.js?v=12.3.2";
-import { estado, olvidarSala } from "./state.js?v=12.3.2";
-import { svg } from "./characters.js?v=12.3.2";
-import { cargarModos } from "./catalog.js?v=12.3.2";
-import { cargarContenido, filtrar, iniciarConMazo, capacidad } from "./content-manager.js?v=12.3.2";
-import { crearTransporteLocal } from "./transport-local.js?v=12.3.2";
-import { explicarError } from "./connection-status.js?v=12.3.2";
-import * as E from "./game-engine.js?v=12.3.2";
+import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=12.3.3";
+import { el, conSvg } from "./dom.js?v=12.3.3";
+import { ir, alSalir, regresar } from "./navigation.js?v=12.3.3";
+import { estado, olvidarSala } from "./state.js?v=12.3.3";
+import { svg } from "./characters.js?v=12.3.3";
+import { cargarModos } from "./catalog.js?v=12.3.3";
+import { cargarContenido, filtrar, iniciarConMazo, capacidad } from "./content-manager.js?v=12.3.3";
+import { crearTransporteLocal } from "./transport-local.js?v=12.3.3";
+import { explicarError } from "./connection-status.js?v=12.3.3";
+import * as E from "./game-engine.js?v=12.3.3";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=12.3.2`)).default;
-const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => ir(destino, datos)); return b; };
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=12.3.3`)).default;
+const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
 const tarjetaError = (app, titulo, texto, boton, alClic) => {
@@ -21,8 +21,8 @@ const tarjetaError = (app, titulo, texto, boton, alClic) => {
 };
 
 /* ---------- Un solo celular: elegir rondas ---------- */
-export async function pintarPartidaAjustes(app, { modo: modoId } = {}, contexto = { vigente: () => true }) {
-  const sesion = estado.local, caja = el("section", { class: "tarjeta" }, volver("catalogo", { modalidad: "local" }));
+export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}, contexto = { vigente: () => true }) {
+  const sesion = estado.local, caja = el("section", { class: "tarjeta" }, desdeGuia ? volver("local-jugadores", { juegoGuia: modoId }) : volver("catalogo", { modalidad: "local" }));
   app.append(caja);
   if (!sesion || sesion.jugadores.length < 2) { caja.append(el("h1", {}, "Faltan los jugadores"), el("p", {}, "Primero dinos quiénes juegan.")); return; }
   let modo, todos, utiles, ajustes;
@@ -90,7 +90,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=12.3.2"), import("./rooms.js?v=12.3.2")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=12.3.3"), import("./rooms.js?v=12.3.3")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;

@@ -2,10 +2,10 @@
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=12.3.2";
-import { ordenar } from "./rooms.js?v=12.3.2";
-import { desdeSala } from "./characters.js?v=12.3.2";
-import { firma } from "./content-manager.js?v=12.3.2";
+import { getDb, getUid } from "./firebase.js?v=12.3.3";
+import { ordenar } from "./rooms.js?v=12.3.3";
+import { desdeSala } from "./characters.js?v=12.3.3";
+import { firma } from "./content-manager.js?v=12.3.3";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves

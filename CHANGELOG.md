@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 12.3.3 — Navegación
+- Volver respeta el acceso desde Inicio, Jugar o la ficha de reglas. Cambiar jugadores y volver desde los ajustes conserva el recorrido original.
+- Los botones de regreso reutilizan el historial para evitar que Atrás vuelva a abrir la pantalla que se acaba de cerrar.
+
 ## 12.3.2 — Interfaz de partida
 - Unificamos el vestidor, las salas, la guía, los juegos y Fiesta Cards con el inicio. Añadimos transiciones cortas, barras animadas y una corona en los resultados.
 - Los juegos de votación en línea muestran quién respondió sin indicar su elección.
