@@ -1,10 +1,11 @@
-import { marcador, celebrar } from "./marcador.js?v=14.1.0";
-import { el, conSvg } from "./dom.js?v=14.1.0";
-import { svg } from "./characters.js?v=14.1.0";
-import { ir, regresar } from "./navigation.js?v=14.1.0";
-import { crear, mover, pantalla } from "./mesa.js?v=14.1.0";
-import { mazoPartida, registrarOrden } from "./content-manager.js?v=14.1.0";
-import { opciones, selectorAjustes } from "./ajustes-partida.js?v=14.1.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=14.2.0";
+import { marcador, celebrar } from "./marcador.js?v=14.2.0";
+import { el, conSvg } from "./dom.js?v=14.2.0";
+import { svg } from "./characters.js?v=14.2.0";
+import { ir, regresar } from "./navigation.js?v=14.2.0";
+import { crear, mover, pantalla } from "./mesa.js?v=14.2.0";
+import { mazoPartida, registrarOrden } from "./content-manager.js?v=14.2.0";
+import { opciones, selectorAjustes } from "./ajustes-partida.js?v=14.2.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -19,14 +20,15 @@ export function interfaz(
   enviar,
   salir,
   personajes,
+  ahora = Date.now,
 ) {
   const box = el("section", {
     class: "tarjeta ancho mesa",
     style: "--mesa:" + modo.color,
   });
   app.replaceChildren(box);
-  let reloj,
-    actual,
+  const reloj = alarma(ahora);
+  let actual,
     abierto = false;
   const esconder = () => {
     if (document.hidden && actual?.privado) {
@@ -36,13 +38,17 @@ export function interfaz(
   };
   document.addEventListener("visibilitychange", esconder);
   contexto.alSalir(() => {
-    clearInterval(reloj);
+    reloj.parar();
     document.removeEventListener("visibilitychange", esconder);
   });
   function render(v) {
     if (!contexto.vigente()) return;
-    clearInterval(reloj);
-    if (actual?.rev !== v.rev) {
+    reloj.parar();
+    if (
+      actual?.rev !== v.rev ||
+      actual?.fase !== v.fase ||
+      actual?.turn !== v.turn
+    ) {
       abierto = !!v.clock && !document.hidden;
       window.scrollTo(0, 0);
       window.fiestaSound?.play(
@@ -134,11 +140,12 @@ export function interfaz(
     if (v.note) tarjeta.append(el("p", {}, v.note));
     if (v.clock) {
       const contador = el("strong", { class: "chip suave" });
-      const tick = () =>
-        (contador.textContent =
-          Math.max(0, Math.ceil((v.clock - Date.now()) / 1000)) + " s");
+      const tick = () => {
+        const segundos = Math.max(0, Math.ceil((v.clock - ahora()) / 1000));
+        contador.textContent = segundos + " s";
+        if (segundos > 0) reloj.hasta(v.clock - (segundos - 1) * 1000, tick);
+      };
       tick();
-      reloj = setInterval(tick, 250);
       tarjeta.prepend(contador);
     }
     box.dataset.fase = v.fase;
@@ -200,19 +207,18 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=14.1.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=14.2.0")).default;
   if (!contexto.vigente()) return;
-  let config = opciones(),
-    s,
-    timer;
+  const partidas = cicloPartida(contexto);
+  let config = opciones();
   const salir = () =>
     regresar(
       desdeGuia ? "local-jugadores" : "catalogo",
       desdeGuia ? { juegoGuia: modo.id } : { modalidad: "local" },
     );
-  contexto.alSalir(() => clearTimeout(timer));
+
   function preparar() {
-    clearTimeout(timer);
+    partidas.cerrar();
     const caja = el(
       "section",
       { class: "tarjeta mesa" },
@@ -244,7 +250,10 @@ export async function localMesa(
     );
   }
   function iniciar() {
-    s = crear(
+    const ciclo = partidas.iniciar();
+    const timer = alarma(Date.now);
+    ciclo.alSalir(timer.parar);
+    let s = crear(
       modo,
       grupo.map((p) => p.nombre),
       mazoPartida(items, {
@@ -257,27 +266,27 @@ export async function localMesa(
     const ver = interfaz(
       app,
       modo,
-      contexto,
+      ciclo,
       true,
       paso,
       (fin) => {
-        clearTimeout(timer);
+        partidas.cerrar();
         if (fin) preparar();
         else ir("menu");
       },
       grupo.map((j) => j.personaje),
     );
     function paso(rev, a, t) {
+      if (!ciclo.vigente()) return;
       const next = mover(j, s, s.i, rev, a, t);
       if (!next || typeof next === "string") return next;
+      if (s.end !== next.end) {
+        if (next.end) timer.hasta(next.end, () => paso(s.rev, -1));
+        else timer.parar();
+      }
+      if (next.phase !== "fin" && (!s.rev || s.pos !== next.pos))
+        registrarOrden([next.deck[next.pos % next.deck.length]]);
       s = next;
-      clearTimeout(timer);
-      if (s.end)
-        timer = setTimeout(
-          () => paso(s.rev, -1),
-          Math.max(0, s.end - Date.now()) + 10,
-        );
-      if (s.phase !== "fin") registrarOrden([s.deck[s.pos % s.deck.length]]);
       ver(pantalla(j, s));
     }
     ver(pantalla(j, s));

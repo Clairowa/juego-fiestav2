@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 14.2.0 — Optimización interna
+- Al repetir una partida local de mesa se retiran las escuchas y los temporizadores anteriores.
+- Los cuatro juegos de mesa sincronizan el mazo y los participantes al iniciar y actualizan solo las vistas que cambian. El anfitrión puede recuperar salas de la versión anterior.
+- Los relojes de mesa y las reacciones se programan según su vencimiento.
+
 ## 14.1.0 — Marcadores y celebraciones
 - Marcadores con avatares, aciertos, vidas, equipos y revelación final de impostores. Los términos prohibidos siguen siendo privados.
 - 36 misiones y 27 recompensas renovadas. La ruleta desacelera durante 5,1 s y muestra la rareza durante 1,35 s antes de revelar el reto. Se respeta la preferencia de movimiento reducido.

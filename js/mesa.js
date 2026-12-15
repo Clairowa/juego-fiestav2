@@ -1,4 +1,4 @@
-import { elegirOrden } from "./content-manager.js?v=14.1.0";
+import { elegirOrden } from "./content-manager.js?v=14.2.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -45,7 +45,10 @@ export function pantalla(j, s, yo = s.i) {
 }
 export function mover(j, s, yo, rev, a, t = "", now = Date.now()) {
   if (yo !== s.i || rev !== s.rev || s.phase === "fin") return;
-  const next = structuredClone(s);
+  // Las cartas y la lista de participantes son constantes en una partida.
+  const { deck, names, ids, ...dinamico } = s;
+  const next = { ...structuredClone(dinamico), deck, names };
+  if (ids) next.ids = ids;
   if (s.end && now >= s.end) j.tiempo(next);
   else {
     if (!Number.isInteger(a) || typeof t !== "string") return;

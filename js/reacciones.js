@@ -1,5 +1,6 @@
-import { el, conSvg } from "./dom.js?v=14.1.0";
-import { svg } from "./characters.js?v=14.1.0";
+import { alarma } from "./ciclo.js?v=14.2.0";
+import { el, conSvg } from "./dom.js?v=14.2.0";
+import { svg } from "./characters.js?v=14.2.0";
 
 const arte = [
   [
@@ -117,6 +118,12 @@ export function instalar({
     fin = false,
     desde = 0;
   const votos = new Map();
+  const caducidad = alarma(() => ahora());
+  function vencer() {
+    const t = ahora();
+    for (const [id, v] of votos) if (t - v.at >= 8000) votos.delete(id);
+    pintar();
+  }
   fetch("data/content/reacciones.json", { cache: "no-cache" })
     .then((r) => r.json())
     .then((d) => (frases = d))
@@ -132,6 +139,12 @@ export function instalar({
     lista.filter((j) => j.online !== false).map((j) => j.id);
   let elegido;
   function pintar() {
+    caducidad.parar();
+    if (votos.size && !fin)
+      caducidad.hasta(
+        Math.min(...Array.from(votos.values(), (v) => v.at)) + 8000,
+        vencer,
+      );
     const { meta, cuenta } = recuento(votos, activos(), ahora());
     const n = Math.max(...cuenta),
       i = cuenta.indexOf(n);
@@ -272,15 +285,9 @@ export function instalar({
     boton("Cerrar", () => mas.close()),
   );
   barra.append(mas, gente, estado, show);
-  const timer = setInterval(() => {
-    if (votos.size) {
-      for (const [id, v] of votos) if (ahora() - v.at >= 8000) votos.delete(id);
-      pintar();
-    }
-  }, 400);
   contexto.alSalir(() => {
     fin = true;
-    clearInterval(timer);
+    caducidad.parar();
     conexion?.cerrar();
     mas.close();
   });

@@ -5,29 +5,21 @@ import {
   update,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=14.1.0";
-import { crear, pantalla, mover } from "./mesa.js?v=14.1.0";
-import { interfaz } from "./mesa-ui.js?v=14.1.0";
-import { registrarOrden } from "./content-manager.js?v=14.1.0";
-import { ir } from "./navigation.js?v=14.1.0";
-import { observarSala, vigilarRelevo } from "./rooms.js?v=14.1.0";
-import { desdeSala } from "./characters.js?v=14.1.0";
-import { el } from "./dom.js?v=14.1.0";
+import { getDb, getUid } from "./firebase.js?v=14.2.0";
+import { alarma } from "./ciclo.js?v=14.2.0";
+import { paquete, lectorMesa } from "./mesa-sync.js?v=14.2.0";
+import { observarDesfase } from "./reloj-sala.js?v=14.2.0";
+import { crear, mover } from "./mesa.js?v=14.2.0";
+import { interfaz } from "./mesa-ui.js?v=14.2.0";
+import { registrarOrden } from "./content-manager.js?v=14.2.0";
+import { ir } from "./navigation.js?v=14.2.0";
+import { observarSala, vigilarRelevo } from "./rooms.js?v=14.2.0";
+import { desdeSala } from "./characters.js?v=14.2.0";
+import { el } from "./dom.js?v=14.2.0";
 
 const ruta = (c, p) => ref(getDb(), "rooms/" + c + "/" + p);
 const cargar = async (m) =>
-  (await import("../" + m.modulo + "?v=14.1.0")).default;
-function paquete(j, s) {
-  return {
-    motor: JSON.stringify(s),
-    alarma: !!s.end,
-    turn: s.ids[s.i],
-    rev: s.rev,
-    vistas: Object.fromEntries(
-      s.ids.map((uid, i) => [uid, JSON.stringify(pantalla(j, s, i))]),
-    ),
-  };
-}
+  (await import("../" + m.modulo + "?v=14.2.0")).default;
 export async function iniciarMesa(codigo, modo, est, items) {
   const j = await cargar(modo);
   const grupo = est.jugadores
@@ -74,6 +66,10 @@ export async function jugarMesa(app, codigo, modo, contexto) {
     aviso.textContent =
       "No se pudo sincronizar la partida. Vuelve a entrar en la sala.";
   };
+  let desfase;
+  const ahora = () => Date.now() + (desfase ?? 0);
+  const reloj = alarma(ahora);
+  const leer = lectorMesa();
   const retratos = Object.create(null);
   const ver = interfaz(
     app,
@@ -89,46 +85,91 @@ export async function jugarMesa(app, codigo, modo, contexto) {
         return;
       }
       terminando = true;
+      reloj.parar();
       try {
         await update(ruta(codigo, ""), { "meta/state": "lobby", mesa: null });
       } catch {
         terminando = false;
+        procesar();
         error();
       }
     },
     retratos,
+    ahora,
   );
   app.append(aviso);
+  // Un cambio de Firebase o el vencimiento despiertan al anfitrión.
+  // Durante una escritura se conserva la última instantánea recibida.
   function procesar() {
-    if (!activo || !host || !estado || esperando || terminando) return;
-    const { motor, pedido } = estado;
-    if (!pedido && !estado.alarma) return;
-    const s = JSON.parse(motor);
-    if (!pedido && !(s.end && s.end <= Date.now())) return;
-    let next = mover(j, s, s.i, s.rev, pedido?.a ?? -1, pedido?.t ?? "");
-    if (!next) return;
+    reloj.parar();
+    if (
+      !activo ||
+      !host ||
+      !estado?.motor ||
+      esperando ||
+      terminando ||
+      desfase === undefined
+    )
+      return;
+    const s = leer(estado);
+    const { pedido } = estado;
+    const ahoraMs = ahora();
+    if (!pedido && !(s.end && s.end <= ahoraMs)) {
+      if (s.end) reloj.hasta(s.end, procesar);
+      return;
+    }
+    const vigente = pedido?.rev === s.rev;
+    let next = mover(
+      j,
+      s,
+      s.i,
+      s.rev,
+      vigente ? pedido.a : -1,
+      vigente ? pedido.t : "",
+      ahoraMs,
+    );
     const err = typeof next === "string" ? next : null;
     if (err) next = { ...s, rev: s.rev + 1 };
-    const lote = paquete(j, next);
+    const lote = next ? paquete(j, next, estado) : { pedido: null };
     if (err) lote.errores = { [s.ids[s.i]]: err };
     esperando = true;
-    set(ruta(codigo, "mesa"), lote)
-      .then(() => {
-        if (!err && next.phase !== "fin")
+    update(ruta(codigo, "mesa"), lote).then(
+      () => {
+        esperando = false;
+        if (
+          next &&
+          !err &&
+          next.phase !== "fin" &&
+          (!s.rev || next.pos !== s.pos)
+        )
           registrarOrden([next.deck[next.pos % next.deck.length]]);
-      })
-      .catch(error)
-      .finally(() => (esperando = false));
+        procesar();
+      },
+      () => {
+        esperando = false;
+        if (!activo || !host || terminando) return;
+        error();
+        reloj.hasta(ahora() + 3000, procesar);
+      },
+    );
   }
+  const dejarHora = observarDesfase((ms) => {
+    if (!activo || ms === desfase) return;
+    desfase = ms;
+    procesar();
+  }, error);
   const parar = observarSala(codigo, {
     alCambiar: (est) => {
       if (!activo) return;
       if (est.meta.state === "lobby") {
+        terminando = true;
+        reloj.parar();
         ir("lobby", { codigo }, { reemplazar: true });
         return;
       }
       relevo.revisar(est);
       if (est.esAnfitrion !== host) {
+        reloj.parar();
         host = est.esAnfitrion;
         dejarMotor?.();
         estado = null;
@@ -173,10 +214,11 @@ export async function jugarMesa(app, codigo, modo, contexto) {
     },
     error,
   );
-  const reloj = setInterval(procesar, 150);
+
   contexto.alSalir(() => {
     activo = false;
-    clearInterval(reloj);
+    reloj.parar();
+    dejarHora();
     parar();
     vistas();
     errores();

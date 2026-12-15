@@ -1,32 +1,18 @@
-import {repartir} from "./sorteo.js?v=14.1.0";
+import {leerDesfase} from "./reloj-sala.js?v=14.2.0";
+import {repartir} from "./sorteo.js?v=14.2.0";
 // Transporte en línea (Etapa 6): la partida vive en Firebase y todos los celulares ven lo mismo.
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=14.1.0";
-import { ordenar } from "./rooms.js?v=14.1.0";
-import { desdeSala } from "./characters.js?v=14.1.0";
-import { firma } from "./content-manager.js?v=14.1.0";
+import { getDb, getUid } from "./firebase.js?v=14.2.0";
+import { ordenar } from "./rooms.js?v=14.2.0";
+import { desdeSala } from "./characters.js?v=14.2.0";
+import { firma } from "./content-manager.js?v=14.2.0";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
 const lista = v => Array.isArray(v) ? v : Object.values(v || {});
 const esPermiso = e => !!e && (e.code === "PERMISSION_DENIED" || /permission[_ ]denied/i.test(e.message || ""));
-
-function leerDesfase() {
-  return new Promise((res, reject) => {
-    let dejar, timer;
-    const terminar = (fn, valor) => { clearTimeout(timer); queueMicrotask(() => dejar?.()); fn(valor); };
-    timer = setTimeout(() => terminar(reject, new Error("No se pudo sincronizar el reloj de la sala.")), 10000);
-    dejar = onValue(
-      ref(getDb(), ".info/serverTimeOffset"),
-      s => {
-        terminar(res, s.val() || 0);
-      },
-      e => terminar(reject, e)
-    );
-  });
-}
 
 export async function leerMeta(codigo) { return (await get(R(codigo, "meta"))).val(); }
 

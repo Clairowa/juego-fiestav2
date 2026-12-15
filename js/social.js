@@ -1,5 +1,5 @@
-import { instalar } from "./reacciones.js?v=14.1.0";
-import { el } from "./dom.js?v=14.1.0";
+import { instalar } from "./reacciones.js?v=14.2.0";
+import { el } from "./dom.js?v=14.2.0";
 
 const reacciones = ["😂", "😱", "🔥", "💀", "👏"];
 let carga;
