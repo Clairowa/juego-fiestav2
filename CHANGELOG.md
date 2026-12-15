@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 14.6.0 — Tipografías y guía de juego
+- Las dos fuentes del juego pasan de 152 a 54 KB en formato WOFF2 y conservan todos sus caracteres.
+- El README explica cómo empezar, las reglas de los nueve juegos y las dinámicas opcionales.
+- Las instrucciones técnicas pasan a una guía de desarrollo independiente.
+
 ## 14.5.0 — Carga inicial más ligera
 - El perfil y el menú se abren sin descargar los módulos de las partidas.
 - La guía y Fiesta Cards cargan sus estilos al abrirse.

@@ -3,9 +3,9 @@ export default {
   id: "quien-es-mas-probable",
   segundos: 20, // tiempo para votar en línea
   votosPor: item => Math.min(3, Math.max(1, item.votos || 1)),
-  // A quién se puede votar. En línea nadie vota por sí mismo; en un solo celular se elige entre todos.
+  // La lista de opciones incluye a todo el grupo en ambas modalidades.
   objetivos: (yo, jugadores) => jugadores,
-  // Una respuesta es la lista de personas elegidas: sin repetir, de la sala, sin uno mismo y no más que los votos de la pregunta.
+  // La carta limita cuántos nombres distintos del grupo se pueden elegir.
   validar(resp, { item, yo, jugadores }) {
     const n = this.votosPor(item);
     return Array.isArray(resp) && resp.length >= 1 && resp.length <= n && new Set(resp).size === resp.length

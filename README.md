@@ -1,32 +1,54 @@
+<p align="center"><img src="assets/logo-club.svg" width="240" alt="Fiesta Party"></p>
+
 # Fiesta Party
 
-[Jugar en el navegador](https://clairowa.github.io/juego-fiestav2/) · [Juegos y dinámicas](docs/juegos.md) · [Historial de cambios](CHANGELOG.md)
+Nueve juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la misma mesa o entrar a una sala desde distintos lugares.
 
-Nueve juegos para grupos de amigos. En **Un solo celular** se comparte el teléfono y se juega sin Firebase. **En línea** cada persona entra con su dispositivo. Fiesta Cards funciona solo en línea. Las reglas están en **Modos de juego**.
+**[Jugar en el navegador](https://clairowa.github.io/juego-fiestav2/)** · [Reglas detalladas](docs/juegos.md) · [Historial de cambios](CHANGELOG.md)
 
-## Desarrollar sin perder fluidez
+## Cómo empezar
 
-- Reutiliza las funciones comunes de `js/` y mantén las reglas de cada juego en `games/`. Conserva HTML, CSS y JavaScript modular sin frameworks.
-- Registra cada juego y su guía en `data/games.json`. Edita las cartas en `data/content/` con IDs estables. Respeta los filtros de grupo, categoría e intensidad y mantén +18 como opción explícita.
-- Carga los recursos de cada pantalla al abrirla. Al repetir o salir, cancela sus relojes, efectos y suscripciones. Evita reconstruir elementos que siguen iguales.
-- Antes de publicar, comprueba la carga inicial, varias partidas seguidas, la navegación atrás y la reconexión. Prueba también los otros modos que usen los módulos modificados.
+1. Elige un nombre y personaliza tu personaje en el vestidor. Puedes cambiar el peinado, la expresión, los accesorios y el diseño del polo, o elegir un animal. El sonido se activa desde el inicio.
+2. En **Un solo celular**, agrega a los demás y elige un juego. Pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en sus dispositivos.
+3. Elijan el juego y sus ajustes. Consulten **Modos de juego** para ver las reglas antes de empezar.
 
-## Ejecutar y publicar
+## Los nueve juegos
 
-1. Desde la raíz, ejecuta `python -m http.server 8000` y abre [localhost](http://localhost:8000).
-2. Con Node.js 24, ejecuta `npm run check` para validar contenido y versiones, correr las pruebas y simular Fiesta Cards.
-3. Para publicar, cambia la versión en `package.json` y añade al inicio de [CHANGELOG.md](CHANGELOG.md) una sección con dos a cuatro viñetas breves. Ejecuta `npm run versionar` para sincronizar los recursos y el resumen al final de este archivo.
-4. Repite `npm run check`, sube los cambios juntos y verifica las pruebas y el despliegue de GitHub Pages.
+Todos funcionan en ambas modalidades salvo **Fiesta Cards**, que solo se juega en línea.
 
-## Salas en línea
+| Juego | Personas | Cómo se juega y cómo termina |
+|---|---:|---|
+| ¿Quién es más probable? | 2–15 | Voten por hasta tres personas distintas según la carta. Con dos jugadores se elige a una. En línea tienen 20 s. Se muestran los empates y el ranking final por votos recibidos. |
+| Yo nunca nunca | 2–15 | Elijan «Sí lo hice» o «Nunca lo hice». En línea hay 20 s y se puede dejar pasar la ronda. En local registren a quienes sí lo hicieron. No hay ganador ni obligación de contar detalles. |
+| Verdad o reto | 2–15 | Cada persona tiene un turno por ronda. Quien juega elige una carta y puede cumplirla o pasar sin penalización. El salvavidas Shot usa un dado y fichas simbólicas. No hay puntuación. |
+| A o B | 2–15 | Elijan una opción por persona. En línea hay 25 s. En local, tocar la misma opción quita el voto. Los porcentajes cuentan solo los votos emitidos. Puede haber empate y nadie suma puntos. |
+| Fiesta Cards | 2–8 | Empiecen con tres vidas. Cada carta propone una prueba o votación que puede costar una vida. Los dos finalistas juegan un duelo y gana quien consiga dos victorias. |
+| El impostor | 3–12 | Den pistas sin decir la palabra. Una mayoría puede pedir otra vuelta. Debatan y voten sin autovoto. Repitan un empate entre los sospechosos empatados. Si vuelve a empatar o acusan a un inocente, gana el bando impostor. Si descubren a un impostor, el grupo gana solo si falla al adivinar la palabra. |
+| Bomba de palabras | 2–15 | Respondan sin repetir y pasen la bomba. El reloj oculto dura de 20 a 45 s. Quien la tenga al explotar pierde una de sus dos vidas. Gana la última persona con vidas. |
+| ¿Cuánto me conoces? | 2–15 | El protagonista responde en secreto y los demás intentan acertar. Se revela la respuesta al cerrar las predicciones. Cada acierto suma un punto. Tras una vuelta completa gana quien más aciertos tenga. Se puede pasar. |
+| Palabra prohibida | 4–14 | Dos equipos alternan dos turnos de 45 s cada uno. Expliquen sin decir la palabra, sus derivados ni los cinco términos prohibidos. Una infracción anula la carta. Hay dos pases por turno y un punto por acierto. Gana el equipo con más puntos. |
 
-Configura la autenticación anónima y Realtime Database en Firebase. Conserva `config.js` y publica las [reglas](firebase/database.rules.json) por separado cuando cambien. GitHub Pages solo publica la web.
+## Elijan el tono de la partida
 
-Usa las salas con personas de confianza. Los miembros pueden leer votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa. Las salas abandonadas aún no se eliminan automáticamente.
+**Amigos**, **Pareja** y **Fiesta** adaptan las cartas al grupo. **Normal** y **Picante** usan mazos separados. Donde esté disponible, **+18** requiere elegirlo expresamente y está reservado a grupos de adultos de acuerdo. En Verdad o reto combina verdades de Picante con retos exclusivos. Beber siempre es opcional.
+
+## Qué puede pasar entre rondas
+
+- En los cuatro juegos de preguntas, una misión secreta puede llegar desde la segunda ronda. La ruleta revela su recompensa antes de aceptar. Al confirmar el logro, todo el grupo ve la misión y el premio.
+- Si más de la mitad del grupo coincide en una reacción en ocho segundos, aparece una animación colectiva. También hay eventos sorpresa y premios al final.
+- En ¿Quién es más probable?, **¡Defiéndete!** ofrece 20 segundos para explicar el resultado cuando hay una sola persona ganadora en una ronda habilitada.
+
+## Cómo crece el juego
+
+Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](data/games.json) y los [mazos](data/content/) se editan por separado. Los juegos comparten navegación, perfiles y relojes. Cada pantalla carga sus recursos al abrirse y debe liberar sus efectos y escuchas al salir.
+
+[Desarrollo, pruebas y publicación](docs/desarrollo.md) · [Reglas de Firebase](firebase/database.rules.json)
+
+Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 14.5.0
+## Novedades de la versión 14.6.0
 
-- El perfil y el menú se abren sin descargar los módulos de las partidas.
-- La guía y Fiesta Cards cargan sus estilos al abrirse.
-- El README reúne las pautas de desarrollo y muestra automáticamente los cambios de la última versión.
+- Las dos fuentes del juego pasan de 152 a 54 KB en formato WOFF2 y conservan todos sus caracteres.
+- El README explica cómo empezar, las reglas de los nueve juegos y las dinámicas opcionales.
+- Las instrucciones técnicas pasan a una guía de desarrollo independiente.
