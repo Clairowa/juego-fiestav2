@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 14.0.0 — Cuatro nuevos modos
+- El impostor, Bomba de palabras, ¿Cuánto me conoces? y Palabra prohibida con 248 cartas editables y dos intensidades.
+- El modo local funciona sin Firebase. Las salas necesitan la regla mesa con vistas por jugador.
+
 ## 13.4.0 — Misiones secretas con ruleta
 - Misiones aleatorias, tres rarezas, mensajes de distracción en local y publicación voluntaria de logros.
 - Las salas necesitan las reglas de secretos y hazanas para activar las misiones. Fiesta Cards conserva sus misiones anteriores.

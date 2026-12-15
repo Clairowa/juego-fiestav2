@@ -88,6 +88,20 @@
             }
           }
         },
+        "mesa": {
+          ".read": "auth != null && data.parent().child('meta/host').val() === auth.uid",
+          ".write": "auth != null && data.parent().child('meta/host').val() === auth.uid",
+          "vistas": { "$uid": { ".read": "auth != null && auth.uid === $uid && root.child('rooms/' + $code + '/players/' + auth.uid).exists()" } },
+          "errores": { "$uid": { ".read": "auth != null && auth.uid === $uid && root.child('rooms/' + $code + '/players/' + auth.uid).exists()" } },
+          "pedido": {
+            ".write": "auth != null && !data.exists() && newData.exists() && data.parent().child('turn').val() === auth.uid && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true",
+            ".validate": "newData.hasChildren(['rev','a','t']) && newData.child('rev').val() === data.parent().child('rev').val()",
+            "a": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 18 && newData.val() % 1 === 0" },
+            "t": { ".validate": "newData.isString() && newData.val().length <= 80" },
+            "rev": { ".validate": "newData.isNumber()" },
+            "$other": { ".validate": false }
+          }
+        },
         "secretos": {
           ".write": "auth != null && data.parent().child('meta/host').val() === auth.uid && data.parent().child('meta/state').val() === 'lobby'",
           "$uid": {

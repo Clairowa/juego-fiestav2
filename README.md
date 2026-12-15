@@ -1,4 +1,4 @@
-# Fiesta Party — v13.4.0
+# Fiesta Party — v14.0.0
 
 Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS y módulos JavaScript sin frameworks; GitHub Pages y Firebase Realtime Database.
 
@@ -12,7 +12,18 @@ Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS
 | A o B | Sí | Sí |
 | Fiesta Cards | Sí (2–8) | No |
 
-El impostor, Bomba de palabras, ¿Cuánto me conoces? y Palabra prohibida permanecen en Próximamente.
+### Cuatro juegos nuevos
+
+| Juego | Personas | Mecánica |
+|---|---|---|
+| El impostor | 3–12 | Una segunda vuelta requiere mayoría estricta. Sin autovoto. Segundo empate a favor del impostor. Clásico, Camuflado, Doble desde seis y sorpresa opcional del 10 %. |
+| Bomba de palabras | 2–15 | Dos vidas, 20–45 segundos ocultos, categorías, letra sorpresa y orden caótico. |
+| ¿Cuánto me conoces? | 2–15 | Una vuelta equitativa, respuestas privadas y un punto por acierto. Pasar es voluntario. |
+| Palabra prohibida | 4–14 | Dos turnos de 45 segundos por equipo con cinco prohibidas y dos pases. Quien explica registra los aciertos y las infracciones. |
+
+Los cuatro se pueden jugar en un celular. Para habilitarlos en línea incorpora el bloque `mesa` de `firebase/database.rules.json` dentro de `rooms/$code`. El lobby comprueba el permiso. El anfitrión coordina el estado completo y es de confianza. Cada invitado solo lee su pantalla. El relevo del anfitrión transfiere también esa responsabilidad. Si falta alguien en un turno privado, puede volver a la misma sala desde su navegador. Se conserva el turno. El reloj de los juegos cronometrados sigue corriendo.
+
+En El impostor se escriben las pistas en línea. En Palabra prohibida se pueden escribir o decir por llamada. En Bomba de palabras el grupo juzga si la respuesta encaja y en local verifica que no se repita. Los nuevos mazos se editan en `data/content/<id>/mazo.json` y usan Normal o Picante por separado.
 
 Los cuatro juegos de preguntas tienen **1038 ítems activos**. Hay 948 de Normal (1) y Picante (2), más 45 retos y 45 preguntas opcionales para adultos (3). Las categorías son Amigos, Pareja y Fiesta.
 

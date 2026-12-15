@@ -1,5 +1,5 @@
-import { el } from "./dom.js?v=13.4.0";
-import { leer, repartir } from "./sorteo.js?v=13.4.0";
+import { el } from "./dom.js?v=14.0.0";
+import { leer, repartir } from "./sorteo.js?v=14.0.0";
 export function crearMisiones({ canal, contexto, turnos }) {
   const zona = el("div", { class: "misiones" });
   const entrada = el("div", { class: "buzon" });

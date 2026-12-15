@@ -1,0 +1,593 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "categoria-1-1",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que caben en un bolsillo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-2",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Animales que nadan",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-3",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Comidas para compartir",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-4",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que hacen ruido",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-5",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Nombres de ciudades",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-6",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Palabras que terminan en vocal",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-7",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Objetos que hay en un baño",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-8",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Personajes de cuentos",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-9",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Profesiones",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-10",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que puedes perder",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-11",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Excusas para llegar tarde",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-12",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Países del mundo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-13",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que llevan ruedas",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-14",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Títulos de canciones",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-15",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Ingredientes de una ensalada",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-16",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Apodos para una mascota",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-17",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que dan miedo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-18",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Objetos de color rojo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-19",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que nunca prestarías",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-20",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que comprarías si fueras millonario",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-21",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Deportes y juegos",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-22",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que pueden volar",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-23",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Regalos de cumpleaños",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-24",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que encuentras en la playa",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-25",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Series de televisión",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-26",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que se rompen",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-27",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que llevan pilas",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-28",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Instrumentos musicales",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-29",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que llevarías de campamento",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-30",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Motivos para salir del chat grupal",
+      "active": true,
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-31",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Planes para una tarde en pareja",
+      "active": true,
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1
+    },
+    {
+      "id": "categoria-1-32",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que llevarías a una fiesta",
+      "active": true,
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1
+    },
+    {
+      "id": "categoria-2-1",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Excusas para hablarle a tu ex",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-2",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Lugares incómodos para una cita",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-3",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que arruinan un beso",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-4",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Frases para romper el hielo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-5",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Señales de que le gustas a alguien",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-6",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Apodos cursis",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-7",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Mentiras en un perfil de citas",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-8",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Motivos para dejar a alguien en visto",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-9",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Títulos para una novela dramática",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-10",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Regalos que dan vergüenza",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-11",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que borrarías de tu historial",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-12",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Excusas para salir de una reunión",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-13",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Canciones para cantar con despecho",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-14",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Preguntas que evitarías en una primera cita",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-15",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Mensajes que no mandarías a tu jefe",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-16",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Formas de pedir perdón",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-17",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que delatan una mentira",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-18",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Situaciones en las que te pondrías rojo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-19",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Personas que no invitarías a tu boda",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-20",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Motivos absurdos para terminar una relación",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-21",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Maneras de cambiar de tema",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-22",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que generan celos",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-23",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Lugares donde esconder una carta de amor",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-24",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Señales de que una fiesta terminó mal",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-25",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que jamás dirías en voz alta",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-26",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Razones para bloquear a alguien",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-27",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Secretos de una telenovela",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-28",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Halagos inesperados",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-29",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Malas ideas después de medianoche",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-30",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Apodos prohibidos en el grupo",
+      "active": true,
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-31",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Detalles románticos sin gastar dinero",
+      "active": true,
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2
+    },
+    {
+      "id": "categoria-2-32",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Frases de alguien que quiere ser el centro de atención",
+      "active": true,
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { maxVueltas, rondaActual } from "../js/game-engine.js?v=13.4.0";
-import { elegirParejas, mazoPartida } from "../js/content-manager.js?v=13.4.0";
-import { crearTransporteLocal } from "../js/transport-local.js?v=13.4.0";
-import juego from "../games/verdad-o-reto.js?v=13.4.0";
-import probable from "../games/quien-es-mas-probable.js?v=13.4.0";
+import { maxVueltas, rondaActual } from "../js/game-engine.js?v=14.0.0";
+import { elegirParejas, mazoPartida } from "../js/content-manager.js?v=14.0.0";
+import { crearTransporteLocal } from "../js/transport-local.js?v=14.0.0";
+import juego from "../games/verdad-o-reto.js?v=14.0.0";
+import probable from "../games/quien-es-mas-probable.js?v=14.0.0";
 
 const leer = (ruta) =>
   JSON.parse(readFileSync(new URL("../data/" + ruta, import.meta.url)));
@@ -72,10 +72,10 @@ test("La defensa dura 20 segundos, no se reinicia y no cambia el voto", () => {
   assert.deepEqual(t.foto().historial[0].respuestas.grupo, ["1"]);
 });
 
-test("Hay suficientes misiones distintas para cada juego disponible", () => {
+test("Hay suficientes misiones distintas en los cinco juegos con misiones", () => {
   const datos = leer("content/misiones.json");
   for (const modo of leer("games.json").modos.filter(
-    (m) => m.estado === "disponible",
+    (m) => m.estado === "disponible" && !m.mesa,
   )) {
     const textos = [...datos.grupo, ...datos[modo.id]];
     assert.ok(textos.length >= 15);

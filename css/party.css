@@ -1252,3 +1252,96 @@ button.ab-carta[aria-pressed="true"] {
     transition: none;
   }
 }
+
+.mesa {
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.mesa .btn {
+  width: 100%;
+  min-height: 48px;
+  height: auto;
+  white-space: normal;
+  padding: 10px 8px;
+}
+.mesa .barra-turno {
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.mesa-carta {
+  background: white;
+  border: var(--edge);
+  border-radius: 22px;
+  box-shadow: 0 5px var(--ink);
+  padding: 20px 14px;
+  border-top: 12px solid var(--mesa);
+}
+.mesa-carta h1 {
+  font-size: clamp(25px, 7vw, 34px);
+  line-height: 1.12;
+}
+.mesa-carta p {
+  white-space: pre-line;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.mesa-acciones {
+  display: grid;
+  gap: 11px;
+}
+.mesa-acciones:empty,
+.mesa small:empty {
+  display: none;
+}
+.mesa input {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  font-size: 17px;
+  background: white;
+  border: var(--edge);
+  border-radius: 14px;
+}
+.mesa .retrato-turno svg {
+  width: 125px;
+  max-height: 135px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mesa-carta {
+    animation: entradaFiesta 0.2s ease-out;
+  }
+}
+.mesa .turn-avatar svg {
+  width: 36px;
+  height: 36px;
+  display: block;
+}
+.mesa .barra-turno .chip {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  white-space: normal;
+}
+.mesa-arte svg {
+  display: block;
+  margin: auto;
+  width: 88px;
+  height: 66px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mecha svg {
+    animation: mecha 1s ease-in-out infinite alternate;
+  }
+  @keyframes mecha {
+    from {
+      transform: rotate(-7deg);
+    }
+    to {
+      transform: rotate(7deg);
+    }
+  }
+}

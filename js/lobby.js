@@ -1,17 +1,17 @@
 // Pantallas de las salas (Etapa 4): crear sala, unirse con código y lobby. La parte de Firebase está en rooms.js.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.4.0";
-import { el, conSvg } from "./dom.js?v=13.4.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=13.4.0";
-import { estado, olvidarSala } from "./state.js?v=13.4.0";
-import { svg, desdeSala } from "./characters.js?v=13.4.0";
-import { cargarModos } from "./catalog.js?v=13.4.0";
-import { explicarError } from "./connection-status.js?v=13.4.0";
-import * as S from "./rooms.js?v=13.4.0";
-import * as T from "./transport-online.js?v=13.4.0";
-import * as E from "./game-engine.js?v=13.4.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=13.4.0";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=14.0.0";
+import { el, conSvg } from "./dom.js?v=14.0.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=14.0.0";
+import { estado, olvidarSala } from "./state.js?v=14.0.0";
+import { svg, desdeSala } from "./characters.js?v=14.0.0";
+import { cargarModos } from "./catalog.js?v=14.0.0";
+import { explicarError } from "./connection-status.js?v=14.0.0";
+import * as S from "./rooms.js?v=14.0.0";
+import * as T from "./transport-online.js?v=14.0.0";
+import * as E from "./game-engine.js?v=14.0.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=14.0.0";
 
-import { iniciarCards, fijarModalidad } from "./cards-online.js?v=13.4.0";
+import { iniciarCards, fijarModalidad } from "./cards-online.js?v=14.0.0";
 const CARDS = "fiesta-cards";
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -95,6 +95,7 @@ const CORONA = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="tru
 
 export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, alSalir }) {
   const uid = S.miUid();
+  let permisoMesa, comprobando=false;
   let ajustes = null, guardando = false, iniciando = false;
   let ultimo = null, modos = null, errorModos = "", info = null, cargandoInfo = null, redirigido = false, confirmando = false, avisoT = null;
   const relevo = S.vigilarRelevo(codigo);
@@ -208,7 +209,24 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
       try { await S.fijarAjustes(codigo, nuevo); }
       catch (err) { anunciar("No se pudieron guardar los ajustes."); }
       finally { guardando = false; pintarModo(ultimo); pintarAcciones(ultimo); }
-    }, elegido.id));
+    }, elegido.mesa?null:elegido.id));
+    if(elegido?.mesa){
+      if(permisoMesa===undefined&&!comprobando){
+        comprobando=true;
+        S.admiteMesa(codigo).then(ok=>{
+          comprobando=false;permisoMesa=ok;
+          if(contexto.vigente()&&ultimo?.meta.state==="lobby"){pintarModo(ultimo);pintarAcciones(ultimo)}
+        });
+      }
+      if(permisoMesa===false){
+        modoCaja.append(el("p",{role:"alert"},"La sala no tiene acceso a los juegos nuevos. Comprueba la conexión y las reglas de Firebase para mesa. Puedes jugar en un solo celular."));
+        const b=el("button",{class:"btn sec",type:"button"},"Comprobar de nuevo");
+        b.onclick=()=>{permisoMesa=undefined;pintarModo(ultimo);pintarAcciones(ultimo)};
+        modoCaja.append(b);
+      }
+      modoCaja.append(el("p",{},elegido.guia.jugadores+" jugadores · "+elegido.guia.tiempo));
+      return;
+    }
     if (elegido && info && info.id === elegido.id) {
       const turnos = elegido.id === "verdad-o-reto", grupo = est.jugadores.filter(j => j.online).length;
       const disponibles = turnos ? E.maxVueltas(grupo) : capacidad(mazoPartida(info.items, { ...opciones(est.meta), jugadores: grupo, modalidad: "online" }));
@@ -247,11 +265,13 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
     const enLinea = est.jugadores.filter(j => j.online).length, faltan = Math.max(0, S.MIN_JUGADORES - enLinea);
     if (est.esAnfitrion) {
       const modo = modos && modos.find(m => m.id === est.meta.game);
-      const listo = !faltan && !!modo && modo.estado === "disponible" && !guardando && !iniciando && (modo.id === CARDS ? enLinea <= 8 : !!ajustes && !!info && info.id === modo.id && capacidad(mazoPartida(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" })) > 0);
+      const listo = !faltan && !!modo && modo.estado === "disponible" && !guardando && !iniciando && (!modo.mesa || (permisoMesa===true && enLinea>=modo.min && enLinea<=modo.max)) && (modo.id === CARDS ? enLinea <= 8 : !!ajustes && !!info && info.id === modo.id && capacidad(mazoPartida(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" })) > 0);
       const iniciar = el("button", { type: "button", class: "btn play", "aria-disabled": String(!listo) }, "Iniciar partida");
       iniciar.addEventListener("click", async () => {
         if (faltan) return anunciar(`Faltan ${faltan} jugador${faltan > 1 ? "es conectados" : " conectado"} para empezar.`);
         if (!est.meta.game) return anunciar("Elige primero un modo de juego.");
+        if(modo?.mesa && !permisoMesa)return anunciar("La sala todavía no tiene acceso a este modo.");
+        if(modo?.mesa && (enLinea<modo.min||enLinea>modo.max))return anunciar("Se necesitan "+modo.guia.jugadores+" jugadores.");
         if (!listo) return anunciar(modo?.id===CARDS&&enLinea>8?"Fiesta Cards admite como máximo 8 jugadores conectados.":"Ese modo todavía no está listo.");
         if (guardando || iniciando) return;
         if (modo.id !== CARDS && !confirmarGrupo(opciones(est.meta))) return;
@@ -260,10 +280,11 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
         try {
           if (modo.id === CARDS) { await iniciarCards(codigo,est); return; }
           const items = await cargarContenido(modo), utiles = mazoPartida(items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" });
+          if(modo.mesa){await (await import("./mesa-online.js?v=14.0.0")).iniciarMesa(codigo,modo,est,utiles);return}
           const grupo = modo.id === "verdad-o-reto" ? enLinea : 1;
           const rondas = grupo > 1 ? E.limitarRondas(est.meta.rounds ?? 3, E.maxVueltas(grupo)) * grupo
             : E.limitarRondas(est.meta.rounds ?? E.rondasIniciales(capacidad(utiles)), capacidad(utiles));
-          const juego = (await import(`../${modo.modulo}?v=13.4.0`)).default;
+          const juego = (await import(`../${modo.modulo}?v=14.0.0`)).default;
           await iniciarConMazo(utiles, rondas, async orden => {
             const metaActual = await T.leerMeta(codigo);
             if (grupo > 1 && ultimo.jugadores.filter(j => j.online).length !== grupo) throw new Error("Cambió el grupo");
@@ -274,7 +295,7 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
             ? (/permission.denied|permission_denied/i.test(String(err?.code)+" "+String(err?.message))
               ? "Firebase rechazó el inicio de Fiesta Cards. Comprueba que publicaste las reglas v12.2 en Realtime Database."
               : "Fiesta Cards: "+(err?.message||"No se pudo iniciar. Inténtalo otra vez."))
-            : "No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; if (contexto.vigente() && ultimo) { pintarModo(ultimo); pintarAcciones(ultimo); } }
+            : modo.mesa?"No se pudo iniciar. Revisa los jugadores y las reglas de Firebase para mesa.":"No se pudo empezar la partida. Inténtalo otra vez."); iniciar.removeAttribute("aria-disabled"); } finally { iniciando = false; if (contexto.vigente() && ultimo) { pintarModo(ultimo); pintarAcciones(ultimo); } }
       });
       acciones.append(iniciar);
     } else {

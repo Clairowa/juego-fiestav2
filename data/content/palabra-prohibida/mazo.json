@@ -1,0 +1,1137 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "tabu-1-1",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Playa",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "arena",
+        "mar",
+        "olas",
+        "verano",
+        "sol"
+      ]
+    },
+    {
+      "id": "tabu-1-2",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pizza",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "queso",
+        "masa",
+        "horno",
+        "italiana",
+        "pepperoni"
+      ]
+    },
+    {
+      "id": "tabu-1-3",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Karaoke",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "cantar",
+        "micrófono",
+        "música",
+        "letra",
+        "canción"
+      ]
+    },
+    {
+      "id": "tabu-1-4",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hospital",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "médico",
+        "enfermo",
+        "cama",
+        "urgencias",
+        "enfermera"
+      ]
+    },
+    {
+      "id": "tabu-1-5",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Avión",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "volar",
+        "aeropuerto",
+        "piloto",
+        "alas",
+        "viaje"
+      ]
+    },
+    {
+      "id": "tabu-1-6",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Museo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "arte",
+        "cuadros",
+        "historia",
+        "exposición",
+        "pinturas"
+      ]
+    },
+    {
+      "id": "tabu-1-7",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Dragón",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "fuego",
+        "alas",
+        "escamas",
+        "monstruo",
+        "volar"
+      ]
+    },
+    {
+      "id": "tabu-1-8",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Biblioteca",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "libros",
+        "leer",
+        "silencio",
+        "estudiar",
+        "préstamo"
+      ]
+    },
+    {
+      "id": "tabu-1-9",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Café",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "taza",
+        "cafeína",
+        "desayuno",
+        "grano",
+        "negro"
+      ]
+    },
+    {
+      "id": "tabu-1-10",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Tiburón",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "mar",
+        "dientes",
+        "aleta",
+        "pez",
+        "peligro"
+      ]
+    },
+    {
+      "id": "tabu-1-11",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Balón",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "pelota",
+        "fútbol",
+        "redondo",
+        "gol",
+        "patear"
+      ]
+    },
+    {
+      "id": "tabu-1-12",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cine",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "película",
+        "pantalla",
+        "palomitas",
+        "sala",
+        "actores"
+      ]
+    },
+    {
+      "id": "tabu-1-13",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Lluvia",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "agua",
+        "nube",
+        "mojar",
+        "paraguas",
+        "gotas"
+      ]
+    },
+    {
+      "id": "tabu-1-14",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Robot",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "metal",
+        "máquina",
+        "tecnología",
+        "inteligencia",
+        "artificial"
+      ]
+    },
+    {
+      "id": "tabu-1-15",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Helado",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "frío",
+        "postre",
+        "cono",
+        "dulce",
+        "crema"
+      ]
+    },
+    {
+      "id": "tabu-1-16",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Reloj",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "hora",
+        "tiempo",
+        "minutos",
+        "muñeca",
+        "alarma"
+      ]
+    },
+    {
+      "id": "tabu-1-17",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Maleta",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "viaje",
+        "ropa",
+        "aeropuerto",
+        "equipaje",
+        "ruedas"
+      ]
+    },
+    {
+      "id": "tabu-1-18",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Faro",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "luz",
+        "barcos",
+        "costa",
+        "mar",
+        "noche"
+      ]
+    },
+    {
+      "id": "tabu-1-19",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Espejo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "reflejo",
+        "vidrio",
+        "mirar",
+        "cara",
+        "baño"
+      ]
+    },
+    {
+      "id": "tabu-1-20",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Ascensor",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "subir",
+        "piso",
+        "bajar",
+        "edificio",
+        "botones"
+      ]
+    },
+    {
+      "id": "tabu-1-21",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Fantasma",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "miedo",
+        "blanco",
+        "sábana",
+        "muerto",
+        "espíritu"
+      ]
+    },
+    {
+      "id": "tabu-1-22",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Taxi",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "coche",
+        "conductor",
+        "amarillo",
+        "calle",
+        "viaje"
+      ]
+    },
+    {
+      "id": "tabu-1-23",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Guitarra",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "cuerdas",
+        "música",
+        "tocar",
+        "instrumento",
+        "banda"
+      ]
+    },
+    {
+      "id": "tabu-1-24",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Panadería",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "harina",
+        "horno",
+        "masa",
+        "comprar",
+        "desayuno"
+      ]
+    },
+    {
+      "id": "tabu-1-25",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Volcán",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "lava",
+        "fuego",
+        "erupción",
+        "cráter",
+        "caliente"
+      ]
+    },
+    {
+      "id": "tabu-1-26",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cámara",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "fotos",
+        "lente",
+        "imagen",
+        "video",
+        "grabar"
+      ]
+    },
+    {
+      "id": "tabu-1-27",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Planeta",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "espacio",
+        "tierra",
+        "sol",
+        "órbita",
+        "mundo"
+      ]
+    },
+    {
+      "id": "tabu-1-28",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Circo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "payaso",
+        "carpa",
+        "animales",
+        "espectáculo",
+        "trapecio"
+      ]
+    },
+    {
+      "id": "tabu-1-29",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pirata",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "barco",
+        "tesoro",
+        "parche",
+        "espada",
+        "mar"
+      ]
+    },
+    {
+      "id": "tabu-1-30",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Canguro",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "Australia",
+        "saltar",
+        "bolsa",
+        "animal",
+        "bebé"
+      ]
+    },
+    {
+      "id": "tabu-1-31",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Chocolate",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "dulce",
+        "cacao",
+        "marrón",
+        "leche",
+        "barra"
+      ]
+    },
+    {
+      "id": "tabu-1-32",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Detective",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "evitar": [
+        "pistas",
+        "crimen",
+        "investigar",
+        "policía",
+        "misterio"
+      ]
+    },
+    {
+      "id": "tabu-1-33",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Recreo",
+      "active": true,
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "evitar": [
+        "colegio",
+        "clase",
+        "patio",
+        "descanso",
+        "amigos"
+      ]
+    },
+    {
+      "id": "tabu-1-34",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Picnic",
+      "active": true,
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "evitar": [
+        "parque",
+        "manta",
+        "comida",
+        "cesta",
+        "campo"
+      ]
+    },
+    {
+      "id": "tabu-1-35",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Festival",
+      "active": true,
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "evitar": [
+        "entradas",
+        "escenario",
+        "música",
+        "gente",
+        "conciertos"
+      ]
+    },
+    {
+      "id": "tabu-2-1",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Crush",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "gustar",
+        "amor",
+        "enamorado",
+        "cita",
+        "atracción"
+      ]
+    },
+    {
+      "id": "tabu-2-2",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Beso",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "labios",
+        "boca",
+        "cariño",
+        "lengua",
+        "besar"
+      ]
+    },
+    {
+      "id": "tabu-2-3",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Celos",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "pareja",
+        "inseguridad",
+        "otra",
+        "miedo",
+        "posesivo"
+      ]
+    },
+    {
+      "id": "tabu-2-4",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Coqueteo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "ligar",
+        "mirada",
+        "sonrisa",
+        "gustar",
+        "indirecta"
+      ]
+    },
+    {
+      "id": "tabu-2-5",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Rumor",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "chisme",
+        "contar",
+        "verdad",
+        "mentira",
+        "gente"
+      ]
+    },
+    {
+      "id": "tabu-2-6",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cita",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "salir",
+        "cena",
+        "romántica",
+        "conocer",
+        "pareja"
+      ]
+    },
+    {
+      "id": "tabu-2-7",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Indirecta",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "mensaje",
+        "historia",
+        "directa",
+        "canción",
+        "pista"
+      ]
+    },
+    {
+      "id": "tabu-2-8",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Anillo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "dedo",
+        "boda",
+        "oro",
+        "compromiso",
+        "joya"
+      ]
+    },
+    {
+      "id": "tabu-2-9",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Despecho",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "ex",
+        "ruptura",
+        "llorar",
+        "canción",
+        "tristeza"
+      ]
+    },
+    {
+      "id": "tabu-2-10",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Tatuaje",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "piel",
+        "tinta",
+        "dibujo",
+        "aguja",
+        "permanente"
+      ]
+    },
+    {
+      "id": "tabu-2-11",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Perfume",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "olor",
+        "fragancia",
+        "aroma",
+        "cuello",
+        "botella"
+      ]
+    },
+    {
+      "id": "tabu-2-12",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Bloqueo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "chat",
+        "contacto",
+        "mensaje",
+        "redes",
+        "eliminar"
+      ]
+    },
+    {
+      "id": "tabu-2-13",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Excusa",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "tarde",
+        "justificar",
+        "razón",
+        "pretexto",
+        "inventar"
+      ]
+    },
+    {
+      "id": "tabu-2-14",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Tentación",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "deseo",
+        "caer",
+        "prohibido",
+        "resistir",
+        "querer"
+      ]
+    },
+    {
+      "id": "tabu-2-15",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Drama",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "pelea",
+        "llorar",
+        "exagerar",
+        "novela",
+        "problema"
+      ]
+    },
+    {
+      "id": "tabu-2-16",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Serenata",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "música",
+        "cantar",
+        "ventana",
+        "guitarra",
+        "amor"
+      ]
+    },
+    {
+      "id": "tabu-2-17",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Antifaz",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "ojos",
+        "máscara",
+        "cubrir",
+        "cara",
+        "misterio"
+      ]
+    },
+    {
+      "id": "tabu-2-18",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Viral",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "video",
+        "internet",
+        "redes",
+        "compartir",
+        "famoso"
+      ]
+    },
+    {
+      "id": "tabu-2-19",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Plantón",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "esperar",
+        "llegar",
+        "solo",
+        "cita",
+        "faltar"
+      ]
+    },
+    {
+      "id": "tabu-2-20",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Rival",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "ganar",
+        "perder",
+        "enemigo",
+        "pelea",
+        "contra"
+      ]
+    },
+    {
+      "id": "tabu-2-21",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Vergüenza",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "rojo",
+        "pena",
+        "cara",
+        "público",
+        "esconder"
+      ]
+    },
+    {
+      "id": "tabu-2-22",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Confesión",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "secreto",
+        "decir",
+        "verdad",
+        "admitir",
+        "contar"
+      ]
+    },
+    {
+      "id": "tabu-2-23",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Reconciliación",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "volver",
+        "pareja",
+        "pelear",
+        "arreglar",
+        "paz"
+      ]
+    },
+    {
+      "id": "tabu-2-24",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Destino",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "futuro",
+        "suerte",
+        "escrito",
+        "camino",
+        "vida"
+      ]
+    },
+    {
+      "id": "tabu-2-25",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Mensaje",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "celular",
+        "escribir",
+        "chat",
+        "texto",
+        "enviar"
+      ]
+    },
+    {
+      "id": "tabu-2-26",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Despedida",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "adiós",
+        "irse",
+        "abrazo",
+        "viaje",
+        "final"
+      ]
+    },
+    {
+      "id": "tabu-2-27",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Promesa",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "cumplir",
+        "palabra",
+        "futuro",
+        "asegurar",
+        "compromiso"
+      ]
+    },
+    {
+      "id": "tabu-2-28",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Boda",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "casar",
+        "vestido",
+        "novia",
+        "anillo",
+        "fiesta"
+      ]
+    },
+    {
+      "id": "tabu-2-29",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Chisme",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "contar",
+        "enterarse",
+        "rumor",
+        "secreto",
+        "historia"
+      ]
+    },
+    {
+      "id": "tabu-2-30",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Mirada",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "ojos",
+        "ver",
+        "observar",
+        "fijar",
+        "intenso"
+      ]
+    },
+    {
+      "id": "tabu-2-31",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Selfi",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "foto",
+        "cámara",
+        "teléfono",
+        "cara",
+        "posar"
+      ]
+    },
+    {
+      "id": "tabu-2-32",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Suegra",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "evitar": [
+        "familia",
+        "madre",
+        "pareja",
+        "hijo",
+        "novio"
+      ]
+    },
+    {
+      "id": "tabu-2-33",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Apodo",
+      "active": true,
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "evitar": [
+        "nombre",
+        "llamar",
+        "amigos",
+        "sobrenombre",
+        "grupo"
+      ]
+    },
+    {
+      "id": "tabu-2-34",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Mariposas",
+      "active": true,
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "evitar": [
+        "estómago",
+        "volar",
+        "alas",
+        "amor",
+        "sentir"
+      ]
+    },
+    {
+      "id": "tabu-2-35",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Discoteca",
+      "active": true,
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "evitar": [
+        "bailar",
+        "noche",
+        "luces",
+        "música",
+        "fiesta"
+      ]
+    }
+  ]
+}

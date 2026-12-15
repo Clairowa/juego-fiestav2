@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { premios, sorpresa } from "../js/dinamica.js?v=13.4.0";
-import ab from "../games/a-o-b.js?v=13.4.0";
-import nunca from "../games/yo-nunca-nunca.js?v=13.4.0";
-import quien from "../games/quien-es-mas-probable.js?v=13.4.0";
-import reto from "../games/verdad-o-reto.js?v=13.4.0";
+import { premios, sorpresa } from "../js/dinamica.js?v=14.0.0";
+import ab from "../games/a-o-b.js?v=14.0.0";
+import nunca from "../games/yo-nunca-nunca.js?v=14.0.0";
+import quien from "../games/quien-es-mas-probable.js?v=14.0.0";
+import reto from "../games/verdad-o-reto.js?v=14.0.0";
 const jugadores = ["Ana", "Leo", "Sol"].map((name) => ({ id: name, name }));
 const resumen = (j, respuestas) =>
   premios(j, { jugadores, historial: [{ respuestas }] });
