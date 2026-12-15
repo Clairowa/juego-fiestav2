@@ -807,3 +807,30 @@ button.ab-carta[aria-pressed="true"] {
     opacity: 0;
   }
 }
+
+.cierre{background:var(--sun);border:var(--edge);box-shadow:var(--lift);border-radius:20px;padding:16px 10px;text-align:center;overflow-wrap:anywhere}
+.cierre h1{font:clamp(26px,7vw,36px)/1.1 var(--title);margin:7px auto}
+.cierre small{font-weight:900}
+.equipo,.cifras{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:12px}
+.equipo .mini-av{width:clamp(44px,13vw,66px)}
+.equipo .mini-av:only-child{width:112px}
+.cifras>div{flex:1;background:white;border:var(--edge);border-radius:12px;padding:6px 2px;font-size:13px;font-weight:bold}
+.cifras strong{display:block;font:28px var(--title)}
+.tabla-final{padding:0;list-style:none}
+.tabla-final li{display:grid;grid-template-columns:24px 40px 1fr auto;align-items:center;gap:6px;background:white;border:var(--edge);margin-bottom:6px;padding:7px;border-radius:12px;text-align:left;overflow-wrap:anywhere}
+.tabla-final .mini-av{width:40px}
+.tabla-final .destacado{background:var(--mint)}
+.partida[data-fase=final] details{background:white;border:var(--edge);padding:12px;border-radius:14px}
+.partida[data-fase=final] summary{cursor:pointer;font-weight:900}
+.papelitos{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:80}
+.papelitos i{position:absolute;top:-20px;width:9px;height:15px;background:var(--pink);border:1px solid var(--ink);animation:caer 1.9s ease-in both}
+.papelitos i:nth-child(3n){background:var(--mint)}
+.papelitos i:nth-child(3n+1){background:var(--blue);border-radius:50%}
+@keyframes caer{to{transform:translate(var(--x),110vh) rotate(690deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .equipo .mini-av{animation:stamp .5s ease-out}
+ .partida .ojitos{transform-box:fill-box;transform-origin:center;animation:parpadeo 5s infinite}
+ .partida .gesto{transform-box:fill-box;transform-origin:center;animation:sonreir .48s ease-out}
+}
+@keyframes parpadeo{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.06)}}
+@keyframes sonreir{40%{transform:scale(1.22,1.4)}}

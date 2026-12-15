@@ -1,14 +1,14 @@
-import { el, conSvg } from "./dom.js?v=13.0.0";
+import { el, conSvg } from "./dom.js?v=13.1.0";
 import {
   estado,
   guardarPerfil,
   guardarListaLocal,
   cargarListaLocal,
-} from "./state.js?v=13.0.0";
-import { ir, regresar } from "./navigation.js?v=13.0.0";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=13.0.0";
-import { svg, normalizar, igual } from "./characters.js?v=13.0.0";
-import { limits, cast, palettes, encode, decode } from "./portrait.js?v=13.0.0";
+} from "./state.js?v=13.1.0";
+import { ir, regresar } from "./navigation.js?v=13.1.0";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=13.1.0";
+import { svg, normalizar, igual } from "./characters.js?v=13.1.0";
+import { limits, cast, palettes, encode, decode } from "./portrait.js?v=13.1.0";
 export function frame(app, ctx) {
   app.classList.add("paper");
   ctx.alSalir(() => app.classList.remove("paper"));
@@ -16,7 +16,7 @@ export function frame(app, ctx) {
     root = host.attachShadow({ mode: "open" }),
     panel = el("section");
   root.append(
-    el("link", { rel: "stylesheet", href: "css/studio.css?v=13.0.0" }),
+    el("link", { rel: "stylesheet", href: "css/studio.css?v=13.1.0" }),
     panel,
   );
   app.append(host);
@@ -29,7 +29,7 @@ export function button(label, fn, cls = "") {
 }
 export const face = (sel, size) =>
   conSvg("span", { class: "face", style: "--size:" + size + "px" }, svg(sel));
-const designs = ["Liso", "Rayas", "Estrella", "Rayo", "Deportivo", "Capucha"];
+const designs = ["Liso", "Rayas", "Estrella", "Rayo", "Deportivo", "Capucha", "Corazón", "Banda", "Sonrisa"];
 export function studio(app, datos, ctx) {
   const panel = frame(app, ctx),
     old = estado.perfil,
@@ -193,7 +193,7 @@ export function studio(app, datos, ctx) {
     if (key === "bg") area.append(swatch("bg", "Fondo"));
     else {
       const grid = el("div", { class: "opts" });
-      if (key === "lens") grid.style.gridTemplateColumns = "repeat(4,1fr)";
+
       for (let i = 0; i < limits[key]; i++) {
         const o = {
           ...d,

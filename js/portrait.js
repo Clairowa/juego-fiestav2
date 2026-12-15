@@ -41,17 +41,17 @@ export const cast = [
 // Orden estable del formato retrato1. Solo índices de paleta y piezas, nunca SVG desde la sala.
 export const limits = {
   pet: 2,
-  style: 6,
+  style: 9,
   skin: 6,
   fur: 6,
   dye: 6,
-  eye: 6,
-  mouth: 6,
-  hat: 6,
-  lens: 4,
+  eye: 9,
+  mouth: 9,
+  hat: 9,
+  lens: 6,
   shirt: 8,
   bg: 8,
-  print: 6,
+  print: 9,
 };
 export const encode = (o) => ({
   cuerpo: "retrato1",
@@ -109,16 +109,22 @@ export function portrait(o) {
         path("M17 39Q0 49 11 76Q20 87 36 45Z", "#8f5036"),
         oval(27, 37, 16, 16, ink),
         oval(22, 49, 17, 19, f, 3) + oval(20, 49, 10, 12, "#ffcccf"),
+        path("M25 52Q4 24 23 21Q39 20 43 48Z",f)+path("M19 26L33 26Q20 9 19 26",ink),
+        oval(37,32,15,16,f,3),
+        path("M19 57L9 19L43 41Z",f)+path("M18 41L14 26L31 38Z","#fff0d7",0),
       ][s],
     );
     front =
       pair(oval(46, 80, 26, 13, "#fff0d7")) + oval(60, 84, 28, 11, "#fff0d7");
+    if (s === 6) front += pair(oval(30,69,8,7,"#ff7456"));
+    if (s === 7) front = oval(60,78,28,14,"#d6ef94") + pair(oval(55,69,1.6,2,ink));
+    if (s === 8) front += pair(path("M29 53Q45 42 56 60L54 68Q35 80 26 63Z","#665570",0));
     if (s === 4) front += pair(oval(41, 61, 14, 15, "#59465a"));
     if (s === 0)
       front += pair(path("M24 61l8 3-9 1M25 69l7 1-5 3", "#bd561b", 0));
   } else {
     behind = pair(oval(22, 63, 8, 10, f, 3));
-    if ([1, 3, 4].includes(s))
+    if ([1, 3, 4, 7].includes(s))
       behind =
         path("M18 91Q8 21 57 19Q111 15 102 91Q89 107 18 91Z", h) + behind;
     if (s === 4) behind += pair(oval(28, 28, 15, 15, h, 3));
@@ -131,6 +137,9 @@ export function portrait(o) {
           "M18 62Q9 18 59 16Q110 16 101 61L88 46H60L54 32L51 46H30Z",
           "M19 60Q10 17 59 18Q106 13 100 60Q70 49 60 31Q45 51 22 57Z",
           "M20 54Q12 13 60 17Q107 19 99 57Q95 30 61 31Q29 28 20 54Z",
+          "M19 58Q10 29 28 25L22 12L47 21L61 7L70 20L92 13L91 29Q108 33 99 59L84 43L73 48L60 37L39 48L32 42Z",
+          "M18 65Q8 19 60 14Q111 21 102 66Q78 48 61 30Q45 49 18 65Z",
+          "M18 57Q8 35 22 25Q17 13 37 18Q43 3 60 16Q75 3 84 17Q103 11 99 33Q110 45 99 58L87 46Q78 52 68 43Q57 53 49 43Q34 54 30 46Z",
         ][s],
         h,
       ) + path("M32 30Q37 25 46 25", "none", 0);
@@ -144,6 +153,9 @@ export function portrait(o) {
     pair(path("M36 60H48", "none", 3.8) + oval(43, 63, 4, 4, ink)),
     pair(oval(42, 62, 7, 8, "white", 2) + oval(44, 63, 4, 5, ink)),
     pair(path("M42 69Q24 55 42 57Q59 51 42 69Z", "#fb4964", 2)),
+    pair(path("M42 53L45 59L52 59L47 64L49 71L42 67L35 71L37 64L32 59L39 59Z","#ffd33f",2)),
+    pair(path("M36 57L47 62L36 67","none",3.5)),
+    pair(oval(42,62,6,7,ink)+oval(40,59,2.5,2.5,"white")+oval(44,65,1.4,1.4,"white")),
   ][eye];
   let lip = path(
     [
@@ -153,8 +165,11 @@ export function portrait(o) {
       "M53 81Q63 84 69 77",
       "M56 81a4 5 0 1 0 8 0a4 5 0 1 0-8 0",
       "M52 81H68",
+      "M50 79Q61 75 70 79Q60 100 50 79Z",
+      "M52 79Q61 85 68 79L66 87Q58 95 56 81Z",
+      "M52 84Q59 75 68 84",
     ][mouth],
-    mouth === 1 ? "white" : mouth === 4 ? "#fa7996" : "none",
+    mouth === 1 ? "white" : [4,6,7].includes(mouth) ? "#fa7996" : "none",
     2.9,
   );
   if (pet && s === 3)
@@ -170,6 +185,8 @@ export function portrait(o) {
             ) + (lens === 2 ? path("M33 64L39 58M40 66L48 58", "#fff", 0) : ""),
       ) + path("M55 60Q60 57 65 60")
     : "";
+  if (lens === 4) glasses = pair(path("M23 50L54 56Q55 81 33 71Z","#b99af6bb"))+path("M54 58H66");
+  if (lens === 5) glasses = path("M23 54H97L91 70H70L60 62L50 70H29Z","#234569")+pair(path("M32 65L41 56M42 65L51 56","#65fff2",0));
   let cap = [
     "",
     path("M35 34L60 7L85 34Z", "#ffca36") +
@@ -185,6 +202,9 @@ export function portrait(o) {
       oval(60, 25, 8, 8, "#ffb4cc", 2.6),
     path("M21 63C3 1 117 1 99 63", "none", 6) +
       pair(oval(19, 62, 9, 17, "#6455de", 3) + oval(17, 62, 4, 10, "#a4a4ff")),
+    path("M23 37Q28 11 60 12Q93 11 97 37Z","#24caba")+path("M20 34H100L106 45H14Z","#62edd9")+oval(60,11,8,8,"#ffda55",2),
+    pair(path("M28 38L20 17Q41 20 39 34Z","#fe6964")+oval(25,35,6,6,"#ffcd33",2)),
+    path("M18 40Q16 13 60 16Q90 11 99 35L72 42Z","#c392ff")+path("M58 16L62 9","none",5)+oval(78,29,5,5,"white"),
   ][hat];
   const design = [
     "",
@@ -198,6 +218,9 @@ export function portrait(o) {
     path("M30 104L41 96L60 108L79 96L90 104L60 120Z", "white", 1.5),
     path("M34 101Q60 135 86 101L81 96Q60 121 39 96Z", ink, 1) +
       pair(path("M47 108L46 118", "white", 3)),
+    path("M60 118Q37 100 52 100Q58 99 60 105Q67 94 73 104Q74 109 60 118Z","#ff5269",2),
+    path("M33 103H87L91 109H29Z",ink,0)+path("M39 111H81L74 116H46Z","#fff",0),
+    oval(60,109,9,9,"#ffca37",2)+pair(oval(57,107,1,2,ink))+path("M55 111Q60 116 65 111","none",1.8),
   ][o.print];
   return (
     '<svg style="clip-path:circle(50%)" viewBox="0 0 120 120" stroke="' +
@@ -212,13 +235,13 @@ export function portrait(o) {
     path("M20 62C20 14 100 14 100 62C100 109 20 109 20 62Z", f, 3.3) +
     front +
     pair(oval(33, 72, 6, 3, "#f968786e")) +
-    eyes +
+    '<g class="ojitos">' + eyes + "</g>" +
     (pet && s === 5
       ? ""
       : pet
         ? path("M56 71Q60 69 64 71L60 74Z", ink)
         : path("M59 68l-2 3h4", "none", 2)) +
-    lip +
+    '<g class="gesto">' + lip + "</g>" +
     glasses +
     cap +
     "</svg>"

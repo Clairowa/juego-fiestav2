@@ -335,3 +335,10 @@ small:empty {
       box-shadow 0.1s;
   }
 }
+@keyframes parpadeo{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.06)}}
+@keyframes sonreir{40%{transform:scale(1.22,1.4)}}
+@media(prefers-reduced-motion:no-preference){
+ .stage .ojitos,.group .ojitos,.stage .gesto{transform-box:fill-box;transform-origin:center;animation:parpadeo 4.2s infinite}
+ .group .face:nth-child(2n) .ojitos{animation-delay:-1.5s}
+ .stage .gesto{animation:sonreir .48s ease-out}
+}

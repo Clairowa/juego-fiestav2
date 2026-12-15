@@ -1,18 +1,18 @@
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.0.0";
-import { el, conSvg } from "./dom.js?v=13.0.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=13.0.0";
-import { estado, olvidarSala } from "./state.js?v=13.0.0";
-import { svg } from "./characters.js?v=13.0.0";
-import { cargarModos } from "./catalog.js?v=13.0.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.0.0";
-import { crearTransporteLocal } from "./transport-local.js?v=13.0.0";
-import { explicarError } from "./connection-status.js?v=13.0.0";
-import { barraSocial } from "./social.js?v=13.0.0";
-import * as E from "./game-engine.js?v=13.0.0";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.1.0";
+import { el, conSvg } from "./dom.js?v=13.1.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=13.1.0";
+import { estado, olvidarSala } from "./state.js?v=13.1.0";
+import { svg } from "./characters.js?v=13.1.0";
+import { cargarModos } from "./catalog.js?v=13.1.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.1.0";
+import { crearTransporteLocal } from "./transport-local.js?v=13.1.0";
+import { explicarError } from "./connection-status.js?v=13.1.0";
+import { barraSocial } from "./social.js?v=13.1.0";
+import * as E from "./game-engine.js?v=13.1.0";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.0.0`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.1.0`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -92,7 +92,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.0.0"), import("./rooms.js?v=13.0.0")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.1.0"), import("./rooms.js?v=13.1.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
@@ -226,10 +226,30 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     else partes.push(el("p", { class: "espera" }, "Esperando al anfitrión…"));
     return partes;
   }
+  function fiestaFinal(f, titulo, cifras, grupo = f.jugadores) {
+    const banner = el("header", {class:"cierre"},
+      el("small", {}, modo.nombre),
+      el("h1", {}, titulo),
+      el("div", {class:"equipo"}, ...grupo.map(avatar)),
+      el("div", {class:"cifras"}, ...cifras.map(([n, label]) =>
+        el("div", {}, el("strong",{},String(n)), el("span",{},label)))));
+    if (!faseCelebrada && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      faseCelebrada = true;
+      const lluvia = el("div", {class:"papelitos","aria-hidden":"true"});
+      for(let i=0;i<34;i++) lluvia.append(el("i",{style:
+        `left:${(i*37)%100}%;animation-delay:${(i%8)*70}ms;--x:${(i*17)%81-40}px`}));
+      banner.append(lluvia);
+      setTimeout(()=>lluvia.remove(),2600);
+    }
+    return banner;
+  }
+  let faseCelebrada;
   function pintarFinalConfesion(f) {
     const rondas = juego.final(f.historial, f.jugadores);
-    const partes = [el("h1", {}, "¡Fin de la partida!"), el("p", {}, rondas.length + " frases completadas"),
-      el("ul", { class: "resumen-rondas" }, ...rondas.map(r => el("li", {}, el("strong", {}, r.item.text), el("p", {}, r.si+" sí · "+r.no+" nunca · "+r.sinRespuesta+" sin respuesta"))))];
+    const coincidencias = rondas.filter(r => r.total >= 2 && (!r.no || !r.si) && !r.sinRespuesta).length;
+    const partes = [fiestaFinal(f,"¡Así somos!",[[rondas.length,"Frases"],[coincidencias,"Unánimes"],[rondas.reduce((n,r)=>n+r.si,0),"Sí lo hice"]]),
+      el("details", {}, el("summary", {}, "Resumen del grupo"),
+      el("ul", { class: "resumen-rondas" }, ...rondas.map(r => el("li", {}, el("strong", {}, r.item.text), el("p", {}, r.si+" sí · "+r.no+" nunca · "+r.sinRespuesta+" sin respuesta")))))];
     if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez()));
     else partes.push(el("p", {class:"espera"}, "Esperando al anfitrión…"));
     const m = el("button", { type:"button", class:"btn sec" }, "Volver al menú"); m.addEventListener("click", () => acciones.salirMenu()); partes.push(m);
@@ -350,9 +370,8 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const rondas = juego.final(f.historial, f.jugadores);
     const total = rondas.reduce((n, r) => n + r.total, 0);
     const empates = rondas.filter(r => r.mayoria === "empate").length;
-    const partes = [el("h1", {}, "¡Fin de la partida!"), el("p", {}, rondas.length + " dilemas completados · " + total + " votos"),
-      el("p", { class:"ab-mayoria" }, empates + (empates === 1 ? " empate" : " empates") + " en total"),
-      el("details", { class:"resumen-rondas", open:true }, el("summary", {}, "Resultados de cada pregunta"),
+    const partes = [fiestaFinal(f,"¡Así votamos!",[[rondas.length,"Dilemas"],[total,"Votos"],[empates,"Empates"]]),
+      el("details", { class:"resumen-rondas" }, el("summary", {}, "Resultados de cada pregunta"),
         el("ol", { class:"ab-historial" }, ...rondas.map(r => el("li", {}, el("strong", {}, r.item.text),
           resumenAB(r.item, r), el("small", {}, mensajeAB(r) + " · " + r.total + " votos · " + r.sinRespuesta + " sin respuesta")))))];
     if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez()));
@@ -454,12 +473,18 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   function pintarFinal(f) {
     const { lista, porRonda } = E.ranking(juego, f.historial, f.jugadores);
     const j = id => f.jugadores.find(x => x.id === id);
-    const puesto = (pos, e) => el("div", { class: `puesto puesto-${pos}` }, pos === 1 ? conSvg("span", { class: "corona-podio" }, '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 18 2 7l5 4 5-7 5 7 5-4-1 11z" fill="currentColor"/></svg>') : "", avatar(j(e.id)), el("strong", {}, j(e.id).name), el("span", { class: "chip suave" }, `${e.votos} voto${e.votos === 1 ? "" : "s"}`), el("span", { class: "base" }, String(pos)));
-    const podio = el("div", { class: "podio" }, ...[1, 0, 2].filter(i => lista[i]).map(i => puesto(i + 1, lista[i])));
-    const resto = el("ol", { class: "ranking", start: "4" }, ...lista.slice(3).map(e => el("li", {}, avatar(j(e.id)), el("strong", { class: "nombre" }, j(e.id).name), el("span", { class: "chip suave" }, `${e.votos}`))));
+    const lideres = lista.filter(e=>e.votos>0 && e.votos===lista[0].votos);
+    const tabla = el("ol",{class:"tabla-final"},...lista.map(e=>{
+      const lugar = 1 + lista.findIndex(x=>x.votos===e.votos);
+      return el("li",{class:lideres.includes(e)?"destacado":""},
+        el("b",{},e.votos ? String(lugar) : "–"),avatar(j(e.id)),
+        el("strong",{},j(e.id).name),el("span",{},e.votos+(e.votos===1?" voto":" votos")));
+    }));
     const detalle = el("details", { class: "resumen-rondas" }, el("summary", {}, "Qué dijo el grupo en cada pregunta"),
       el("ul", {}, ...porRonda.map(r => el("li", {}, el("em", {}, r.item.corto || r.item.text), ": ", nombres(r.resumen.ganadores) || "nadie"))));
-    const partes = [el("h1", {}, "¡Fin de la partida!"), el("p", { class: "titular" }, juego.textos.rankingTitulo), podio, lista.length > 3 ? resto : "", detalle];
+    const partes = [fiestaFinal(f,lideres.length>1?"¡Empate en la cima!":lideres.length?"¡El más probable!":"Sin votos",
+      [[porRonda.length,"Preguntas"],[lista.reduce((n,e)=>n+e.votos,0),"Votos"]],
+      lideres.length ? lideres.map(e=>j(e.id)) : f.jugadores), tabla, detalle];
     if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez())); else partes.push(el("p", { class: "espera" }, "Esperando al anfitrión…"));
     const m = el("button", { type: "button", class: "btn sec" }, "Volver al menú"); m.addEventListener("click", () => acciones.salirMenu());
     partes.push(m);
@@ -509,7 +534,11 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     return partes;
   }
   function pintarFinalTurnos(f) {
-    const partes = [el("h1", {}, "¡Fin de la partida!"), el("p", {}, f.total === (f.grupo || f.jugadores.length) ? "1 ronda completada." : Math.ceil(f.total / (f.grupo || f.jugadores.length)) + " rondas completadas."), el("p", {}, "¡Gracias por jugar!")];
+    const veces = tipo => f.historial.filter(h=>h.item?.type===tipo).length;
+    const partes = [fiestaFinal(f,"¡Lo lograron!",[
+      [Math.ceil(f.total/(f.grupo||f.jugadores.length)),"Rondas"],
+      [veces("truth"),"Verdades"],[veces("dare"),"Retos"]]),
+      el("p",{},"¿Quién cumplió su misión secreta?")];
     if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez()));
     partes.push(botonAccion("Volver al menú", "sec", () => acciones.salirMenu()));
     return partes;
@@ -550,6 +579,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const anterior = foto;
     const cambio = !anterior || f.fase !== faseVista || f.q !== qVista || f.finaliza !== anterior.finaliza || f.error !== anterior.error;
     if (anterior?.fase === "final" && f.fase === "pregunta") social.actualizar([], null, true);
+    if (f.fase !== "final") faseCelebrada = false;
     foto = f;
     if (f.defensa && !anterior?.defensa && f.defensa > f.ahora()) window.fiestaSound?.play("defensa");
     else if (cambio && !f.error && f.fase !== "lobby") {

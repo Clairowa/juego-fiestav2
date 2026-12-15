@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=13.0.0";
+import { el } from "./dom.js?v=13.1.0";
 
 const reacciones = ["😂", "😱", "🔥", "💀", "👏"];
 let carga;
