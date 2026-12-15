@@ -3,7 +3,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { firebaseConfig } from "../config.js?v=13.1.0";
+import { firebaseConfig } from "../config.js?v=13.2.0";
 
 export const TIMEOUT_MS = 10000;
 const REQUERIDOS = ["apiKey", "authDomain", "databaseURL", "projectId", "appId"];

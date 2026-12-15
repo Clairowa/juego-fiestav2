@@ -1,18 +1,19 @@
+import { premios, sorpresa } from "./dinamica.js?v=13.2.0";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.1.0";
-import { el, conSvg } from "./dom.js?v=13.1.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=13.1.0";
-import { estado, olvidarSala } from "./state.js?v=13.1.0";
-import { svg } from "./characters.js?v=13.1.0";
-import { cargarModos } from "./catalog.js?v=13.1.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.1.0";
-import { crearTransporteLocal } from "./transport-local.js?v=13.1.0";
-import { explicarError } from "./connection-status.js?v=13.1.0";
-import { barraSocial } from "./social.js?v=13.1.0";
-import * as E from "./game-engine.js?v=13.1.0";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.2.0";
+import { el, conSvg } from "./dom.js?v=13.2.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=13.2.0";
+import { estado, olvidarSala } from "./state.js?v=13.2.0";
+import { svg } from "./characters.js?v=13.2.0";
+import { cargarModos } from "./catalog.js?v=13.2.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.2.0";
+import { crearTransporteLocal } from "./transport-local.js?v=13.2.0";
+import { explicarError } from "./connection-status.js?v=13.2.0";
+import { barraSocial } from "./social.js?v=13.2.0";
+import * as E from "./game-engine.js?v=13.2.0";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.1.0`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.2.0`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -92,7 +93,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.1.0"), import("./rooms.js?v=13.1.0")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.2.0"), import("./rooms.js?v=13.2.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
@@ -544,7 +545,55 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     return partes;
   }
 
+  let rapido=false, relojRapido, limiteRapido;
+  contexto.alSalir(()=>clearInterval(relojRapido));
+  function dinamica(f,partes){
+    if(f.error) return;
+    if(f.fase==="final"){
+      const lista=premios(juego,f);
+      if(lista.length) partes.splice(1,0,el("section",{class:"premios"},el("strong",{},"🏆 Premios de la noche"),
+        ...lista.map(([titulo,nombre,motivo])=>el("div",{},el("b",{},titulo),el("span",{},nombre),el("small",{},motivo)))));
+      return;
+    }
+    const evento=sorpresa(f,turnos);
+    if(evento) partes.unshift(el("aside",{class:"sorpresa",role:"status"},
+      el("small",{},"⚡ SORPRESA · OPCIONAL"),el("strong",{},evento[0]),el("span",{},evento[1])));
+    if(!f.esAnfitrion) return;
+    const control=el("button",{type:"button",class:"ritmo","aria-pressed":String(rapido)});
+    control.onclick=()=>{rapido=!rapido;limiteRapido=null;pintar()};
+    partes.push(control);
+    control.textContent=rapido?"⚡ Modo rápido · Activado":"⚡ Activar modo rápido";
+    if(!rapido || f.fase!=="resultados") return;
+    const pos=partes.findIndex(x=>x.classList.contains("play"));
+    if(pos>=0) partes.splice(pos,0,partes.pop());
+    if(confirmandoFin || f.defensa){
+      limiteRapido=null;
+      control.textContent="⚡ Modo rápido · Pausado esta ronda";
+      return;
+    }
+    const duracion=evento?15000:5000;
+    limiteRapido??=Date.now()+duracion;
+    const tick=()=>{
+      if(cerrado || !contexto.vigente() || foto!==f || !rapido) return;
+      if(document.hidden || social.barra.querySelector("dialog[open]") || (ocupado && Date.now()>=limiteRapido)){
+        limiteRapido=Date.now()+duracion;
+        control.textContent="⚡ Modo rápido · En pausa";
+        return;
+      }
+      const falta=Math.ceil((limiteRapido-Date.now())/1000);
+      control.textContent="⚡ "+(f.q+1>=f.total?"Final":"Siguiente")+" en "+Math.max(0,falta)+" s · Detener";
+      if(falta>0) return;
+      clearInterval(relojRapido);
+      limiteRapido=null;
+      control.disabled=true;
+      caja.querySelector(".play")?.click();
+    };
+    relojRapido=setInterval(tick,200);
+    queueMicrotask(()=>{if(control.isConnected) tick()});
+  }
+
   function pintar() {
+    clearInterval(relojRapido);
     const f = foto; if (!f || cerrado || !contexto.vigente()) return;
     finDefensa?.();
     if (f.fase === "lobby") { if (acciones.alLobby) acciones.alLobby(); return; }
@@ -570,6 +619,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       const pos=partes.findIndex(x=>x?.classList?.contains("play"));
       partes.splice(pos<0?partes.length:pos,0,presencia(f));
     }
+    dinamica(f,partes);
     caja.dataset.fase=f.fase;
     caja.replaceChildren(...partes);
   }
@@ -586,6 +636,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       window.fiestaSound?.play(f.fase === "final" ? "final" : f.fase === "resultados" ? "resultado"
         : turnos && (!online || f.turno === f.yo) ? "turno" : "ronda");
     }
+    if (cambio || !f.esAnfitrion) limiteRapido=null;
     if (cambio) {
       seleccion = []; respuestaBinaria = null; votosAB = Object.create(null); confirmandoFin = false; cuenta = null; clearInterval(cuentaT); clearTimeout(finT);
       if (pararReloj && (f.fase !== "pregunta" || f.error)) { pararReloj(); pararReloj = null; }

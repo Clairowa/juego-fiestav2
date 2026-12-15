@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 13.2.0 — Ritmo y premios
+- Los cuatro juegos de preguntas suman 16 misiones, ocho eventos opcionales y premios sin puntos.
+- El anfitrión puede activar el modo rápido durante la partida. Los resultados duran cinco segundos o quince con sorpresa. La defensa conserva el avance manual.
+
 ## 13.1.0 — Vestidor y celebraciones
 - Nuevos peinados, animales, expresiones y polos compatibles con los retratos guardados.
 - Los cuatro juegos de preguntas tienen resúmenes propios y celebraciones que respetan el movimiento reducido.
