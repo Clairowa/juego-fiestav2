@@ -5,18 +5,18 @@ import {
   update,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=14.0.0";
-import { crear, pantalla, mover } from "./mesa.js?v=14.0.0";
-import { interfaz } from "./mesa-ui.js?v=14.0.0";
-import { registrarOrden } from "./content-manager.js?v=14.0.0";
-import { ir } from "./navigation.js?v=14.0.0";
-import { observarSala, vigilarRelevo } from "./rooms.js?v=14.0.0";
-import { desdeSala } from "./characters.js?v=14.0.0";
-import { el } from "./dom.js?v=14.0.0";
+import { getDb, getUid } from "./firebase.js?v=14.1.0";
+import { crear, pantalla, mover } from "./mesa.js?v=14.1.0";
+import { interfaz } from "./mesa-ui.js?v=14.1.0";
+import { registrarOrden } from "./content-manager.js?v=14.1.0";
+import { ir } from "./navigation.js?v=14.1.0";
+import { observarSala, vigilarRelevo } from "./rooms.js?v=14.1.0";
+import { desdeSala } from "./characters.js?v=14.1.0";
+import { el } from "./dom.js?v=14.1.0";
 
 const ruta = (c, p) => ref(getDb(), "rooms/" + c + "/" + p);
 const cargar = async (m) =>
-  (await import("../" + m.modulo + "?v=14.0.0")).default;
+  (await import("../" + m.modulo + "?v=14.1.0")).default;
 function paquete(j, s) {
   return {
     motor: JSON.stringify(s),

@@ -1,4 +1,4 @@
-import { elegirOrden } from "./content-manager.js?v=14.0.0";
+import { elegirOrden } from "./content-manager.js?v=14.1.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -37,6 +37,9 @@ export function pantalla(j, s, yo = s.i) {
     campo: actor ? v.campo : null,
     privado: !!v.privado,
     clock: v.clock,
+    panel: v.panel ? { ...v.panel, nombres: s.names } : undefined,
+    prohibidas: actor ? v.prohibidas : undefined,
+    fase: s.phase,
     actor,
   };
 }

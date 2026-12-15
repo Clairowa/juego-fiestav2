@@ -1,9 +1,6 @@
 function opciones(s) {
   return s.deck[s.pos].personas ? s.names : s.deck[s.pos].opciones;
 }
-function tabla(s) {
-  return s.names.map((name, i) => name + " · " + s.points[i]).join("\n");
-}
 export function vista(s) {
   const c = s.deck[s.pos];
   switch (s.phase) {
@@ -29,11 +26,16 @@ export function vista(s) {
         title:
           s.names[s.pos] +
           (s.pass ? " pasó" : " eligió " + opciones(s)[s.answer]),
-        note:
-          (s.pass
-            ? ""
-            : "Acertaron · " + (s.hits.join(", ") || "Nadie") + "\n") +
-          tabla(s),
+        panel: {
+          tipo: "puntos",
+          valores: s.points,
+          aciertos: s.pass ? [] : s.hits,
+        },
+        note: s.pass
+          ? "Pregunta omitida"
+          : s.hits.length
+            ? "¡Un punto por acierto!"
+            : "Nadie acertó esta vez",
         buttons: [
           s.pos + 1 === s.names.length ? "Ver final" : "Siguiente protagonista",
         ],
@@ -42,8 +44,13 @@ export function vista(s) {
       const max = Math.max(...s.points);
       const top = s.names.filter((_, i) => s.points[i] === max);
       return {
-        title: (top.length > 1 ? "Empate · " : "Ganó ") + top.join(", "),
-        note: tabla(s),
+        title:
+          top.length === s.names.length
+            ? "¡Empate total!"
+            : top.length > 1
+              ? "¡Empate en la cima!"
+              : "¡Ganó " + top[0] + "!",
+        panel: { tipo: "puntos", valores: s.points },
       };
     }
   }

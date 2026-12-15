@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=14.0.0";
-import { filtrar } from "../js/content-manager.js?v=14.0.0";
-import imp from "../games/el-impostor.js?v=14.0.0";
-import bomba from "../games/bomba-de-palabras.js?v=14.0.0";
-import conoce from "../games/cuanto-me-conoces.js?v=14.0.0";
-import tabu from "../games/palabra-prohibida.js?v=14.0.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=14.1.0";
+import { filtrar } from "../js/content-manager.js?v=14.1.0";
+import imp from "../games/el-impostor.js?v=14.1.0";
+import bomba from "../games/bomba-de-palabras.js?v=14.1.0";
+import conoce from "../games/cuanto-me-conoces.js?v=14.1.0";
+import tabu from "../games/palabra-prohibida.js?v=14.1.0";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));
@@ -140,4 +140,27 @@ test("Palabra prohibida: privacidad, anulación, dos pases y alternancia cada 45
   }
   assert.equal(s.phase, "fin");
   assert.deepEqual(s.points, [2, 2]);
+});
+test("Marcadores públicos sin filtrar las cartas, el rol o las predicciones", () => {
+  const reloj = paso(tabu, paso(tabu, nuevo(tabu, 4)));
+  const invitado = pantalla(tabu, reloj, 1);
+  assert.equal(invitado.prohibidas, undefined);
+  assert.deepEqual(invitado.panel.equipos, [
+    [0, 2],
+    [1, 3],
+  ]);
+  assert.equal(pantalla(tabu, reloj, 0).prohibidas.length, 5);
+  let s = paso(conoce, nuevo(conoce, 3));
+  s = paso(conoce, s, 0);
+  assert.equal(pantalla(conoce, s).panel, undefined);
+  s = paso(conoce, paso(conoce, s, 0), 1);
+  assert.deepEqual(pantalla(conoce, s).panel.valores, [0, 1, 0]);
+  assert.deepEqual(pantalla(conoce, s).panel.aciertos, ["J1"]);
+  const b = paso(bomba, nuevo(bomba, 3));
+  assert.deepEqual(pantalla(bomba, b).panel.valores, [2, 2, 2]);
+  const i = paso(imp, nuevo(imp, 4));
+  assert.equal(pantalla(imp, i, 1).panel, undefined);
+  i.phase = "fin";
+  i.result = "Final";
+  assert.deepEqual(pantalla(imp, i, 1).panel.indices, i.spies);
 });

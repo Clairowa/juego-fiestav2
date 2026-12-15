@@ -1,15 +1,4 @@
-import { limpia } from "../js/mesa.js?v=14.0.0";
-function marcador(s) {
-  return "Sol " + s.points[0] + " · Luna " + s.points[1];
-}
-function equipo(s) {
-  return s.teams
-    .map(
-      (g, i) =>
-        (i ? "Luna" : "Sol") + " · " + g.map((k) => s.names[k]).join(", "),
-    )
-    .join("\n");
-}
+import { limpia } from "../js/mesa.js?v=14.1.0";
 function turno(s) {
   return s.teams[s.round % 2][
     Math.floor(s.round / 2) % s.teams[s.round % 2].length
@@ -22,6 +11,12 @@ export function vista(s) {
       note: "Los equipos se forman alternando la lista. Dos turnos por equipo, 45 s y dos pases por turno. Quien explica registra aciertos y anula derivados o términos prohibidos. Usen llamada para hablar en línea.",
       buttons: ["Clásico", "Una palabra", "Preguntas", "Mímica"],
     };
+  const panel = {
+    tipo: "equipos",
+    valores: s.points,
+    equipos: s.teams,
+    activo: s.round % 2,
+  };
   const team = s.round % 2 ? "Luna" : "Sol";
   if (s.phase === "fin")
     return {
@@ -29,38 +24,25 @@ export function vista(s) {
         s.points[0] === s.points[1]
           ? "¡Empate!"
           : "¡Ganó " + (s.points[0] > s.points[1] ? "Sol" : "Luna") + "!",
-      note: marcador(s) + "\n" + equipo(s),
+      panel,
     };
   if (s.phase === "listo")
     return {
       title: "Equipo " + team + " · " + s.tipo,
-      note:
-        equipo(s) +
-        "\n" +
-        marcador(s) +
-        "\nSolo quien explica debe mirar la carta.",
+      panel,
+      note: "Solo quien explica debe mirar la carta.",
       buttons: ["Empezar 45 s"],
     };
   const c = s.deck[s.pos % s.deck.length],
     escrito = s.online && s.tipo !== "Mímica";
   const publico =
-    team +
-    " · " +
-    s.tipo +
-    "\n" +
-    (s.clue || "Escuchen la pista") +
-    "\n" +
-    marcador(s);
+    team + " · " + s.tipo + "\n" + (s.clue || "Escuchen la pista");
   return {
     privado: true,
     title: c.text,
-    note:
-      "No digas · " +
-      c.evitar.join(" · ") +
-      "\n" +
-      publico +
-      "\nPases restantes · " +
-      (2 - s.passes),
+    panel,
+    prohibidas: c.evitar,
+    note: publico + "\nPases restantes · " + (2 - s.passes),
     publico,
     clock: s.end,
     campo: escrito ? "Pista escrita (opcional)" : null,

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { leer, repartir } from "../js/sorteo.js?v=14.0.0";
+import { leer, repartir } from "../js/sorteo.js?v=14.1.0";
 const datos = JSON.parse(readFileSync("data/content/ruleta.json", "utf8"));
 test("Sin sorteo en la primera ronda y una sola misión en parejas", () => {
   assert.deepEqual(repartir(["a", "b"], 1), { a: {}, b: {} });
@@ -55,4 +55,9 @@ test("Límites de rareza, plazos y contenido en los tres niveles", () => {
       assert.equal(new Set(fila.poderes).size, 3);
     }
   assert.equal(leer("2-4-4-0-0", datos, 1), undefined);
+});
+test("Cada misión y cada beneficio tienen texto propio entre niveles", () => {
+  const filas = datos.niveles.flat();
+  assert.equal(new Set(filas.flatMap((f) => f.retos)).size, 36);
+  assert.equal(new Set(filas.flatMap((f) => f.poderes)).size, 27);
 });

@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 14.1.0 — Marcadores y celebraciones
+- Marcadores con avatares, aciertos, vidas, equipos y revelación final de impostores. Los términos prohibidos siguen siendo privados.
+- 36 misiones y 27 recompensas renovadas. La ruleta desacelera durante 5,1 s y muestra la rareza durante 1,35 s antes de revelar el reto. Se respeta la preferencia de movimiento reducido.
+- Los logros se muestran en cola hasta que cada participante los cierre. Los confirmados se recuerdan en la pestaña.
+
 ## 14.0.0 — Cuatro nuevos modos
 - El impostor, Bomba de palabras, ¿Cuánto me conoces? y Palabra prohibida con 248 cartas editables y dos intensidades.
 - El modo local funciona sin Firebase. Las salas necesitan la regla mesa con vistas por jugador.

@@ -1201,7 +1201,7 @@ button.ab-carta[aria-pressed="true"] {
     repeating-conic-gradient(#1c1835 0deg 1.5deg, transparent 1.5deg 36deg),
     conic-gradient(#58e4ba 60%, #bc8bff 60% 90%, #ffce34 90%);
   box-shadow: 0 4px var(--ink);
-  transition: transform 2s cubic-bezier(0.15, 0.65, 0.16, 1);
+  position: relative;
 }
 .disco strong {
   border-radius: 50%;
@@ -1219,7 +1219,7 @@ button.ab-carta[aria-pressed="true"] {
   font-size: 27px;
   margin-bottom: -14px;
 }
-.misiones .logro:not([hidden]) {
+.misiones .logro[open] {
   position: fixed;
   z-index: 160;
   inset: 20% 0 auto;
@@ -1242,7 +1242,7 @@ button.ab-carta[aria-pressed="true"] {
   background: white;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .logro:not([hidden]),
+  .logro[open],
   .buzon:not(:empty) {
     animation: entradaFiesta 0.4s ease-out;
   }
@@ -1343,5 +1343,322 @@ button.ab-carta[aria-pressed="true"] {
     to {
       transform: rotate(7deg);
     }
+  }
+}
+
+.marcador {
+  display: grid;
+  gap: 9px;
+  text-align: left;
+  min-width: 0;
+}
+.mesa .gran-final {
+  background: var(--sun);
+  position: relative;
+  padding: 13px 9px;
+}
+.gran-final small,
+.clave-final small {
+  font-weight: 900;
+  letter-spacing: 1.6px;
+}
+.gran-final h1 {
+  margin: 5px auto;
+  font-size: clamp(26px, 7vw, 36px);
+}
+.rostro-mini {
+  display: inline-grid;
+  flex: none;
+}
+.rostro-mini svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+.fila-mesa,
+.ficha-rol,
+.bando,
+.clave-final {
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 3px var(--ink);
+  padding: 7px 10px;
+}
+.fila-mesa,
+.ficha-rol,
+.bando > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.fila-mesa strong,
+.bando span:last-child {
+  flex: 1;
+  min-width: 0;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.fila-mesa.lider {
+  background: #9ef2df;
+}
+.fila-mesa .posicion {
+  width: 23px;
+  font: 21px var(--title);
+  text-align: center;
+}
+.fila-mesa .puntaje,
+.bando b {
+  border: 2px solid var(--ink);
+  border-radius: 11px;
+  padding: 3px 8px;
+  background: var(--cream);
+  font: 22px var(--title);
+  white-space: nowrap;
+}
+.lider .puntaje {
+  background: var(--sun);
+}
+.puntaje small {
+  font: 800 12px sans-serif;
+  margin-left: 4px;
+}
+.acierto {
+  background: #173f38;
+  color: white;
+  border-radius: 50%;
+  padding: 5px;
+  font-size: 13px;
+}
+.corazones {
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: #b31746;
+}
+.fuera {
+  background: #efe9db;
+  color: #665f70;
+}
+.fuera .corazones {
+  font-size: 13px;
+  color: inherit;
+}
+.vidas .fila-mesa {
+  padding-block: 4px;
+}
+.vidas .rostro-mini svg {
+  width: 32px;
+  height: 32px;
+}
+.equipos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bando {
+  padding: 7px;
+  min-width: 0;
+}
+.bando > div {
+  gap: 5px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.bando > div:first-child {
+  justify-content: space-between;
+  background: var(--sun);
+  border-radius: 10px;
+  padding: 5px;
+  font: 19px var(--title);
+  margin-top: 0;
+}
+.bando:nth-child(2) > div:first-child {
+  background: #ccb6ff;
+}
+.bando .rostro-mini svg {
+  width: 30px;
+  height: 30px;
+}
+.bando.juega {
+  box-shadow:
+    0 3px var(--ink),
+    0 0 0 3px var(--mint);
+}
+.vetos {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 12px 0;
+}
+.vetos strong {
+  width: 100%;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.vetos span {
+  background: #ffdfdf;
+  border: 2px solid #942740;
+  border-radius: 9px;
+  color: #71142a;
+  padding: 4px 9px;
+  font-weight: 900;
+}
+.revelacion,
+.sospechosos {
+  text-align: center;
+}
+.clave-final {
+  display: grid;
+  background: #cdf5f1;
+}
+.clave-final strong {
+  font: 32px var(--title);
+}
+.ficha-rol {
+  justify-content: center;
+  background: #ffcbde;
+  font-size: 20px;
+}
+.ficha-rol svg {
+  width: 54px;
+  height: 54px;
+}
+.mesa[data-fase="describe"] .mesa-carta {
+  padding: 9px;
+  border-top-width: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fila-mesa,
+  .bando,
+  .ficha-rol {
+    animation: podio 0.37s var(--demora, 0s) cubic-bezier(0.18, 0.8, 0.33, 1.25)
+      backwards;
+  }
+  .ficha-rol {
+    animation: destapar 0.65s ease-out backwards;
+  }
+  .acierto,
+  .gran-final .mesa-arte,
+  .clave-final strong {
+    animation: premiar 0.6s ease-out;
+  }
+  .mesa[data-fase="rol"] .mesa-carta {
+    animation: destapar 0.45s ease-out;
+  }
+  .mesa[data-fase="prepara"] .mesa-arte {
+    animation: premiar 0.4s ease-out;
+  }
+  @keyframes podio {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.94);
+    }
+  }
+  @keyframes premiar {
+    0% {
+      transform: scale(0.3) rotate(-18deg);
+    }
+    60% {
+      transform: scale(1.12) rotate(7deg);
+    }
+  }
+  @keyframes destapar {
+    from {
+      opacity: 0;
+      transform: perspective(550px) rotateY(-80deg);
+    }
+  }
+}
+.disco span {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--angulo));
+  padding: 5px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+.disco strong {
+  z-index: 1;
+}
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+  margin: 6px auto;
+}
+.leyenda span,
+.rareza,
+.parada[data-tipo] {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--nivel);
+  padding: 4px 8px;
+  font-weight: 900;
+}
+.leyenda span {
+  font-size: 12px;
+}
+[data-tipo="0"] {
+  --nivel: #58e4ba;
+}
+[data-tipo="1"] {
+  --nivel: #bc8bff;
+}
+[data-tipo="2"] {
+  --nivel: #ffce34;
+}
+.parada {
+  font: 23px var(--title);
+}
+.privado button:disabled {
+  opacity: 1;
+  cursor: wait;
+}
+.misiones .logro[open] {
+  inset: 0;
+  background: var(--cream);
+  max-height: 88dvh;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  border-width: 3px;
+  box-shadow: 0 6px var(--ink);
+  border-top: 12px solid var(--nivel);
+}
+.logro::backdrop {
+  background: #141737bb;
+}
+.logro .rostro-mini svg {
+  height: 92px;
+  width: 92px;
+}
+.logro h2 {
+  font: 29px var(--title);
+  margin: 4px;
+}
+.logro .rareza {
+  font-size: 17px;
+}
+.misiones .premio-publico,
+.misiones details section {
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--nivel, var(--cream));
+  margin: 9px auto;
+}
+.premio-publico small {
+  margin-top: 0;
+}
+.misiones .logro button {
+  width: 100%;
+  background: var(--mint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .parada[data-tipo],
+  .logro .rostro-mini,
+  .premio-publico {
+    animation: premiar 0.5s ease-out;
   }
 }

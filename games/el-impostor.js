@@ -1,4 +1,4 @@
-import { limpia, azar } from "../js/mesa.js?v=14.0.0";
+import { limpia, azar } from "../js/mesa.js?v=14.1.0";
 function candidatos(s) {
   return s.pool.filter((i) => i !== s.i);
 }
@@ -72,7 +72,7 @@ export function vista(s) {
     case "empate":
       return {
         title: "¡Empate!",
-        note: s.pool.map((k) => n[k]).join(" · "),
+        panel: { tipo: "sospechosos", indices: s.pool },
         buttons: ["Votar de nuevo"],
       };
     case "adivina":
@@ -85,11 +85,7 @@ export function vista(s) {
     case "fin":
       return {
         title: s.result,
-        note:
-          "Palabra · " +
-          card.text +
-          "\nImpostores · " +
-          spies.map((k) => n[k]).join(", "),
+        panel: { tipo: "revelacion", indices: spies, palabra: card.text },
       };
   }
 }

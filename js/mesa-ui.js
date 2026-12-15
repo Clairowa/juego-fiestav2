@@ -1,9 +1,10 @@
-import { el, conSvg } from "./dom.js?v=14.0.0";
-import { svg } from "./characters.js?v=14.0.0";
-import { ir, regresar } from "./navigation.js?v=14.0.0";
-import { crear, mover, pantalla } from "./mesa.js?v=14.0.0";
-import { mazoPartida, registrarOrden } from "./content-manager.js?v=14.0.0";
-import { opciones, selectorAjustes } from "./ajustes-partida.js?v=14.0.0";
+import { marcador, celebrar } from "./marcador.js?v=14.1.0";
+import { el, conSvg } from "./dom.js?v=14.1.0";
+import { svg } from "./characters.js?v=14.1.0";
+import { ir, regresar } from "./navigation.js?v=14.1.0";
+import { crear, mover, pantalla } from "./mesa.js?v=14.1.0";
+import { mazoPartida, registrarOrden } from "./content-manager.js?v=14.1.0";
+import { opciones, selectorAjustes } from "./ajustes-partida.js?v=14.1.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -48,6 +49,7 @@ export function interfaz(
         v.fin ? "final" : v.title.startsWith("¡Boom") ? "dado" : "turno",
       );
     }
+    const estreno = v.fin && !actual?.fin;
     actual = v;
     const volver = boton(
       v.fin ? (local ? "Jugar otra vez" : "Volver") : "Salir de la partida",
@@ -115,6 +117,20 @@ export function interfaz(
           modo.ilustracion,
         ),
       );
+    if (v.fin) {
+      tarjeta.classList.add("gran-final");
+      tarjeta.prepend(el("small", {}, "FIN DE PARTIDA"));
+      if (estreno) box.append(celebrar());
+    }
+    if (v.prohibidas)
+      tarjeta.append(
+        el(
+          "div",
+          { class: "vetos" },
+          el("strong", {}, "NO DIGAS"),
+          ...v.prohibidas.map((t) => el("span", {}, t)),
+        ),
+      );
     if (v.note) tarjeta.append(el("p", {}, v.note));
     if (v.clock) {
       const contador = el("strong", { class: "chip suave" });
@@ -125,7 +141,10 @@ export function interfaz(
       reloj = setInterval(tick, 250);
       tarjeta.prepend(contador);
     }
+    box.dataset.fase = v.fase;
     box.append(tarjeta);
+    const tablero = v.panel && marcador(v, personajes, local);
+    if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
     const aviso = el("small", { role: "status" });
     const campo =
       v.campo &&
@@ -165,6 +184,7 @@ export function interfaz(
       acciones.append(boton(label, () => pulsar(a), a ? "sec" : "play")),
     );
     box.append(acciones, aviso);
+    if (tablero && (v.fase === "bomba" || v.clock)) box.append(tablero);
     if (v.fin && local)
       box.append(boton("Volver al menú", () => ir("menu"), "sec"));
     box.append(volver);
@@ -180,7 +200,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=14.0.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=14.1.0")).default;
   if (!contexto.vigente()) return;
   let config = opciones(),
     s,

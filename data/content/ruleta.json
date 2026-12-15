@@ -1,20 +1,135 @@
 {
- "distracciones":["Tu trabajo es parecer sospechoso durante cinco segundos. O no. Tú sabrás.","El comité del chisme te concede un descanso. Mantén cara de misterio.","Hoy eres agente de incógnito sin tarea. Sonríe como si supieras algo.","Mensaje ultrasecreto. No hay mensaje. Disimula.","No tienes misión. Devuelve el celular con una ceja levantada.","Tu expediente está limpio. Por ahora."],
- "niveles":[
- [
- {"retos":["Consigue que alguien te pregunte «¿por qué?».","Haz reír a alguien sin decir una palabra.","Consigue que alguien te copie un gesto.","Haz que alguien diga «eso no cuenta»."],"poderes":["Elige a quien quiera imitar un animal durante cinco segundos.","Puedes pedir que te llamen Su Majestad hasta el próximo resultado.","Elige un saludo obligatorio de mentira para esta ronda."]},
- {"retos":["Haz que alguien te corrija dos datos absurdos distintos.","Consigue que te imiten un gesto y luego un sonido.","Consigue que te digan «no» y después «tienes razón» sin dictarlo.","Logra que alguien invente un apodo y lo use dos veces."],"poderes":["Elige a dos voluntarios para doblar una escena de película.","Nombra a un abogado para defenderte en tus dos próximas intervenciones.","Prohíbe una palabra común durante dos rondas. Quien se equivoque improvisa una rima."]},
- {"retos":["Consigue tres aplausos en momentos distintos sin pedirlos.","Haz que alguien diga en orden «qué», «cómo» y «por qué» sin dictarlo.","Consigue que el grupo copie tres gestos distintos sin dar instrucciones.","Haz que alguien use un apodo inventado por ti tres veces."],"poderes":["Dirige una escena de veinte segundos. Reparte personajes y elige el final.","Puedes convocar tres ovaciones del grupo cuando quieras durante la partida.","Inventa una ley divertida y elige su palabra de anulación. Dura tres rondas."]}
- ],
- [
- {"retos":["Consigue que alguien diga «red flag».","Haz que alguien defienda una cita desastrosa ficticia.","Logra que alguien te acuse de coquetear en broma.","Consigue que alguien diga «yo jamás»."],"poderes":["Elige a quien quiera improvisar su peor piropo.","Gana un cumplido de película de quien se ofrezca.","Declara esta ronda territorio libre de excusas. Cada excusa se canta."]},
- {"retos":["Consigue que alguien invente dos excusas para escapar de una cita.","Haz que alguien mencione un crush y luego una bandera roja.","Consigue que te dediquen un piropo y luego lo mejoren.","Haz que alguien describa dos citas ficticias opuestas."],"poderes":["Elige dos voluntarios para improvisar una ruptura por culpa de una pizza.","Durante dos rondas puedes llamar a un cómplice para que invente una coartada por ti.","Durante dos rondas, quien diga «yo no» debe inventar una excusa de telenovela."]},
- {"retos":["Logra que alguien narre el inicio, el drama y el final de una relación ficticia.","Consigue que alguien diga «cita», «beso» y «drama» sin dictarlo.","Consigue tres reacciones de sorpresa con una novela romántica inventada.","Haz que el grupo proponga tres nombres para tu ficticia app de citas."],"poderes":["Dirige una telenovela exprés. Elige reparto voluntario, secreto y giro final.","Puedes pedir hasta tres defensas dramáticas de tu reputación a tus cómplices.","Impón por tres rondas una palabra prohibida y un castigo teatral voluntario."]}
- ],
- [
- {"retos":["Consigue que alguien diga «solo amigos».","Logra que alguien invente una excusa para un mensaje de madrugada.","Haz reír a alguien con un doble sentido.","Consigue que alguien diga «esa noche»."],"poderes":["Elige a quien quiera improvisar un mensaje de conquista de madrugada.","Pide un brindis en tu honor con cualquier bebida.","Durante esta ronda todos los ligues de las historias reciben nombres de fruta."]},
- {"retos":["Haz que alguien invente dos interpretaciones de un mensaje ambiguo.","Logra que te corrijan dos veces un consejo de ligue terrible.","Consigue que alguien mencione un beso y una habitación de hotel sin dictarlo.","Haz que alguien proponga dos títulos para una comedia de una noche."],"poderes":["Elige dos voluntarios para improvisar la mañana después de una cita absurda.","Puedes pedir dos coartadas para explicar un mensaje comprometedor ficticio.","Dos rondas de censura. Sustituyan las palabras íntimas por nombres de platos."]},
- {"retos":["Haz que el grupo invente tres excusas para salir de una cita a medianoche.","Consigue que alguien diga «hotel», «secreto» y «mañana» sin dictarlo.","Logra que alguien improvise un ligue ficticio, un malentendido y la reconciliación.","Consigue tres dobles sentidos distintos sin pedirlos directamente."],"poderes":["Reparte tres brindis opcionales entre adultos. Cada uno elige bebida sin alcohol, sorbo o pasar.","Puedes pedir al grupo hasta tres consejos absurdos de seducción cuando tú decidas.","Durante tres rondas inventa una regla de comedia romántica y un gesto secreto que la suspenda."]}
- ]
- ]
+  "distracciones": [
+    "Tu trabajo es parecer sospechoso durante cinco segundos. O no. Tú sabrás.",
+    "El comité del chisme te concede un descanso. Mantén cara de misterio.",
+    "Hoy eres agente de incógnito sin tarea. Sonríe como si supieras algo.",
+    "Mensaje ultrasecreto. No hay mensaje. Disimula.",
+    "No tienes misión. Devuelve el celular con una ceja levantada.",
+    "Tu expediente está limpio. Por ahora."
+  ],
+  "niveles": [
+    [
+      {
+        "retos": [
+          "Convence a alguien de que hoy debería ser feriado. Tiene que proponer el motivo.",
+          "Haz que alguien diga «¿en serio?» después de escuchar un dato inventado sobre ti.",
+          "Consigue que otra persona bautice a un objeto que tengas cerca.",
+          "Logra que alguien termine una canción que tú empieces."
+        ],
+        "poderes": [
+          "Director de doblaje · Elige a alguien para ponerle voz a tu próxima reacción durante 10 segundos.",
+          "Comodín de aplausos · Guarda una ovación para cuando más te convenga. Actívala levantando el pulgar.",
+          "Modo robot · Elige una frase que todos dirán con voz robótica hasta el próximo resultado."
+        ]
+      },
+      {
+        "retos": [
+          "Consigue que alguien defienda dos lados opuestos de la misma discusión absurda.",
+          "Haz que el grupo invente un producto inútil y le ponga precio.",
+          "Consigue que una persona te pregunte la hora y luego cuestione tu respuesta.",
+          "Introduce un saludo secreto y consigue que alguien lo use en dos momentos distintos."
+        ],
+        "poderes": [
+          "Casting exprés · Elige a dos personas para venderte un objeto invisible. Tú decides qué anuncio gana.",
+          "Doble comodín · En dos ocasiones puedes pedir que alguien responda por ti con una excusa absurda. Tú conservas tus votos.",
+          "Palabra maldita · Elige una palabra cotidiana. Durante dos rondas, quien la diga debe terminar su frase cantando."
+        ]
+      },
+      {
+        "retos": [
+          "Consigue que inventen un restaurante, su plato estrella y una reseña de una estrella sin pedir las tres cosas directamente.",
+          "Haz que el grupo coree una palabra que tú inventaste en tres momentos distintos.",
+          "Consigue que alguien te dé tres consejos para sobrevivir a un apocalipsis absurdo sin mencionar la palabra «apocalipsis».",
+          "Lleva la conversación de una mascota a un robo y luego a una boda. Otra persona debe aportar un detalle en cada etapa."
+        ],
+        "poderes": [
+          "Estudio de cine · Elige al reparto, el género y el objeto protagonista de una escena de 30 segundos. Puedes gritar «¡cambio!» para invertir los papeles.",
+          "Pase de estrella · Pide hasta tres favores teatrales a lo largo de la partida. Elige entre una entrada triunfal, una defensa exagerada y una banda sonora en vivo.",
+          "Presidencia del caos · Durante tres rondas dicta una ley distinta por ronda sobre cómo saludar, celebrar o protestar."
+        ]
+      }
+    ],
+    [
+      {
+        "retos": [
+          "Haz que alguien diga «yo no soy así» sin señalar a nadie directamente.",
+          "Consigue que alguien transforme un cumplido inocente en una indirecta.",
+          "Haz que alguien proponga un emoji para salir de una conversación incómoda.",
+          "Logra que alguien intente adivinar tu tipo ideal y falle al menos en un detalle."
+        ],
+        "poderes": [
+          "Cita a ciegas · Elige a alguien para enamorar a un objeto de la habitación en diez segundos.",
+          "Derecho a réplica · Guarda una intervención de 20 segundos para defenderte de una acusación con música de fondo hecha por el grupo.",
+          "Alerta de drama · Elige una palabra. Hasta el siguiente resultado, quien la diga recibe un «¡qué fuerte!» del grupo."
+        ]
+      },
+      {
+        "retos": [
+          "Consigue que alguien invente una excusa para dejar en visto y que luego la califique de mala.",
+          "Haz que el grupo convierta dos frases cotidianas en mensajes de ligue.",
+          "Logra que alguien describa una cita perfecta y después admita qué la arruinaría en cinco segundos.",
+          "Consigue que una persona te atribuya dos banderas rojas ficticias sin pedirle una lista."
+        ],
+        "poderes": [
+          "Duelo de labia · Elige dos voluntarios para conquistar al grupo usando la misma frase ridícula. El aplauso decide.",
+          "Agente de prensa · Nombra a un cómplice para justificar dos de tus respuestas como si fueran declaraciones de una celebridad.",
+          "Código secreto · Durante dos rondas sustituye «yo» por un apodo elegido por ti. Quien falle hace una pose de portada."
+        ]
+      },
+      {
+        "retos": [
+          "Consigue que el grupo invente una pareja de objetos, el motivo de su ruptura y quién se quedó con el sofá.",
+          "Logra que alguien se contradiga, se defienda y pida un testigo en una discusión de mentira.",
+          "Haz que tres temas distintos de la partida terminen en consejos de conquista sin pedir consejos directamente.",
+          "Consigue que el grupo te dé un nombre artístico, un escándalo ficticio y una frase para pedir disculpas."
+        ],
+        "poderes": [
+          "Reality en vivo · Elige a dos concursantes y un secreto inventado. Tienes 30 segundos para entrevistarlos y puedes cambiarles el secreto a mitad de escena.",
+          "Giro de guion · Guarda tres cortes de director. En cada uno, pide reinterpretar una reacción como romance, terror o drama judicial.",
+          "Tribunal del chisme · Durante tres rondas decide una acusación absurda por ronda. Elige al fiscal y deja diez segundos para la defensa."
+        ]
+      }
+    ],
+    [
+      {
+        "retos": [
+          "Consigue que alguien diga «eso no se cuenta» sin preguntar por experiencias personales.",
+          "Haz que alguien invente un nombre de cóctel inspirado en una cita desastrosa.",
+          "Logra que alguien encuentre un doble sentido en el nombre de una comida.",
+          "Consigue que alguien proponga una canción para una escena romántica que salió mal."
+        ],
+        "poderes": [
+          "Brindis a medida · Elige a quien quiera dedicarte un brindis de cinco palabras. Con cualquier bebida o un gesto.",
+          "Rescate exprés · Elige a un cómplice para sacarte de una situación incómoda con una llamada fingida cuando des la señal.",
+          "Censura creativa · Elige una palabra de ligue. Hasta el próximo resultado, quien la diga la sustituye por un efecto de sonido."
+        ]
+      },
+      {
+        "retos": [
+          "Consigue que alguien improvise dos respuestas opuestas a un «¿sigues despierto?» ficticio.",
+          "Logra que alguien convierta un anuncio de alquiler en una insinuación y luego lo explique con total seriedad.",
+          "Haz que alguien invente un mensaje de madrugada y después se arrepienta de una palabra concreta.",
+          "Logra que el grupo proponga dos formas de escapar de una cita sin culpar al trabajo."
+        ],
+        "poderes": [
+          "Lectura dramática · Elige dos voluntarios para interpretar un chat de ligue inventado. Tú decides el emoji que cambia el final.",
+          "Coartada VIP · Elige dos cómplices. Cada uno debe inventarte una excusa distinta para llegar a casa al amanecer. Tú eliges cuál usar.",
+          "Modo hotel · Durante dos rondas elige un nombre de huésped para cada participante. Quien use un nombre real improvisa una excusa de recepción."
+        ]
+      },
+      {
+        "retos": [
+          "Consigue que el grupo invente tres usos inocentes para un objeto que suene comprometedor.",
+          "Haz que alguien improvise el comienzo de una cita, una interrupción desastrosa y el mensaje de la mañana siguiente.",
+          "Logra que el grupo encuentre tres dobles sentidos en una misma frase sin decir tú ninguno.",
+          "Consigue que alguien imagine una escapada secreta, invente una coartada y señale el detalle que la delataría."
+        ],
+        "poderes": [
+          "Reparte tres brindis · Decide a quién va cada uno y por qué. Cada adulto elige un sorbo con o sin alcohol, un gesto o pasar.",
+          "Carta blanca · Guarda tres peticiones para la partida. Puedes pedir una confesión ficticia, una serenata o una defensa de tu reputación.",
+          "Director de madrugada · Durante tres rondas elige un género de película por ronda. Las reacciones del grupo deben seguir ese género."
+        ]
+      }
+    ]
+  ]
 }

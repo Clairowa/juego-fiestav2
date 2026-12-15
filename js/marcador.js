@@ -1,0 +1,142 @@
+import { el, conSvg } from "./dom.js?v=14.1.0";
+import { svg } from "./characters.js?v=14.1.0";
+
+export function retrato(personaje, nombre) {
+  return conSvg(
+    "span",
+    { class: "rostro-mini", "aria-hidden": "true" },
+    svg(personaje, nombre),
+  );
+}
+export function celebrar() {
+  const lluvia = el("div", { class: "papelitos", "aria-hidden": "true" });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 32; i++)
+      lluvia.append(
+        el("i", {
+          style:
+            "left:" +
+            ((i * 37) % 100) +
+            "%;animation-delay:" +
+            (i % 8) * 60 +
+            "ms;--x:" +
+            (((i * 17) % 81) - 40) +
+            "px",
+        }),
+      );
+    setTimeout(() => lluvia.remove(), 2600);
+  }
+  return lluvia;
+}
+export function marcador(v, personajes, local) {
+  const {
+    tipo,
+    nombres,
+    valores,
+    equipos,
+    indices,
+    palabra,
+    activo,
+    aciertos = [],
+  } = v.panel;
+  const cara = (i) => retrato(personajes?.[local ? i : nombres[i]], nombres[i]);
+  const tablero = el("div", {
+    class: "marcador " + tipo + (v.clock ? " compacto" : ""),
+  });
+  if (equipos) {
+    equipos.forEach((grupo, i) => {
+      const cuadro = el(
+        "section",
+        { class: "bando" + (!v.fin && activo === i ? " juega" : "") },
+        el(
+          "div",
+          {},
+          el("strong", {}, i ? "☾ Luna" : "☀ Sol"),
+          el("b", {}, String(valores[i])),
+        ),
+      );
+      if (!v.clock)
+        for (const k of grupo)
+          cuadro.append(el("div", {}, cara(k), el("span", {}, nombres[k])));
+      tablero.append(cuadro);
+    });
+    return tablero;
+  }
+  if (indices) {
+    if (palabra)
+      tablero.append(
+        el(
+          "div",
+          { class: "clave-final" },
+          el("small", {}, "PALABRA SECRETA"),
+          el("strong", {}, palabra),
+        ),
+      );
+    tablero.append(
+      el(
+        "strong",
+        {},
+        palabra
+          ? indices.length === 1
+            ? "Impostor"
+            : "Impostores"
+          : "Sospechosos",
+      ),
+    );
+    for (const i of indices)
+      tablero.append(
+        el(
+          "div",
+          { class: "ficha-rol" },
+          cara(i),
+          el("strong", {}, nombres[i]),
+        ),
+      );
+    return tablero;
+  }
+  const vidas = tipo === "vidas",
+    max = Math.max(...valores);
+  const orden = nombres.map((_, i) => i);
+  if (!vidas || v.fin) orden.sort((a, b) => valores[b] - valores[a]);
+  for (const [pos, i] of orden.entries()) {
+    const valor = valores[i],
+      acerto = aciertos.includes(nombres[i]);
+    const lider = vidas ? i === v.turn : valor === max && max > 0;
+    const fila = el("div", {
+      class:
+        "fila-mesa" +
+        (lider ? " lider" : "") +
+        (vidas && !valor ? " fuera" : ""),
+      style: "--demora:" + Math.min(pos * 55, 420) + "ms",
+    });
+    if (!vidas)
+      fila.append(
+        el(
+          "b",
+          { class: "posicion" },
+          String(1 + orden.findIndex((k) => valores[k] === valor)),
+        ),
+      );
+    fila.append(cara(i), el("strong", {}, nombres[i]));
+    if (acerto) fila.append(el("b", { class: "acierto" }, "+1"));
+    if (vidas)
+      fila.append(
+        el(
+          "b",
+          { class: "corazones", "aria-label": valor + " vidas" },
+          valor ? "♥".repeat(valor) + "♡".repeat(2 - valor) : "Fuera",
+        ),
+      );
+    else
+      fila.append(
+        el(
+          "span",
+          { class: "puntaje" },
+          String(valor),
+          el("small", {}, valor === 1 ? "pt" : "pts"),
+        ),
+      );
+    tablero.append(fila);
+  }
+  return tablero;
+}

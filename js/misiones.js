@@ -1,5 +1,7 @@
-import { el } from "./dom.js?v=14.0.0";
-import { leer, repartir } from "./sorteo.js?v=14.0.0";
+import { celebrar, retrato } from "./marcador.js?v=14.1.0";
+import { rarezas } from "./sorteo.js?v=14.1.0";
+import { el } from "./dom.js?v=14.1.0";
+import { leer, repartir } from "./sorteo.js?v=14.1.0";
 export function crearMisiones({ canal, contexto, turnos }) {
   const zona = el("div", { class: "misiones" });
   const entrada = el("div", { class: "buzon" });
@@ -12,7 +14,11 @@ export function crearMisiones({ canal, contexto, turnos }) {
     { hidden: true },
     el("summary", {}, "Poderes desbloqueados"),
   );
-  const fiesta = el("aside", { class: "logro", role: "status", hidden: true });
+  const fiesta = el("dialog", {
+    class: "logro",
+    "aria-label": "Misión cumplida",
+  });
+  const anuncios = [];
   zona.append(entrada, panel, fiesta, registro);
   const b = (t, fn) => {
     const n = el("button", { type: "button" }, t);
@@ -31,7 +37,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
     cola = [],
     actual,
     rueda,
-    timer,
+    pulsos = [],
     off,
     fin = false,
     preparando = false,
@@ -40,20 +46,24 @@ export function crearMisiones({ canal, contexto, turnos }) {
   const pendientes = new Set();
   const cerrar = () => {
     clearTimeout(rueda);
+    pulsos.forEach(clearTimeout);
+    pulsos = [];
     panel.close();
     panel.replaceChildren();
     actual = null;
   };
   const ocultar = () => {
     if (document.hidden) cerrar();
+    else presentar();
   };
   document.addEventListener("visibilitychange", ocultar);
   panel.oncancel = cerrar;
+  panel.onclose = presentar;
   contexto.alSalir(() => {
     fin = true;
     off?.();
     cerrar();
-    clearTimeout(timer);
+    fiesta.close();
     document.removeEventListener("visibilitychange", ocultar);
   });
   function guardar() {
@@ -78,27 +88,64 @@ export function crearMisiones({ canal, contexto, turnos }) {
         return { ...m, key, id };
     }
   }
-  function anunciar(id, key, c, silencio) {
+  function listo() {
+    const visto = anuncios.shift();
+    if (visto) {
+      hist[visto.id] = "leida";
+      guardar();
+    }
+    fiesta.close();
+    presentar();
+  }
+  fiesta.oncancel = (e) => {
+    e.preventDefault();
+    listo();
+  };
+  function presentar() {
+    if (fin || document.hidden || panel.open || fiesta.open || !anuncios.length)
+      return;
+    const { j, m } = anuncios[0];
+    fiesta.dataset.tipo = m.tipo;
+    fiesta.replaceChildren(
+      celebrar(),
+      el("small", {}, "★ MISIÓN CUMPLIDA ★"),
+      retrato(j.personaje, j.name),
+      el("h2", {}, "¡" + j.name + " lo logró!"),
+      el("strong", { class: "rareza" }, m.rareza),
+      el("p", {}, m.reto),
+      el(
+        "section",
+        { class: "premio-publico" },
+        el("small", {}, "RECOMPENSA DESBLOQUEADA"),
+        el("b", {}, m.poder),
+      ),
+      el("small", {}, "Participar es voluntario."),
+      b("Listo", listo),
+    );
+    fiesta.showModal();
+    fiesta.scrollTop = 0;
+    window.fiestaSound?.play("final");
+  }
+  function anunciar(id, key, c) {
     const m = leer(c, datos, nivel),
       j = f.jugadores.find((x) => x.id === id);
     if (!m || !j || vistos[id]?.[key]) return;
     (vistos[id] ??= {})[key] = c;
     registro.hidden = false;
     const titulo = j.name + " · " + m.rareza;
-    registro.append(el("p", {}, el("strong", {}, titulo), " — " + m.poder));
-    if (!silencio) {
-      fiesta.replaceChildren(
-        el("small", {}, "★ MISIÓN CUMPLIDA"),
+    registro.append(
+      el(
+        "section",
+        {},
         el("strong", {}, titulo),
         el("p", {}, m.reto),
         el("b", {}, m.poder),
-        el("small", {}, "Participar es voluntario."),
-        b("Listo", () => (fiesta.hidden = true)),
-      );
-      fiesta.hidden = false;
-      window.fiestaSound?.play("final");
-      clearTimeout(timer);
-      timer = setTimeout(() => (fiesta.hidden = true), 8000);
+      ),
+    );
+    const recibo = "logro:" + id + ":" + key;
+    if (hist[recibo] !== "leida") {
+      anuncios.push({ j, m, id: recibo });
+      presentar();
     }
   }
   function siguiente() {
@@ -170,7 +217,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
                 }
               }
               if (fin) return;
-              anunciar(j.id, m.key, m.codigo, false);
+              anunciar(j.id, m.key, m.codigo);
               if (actual === j) salir();
               refrescar();
             } catch {
@@ -200,19 +247,62 @@ export function crearMisiones({ canal, contexto, turnos }) {
     if (!panel.open) panel.showModal();
     if (m && hist[clave]) return mostrar();
     const disco = el("div", { class: "disco" }, el("strong", {}, "★"));
+    for (let i = 0; i < 10; i++)
+      disco.append(
+        el(
+          "span",
+          { style: "--angulo:" + (18 + i * 36) + "deg" },
+          i < 6 ? "✦" : i < 9 ? "◆" : "★",
+        ),
+      );
+    const resultado = el(
+      "div",
+      { class: "parada", role: "status" },
+      "¿Qué te tocará?",
+    );
     const girar = b("Girar ruleta", () => {
       girar.disabled = true;
       window.fiestaSound?.play("mision");
       const tipo = m?.tipo ?? Math.floor(Math.random() * 3);
-      if (m) {
-        hist[clave] = "vista";
-        guardar();
-      }
-      disco.style.transform =
-        "rotate(" + (1440 - [108, 270, 342][tipo]) + "deg)";
+      const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      girar.textContent = "Girando…";
+      resultado.textContent = "¡Que gire!";
+      const grados = 2160 - [108, 270, 342][tipo];
+      if (!reducir) {
+        disco.animate(
+          [
+            { transform: "rotate(0deg)" },
+            { transform: "rotate(" + grados + "deg)" },
+          ],
+          {
+            duration: 5100,
+            easing: "cubic-bezier(.15,.44,.18,1)",
+            fill: "forwards",
+          },
+        );
+        pulsos = [
+          210, 470, 750, 1050, 1370, 1710, 2090, 2510, 2980, 3520, 4160,
+        ].map((ms) => setTimeout(() => window.fiestaSound?.play("tap"), ms));
+      } else disco.style.transform = "rotate(" + grados + "deg)";
       rueda = setTimeout(
-        mostrar,
-        matchMedia("(prefers-reduced-motion: reduce)").matches ? 50 : 2100,
+        () => {
+          if (actual !== j) return;
+          resultado.dataset.tipo = tipo;
+          resultado.textContent = "¡" + rarezas[tipo] + "!";
+          girar.textContent = "¡Ya salió!";
+          window.fiestaSound?.play("resultado");
+          rueda = setTimeout(
+            () => {
+              if (m) {
+                hist[clave] = "vista";
+                guardar();
+              }
+              mostrar();
+            },
+            reducir ? 650 : 1350,
+          );
+        },
+        reducir ? 350 : 5100,
       );
     });
     panel.replaceChildren(
@@ -223,7 +313,14 @@ export function crearMisiones({ canal, contexto, turnos }) {
       ),
       el("div", { class: "puntero" }, "▼"),
       disco,
-      el("small", {}, "Común 60 % · Épica 30 % · Legendaria 10 %"),
+      resultado,
+      el(
+        "div",
+        { class: "leyenda" },
+        ...rarezas.map((x, i) =>
+          el("span", { "data-tipo": i }, x + " " + [60, 30, 10][i] + " %"),
+        ),
+      ),
       girar,
       b("Más tarde", cerrar),
     );
@@ -291,15 +388,14 @@ export function crearMisiones({ canal, contexto, turnos }) {
           );
           if (previo?.lote === lote) hist = previo.hist;
         } catch {}
-        let inicial = true;
+
         off = canal.escuchar(
           (datos) => {
             if (fin) return;
             for (const [id, lista] of Object.entries(datos))
               for (const [k, c] of Object.entries(lista))
-                if (id !== f.yo || !pendientes.has(k))
-                  anunciar(id, k, c, inicial);
-            inicial = false;
+                if (id !== f.yo || !pendientes.has(k)) anunciar(id, k, c);
+
             refrescar();
           },
           () => {
@@ -325,7 +421,8 @@ export function crearMisiones({ canal, contexto, turnos }) {
         registro.hidden = true;
         registro.open = false;
         registro.replaceChildren(registro.firstChild);
-        fiesta.hidden = true;
+        fiesta.close();
+        anuncios.length = 0;
       }
       f = foto;
       nivel = n;

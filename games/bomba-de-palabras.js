@@ -1,15 +1,10 @@
-import { azar, limpia } from "../js/mesa.js?v=14.0.0";
+import { azar, limpia } from "../js/mesa.js?v=14.1.0";
 function siguiente(s) {
   const otros = s.names.map((_, i) => i).filter((i) => s.lives[i] && i !== s.i);
   s.i =
     s.tipo === 2
       ? otros[azar(otros.length)]
       : (otros.find((i) => i > s.i) ?? otros[0]);
-}
-function vidas(s) {
-  return s.names
-    .map((n, i) => n + " " + ("♥".repeat(s.lives[i]) || "×"))
-    .join(" · ");
 }
 export function vista(s) {
   switch (s.phase) {
@@ -22,26 +17,24 @@ export function vista(s) {
     case "prepara":
       return {
         title: s.explosion || "¿Listos?",
-        note: vidas(s),
+        panel: { tipo: "vidas", valores: s.lives },
         buttons: ["Encender bomba"],
       };
     case "bomba":
       return {
         title: s.deck[s.pos % s.deck.length].text,
-        note: [
-          s.letra ? "Debe contener la letra " + s.letra : "",
-          s.last,
-          vidas(s),
-        ]
+        note: [s.letra ? "Debe contener la letra " + s.letra : "", s.last]
           .filter(Boolean)
           .join("\n"),
+        panel: { tipo: "vidas", valores: s.lives },
         campo: s.online ? "Tu respuesta" : null,
         buttons: ["Pasar bomba"],
       };
     case "fin":
       return {
         title: "¡Ganó " + s.names[s.i] + "!",
-        note: s.explosion + "\n" + vidas(s),
+        note: s.explosion,
+        panel: { tipo: "vidas", valores: s.lives },
       };
   }
 }
