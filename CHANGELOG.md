@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 13.3.0 — Reacciones colectivas
+- Doce reacciones ilustradas con sonidos y frases por intensidad en los cuatro juegos de preguntas. La mayoría activa el efecto sin detener la partida.
+- Para compartir las siete nuevas en línea, actualizar la validación de icon en las reglas de Firebase.
+
 ## 13.2.1 — Avance manual
 - Se retira el modo rápido. Los resultados siguen visibles hasta que el grupo decida continuar.
 

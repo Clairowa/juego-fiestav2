@@ -1,4 +1,4 @@
-# Fiesta Party — v13.2.1
+# Fiesta Party — v13.3.0
 
 Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS y módulos JavaScript sin frameworks; GitHub Pages y Firebase Realtime Database.
 
@@ -24,7 +24,7 @@ En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picant
 - En los cinco juegos, toca Misión. En local elige el nombre y pasa el teléfono antes de revelar. Pulsa Ocultar antes de devolverlo. Cada jugador en línea recibe una misión en su navegador. No se envían misiones ni se suman puntos. Se editan en `data/content/misiones.json`.
 - En ¿Quién es más probable? el anfitrión puede ofrecer 20 segundos de defensa en la primera pregunta y cada tres después, si hay una sola persona ganadora. Se puede avanzar de inmediato.
 - En Verdad o reto cada ronda incluye una elección por persona con el grupo conectado al inicio. Se empieza con tres rondas. La partida local admite hasta 15 rondas y la sala en línea limita las rondas completas a un máximo de 100 turnos en total por las reglas de Firebase. Si alguien se desconecta se salta a la siguiente persona disponible. Tras agotar el mazo se baraja de nuevo.
-- Los gestos funcionan en el propio celular. Para compartirlos en línea, en Firebase Console → Realtime Database → Reglas, incorpora el bloque `reactions` de `firebase/database.rules.json` dentro de `rooms/$code`, junto a `votes`, y publica. Conserva las demás reglas de producción. Sin ese permiso se indica que las reacciones son locales. Solo se guarda el último gesto por jugador con la hora, sin texto libre.
+- Los gestos funcionan en el propio celular. Para compartirlos en línea, en Firebase Console → Realtime Database → Reglas, incorpora el bloque `reactions` de `firebase/database.rules.json` dentro de `rooms/$code`, junto a `votes`, y publica. Conserva las demás reglas de producción. En los cuatro juegos de preguntas, el campo icon admite enteros del 0 al 11. Si solo se permiten los índices antiguos, las siete reacciones extra mostrarán un aviso al enviarlas. Solo se guarda el último gesto por jugador con la hora, sin texto libre.
 
 ## Estructura
 
@@ -79,3 +79,6 @@ Los códigos siguen siendo de cuatro letras. Los votos son legibles para miembro
 Se planifica una migración independiente de códigos, permisos, validación en emulador y limpieza de salas. El nivel 3 se reserva para los retos opcionales de adultos.
 
 Consulta CHANGELOG.md para los cambios recientes.
+
+### Reacciones colectivas
+En los cuatro juegos de preguntas la mayoría es más de la mitad de los jugadores conectados. En un solo celular elige una reacción y cada participante toca su nombre. Cada persona cuenta una vez y su elección dura ocho segundos. El progreso se reinicia al cambiar de fase o de participantes. Los mensajes se editan en `data/content/reacciones.json` en orden Normal, Picante y +18. Las animaciones respetan el movimiento reducido y los sonidos usan el control de audio del juego.

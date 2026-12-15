@@ -808,51 +808,337 @@ button.ab-carta[aria-pressed="true"] {
   }
 }
 
-.cierre{background:var(--sun);border:var(--edge);box-shadow:var(--lift);border-radius:20px;padding:16px 10px;text-align:center;overflow-wrap:anywhere}
-.cierre h1{font:clamp(26px,7vw,36px)/1.1 var(--title);margin:7px auto}
-.cierre small{font-weight:900}
-.equipo,.cifras{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:12px}
-.equipo .mini-av{width:clamp(44px,13vw,66px)}
-.equipo .mini-av:only-child{width:112px}
-.cifras>div{flex:1;background:white;border:var(--edge);border-radius:12px;padding:6px 2px;font-size:13px;font-weight:bold}
-.cifras strong{display:block;font:28px var(--title)}
-.tabla-final{padding:0;list-style:none}
-.tabla-final li{display:grid;grid-template-columns:24px 40px 1fr auto;align-items:center;gap:6px;background:white;border:var(--edge);margin-bottom:6px;padding:7px;border-radius:12px;text-align:left;overflow-wrap:anywhere}
-.tabla-final .mini-av{width:40px}
-.tabla-final .destacado{background:var(--mint)}
-.partida[data-fase=final] details{background:white;border:var(--edge);padding:12px;border-radius:14px}
-.partida[data-fase=final] summary{cursor:pointer;font-weight:900}
-.papelitos{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:80}
-.papelitos i{position:absolute;top:-20px;width:9px;height:15px;background:var(--pink);border:1px solid var(--ink);animation:caer 1.9s ease-in both}
-.papelitos i:nth-child(3n){background:var(--mint)}
-.papelitos i:nth-child(3n+1){background:var(--blue);border-radius:50%}
-@keyframes caer{to{transform:translate(var(--x),110vh) rotate(690deg)}}
-@media(prefers-reduced-motion:no-preference){
- .equipo .mini-av{animation:stamp .5s ease-out}
- .partida .ojitos{transform-box:fill-box;transform-origin:center;animation:parpadeo 5s infinite}
- .partida .gesto{transform-box:fill-box;transform-origin:center;animation:sonreir .48s ease-out}
+.cierre {
+  background: var(--sun);
+  border: var(--edge);
+  box-shadow: var(--lift);
+  border-radius: 20px;
+  padding: 16px 10px;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-@keyframes parpadeo{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.06)}}
-@keyframes sonreir{40%{transform:scale(1.22,1.4)}}
+.cierre h1 {
+  font: clamp(26px, 7vw, 36px) / 1.1 var(--title);
+  margin: 7px auto;
+}
+.cierre small {
+  font-weight: 900;
+}
+.equipo,
+.cifras {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+}
+.equipo .mini-av {
+  width: clamp(44px, 13vw, 66px);
+}
+.equipo .mini-av:only-child {
+  width: 112px;
+}
+.cifras > div {
+  flex: 1;
+  background: white;
+  border: var(--edge);
+  border-radius: 12px;
+  padding: 6px 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.cifras strong {
+  display: block;
+  font: 28px var(--title);
+}
+.tabla-final {
+  padding: 0;
+  list-style: none;
+}
+.tabla-final li {
+  display: grid;
+  grid-template-columns: 24px 40px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border: var(--edge);
+  margin-bottom: 6px;
+  padding: 7px;
+  border-radius: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tabla-final .mini-av {
+  width: 40px;
+}
+.tabla-final .destacado {
+  background: var(--mint);
+}
+.partida[data-fase="final"] details {
+  background: white;
+  border: var(--edge);
+  padding: 12px;
+  border-radius: 14px;
+}
+.partida[data-fase="final"] summary {
+  cursor: pointer;
+  font-weight: 900;
+}
+.papelitos {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 80;
+}
+.papelitos i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  background: var(--pink);
+  border: 1px solid var(--ink);
+  animation: caer 1.9s ease-in both;
+}
+.papelitos i:nth-child(3n) {
+  background: var(--mint);
+}
+.papelitos i:nth-child(3n + 1) {
+  background: var(--blue);
+  border-radius: 50%;
+}
+@keyframes caer {
+  to {
+    transform: translate(var(--x), 110vh) rotate(690deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .equipo .mini-av {
+    animation: stamp 0.5s ease-out;
+  }
+  .partida .ojitos {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: parpadeo 5s infinite;
+  }
+  .partida .gesto {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sonreir 0.48s ease-out;
+  }
+}
+@keyframes parpadeo {
+  0%,
+  43%,
+  47%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes sonreir {
+  40% {
+    transform: scale(1.22, 1.4);
+  }
+}
 
-.sorpresa,.premios {
-  display:grid;
-  gap:5px;
-  text-align:center;
-  border:2px solid #151731;
-  border-radius:16px;
-  padding:12px;
-  box-shadow:0 3px #151731;
-  color:#151731;
-  background:#fff;
-  overflow-wrap:anywhere;
+.sorpresa,
+.premios {
+  display: grid;
+  gap: 5px;
+  text-align: center;
+  border: 2px solid #151731;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 3px #151731;
+  color: #151731;
+  background: #fff;
+  overflow-wrap: anywhere;
 }
-.sorpresa{background:#ffd54a}
-.sorpresa strong{font-size:1.35rem}
-.premios{background:#ffe899;gap:9px}
-.premios div{display:grid;padding:7px;border-radius:10px;background:white;gap:3px}
-.premios b{color:#862455}
-@media(prefers-reduced-motion:no-preference){
-  .sorpresa{animation:entradaFiesta .4s ease-out}
-  @keyframes entradaFiesta{from{transform:rotate(-3deg) scale(.88)}70%{transform:rotate(1deg) scale(1.02)}}
+.sorpresa {
+  background: #ffd54a;
+}
+.sorpresa strong {
+  font-size: 1.35rem;
+}
+.premios {
+  background: #ffe899;
+  gap: 9px;
+}
+.premios div {
+  display: grid;
+  padding: 7px;
+  border-radius: 10px;
+  background: white;
+  gap: 3px;
+}
+.premios b {
+  color: #862455;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sorpresa {
+    animation: entradaFiesta 0.4s ease-out;
+  }
+  @keyframes entradaFiesta {
+    from {
+      transform: rotate(-3deg) scale(0.88);
+    }
+    70% {
+      transform: rotate(1deg) scale(1.02);
+    }
+  }
+}
+.gestos:has(svg) {
+  flex: 1 1 220px;
+  justify-content: center;
+}
+.gestos:has(svg) button {
+  flex: 1;
+  max-width: 48px;
+  min-width: 35px;
+}
+.gestos svg,
+.galeria svg,
+.globos svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: auto;
+}
+.globos span:has(svg) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 30vw;
+}
+.globos span:has(svg) small {
+  width: 100%;
+  white-space: nowrap;
+}
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-block: 10px;
+}
+.elenco .galeria button {
+  margin: 0;
+  padding: 6px 1px;
+  width: 100%;
+  font-size: 13px;
+  background: white;
+}
+.firmas:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  width: 100%;
+  order: 4;
+}
+.firmas strong {
+  text-align: center;
+  width: 100%;
+}
+.firmas button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.firmas button[aria-pressed="true"],
+.social .suma {
+  background: var(--mint);
+}
+.social .suma {
+  order: 3;
+  width: 100%;
+}
+.estallido:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: radial-gradient(transparent 55%, #ffc53588);
+  padding: 12px;
+}
+.estallido[data-icon="1"] {
+  background: linear-gradient(
+    100deg,
+    #ff385d88,
+    transparent 35% 65%,
+    #317fff99
+  );
+}
+.estallido svg {
+  width: min(36vw, 165px);
+  filter: drop-shadow(0 6px white);
+}
+.estallido strong {
+  font: clamp(23px, 6vw, 36px) var(--title);
+  color: var(--ink);
+  text-transform: uppercase;
+  text-align: center;
+  background: var(--sun);
+  border: var(--edge);
+  border-radius: 18px;
+  box-shadow: var(--lift);
+  padding: 12px;
+  max-width: 430px;
+  transform: rotate(-3deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .estallido:not([hidden]) {
+    animation:
+      comboIn 0.3s ease-out,
+      comboOut 0.3s 2s forwards;
+  }
+  .estallido svg {
+    animation: comboPop 0.45s alternate infinite;
+  }
+  .estallido[data-icon="1"] svg {
+    animation: alarma 0.35s alternate infinite;
+  }
+  .estallido[data-icon="6"] svg {
+    animation: salpica 0.45s ease-out forwards;
+  }
+  @keyframes comboIn {
+    from {
+      opacity: 0;
+      transform: scale(0.55);
+    }
+  }
+  @keyframes comboOut {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes comboPop {
+    to {
+      transform: translateY(-14px) rotate(10deg);
+    }
+  }
+  @keyframes alarma {
+    from {
+      transform: rotate(-18deg);
+    }
+    to {
+      transform: rotate(18deg);
+    }
+  }
+  @keyframes salpica {
+    from {
+      transform: scale(0.1);
+    }
+    70% {
+      transform: scale(1.5, 0.75);
+    }
+    to {
+      transform: scale(1.2, 0.95);
+    }
+  }
 }

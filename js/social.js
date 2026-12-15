@@ -1,4 +1,5 @@
-import { el } from "./dom.js?v=13.2.1";
+import { instalar } from "./reacciones.js?v=13.3.0";
+import { el } from "./dom.js?v=13.3.0";
 
 const reacciones = ["😂", "😱", "🔥", "💀", "👏"];
 let carga;
@@ -121,20 +122,24 @@ export function barraSocial({ juego, contexto, canal }) {
     aviso.textContent = "Reacciones solo en este celular";
     compartir = null;
   };
-  if (canal) compartir = canal(animar, local);
-  reacciones.forEach((icono, i) => {
-    const b = boton(icono, () => {
-      if (Date.now() < pausa) return;
-      pausa = Date.now() + 1250;
-      animar(i, canal ? "Tú" : "");
-      compartir?.enviar(i).catch(local);
+  const colectiva =
+    juego !== "fiesta-cards" &&
+    instalar({ barra, botones, aviso, capa, canal, contexto, boton });
+  if (!colectiva && canal) compartir = canal(animar, local);
+  if (!colectiva)
+    reacciones.forEach((icono, i) => {
+      const b = boton(icono, () => {
+        if (Date.now() < pausa) return;
+        pausa = Date.now() + 1250;
+        animar(i, canal ? "Tú" : "");
+        compartir?.enviar(i).catch(local);
+      });
+      b.setAttribute(
+        "aria-label",
+        ["Risa", "Sorpresa", "Fuego", "Me muero", "Aplausos"][i],
+      );
+      botones.append(b);
     });
-    b.setAttribute(
-      "aria-label",
-      ["Risa", "Sorpresa", "Fuego", "Me muero", "Aplausos"][i],
-    );
-    botones.append(b);
-  });
   barra.append(mision, botones, aviso, capa, panel);
   barra.hidden = true;
   const conexion = compartir;
@@ -146,6 +151,7 @@ export function barraSocial({ juego, contexto, canal }) {
   });
   return {
     barra,
+    colectiva,
     actualizar(lista, id, reiniciar = false) {
       barra.hidden = !lista.length;
       if (barra.hidden || reiniciar || id !== clave) limpiar();

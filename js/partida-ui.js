@@ -1,19 +1,19 @@
-import { premios, sorpresa } from "./dinamica.js?v=13.2.1";
+import { premios, sorpresa } from "./dinamica.js?v=13.3.0";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.2.1";
-import { el, conSvg } from "./dom.js?v=13.2.1";
-import { ir, alSalir, regresar } from "./navigation.js?v=13.2.1";
-import { estado, olvidarSala } from "./state.js?v=13.2.1";
-import { svg } from "./characters.js?v=13.2.1";
-import { cargarModos } from "./catalog.js?v=13.2.1";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.2.1";
-import { crearTransporteLocal } from "./transport-local.js?v=13.2.1";
-import { explicarError } from "./connection-status.js?v=13.2.1";
-import { barraSocial } from "./social.js?v=13.2.1";
-import * as E from "./game-engine.js?v=13.2.1";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.3.0";
+import { el, conSvg } from "./dom.js?v=13.3.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=13.3.0";
+import { estado, olvidarSala } from "./state.js?v=13.3.0";
+import { svg } from "./characters.js?v=13.3.0";
+import { cargarModos } from "./catalog.js?v=13.3.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.3.0";
+import { crearTransporteLocal } from "./transport-local.js?v=13.3.0";
+import { explicarError } from "./connection-status.js?v=13.3.0";
+import { barraSocial } from "./social.js?v=13.3.0";
+import * as E from "./game-engine.js?v=13.3.0";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.2.1`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.3.0`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -68,7 +68,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}
       if (!contexto.vigente()) return;
       await iniciarConMazo(elegibles, cantidad, orden => {
         if (!contexto.vigente()) throw new Error("Pantalla cerrada");
-        sesion.partida = { modoId, modo, juego, todos: elegibles, n: cantidad, transporte: crearTransporteLocal({ items: orden, jugadores: sesion.jugadores, juego }) };
+        sesion.partida = { intensidad:actual.intensidad, modoId, modo, juego, todos: elegibles, n: cantidad, transporte: crearTransporteLocal({ items: orden, jugadores: sesion.jugadores, juego }) };
       });
       if (contexto.vigente()) ir("partida-local", { modo: modoId });
     } catch (err) { console.error(err); iniciando = false; pintar(); }
@@ -84,7 +84,7 @@ export function pintarPartidaLocal(app, { modo: modoId } = {}, contexto = { vige
   const p = estado.local && estado.local.partida;
   if (!p || p.modoId !== modoId) return tarjetaError(app, "No encontramos la partida", "Elige el modo otra vez para empezar.", "Elegir un modo", () => ir("catalogo", { modalidad: "local" }));
   const salir = () => { estado.local.partida = null; ir("menu"); };
-  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, contexto, acciones: { terminar: salir, salirMenu: salir, otraVez: () => confirmarGrupo({ intensidad: p.todos.some(i => i.intensity === 3) ? 3 : 1 }) && iniciarConMazo(p.todos, p.n, orden => p.transporte.reiniciar(orden)) } });
+  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, contexto, acciones: { intensidad:p.intensidad, terminar: salir, salirMenu: salir, otraVez: () => confirmarGrupo({ intensidad: p.todos.some(i => i.intensity === 3) ? 3 : 1 }) && iniciarConMazo(p.todos, p.n, orden => p.transporte.reiniciar(orden)) } });
 }
 
 /* ---------- En línea: la partida ---------- */
@@ -93,7 +93,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.2.1"), import("./rooms.js?v=13.2.1")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.3.0"), import("./rooms.js?v=13.3.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
@@ -574,6 +574,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const propia = online ? f.jugadores.filter(j => j.id === f.yo) : f.jugadores;
     const clave = online ? JSON.stringify([acciones.codigo, f.yo, modo.id, f.sala?.meta?.order]) : null;
     social.actualizar(f.error ? [] : propia, clave);
+    if(!f.error) social.colectiva(f,f.sala?.meta?.intensity ?? acciones.intensidad);
     const partes = f.error === "version"
       ? [el("h1", {}, "Tu versión del juego es distinta"), el("p", { role: "alert" }, "El anfitrión tiene otra versión de las preguntas. Recarga la página (Ctrl + F5) y vuelve a entrar a la sala."), botonAccion("Recargar", "play", () => location.reload())]
       : turnos ? (f.fase === "final" ? pintarFinalTurnos(f) : pintarTurno(f))
