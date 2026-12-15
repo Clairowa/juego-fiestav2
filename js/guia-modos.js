@@ -1,7 +1,7 @@
 // Guía de consulta del menú. No interviene en la selección ni en las partidas.
-import { el, conSvg } from "./dom.js?v=13.3.0";
-import { ir, regresar } from "./navigation.js?v=13.3.0";
-import { cargarModos } from "./catalog.js?v=13.3.0";
+import { el, conSvg } from "./dom.js?v=13.4.0";
+import { ir, regresar } from "./navigation.js?v=13.4.0";
+import { cargarModos } from "./catalog.js?v=13.4.0";
 
 const modalidad = { online: "En línea", local: "Un solo celular" };
 const estadoTexto = m => m.estado === "disponible" ? "Disponible" : "Próximamente";

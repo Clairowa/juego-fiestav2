@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 13.4.0 — Misiones secretas con ruleta
+- Misiones aleatorias, tres rarezas, mensajes de distracción en local y publicación voluntaria de logros.
+- Las salas necesitan las reglas de secretos y hazanas para activar las misiones. Fiesta Cards conserva sus misiones anteriores.
+
 ## 13.3.0 — Reacciones colectivas
 - Doce reacciones ilustradas con sonidos y frases por intensidad en los cuatro juegos de preguntas. La mayoría activa el efecto sin detener la partida.
 - Para compartir las siete nuevas en línea, actualizar la validación de icon en las reglas de Firebase.

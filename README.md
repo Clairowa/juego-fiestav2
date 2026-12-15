@@ -1,4 +1,4 @@
-# Fiesta Party — v13.3.0
+# Fiesta Party — v13.4.0
 
 Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS y módulos JavaScript sin frameworks; GitHub Pages y Firebase Realtime Database.
 
@@ -21,7 +21,9 @@ En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picant
 ## Dinámicas opcionales
 
 - El botón de sonido del inicio activa efectos de cartas, votos, resultados, ruleta y cuenta atrás. La preferencia queda guardada en el dispositivo.
-- En los cinco juegos, toca Misión. En local elige el nombre y pasa el teléfono antes de revelar. Pulsa Ocultar antes de devolverlo. Cada jugador en línea recibe una misión en su navegador. No se envían misiones ni se suman puntos. Se editan en `data/content/misiones.json`.
+- En los cuatro juegos de preguntas la primera ruleta llega en la ronda 2 o 3. Con dos rondas llega en la segunda y con una no hay misiones. Una ronda de Verdad o reto incluye un turno por participante. Hay dos destinatarios desde seis personas y uno en grupos más pequeños. El reparto alterna jugadores hasta dar una oportunidad a todos.
+- Al girar se descubre la recompensa antes de aceptar. Común (60 %), épica (30 %) y legendaria (10 %) duran dos, tres y cuatro rondas incluida la actual, como máximo hasta terminar la partida. Los poderes son acuerdos sociales voluntarios y no modifican votos ni puntos. Las misiones se editan en `data/content/ruleta.json`. Fiesta Cards conserva su sistema anterior.
+- En local todos pasan por una pantalla privada y los demás reciben distracciones. Se confía en que cada uno abra solo su mensaje. En línea el anfitrión reparte al inicio. Cada cuenta puede leer solo su buzón. Las decisiones se guardan en la pestaña y solo se anuncian las misiones declaradas cumplidas. Para habilitarlo, publica los bloques `secretos` y `hazanas` de `firebase/database.rules.json` bajo `rooms/$code` en Realtime Database. Sin esos permisos se puede seguir jugando sin ruleta en línea.
 - En ¿Quién es más probable? el anfitrión puede ofrecer 20 segundos de defensa en la primera pregunta y cada tres después, si hay una sola persona ganadora. Se puede avanzar de inmediato.
 - En Verdad o reto cada ronda incluye una elección por persona con el grupo conectado al inicio. Se empieza con tres rondas. La partida local admite hasta 15 rondas y la sala en línea limita las rondas completas a un máximo de 100 turnos en total por las reglas de Firebase. Si alguien se desconecta se salta a la siguiente persona disponible. Tras agotar el mazo se baraja de nuevo.
 - Los gestos funcionan en el propio celular. Para compartirlos en línea, en Firebase Console → Realtime Database → Reglas, incorpora el bloque `reactions` de `firebase/database.rules.json` dentro de `rooms/$code`, junto a `votes`, y publica. Conserva las demás reglas de producción. En los cuatro juegos de preguntas, el campo icon admite enteros del 0 al 11. Si solo se permiten los índices antiguos, las siete reacciones extra mostrarán un aviso al enviarlas. Solo se guarda el último gesto por jugador con la hora, sin texto libre.

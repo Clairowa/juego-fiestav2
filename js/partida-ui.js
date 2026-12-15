@@ -1,19 +1,20 @@
-import { premios, sorpresa } from "./dinamica.js?v=13.3.0";
+import {crearMisiones} from "./misiones.js?v=13.4.0";
+import { premios, sorpresa } from "./dinamica.js?v=13.4.0";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.3.0";
-import { el, conSvg } from "./dom.js?v=13.3.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=13.3.0";
-import { estado, olvidarSala } from "./state.js?v=13.3.0";
-import { svg } from "./characters.js?v=13.3.0";
-import { cargarModos } from "./catalog.js?v=13.3.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.3.0";
-import { crearTransporteLocal } from "./transport-local.js?v=13.3.0";
-import { explicarError } from "./connection-status.js?v=13.3.0";
-import { barraSocial } from "./social.js?v=13.3.0";
-import * as E from "./game-engine.js?v=13.3.0";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.4.0";
+import { el, conSvg } from "./dom.js?v=13.4.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=13.4.0";
+import { estado, olvidarSala } from "./state.js?v=13.4.0";
+import { svg } from "./characters.js?v=13.4.0";
+import { cargarModos } from "./catalog.js?v=13.4.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=13.4.0";
+import { crearTransporteLocal } from "./transport-local.js?v=13.4.0";
+import { explicarError } from "./connection-status.js?v=13.4.0";
+import { barraSocial } from "./social.js?v=13.4.0";
+import * as E from "./game-engine.js?v=13.4.0";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.3.0`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=13.4.0`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -93,7 +94,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.3.0"), import("./rooms.js?v=13.3.0")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=13.4.0"), import("./rooms.js?v=13.4.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
@@ -106,7 +107,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
     if (!contexto.vigente()) return;
     carga.remove();
     montar({ app, transporte, juego, modo, contexto, acciones: {
-      canal: S.canalReacciones?.(codigo), codigo,
+      misiones:T.canalMisiones(codigo), canal: S.canalReacciones?.(codigo), codigo,
       rechazarAdultos: async () => {
         await S.salirDeSala(codigo);
         if (contexto.vigente()) ir("menu", {}, { reemplazar: true });
@@ -130,7 +131,8 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   const online = transporte.modalidad === "online", confesion = juego.tipoRespuesta === "confesion", eleccion = juego.tipoRespuesta === "eleccion";
   const caja = el("section", { class: "tarjeta ancho partida" + (eleccion ? " ab-partida" : "") });
   const social = barraSocial({juego:modo.id, contexto, canal:acciones.canal});
-  app.append(caja, social.barra);
+  const misiones=crearMisiones({canal:acciones.misiones,contexto,turnos});
+  app.append(misiones.zona,caja, social.barra);
   let finDefensa, segundoAnterior;
   let votosAB = Object.create(null);
   let foto = null, seleccion = [], respuestaBinaria = null, faseVista = null, qVista = -1, aviso = "", confirmandoFin = false, cuenta = null, cuentaT = null, pararReloj = null, barra = null, segundosTxt = null, avisoT = null, finT = null, ocupado = false, cerrado = false;
@@ -538,8 +540,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const veces = tipo => f.historial.filter(h=>h.item?.type===tipo).length;
     const partes = [fiestaFinal(f,"¡Lo lograron!",[
       [Math.ceil(f.total/(f.grupo||f.jugadores.length)),"Rondas"],
-      [veces("truth"),"Verdades"],[veces("dare"),"Retos"]]),
-      el("p",{},"¿Quién cumplió su misión secreta?")];
+      [veces("truth"),"Verdades"],[veces("dare"),"Retos"]])];
     if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez()));
     partes.push(botonAccion("Volver al menú", "sec", () => acciones.salirMenu()));
     return partes;
@@ -574,6 +575,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const propia = online ? f.jugadores.filter(j => j.id === f.yo) : f.jugadores;
     const clave = online ? JSON.stringify([acciones.codigo, f.yo, modo.id, f.sala?.meta?.order]) : null;
     social.actualizar(f.error ? [] : propia, clave);
+    if(!f.error) misiones.actualizar(f,f.sala?.meta?.intensity ?? acciones.intensidad);
     if(!f.error) social.colectiva(f,f.sala?.meta?.intensity ?? acciones.intensidad);
     const partes = f.error === "version"
       ? [el("h1", {}, "Tu versión del juego es distinta"), el("p", { role: "alert" }, "El anfitrión tiene otra versión de las preguntas. Recarga la página (Ctrl + F5) y vuelve a entrar a la sala."), botonAccion("Recargar", "play", () => location.reload())]

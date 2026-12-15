@@ -1,5 +1,5 @@
-import { instalar } from "./reacciones.js?v=13.3.0";
-import { el } from "./dom.js?v=13.3.0";
+import { instalar } from "./reacciones.js?v=13.4.0";
+import { el } from "./dom.js?v=13.4.0";
 
 const reacciones = ["😂", "😱", "🔥", "💀", "👏"];
 let carga;
@@ -140,7 +140,8 @@ export function barraSocial({ juego, contexto, canal }) {
       );
       botones.append(b);
     });
-  barra.append(mision, botones, aviso, capa, panel);
+  if(!colectiva) barra.append(mision);
+  barra.append(botones, aviso, capa, panel);
   barra.hidden = true;
   const conexion = compartir;
   contexto.alSalir(() => {

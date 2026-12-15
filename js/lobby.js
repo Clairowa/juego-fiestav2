@@ -1,17 +1,17 @@
 // Pantallas de las salas (Etapa 4): crear sala, unirse con código y lobby. La parte de Firebase está en rooms.js.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.3.0";
-import { el, conSvg } from "./dom.js?v=13.3.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=13.3.0";
-import { estado, olvidarSala } from "./state.js?v=13.3.0";
-import { svg, desdeSala } from "./characters.js?v=13.3.0";
-import { cargarModos } from "./catalog.js?v=13.3.0";
-import { explicarError } from "./connection-status.js?v=13.3.0";
-import * as S from "./rooms.js?v=13.3.0";
-import * as T from "./transport-online.js?v=13.3.0";
-import * as E from "./game-engine.js?v=13.3.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=13.3.0";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=13.4.0";
+import { el, conSvg } from "./dom.js?v=13.4.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=13.4.0";
+import { estado, olvidarSala } from "./state.js?v=13.4.0";
+import { svg, desdeSala } from "./characters.js?v=13.4.0";
+import { cargarModos } from "./catalog.js?v=13.4.0";
+import { explicarError } from "./connection-status.js?v=13.4.0";
+import * as S from "./rooms.js?v=13.4.0";
+import * as T from "./transport-online.js?v=13.4.0";
+import * as E from "./game-engine.js?v=13.4.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=13.4.0";
 
-import { iniciarCards, fijarModalidad } from "./cards-online.js?v=13.3.0";
+import { iniciarCards, fijarModalidad } from "./cards-online.js?v=13.4.0";
 const CARDS = "fiesta-cards";
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -263,12 +263,12 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
           const grupo = modo.id === "verdad-o-reto" ? enLinea : 1;
           const rondas = grupo > 1 ? E.limitarRondas(est.meta.rounds ?? 3, E.maxVueltas(grupo)) * grupo
             : E.limitarRondas(est.meta.rounds ?? E.rondasIniciales(capacidad(utiles)), capacidad(utiles));
-          const juego = (await import(`../${modo.modulo}?v=13.3.0`)).default;
+          const juego = (await import(`../${modo.modulo}?v=13.4.0`)).default;
           await iniciarConMazo(utiles, rondas, async orden => {
             const metaActual = await T.leerMeta(codigo);
             if (grupo > 1 && ultimo.jugadores.filter(j => j.online).length !== grupo) throw new Error("Cambió el grupo");
             if (!contexto.vigente() || !metaActual || metaActual.state !== "lobby" || ["host", "game", "category", "intensity", "rounds"].some(k => metaActual[k] !== est.meta[k])) throw new Error("La sala ya cambió.");
-            await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { ids: orden.map(i => i.id), rondas, grupo, version: firma(items), segundos: juego.segundos, turno: juego.tipoRespuesta === "turno" ? est.jugadores.find(j => j.online)?.uid : undefined });
+            await T.iniciarPartidaOnline(codigo, { ...est.meta, category: opciones(est.meta).categoria, intensity: opciones(est.meta).intensidad }, { participantes: ultimo.jugadores.filter(j=>j.online).map(j=>j.uid), ids: orden.map(i => i.id), rondas, grupo, version: firma(items), segundos: juego.segundos, turno: juego.tipoRespuesta === "turno" ? est.jugadores.find(j => j.online)?.uid : undefined });
           });
         } catch (err) { console.error("[Fiesta Party] Iniciar partida:", err); anunciar(modo.id===CARDS
             ? (/permission.denied|permission_denied/i.test(String(err?.code)+" "+String(err?.message))

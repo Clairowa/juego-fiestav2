@@ -88,6 +88,23 @@
             }
           }
         },
+        "secretos": {
+          ".write": "auth != null && data.parent().child('meta/host').val() === auth.uid && data.parent().child('meta/state').val() === 'lobby'",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
+            ".validate": "newData.hasChildren(['lote','primera']) && newData.child('lote').isString() && newData.child('primera').isString()",
+            "agenda": { "$m": { ".validate": "$m.matches(/^m[0-9]{1,3}$/) && newData.isString() && newData.val().matches(/^[0-9]{1,3}-[0-9]{1,3}-[012]-[0-3]-[012]$/)" } }
+          }
+        },
+        "hazanas": {
+          ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
+          ".write": "auth != null && data.parent().child('meta/host').val() === auth.uid && data.parent().child('meta/state').val() === 'lobby' && !newData.exists()",
+          "$uid": {
+            "$m": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.isString() && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true && root.child('rooms/' + $code + '/meta/state').val().matches(/^(question|results)$/) && root.child('rooms/' + $code + '/meta/q').val() >= root.child('rooms/' + $code + '/secretos/' + auth.uid + '/limites/' + $m + '/desde').val() && root.child('rooms/' + $code + '/meta/q').val() <= root.child('rooms/' + $code + '/secretos/' + auth.uid + '/limites/' + $m + '/hasta').val() && newData.val() === root.child('rooms/' + $code + '/secretos/' + auth.uid + '/agenda/' + $m).val()"
+            }
+          }
+        },
         "reactions": {
           ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
           "$uid": {

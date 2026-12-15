@@ -1,5 +1,5 @@
-import { el, conSvg } from "./dom.js?v=13.3.0";
-import { svg } from "./characters.js?v=13.3.0";
+import { el, conSvg } from "./dom.js?v=13.4.0";
+import { svg } from "./characters.js?v=13.4.0";
 
 const arte = [
   [

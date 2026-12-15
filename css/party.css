@@ -1142,3 +1142,113 @@ button.ab-carta[aria-pressed="true"] {
     }
   }
 }
+.misiones {
+  display: contents;
+}
+.misiones .buzon:empty {
+  display: none;
+}
+.misiones .buzon,
+.misiones details {
+  width: min(100%, 490px);
+  margin-bottom: 12px;
+  text-align: center;
+}
+.misiones button,
+.misiones summary {
+  cursor: pointer;
+  color: var(--ink);
+  font: 18px var(--title);
+  padding: 9px 12px;
+  border: var(--edge);
+  border-radius: 13px;
+  box-shadow: 0 3px var(--ink);
+  background: var(--sun);
+  min-height: 44px;
+}
+.misiones .buzon button {
+  width: 100%;
+  background: #cfacff;
+}
+.misiones .privado button {
+  width: 94%;
+  margin: 6px;
+}
+.misiones .privado button:last-child {
+  background: white;
+}
+.privado small,
+.logro small {
+  display: block;
+  margin: 8px 0;
+  font-weight: 800;
+}
+.privado .beneficio {
+  background: #def9ef;
+  border: 2px solid var(--ink);
+  padding: 10px;
+  border-radius: 12px;
+}
+.privado .disco {
+  width: min(180px, 49vw);
+  aspect-ratio: 1;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-conic-gradient(#1c1835 0deg 1.5deg, transparent 1.5deg 36deg),
+    conic-gradient(#58e4ba 60%, #bc8bff 60% 90%, #ffce34 90%);
+  box-shadow: 0 4px var(--ink);
+  transition: transform 2s cubic-bezier(0.15, 0.65, 0.16, 1);
+}
+.disco strong {
+  border-radius: 50%;
+  font-size: 29px;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+}
+.puntero {
+  position: relative;
+  z-index: 1;
+  font-size: 27px;
+  margin-bottom: -14px;
+}
+.misiones .logro:not([hidden]) {
+  position: fixed;
+  z-index: 160;
+  inset: 20% 0 auto;
+  margin: auto;
+  width: min(90vw, 370px);
+  background: var(--sun);
+  color: var(--ink);
+  border: var(--edge);
+  box-shadow: var(--lift);
+  padding: 16px;
+  border-radius: 22px;
+  text-align: center;
+  max-height: 65dvh;
+  overflow: auto;
+}
+.logro strong {
+  font: 25px var(--title);
+}
+.logro button {
+  background: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logro:not([hidden]),
+  .buzon:not(:empty) {
+    animation: entradaFiesta 0.4s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .privado .disco {
+    transition: none;
+  }
+}

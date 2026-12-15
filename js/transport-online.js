@@ -1,11 +1,12 @@
+import {repartir} from "./sorteo.js?v=13.4.0";
 // Transporte en línea (Etapa 6): la partida vive en Firebase y todos los celulares ven lo mismo.
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=13.3.0";
-import { ordenar } from "./rooms.js?v=13.3.0";
-import { desdeSala } from "./characters.js?v=13.3.0";
-import { firma } from "./content-manager.js?v=13.3.0";
+import { getDb, getUid } from "./firebase.js?v=13.4.0";
+import { ordenar } from "./rooms.js?v=13.4.0";
+import { desdeSala } from "./characters.js?v=13.4.0";
+import { firma } from "./content-manager.js?v=13.4.0";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
@@ -30,8 +31,22 @@ function leerDesfase() {
 export async function leerMeta(codigo) { return (await get(R(codigo, "meta"))).val(); }
 
 // El anfitrión empieza la partida: un solo cambio atómico de la sala. Fija el orden de las preguntas (por id) y la versión del contenido.
-export async function iniciarPartidaOnline(codigo, meta, { ids, rondas, grupo, version, segundos, turno }) {
+export async function iniciarPartidaOnline(codigo, meta, { participantes, ids, rondas, grupo, version, segundos, turno }) {
   const desfase = await leerDesfase(), uid = getUid();
+  if(participantes && rondas/grupo>=2){
+    const plan=repartir(participantes,rondas/grupo);
+    const lote=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
+    const secretos=Object.fromEntries(participantes.map(id=>{
+      const limites={};
+      for(const [key,valor] of Object.entries(plan[id])){
+        const [inicio,fin]=valor.split("-").map(Number);
+        limites[key]={desde:(inicio-1)*grupo,hasta:fin*grupo-1};
+      }
+      return [id,{lote,primera:ids[0],agenda:plan[id],limites}];
+    }));
+    try {await update(R(codigo,""),{secretos,hazanas:null});}
+    catch(e){if(!esPermiso(e))throw e;}
+  }
   const resultado = await runTransaction(R(codigo, "meta"), actual => {
     if (!actual || actual.state !== "lobby" || actual.host !== uid ||
       ["host", "game", "rounds"].some(k => actual[k] !== meta[k]) || (actual.category ?? "amigos") !== (meta.category ?? "amigos") || (actual.intensity ?? 1) !== (meta.intensity ?? 1)) return;
@@ -168,4 +183,13 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
       finally { reiniciando = false; }
     }
   };
+}
+
+export function canalMisiones(codigo){
+ const uid=getUid();
+ return {
+   async privado(){return (await get(R(codigo,"secretos/"+uid))).val()},
+   escuchar(fn,error){return onValue(R(codigo,"hazanas"),s=>fn(s.val()||{}),error)},
+   cumplir(clave,valor){return set(R(codigo,"hazanas/"+uid+"/"+clave),valor)}
+ };
 }
