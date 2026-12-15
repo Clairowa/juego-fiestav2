@@ -1,6 +1,6 @@
 // Cambio de pantallas con transición e historial (Etapas 2-3). Cada pantalla es una función registrada por nombre.
 // Con el historial, el botón "atrás" del celular o del navegador vuelve a la pantalla anterior en vez de salir de la página.
-import { el, conSvg } from "./dom.js?v=12.3.1";
+import { el, conSvg } from "./dom.js?v=12.3.2";
 
 const pantallas = new Map();
 let actual = null, turno = 0, primera = true, limpiezas = [];
@@ -29,12 +29,13 @@ export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistor
   const pintar = pantallas.get(nombre);
   if (!pintar) throw new Error(`Pantalla desconocida: ${nombre}`);
   const mio = ++turno, app = document.getElementById("app");
-  if (actual && !sinMovimiento()) { app.classList.add("sale"); await esperar(180); }
+  if (actual && !sinMovimiento()) { app.classList.add("sale"); await esperar(75); }
   if (mio !== turno) return; // otra navegación llegó después
   app.classList.remove("sale");
   const pendientes = limpiezas; limpiezas = [];
   pendientes.forEach(f => { try { f(); } catch (err) { console.warn("[Fiesta Party] limpieza:", err); } });
   app.replaceChildren();
+  app.dataset.screen=nombre;
   actual = nombre;
   const contexto = { vigente: () => mio === turno,
     alSalir(fn) { if (mio === turno) limpiezas.push(fn); else fn(); } };

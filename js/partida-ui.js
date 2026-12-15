@@ -1,17 +1,17 @@
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=12.3.1";
-import { el, conSvg } from "./dom.js?v=12.3.1";
-import { ir, alSalir } from "./navigation.js?v=12.3.1";
-import { estado, olvidarSala } from "./state.js?v=12.3.1";
-import { svg } from "./characters.js?v=12.3.1";
-import { cargarModos } from "./catalog.js?v=12.3.1";
-import { cargarContenido, filtrar, iniciarConMazo, capacidad } from "./content-manager.js?v=12.3.1";
-import { crearTransporteLocal } from "./transport-local.js?v=12.3.1";
-import { explicarError } from "./connection-status.js?v=12.3.1";
-import * as E from "./game-engine.js?v=12.3.1";
+import { cargarAjustes, opciones, selectorAjustes } from "./ajustes-partida.js?v=12.3.2";
+import { el, conSvg } from "./dom.js?v=12.3.2";
+import { ir, alSalir } from "./navigation.js?v=12.3.2";
+import { estado, olvidarSala } from "./state.js?v=12.3.2";
+import { svg } from "./characters.js?v=12.3.2";
+import { cargarModos } from "./catalog.js?v=12.3.2";
+import { cargarContenido, filtrar, iniciarConMazo, capacidad } from "./content-manager.js?v=12.3.2";
+import { crearTransporteLocal } from "./transport-local.js?v=12.3.2";
+import { explicarError } from "./connection-status.js?v=12.3.2";
+import * as E from "./game-engine.js?v=12.3.2";
 
-const cargarJuego = async modo => (await import(`../${modo.modulo}?v=12.3.1`)).default;
+const cargarJuego = async modo => (await import(`../${modo.modulo}?v=12.3.2`)).default;
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => ir(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
@@ -90,7 +90,7 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=12.3.1"), import("./rooms.js?v=12.3.1")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=12.3.2"), import("./rooms.js?v=12.3.2")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
@@ -127,7 +127,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   const nombres = ids => E.listaNombres(ids, foto.jugadores);
   const decir = t => { if (cerrado) return; aviso = t; pintar(); clearTimeout(avisoT); avisoT = setTimeout(() => { aviso = ""; pintar(); }, 3000); };
 
-  const cabecera = f => el("div", { class: "barra-turno" }, el("span", { class: "chip suave" }, `Pregunta ${f.q + 1} de ${f.total}`), el("span", { class: "chip pronto" }, modo.nombre));
+  const cabecera = f => el("div", { class: "barra-turno" }, el("span", { class: "chip suave" }, `Ronda ${f.q + 1} / ${f.total}`), el("span", { class: "chip pronto" }, modo.nombre));
   const botonAccion = (texto, clase, fn) => {
     const b = el("button", { type: "button", class: "btn " + clase }, texto);
     b.addEventListener("click", async () => {
@@ -349,6 +349,15 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     return partes;
   }
 
+  function presencia(f) {
+    const grupo=el("div",{class:"presence","aria-label":"Estado de respuestas"});
+    for(const j of f.jugadores.filter(j=>j.online)){
+      const listo=f.respuestas[j.id]!==undefined;
+      const estado=j.name+(listo?" ya respondió":" sigue pensando");
+      grupo.append(el("span",{class:listo?"ready":"",role:"img",title:estado,"aria-label":estado},avatar(j),el("small",{},j.name)));
+    }
+    return grupo;
+  }
   function pintarPregunta(f) {
     const n = juego.votosPor(f.item), objetivos = online ? juego.objetivos(f.yo, f.jugadores) : f.jugadores;
     const yaVote = online && f.respuestas[f.yo] !== undefined;
@@ -398,6 +407,10 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     });
     const ultima = f.q + 1 >= f.total;
     const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), el("p", { class: "titular", role: "status" }, juego.textos.titular(r, nombres)), filas];
+    if(r.ganadores.length){
+      const winners=f.jugadores.filter(j=>r.ganadores.includes(j.id));
+      partes.splice(1,0,el("div",{class:"winner"},el("strong",{},winners.length>1?"¡EMPATE!":"¡EL MÁS PROBABLE!"),el("div",{},...winners.map(avatar))));
+    }
     if (f.esAnfitrion) {
       partes.push(botonAccion(ultima ? "Ver resultados finales" : "Siguiente pregunta", "play", () => transporte.siguiente(f.q)));
       const t = el("button", { type: "button", class: "btn sec" }, confirmandoFin ? "¿Seguro? Toca otra vez para terminar" : "Terminar partida");
@@ -480,6 +493,11 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       : eleccion ? (f.fase === "pregunta" ? pintarPreguntaAB(f) : f.fase === "resultados" ? pintarResultadoAB(f) : pintarFinalAB(f))
       : f.fase === "pregunta" ? (confesion ? pintarConfesion(f) : pintarPregunta(f)) : f.fase === "resultados" ? (confesion ? pintarResultadoConfesion(f) : pintarResultados(f)) : (confesion ? pintarFinalConfesion(f) : pintarFinal(f));
     if (aviso) partes.push(el("p", { class: "aviso-lobby", role: "status" }, aviso));
+    if(online&&!turnos&&!f.error&&f.fase==="pregunta"){
+      const pos=partes.findIndex(x=>x?.classList?.contains("play"));
+      partes.splice(pos<0?partes.length:pos,0,presencia(f));
+    }
+    caja.dataset.fase=f.fase;
     caja.replaceChildren(...partes);
   }
 
@@ -498,6 +516,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       anterior.esAnfitrion === f.esAnfitrion && JSON.stringify(anterior.jugadores) === JSON.stringify(f.jugadores) &&
       JSON.stringify(anterior.respuestas[f.yo]) === JSON.stringify(f.respuestas[f.yo]);
     if (soloVotos) {
+      caja.querySelector(".presence")?.replaceWith(presencia(f));
       const estadoVoto = caja.querySelector(".estado.ok");
       if (estadoVoto && f.respuestas[f.yo] !== undefined) {
         const enLinea = f.jugadores.filter(j => j.online);
@@ -505,6 +524,10 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
         estadoVoto.textContent = confesion ? `Respuesta enviada. Han respondido ${n} de ${enLinea.length}.` : `Tu voto está enviado. Han votado ${n} de ${enLinea.length}.`;
       }
     } else pintar();
+    if (cambio) window.scrollTo(0, 0);
+    if(cambio&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      caja.animate([{opacity:.3,transform:"translateY(9px) scale(.98)"},{opacity:1,transform:"none"}],{duration:185,easing:"ease-out"});
+    }
     if (!turnos && cambio && online && f.fase === "pregunta" && !f.error) arrancarReloj(f);
     if (online) { revisarReveal(); if (acciones.relevo) acciones.relevo.revisar(f.sala); }
   };

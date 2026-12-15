@@ -1,10 +1,10 @@
-import {frame,button,face} from "./studio.js?v=12.3.1";
-import {cast,encode} from "./portrait.js?v=12.3.1";
+import {frame,button,face} from "./studio.js?v=12.3.2";
+import {cast,encode} from "./portrait.js?v=12.3.2";
 // Menú principal y pantallas de paso (Etapa 3): menú, modalidad, ajustes y avisos de "próximamente".
-import { el, conSvg } from "./dom.js?v=12.3.1";
-import { ir } from "./navigation.js?v=12.3.1";
-import { estado, salaGuardada } from "./state.js?v=12.3.1";
-import { svg, catalogo } from "./characters.js?v=12.3.1";
+import { el, conSvg } from "./dom.js?v=12.3.2";
+import { ir } from "./navigation.js?v=12.3.2";
+import { estado, salaGuardada } from "./state.js?v=12.3.2";
+import { svg, catalogo } from "./characters.js?v=12.3.2";
 
 // Iconos ligeros y elementos compartidos por las dos pantallas Club.
 const ICONS = { ...{
@@ -110,7 +110,7 @@ export function pintarAjustes(app) {
   const sonido = el("button", {type:"button", class:"btn sec"}, window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado");
   sonido.addEventListener("click", () => { window.fiestaSound?.toggle(); sonido.textContent = window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado"; });
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
-  probar.addEventListener("click", () => import("./connection-status.js?v=12.3.1").then(m => m.probarConexion(zona)));
+  probar.addEventListener("click", () => import("./connection-status.js?v=12.3.2").then(m => m.probarConexion(zona)));
   app.append(el("section", { class: "tarjeta" },
     botonVolver("menu"),
     el("h1", {}, "Ajustes"),

@@ -290,3 +290,48 @@ small:empty {
     padding: 6px 8px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hop {
+    from {
+      transform: translateY(9px) rotate(-6deg);
+      opacity: 0;
+    }
+    70% {
+      transform: translateY(-3px);
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes reveal {
+    from {
+      transform: scale(0.91);
+    }
+    70% {
+      transform: scale(1.04);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .group .face {
+    animation: hop 0.33s ease-out backwards;
+  }
+  .group .face:nth-child(2n) {
+    animation-delay: 0.06s;
+  }
+  .group .face:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .logo,
+  .stage .face,
+  .pick:after {
+    animation: reveal 0.22s ease-out;
+  }
+  button {
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+  }
+}

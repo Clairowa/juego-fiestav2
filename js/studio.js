@@ -1,14 +1,14 @@
-import { el, conSvg } from "./dom.js?v=12.3.1";
+import { el, conSvg } from "./dom.js?v=12.3.2";
 import {
   estado,
   guardarPerfil,
   guardarListaLocal,
   cargarListaLocal,
-} from "./state.js?v=12.3.1";
-import { ir } from "./navigation.js?v=12.3.1";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=12.3.1";
-import { svg, normalizar, igual } from "./characters.js?v=12.3.1";
-import { limits, cast, palettes, encode, decode } from "./portrait.js?v=12.3.1";
+} from "./state.js?v=12.3.2";
+import { ir } from "./navigation.js?v=12.3.2";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=12.3.2";
+import { svg, normalizar, igual } from "./characters.js?v=12.3.2";
+import { limits, cast, palettes, encode, decode } from "./portrait.js?v=12.3.2";
 export function frame(app, ctx) {
   app.classList.add("paper");
   ctx.alSalir(() => app.classList.remove("paper"));
@@ -16,7 +16,7 @@ export function frame(app, ctx) {
     root = host.attachShadow({ mode: "open" }),
     panel = el("section");
   root.append(
-    el("link", { rel: "stylesheet", href: "css/studio.css?v=12.3.1" }),
+    el("link", { rel: "stylesheet", href: "css/studio.css?v=12.3.2" }),
     panel,
   );
   app.append(host);

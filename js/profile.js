@@ -1,12 +1,12 @@
-import {studio,button} from "./studio.js?v=12.3.1";
-import {decode} from "./portrait.js?v=12.3.1";
+import {studio,button} from "./studio.js?v=12.3.2";
+import {decode} from "./portrait.js?v=12.3.2";
 // Perfil / Vestidor Club. Conserva el catálogo, los datos guardados y la entrada a las salas.
-import { el, conSvg } from "./dom.js?v=12.3.1";
-import { ir } from "./navigation.js?v=12.3.1";
-import { estado, guardarPerfil } from "./state.js?v=12.3.1";
-import * as P from "./characters.js?v=12.3.1";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=12.3.1";
-import { club, icon, accion } from "./menu.js?v=12.3.1";
+import { el, conSvg } from "./dom.js?v=12.3.2";
+import { ir } from "./navigation.js?v=12.3.2";
+import { estado, guardarPerfil } from "./state.js?v=12.3.2";
+import * as P from "./characters.js?v=12.3.2";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=12.3.2";
+import { club, icon, accion } from "./menu.js?v=12.3.2";
 
 const TABS = [
   ["listos", "Personajes", "star"], ["cuerpo", "Cuerpo", "body"], ["color", "Color", "palette"],
@@ -142,9 +142,9 @@ export function pintarPerfil(app, datos = {}, contexto) {
   shell.append(
     el("header", { class:"ward-top" }, button("‹",()=>ir("perfil",{volver:editando}),"ward-back"),
       el("div", { class:"ward-heading" }, el("span", {}, "Tu estilo, tus reglas"), el("h1", {}, editando ? "Mi personaje" : "Crea tu personaje")),
-      el("img", { class:"ward-brand", src:"assets/logo-club.svg?v=12.3.1", alt:"Fiesta Party" })),
+      el("img", { class:"ward-brand", src:"assets/logo-club.svg?v=12.3.2", alt:"Fiesta Party" })),
     el("div", { class:"ward-grid" }, el("div", { class:"ward-left" }, escenario, nombreCampo), vestidor),
-    el("footer", { class:"ward-foot" }, el("span", {}, "Fiesta Party · Vestidor Club"), el("span", {}, "v12.3.1")));
+    el("footer", { class:"ward-foot" }, el("span", {}, "Fiesta Party · Vestidor Club"), el("span", {}, "v12.3.2")));
   actualizarNombre();
   cambiarTab("listos");
   pintarGrande(false);

@@ -1,7 +1,8 @@
 // Modalidad de un solo celular (Etapa 5): lista de jugadores, personajes al azar y turnos.
 // Es lógica pura: no toca pantallas ni Firebase, así el motor de juegos (Etapa 6) la puede usar en las dos modalidades.
-import { catalogo, azarSel, normalizar } from "./characters.js?v=12.3.1";
-import { MIN_JUGADORES, MAX_JUGADORES, limpiarNombre, nombreUnico } from "./players.js?v=12.3.1";
+import {cast,encode} from "./portrait.js?v=12.3.2";
+import { catalogo, azarSel, normalizar } from "./characters.js?v=12.3.2";
+import { MIN_JUGADORES, MAX_JUGADORES, limpiarNombre, nombreUnico } from "./players.js?v=12.3.2";
 
 export { MIN_JUGADORES, MAX_JUGADORES };
 const CAMPOS = ["cuerpo", "color", "ropa", "sombrero", "cara", "objeto"];
@@ -14,6 +15,8 @@ export const crearJugador = (nombre, personaje) => ({ id: `j${++contador}`, nomb
 // Los personajes listos se reparten primero (sin repetir); si ya se usaron todos, se mezclan piezas al azar.
 export function personajeAlAzar(usados = [], azar = Math.random) {
   const ocupados = new Set(usados.map(firma));
+  const retratos=cast.map(encode).filter(s=>!ocupados.has(firma(s)));
+  if(retratos.length)return retratos[Math.floor(azar()*retratos.length)];
   const libres = catalogo().listos.map(l => l.sel).filter(s => !ocupados.has(firma(s)));
   if (libres.length) return { ...libres[Math.floor(azar() * libres.length)] };
   for (let i = 0; i < 20; i++) { const s = azarSel(); if (!ocupados.has(firma(s))) return s; }

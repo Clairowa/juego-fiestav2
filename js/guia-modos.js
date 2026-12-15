@@ -1,7 +1,7 @@
 // Guía de consulta del menú. No interviene en la selección ni en las partidas.
-import { el, conSvg } from "./dom.js?v=12.3.1";
-import { ir } from "./navigation.js?v=12.3.1";
-import { cargarModos } from "./catalog.js?v=12.3.1";
+import { el, conSvg } from "./dom.js?v=12.3.2";
+import { ir } from "./navigation.js?v=12.3.2";
+import { cargarModos } from "./catalog.js?v=12.3.2";
 
 const modalidad = { online: "En línea", local: "Un solo celular" };
 const estadoTexto = m => m.estado === "disponible" ? "Disponible" : "Próximamente";
@@ -61,6 +61,16 @@ function detalle(contenedor, m) {
       seccion("Cómo jugar", pasos(g.pasos))),
     el("div", {class:"guia-col"}, reglas, modalidades,
       ...(g.extra ? [seccion(g.extra.titulo, el("p", {}, g.extra.texto))] : []))));
+  if(m.estado==="disponible"){
+    const play=el("button",{class:"btn play"},"Jugar en línea");
+    play.onclick=()=>ir("sala-nueva",{juego:m.id});
+    contenedor.append(play);
+    if(m.modalidades.includes("local")){
+      const local=el("button",{class:"btn sec"},"Un solo celular");
+      local.onclick=()=>ir("local-jugadores",{juegoGuia:m.id});
+      contenedor.append(local);
+    }
+  }
 }
 export async function pintarGuiaModos(app, datos = {}, contexto) {
   app.classList.add("guia-activa");

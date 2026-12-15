@@ -1,4 +1,4 @@
-# Fiesta Party — v12.3.1
+# Fiesta Party — v12.3.2
 
 Juego de fiesta entre amigos en español, para teléfono y escritorio. HTML, CSS y módulos JavaScript sin frameworks; GitHub Pages y Firebase Realtime Database.
 

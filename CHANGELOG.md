@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 12.3.2 — Interfaz de partida
+- Unificamos el vestidor, las salas, la guía, los juegos y Fiesta Cards con el inicio. Añadimos transiciones cortas, barras animadas y una corona en los resultados.
+- Los juegos de votación en línea muestran quién respondió sin indicar su elección.
+- El catálogo local abre las cartas de Verdad o reto. La guía da acceso directo a los modos disponibles.
+
 ## 12.3.1 — Inicio y retratos
 - Acceso directo a Un solo celular, retratos por piezas y seis diseños de polo. Los perfiles antiguos conservan su personaje en Clásicos.
 - Dos pruebas nuevas de retratos. Para verlos en salas, todos deben recargar la página.

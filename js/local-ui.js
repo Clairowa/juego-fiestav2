@@ -1,12 +1,12 @@
 // Pantallas de un solo celular (Etapa 5): quiénes juegan y a quién le toca. No usa Firebase.
 // La lógica está en local-game.js; la tarjeta de contenido de la partida la llenará el motor de juegos (Etapa 6).
-import { el, conSvg } from "./dom.js?v=12.3.1";
-import { ir, alSalir } from "./navigation.js?v=12.3.1";
-import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=12.3.1";
-import { svg, normalizar } from "./characters.js?v=12.3.1";
-import { cargarModos } from "./catalog.js?v=12.3.1";
-import * as L from "./local-game.js?v=12.3.1";
-import { MAX_NOMBRE } from "./players.js?v=12.3.1";
+import { el, conSvg } from "./dom.js?v=12.3.2";
+import { ir, alSalir } from "./navigation.js?v=12.3.2";
+import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=12.3.2";
+import { svg, normalizar } from "./characters.js?v=12.3.2";
+import { cargarModos } from "./catalog.js?v=12.3.2";
+import * as L from "./local-game.js?v=12.3.2";
+import { MAX_NOMBRE } from "./players.js?v=12.3.2";
 
 const botonVolver = (destino, datos, texto = "← Volver") => {
   const b = el("button", { type: "button", class: "volver" }, texto);
@@ -90,7 +90,7 @@ export function pintarLocalJugadores(app, datos = {}) {
     if (volverA) {
       if (sesion.turnos && L.sincronizarTurnos(sesion.turnos, lista).eraActual) sesion.turnos.siguiente();
       ir(volverA, { modo: datos.modo });
-    } else { estado.modalidad = "local"; ir("catalogo", { modalidad: "local" }); }
+    } else { estado.modalidad = "local"; if(datos.juegoGuia)ir("partida-ajustes",{modo:datos.juegoGuia});else ir("catalogo", { modalidad: "local" }); }
   });
   alSalir(() => clearTimeout(avisoT));
 

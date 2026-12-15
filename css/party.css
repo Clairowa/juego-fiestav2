@@ -1,0 +1,805 @@
+:root {
+  --ink: #111933;
+  --cream: #fff3d6;
+  --sun: #ffca36;
+  --mint: #1ecbb9;
+  --red: #ff6652;
+  --blue: #3054df;
+  --pink: #ff90ba;
+  --edge: 2px solid var(--ink);
+  --lift: 0 4px var(--ink);
+  --title: PartyTitle, system-ui;
+  --bg: var(--cream);
+  --texto: var(--ink);
+  --suave: #333953;
+  --borde: var(--ink);
+  --input: white;
+  --tarjeta: var(--cream);
+  --panel: white;
+  --btn2: white;
+  --btn2-texto: var(--ink);
+  --acento: var(--sun);
+  --acento-texto: var(--ink);
+  --activo: var(--sun);
+  --ok: #006353;
+  --error: #ac2339;
+}
+body {
+  font:
+    16px/1.35 PartyBody,
+    sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+#app:not(.paper):not(.club-active) {
+  padding: calc(18px + env(safe-area-inset-top)) 16px
+    calc(32px + env(safe-area-inset-bottom));
+}
+.tarjeta,
+.tarjeta.ancho {
+  width: min(100%, 490px);
+  border: none;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+}
+h1,
+h2,
+h3,
+.modalidad strong,
+.num-rondas,
+.codigo,
+.partida .titular,
+.cuenta,
+.ab-carta strong,
+.confesion-dato strong {
+  font-family: var(--title);
+  font-weight: 400;
+  letter-spacing: normal;
+  color: var(--ink);
+}
+h1 {
+  font-size: clamp(28px, 7vw, 36px);
+  line-height: 1.06;
+  margin: 18px 0;
+}
+h2 {
+  line-height: 1.15;
+}
+button:focus-visible {
+  outline: 3px solid var(--blue);
+}
+button {
+  touch-action: manipulation;
+}
+.btn,
+.btn.play,
+.btn.sec,
+.icono,
+.volver,
+.modalidad,
+.guia-volver,
+.expulsar,
+.ab-voto {
+  border: var(--edge);
+  border-radius: 15px;
+  background: white;
+  box-shadow: var(--lift);
+  color: var(--ink);
+  font: 20px var(--title);
+  padding: 10px;
+  cursor: pointer;
+  transition:
+    transform 0.11s,
+    box-shadow 0.11s;
+}
+.btn.play {
+  background: var(--sun);
+  font-size: 23px;
+}
+.btn.sec {
+  font-size: 18px;
+}
+.btn + .btn {
+  margin-top: 14px;
+}
+.fila-botones .btn,
+.ajustes-opciones .btn,
+.cartas-eleccion .btn {
+  margin: 0;
+}
+.volver,
+.guia-volver {
+  font-size: 16px;
+  padding: 6px 13px;
+  margin: 0 0 6px;
+  min-height: 38px;
+  box-shadow: 0 2px var(--ink);
+  border-radius: 24px;
+}
+button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+input:not([type="range"]),
+select {
+  color: var(--ink);
+  background: white;
+  border: var(--edge);
+  border-radius: 14px;
+  font-family: PartyBody;
+}
+input::placeholder {
+  color: #62677c;
+}
+.modalidad {
+  margin: 18px 0;
+  padding: 22px;
+  background: var(--mint);
+}
+.modalidad + .modalidad {
+  background: var(--sun);
+}
+.modalidad strong {
+  font-size: 29px;
+}
+.modalidad strong:after {
+  content: "›";
+  float: right;
+}
+.modalidad span {
+  font: 16px PartyBody;
+  color: var(--ink);
+}
+.chip,
+.chip.suave,
+.chip.pronto,
+.chip.ok,
+.guia-chip {
+  background: white;
+  color: var(--ink);
+  border: var(--edge);
+  border-radius: 40px;
+  white-space: normal;
+  padding: 3px 9px;
+  font: 12px PartyBody;
+}
+.chip.pronto,
+.guia-pendiente {
+  background: var(--sun);
+}
+.chip.ok,
+.guia-disponible,
+.barra-turno .chip.pronto {
+  background: var(--mint);
+}
+.catalogo,
+.guia-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.modo,
+.guia-modo,
+.guia-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 12px;
+  border: var(--edge);
+  box-shadow: var(--lift);
+  background: white;
+  color: inherit;
+  text-align: left;
+  border-radius: 17px;
+  padding: 10px;
+  font: inherit;
+  min-width: 0;
+}
+.modo .ilus,
+.guia-arte,
+.mini-modo .ilus {
+  background: var(--m, var(--modo));
+  border: var(--edge);
+  display: grid;
+  place-items: center;
+  width: clamp(55px, 16vw, 76px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 13px;
+  padding: 1px;
+}
+.modo .ilus svg,
+.guia-arte svg,
+.mini-modo .ilus svg {
+  width: 100%;
+  height: auto;
+}
+.game-title,
+.guia-cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+.modo h2,
+.guia-modo h2 {
+  margin: 0 0 5px;
+  font: clamp(18px, 5vw, 23px) / 1.05 var(--title);
+}
+.modo .btn {
+  margin: 0;
+  width: 34px;
+  min-height: 36px;
+  box-shadow: none;
+  padding: 0;
+  background: var(--m);
+  font-size: 26px;
+  border-radius: 50%;
+}
+.modo .btn:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.modo:has(:disabled) {
+  background: #fff9eb;
+  box-shadow: 0 2px;
+  opacity: 0.78;
+}
+.modo:has(:enabled:active) {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+#app .modo .btn:active {
+  transform: none;
+}
+.resumen-jugadores + .enlace {
+  margin: 0 auto;
+}
+.jugador,
+.jl,
+.mini-modo,
+.ajustes-grupo,
+.rondas,
+.ab-jugador,
+.ab-result,
+.ab-historial li,
+.confesion-dato,
+.shot-resultado,
+.codigo,
+.carta-contenido {
+  border: var(--edge);
+  color: var(--ink);
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px var(--ink);
+}
+.codigo {
+  background: var(--sun);
+  letter-spacing: 0.16em;
+  transform: rotate(-2deg);
+  font-size: 42px;
+}
+.jugador.yo,
+.mini-modo.elegido {
+  background: #b5f8eb;
+  border-color: var(--ink);
+}
+.jugadores-local,
+.jugadores,
+.mini-modos {
+  gap: 11px;
+}
+.jl {
+  gap: 6px;
+  padding: 7px;
+}
+.jl .num {
+  width: 16px;
+}
+.jl .av,
+.jugador .av,
+.mini-av {
+  background: transparent;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+}
+.jl .av {
+  width: 44px;
+}
+.jl .icono,
+.expulsar {
+  font-size: 14px;
+  padding: 6px;
+  min-height: 36px;
+  box-shadow: 0 2px var(--ink);
+}
+.jl .quitar,
+.expulsar {
+  color: var(--ink);
+  background: #ffb8bc;
+  border-color: var(--ink);
+}
+.jl .nombre,
+.puesto strong {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.fila-agregar .agregar,
+.icono,
+.confesion-dato:first-child {
+  background: var(--mint);
+}
+.ajustes-grupo,
+.rondas {
+  padding: 15px 10px;
+}
+.ajustes-grupo > strong,
+.rondas > span {
+  font: 21px var(--title);
+}
+.ajustes-opciones {
+  gap: 7px;
+}
+.ajustes-opciones .btn {
+  padding: 8px 4px;
+  box-shadow: 0 2px var(--ink);
+  font-size: clamp(14px, 4vw, 18px);
+}
+.ajustes-opciones .btn[aria-pressed="true"] {
+  background: var(--sun);
+}
+.rondas small {
+  flex-basis: 100%;
+}
+.mini-modo .btn {
+  font-size: 16px;
+  margin: 0;
+}
+.aviso-lobby,
+.aviso,
+.error-msg {
+  color: var(--error);
+}
+.partida .pregunta-texto,
+.partida > .shot-avatar + h2,
+.partida > .cartas-eleccion + h2 {
+  font: clamp(22px, 5.9vw, 29px) / 1.14 var(--title);
+  text-align: left;
+  color: var(--ink);
+  background: white;
+  box-shadow: var(--lift);
+  border: var(--edge);
+  border-radius: 18px;
+  padding: 20px 16px;
+  min-height: 106px;
+  margin: 16px 0;
+}
+.partida[data-fase="resultados"] .pregunta-texto {
+  min-height: 0;
+  font-size: 19px;
+  text-align: center;
+  padding: 12px;
+}
+.objetivos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 9px;
+  margin: 18px 0;
+}
+.objetivos:has(> :last-child:nth-child(2)) {
+  grid-template-columns: 1fr 1fr;
+}
+.objetivo {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  border: var(--edge);
+  background: white;
+  border-radius: 16px;
+  box-shadow: var(--lift);
+  padding: 9px 3px;
+  gap: 3px;
+  font-size: 14px;
+}
+.objetivo .mini-av {
+  width: clamp(52px, 16vw, 74px);
+  height: auto;
+}
+.objetivo strong {
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.objetivo[aria-pressed="true"] {
+  background: var(--sun);
+  border-color: var(--ink);
+}
+.objetivo[aria-pressed="true"]:after,
+.presence .ready:after {
+  content: "✓";
+  position: absolute;
+  right: -4px;
+  top: -7px;
+  border: var(--edge);
+  background: var(--mint);
+  border-radius: 50%;
+  width: 23px;
+  line-height: 23px;
+  text-align: center;
+}
+.partida[data-fase="pregunta"] > .play,
+.cartas-eleccion .carta-reto {
+  background: var(--red);
+}
+.cartas-eleccion .carta-verdad {
+  background: var(--mint);
+}
+.partida .shot-lateral {
+  background: var(--sun);
+  font-size: 15px;
+}
+.cuenta:empty {
+  display: none;
+}
+.cuenta {
+  font-size: 42px;
+}
+.reloj span {
+  font: 22px var(--title);
+  background: var(--red);
+  border: var(--edge);
+  border-radius: 50%;
+  flex: 0 0 42px;
+  line-height: 38px;
+  text-align: center;
+}
+.reloj-barra,
+.barra-voto,
+.ab-result .ab-barra {
+  border: var(--edge);
+  background: white;
+  border-radius: 22px;
+  height: 16px;
+}
+.reloj-barra i {
+  background: var(--mint);
+  transition: width 0.25s linear;
+}
+.presence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin: 12px 0;
+}
+.presence > span {
+  width: 53px;
+  position: relative;
+}
+.presence > span:not(.ready) {
+  opacity: 0.58;
+}
+.presence small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.presence .mini-av {
+  margin: auto;
+  width: 35px;
+}
+.presence .ready:after {
+  font-size: 11px;
+  width: 16px;
+  line-height: 16px;
+  right: 0;
+  top: 0;
+}
+.winner {
+  margin-top: 15px;
+  font: 30px var(--title);
+}
+.winner > div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.winner .mini-av {
+  width: 110px;
+}
+.winner .mini-av:not(:only-child) {
+  width: 65px;
+}
+.winner > div:has(> :only-child) {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.winner > div:has(> :only-child):before {
+  content: "♛";
+  font: 44px/0.9 serif;
+  color: var(--sun);
+  -webkit-text-stroke: 1px var(--ink);
+  transform: rotate(-9deg);
+}
+.partida .titular {
+  font-size: 24px;
+}
+.fila-voto,
+.partida .ganador {
+  background: none;
+  border: 0;
+  outline: none;
+  padding: 0;
+  gap: 6px;
+}
+.fila-voto .nombre {
+  width: 24%;
+  font-size: 14px;
+}
+.fila-voto .mini-av {
+  width: 35px;
+}
+.barra-voto i {
+  background: var(--mint);
+}
+.fila-voto:nth-child(even) i {
+  background: var(--pink);
+}
+.puesto {
+  min-width: 0;
+}
+.puesto .base {
+  border: var(--edge);
+  box-shadow: var(--lift);
+}
+.puesto-2 .base {
+  background: var(--mint);
+}
+.puesto-3 .base {
+  background: var(--pink);
+}
+.confesion-dato:nth-child(2) {
+  background: var(--pink);
+}
+.ab-partida.partida {
+  --ab-a: #41ddc7;
+  --ab-b: #ff92b8;
+}
+.ab-voto,
+.ab-result .ab-porcentaje,
+.ab-conteo,
+.ab-result small,
+.ab-mayoria {
+  color: var(--ink);
+}
+.ab-voto[aria-pressed="true"] {
+  box-shadow: 0 3px var(--ink);
+}
+button.ab-carta[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 3px var(--sun),
+    0 6px var(--ink);
+}
+.ab-carta strong {
+  font-size: clamp(17px, 4.5vw, 22px);
+}
+@media (max-width: 355px) {
+  .jl .num {
+    display: none;
+  }
+  .jl .av {
+    width: 36px;
+  }
+  .jl {
+    gap: 3px;
+  }
+  .ajustes-opciones {
+    flex-wrap: wrap;
+  }
+  .ajustes-opciones .btn {
+    min-width: 68px;
+  }
+  .barra-turno {
+    flex-wrap: wrap;
+  }
+}
+/* Mesa y ventanas */
+.fc-root {
+  --fc-bg: white;
+  --fc-line: var(--ink);
+  --fc-muted: #333953;
+  --fc-white: var(--ink);
+  --fc-panel: white;
+  --fc-yellow: var(--sun);
+  font-family: PartyBody;
+  color: var(--ink);
+}
+.fc-root .fc-brand,
+.fc-root h2,
+.fc-root h3,
+.fc-turn,
+.fc-clock,
+.fc-dialog h2 {
+  font: 22px/1.06 var(--title);
+  color: var(--ink);
+  letter-spacing: normal;
+}
+.fc-brand b {
+  color: #d33a26;
+}
+.fc-root .fc-btn,
+.fc-table,
+.fc-panel,
+.fc-hand-region,
+.fc-dialog,
+.fc-seat,
+.fc-status,
+.fc-wheel-result {
+  background: white;
+  color: var(--ink);
+  border: var(--edge);
+  border-radius: 15px;
+  box-shadow: 0 3px var(--ink);
+}
+.fc-root .fc-btn {
+  font: 17px var(--title);
+  font-weight: 400 !important;
+}
+.fc-root .fc-btn:is(.confirm, .selected),
+.fc-seat.active,
+.fc-clock {
+  background: var(--sun);
+  border: var(--edge);
+  box-shadow: 0 2px var(--ink);
+}
+.fc-clock {
+  padding: 4px 10px;
+  border-radius: 30px;
+}
+.fc-seat {
+  box-shadow: none;
+}
+.fc-head-actions {
+  flex-wrap: wrap;
+}
+.fc-head-actions .fc-btn,
+.fc-wake .fc-btn {
+  font-size: 14px;
+  min-height: 32px;
+  padding: 5px 8px;
+}
+.fc-table-mid {
+  background: repeating-linear-gradient(
+    135deg,
+    #1ecbb9 0 12px,
+    #30d5be 12px 24px
+  );
+  border: var(--edge);
+  border-radius: 25px;
+  box-shadow: inset 0 -5px #0002;
+}
+.fc-table-mid:before {
+  content: "FIESTA PARTY";
+  font-family: var(--title);
+  color: #10193333;
+}
+.fc-deck {
+  background: repeating-linear-gradient(
+    135deg,
+    #2844cb 0 8px,
+    #365ceb 8px 16px
+  );
+  border: var(--edge);
+  box-shadow:
+    0 4px white,
+    0 6px var(--ink);
+  font-family: var(--title);
+}
+.fc-status,
+.fc-wake {
+  background: var(--cream);
+  color: var(--ink);
+  border: var(--edge);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.fc-notice,
+.fc-eyebrow {
+  color: #8c241f !important;
+}
+.fc-card.playable {
+  box-shadow:
+    0 4px var(--ink),
+    0 0 0 2px var(--mint);
+}
+.fc-dialog {
+  background: var(--cream);
+  box-shadow: 0 6px var(--ink);
+}
+.fc-root button:focus-visible {
+  outline-color: var(--blue);
+}
+.fc-wheel-wrap {
+  border-color: var(--ink);
+  box-shadow: var(--lift);
+}
+.fc-wheel-result {
+  background: var(--sun);
+}
+.fc-root .fc-overlay {
+  background: #111933a6;
+}
+.fc-feed li,
+.fc-rule {
+  border-color: #11193333;
+}
+.fc-root .fc-hand-head h2,
+.fc-panel h2,
+.fc-turn {
+  font-size: 18px;
+}
+.fc-root .fc-brand {
+  font-size: clamp(16px, 4vw, 23px);
+}
+/* Vestidor clásico */
+#app .fp-club {
+  --y: var(--sun);
+  --v: var(--mint);
+  --panel: white;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: PartyBody;
+}
+#app .fp-club :is(h1, h2, strong, small, span, p, label, summary, footer) {
+  color: var(--ink);
+  letter-spacing: normal;
+}
+#app
+  .fp-club
+  :is(
+    .wardrobe,
+    .dressing-desc,
+    .name-field,
+    input,
+    button,
+    .dressing-tag,
+    .closet-count
+  ) {
+  border: var(--edge);
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+#app .fp-club .dressing {
+  background: var(--mint);
+  border: var(--edge);
+  box-shadow: var(--lift);
+}
+#app .fp-club .dressing:before,
+#app .fp-club .dressing:after,
+#app .fp-club .dressing-floor,
+#app .fp-club .ward-brand {
+  display: none;
+}
+#app .fp-club :is(.play, [aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--sun);
+}
+#app .fp-club .ward-back {
+  font: 30px var(--title);
+}
+#app .fp-club .ward-save {
+  background: white;
+}
+.fc-family {
+  color: var(--ink);
+  padding: 2px 6px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}

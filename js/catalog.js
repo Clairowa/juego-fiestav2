@@ -1,8 +1,8 @@
 // Catálogo de modos de juego (Etapa 3). Lee data/games.json: agregar un modo es agregar una entrada ahí,
 // su archivo en games/ y su contenido en data/content/. Este archivo y el menú no se tocan.
-import { el, conSvg } from "./dom.js?v=12.3.1";
-import { ir } from "./navigation.js?v=12.3.1";
-import { estado } from "./state.js?v=12.3.1";
+import { el, conSvg } from "./dom.js?v=12.3.2";
+import { ir } from "./navigation.js?v=12.3.2";
+import { estado } from "./state.js?v=12.3.2";
 
 const ESTADOS = { disponible: "Disponible", proximamente: "Próximamente" };
 const MODALIDADES = { online: "En línea", local: "Un solo celular" };
@@ -83,25 +83,29 @@ function tarjetaModo(m, i, { consulta, modalidad }) {
   const soportado = consulta || m.modalidades.includes(modalidad);
   const disponible = m.estado === "disponible" && soportado;
   const carta = el("article", { class: "modo", style: `--m:${m.color};--i:${i}` });
+  carta.append(conSvg("div", { class: "ilus" }, m.ilustracion));
+  if (!consulta) {
+    const label = disponible ? "Jugar" : soportado ? "Próximamente" : "Solo en línea";
+    const action = el("button", { type: "button", class: "btn " + (disponible ? "play" : "sec"),
+      "aria-label": label + " " + m.nombre }, disponible ? "›" : "…");
+    action.disabled = !disponible;
+    if (disponible) action.addEventListener("click", () => elegirModo(m, modalidad));
+    carta.append(el("div", { class: "game-title" }, el("h2", {}, m.nombre),
+      el("small", {}, m.guia.jugadores + " jugadores · " + label)), action);
+    return carta;
+  }
   carta.append(
-    conSvg("div", { class: "ilus" }, m.ilustracion),
     el("h2", {}, m.nombre),
     el("p", {}, m.descripcion),
     el("div", { class: "etiquetas" },
       el("span", { class: "chip " + (m.estado === "disponible" ? "ok" : "pronto") }, ESTADOS[m.estado]),
       ...m.modalidades.map(x => el("span", { class: "chip suave" }, MODALIDADES[x]))));
-  if (!consulta) {
-    const b = el("button", { type: "button", class: "btn " + (disponible ? "play" : "sec") });
-    if (disponible) { b.textContent = "Elegir"; b.addEventListener("click", () => elegirModo(m, modalidad)); }
-    else { b.textContent = soportado ? "Próximamente" : "No disponible en esta modalidad"; b.setAttribute("aria-disabled", "true"); }
-    carta.append(b);
-  }
   return carta;
 }
 
 // En línea: se crea la sala con ese modo ya elegido. Un solo celular: empieza la partida con los jugadores ya registrados.
 function elegirModo(m, modalidad) {
   if (modalidad === "online") { ir("sala-nueva", { juego: m.id }); return; }
-  if (m.estilo === "turnos") ir("local-partida", { modo: m.id }); // se juega por turnos
+  if (m.estilo === "turnos" && !m.contenido?.length) ir("local-partida", { modo: m.id }); // se juega por turnos
   else ir("partida-ajustes", { modo: m.id }); // se juega entre todos: elegir rondas y empezar
 }

@@ -1,12 +1,12 @@
-import {el,conSvg} from './dom.js?v=12.3.1';
-import {svg,desdeSala} from './characters.js?v=12.3.1';
-import {ir} from './navigation.js?v=12.3.1';
-import {olvidarSala} from './state.js?v=12.3.1';
-import * as S from './rooms.js?v=12.3.1';
-import {conectarCards,reiniciarCards} from './cards-online.js?v=12.3.1';
-import {legal,defensas} from './cards-protocol.js?v=12.3.1';
-import {FAMILIAS,SPECS,FILTROS,cardLabel} from '../games/fiesta-cards.js?v=12.3.1';
-import {crearPantallaActiva} from './wake-lock.js?v=12.3.1';
+import {el,conSvg} from './dom.js?v=12.3.2';
+import {svg,desdeSala} from './characters.js?v=12.3.2';
+import {ir} from './navigation.js?v=12.3.2';
+import {olvidarSala} from './state.js?v=12.3.2';
+import * as S from './rooms.js?v=12.3.2';
+import {conectarCards,reiniciarCards} from './cards-online.js?v=12.3.2';
+import {legal,defensas} from './cards-protocol.js?v=12.3.2';
+import {FAMILIAS,SPECS,FILTROS,cardLabel} from '../games/fiesta-cards.js?v=12.3.2';
+import {crearPantallaActiva} from './wake-lock.js?v=12.3.2';
 const node=(tag,cls,...kids)=>el(tag,{class:cls},...kids);
 function button(t,fn,cls='alt',disabled=false){const b=el('button',{type:'button',class:'fc-btn '+cls,disabled},t);b.addEventListener('click',fn);return b}
 function avatar(p){return conSvg('span',{class:'fc-avatar','aria-hidden':'true'},svg(desdeSala(p.character),p.name))}
@@ -82,7 +82,7 @@ export function pintarCards(app,{codigo},ctx){
   const isMy=p.turn===me,player=i=>p.people[i]?.name||'Jugador',isTarget=p.pending?.target===me;
   const valid=legal(p,cards,me),def=defensas(p,cards,me),current=cards.find(c=>c.id===selected);
   seats.replaceChildren(...p.people.map((pl,i)=>{const live=room.jugadores.find(j=>j.uid===pl.uid);return node('div','fc-seat'+(i===p.turn?' active':'')+(!live?.online?' offline':''),avatar(pl),node('div','',node('b','',pl.name+(i===me?' (tú)':'')),node('small','',String(p.players[i].count)+' cartas'+(p.mode==='fiesta'?' · '+p.players[i].shots+' ✦':''))))}));
-  const discard=card(p.top);if(lastTop&&lastTop!==p.top.id)discard.classList?.add('fc-arrive');lastTop=p.top.id;top.replaceChildren(discard);const f=FAMILIAS.find(f=>f.id===p.family);active.textContent='ACTIVA: '+f.nombre;active.style.color=f.color;
+  const discard=card(p.top);if(lastTop&&lastTop!==p.top.id)discard.classList?.add('fc-arrive');lastTop=p.top.id;top.replaceChildren(discard);const f=FAMILIAS.find(f=>f.id===p.family);active.textContent='ACTIVA: '+f.nombre;active.style.background=f.color;
   deck.replaceChildren(node('b','','FP'),node('small','',p.deckCount+' cartas'));deck.disabled=!isMy||p.phase!=='turn'||busy;
   turn.textContent=p.phase==='over'?'¡Fin de la partida!':p.phase==='defense'?'Defensa · '+player(p.pending.target):p.phase==='duel'?'Duelo · '+player(p.turn)+' vs '+player(p.pending.target):isMy?'Tu turno':player(p.turn)+' está jugando';
   handCount.textContent=cards.length+' cartas'+(p.mode==='fiesta'?' · '+p.players[me].marks+'/3 fichas':'');
