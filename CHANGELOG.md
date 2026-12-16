@@ -1,5 +1,8 @@
 # Cambios de Fiesta Party
 
+## 15.1.2 — Shots en Verdad o Reto
+- Puedes cancelar antes de gastar el salvavidas. La tirada revela los shots y una propuesta para todo el grupo. El brindis es opcional.
+
 ## 15.1.1 — Cambio rápido de tema
 - Toca la luna o el sol junto al sonido para cambiar entre Día y Noche. Puedes volver a Automático desde Ajustes.
 

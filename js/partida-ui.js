@@ -1,31 +1,32 @@
-import { celebrar } from "./marcador.js?v=15.1.1";
-import {crearMisiones} from "./misiones.js?v=15.1.1";
-import { premios, sorpresa } from "./dinamica.js?v=15.1.1";
+import { abrirShot, resultadoShot } from "./shot.js?v=15.1.2";
+import { celebrar } from "./marcador.js?v=15.1.2";
+import {crearMisiones} from "./misiones.js?v=15.1.2";
+import { premios, sorpresa } from "./dinamica.js?v=15.1.2";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=15.1.1";
-import { el, conSvg } from "./dom.js?v=15.1.1";
-import { ir, alSalir, regresar } from "./navigation.js?v=15.1.1";
-import { estado, olvidarSala } from "./state.js?v=15.1.1";
-import { svg } from "./characters.js?v=15.1.1";
-import { cargarModos } from "./catalog.js?v=15.1.1";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=15.1.1";
-import { crearTransporteLocal } from "./transport-local.js?v=15.1.1";
-import { explicarError } from "./connection-status.js?v=15.1.1";
-import { barraSocial } from "./social.js?v=15.1.1";
-import * as E from "./game-engine.js?v=15.1.1";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=15.1.2";
+import { el, conSvg } from "./dom.js?v=15.1.2";
+import { ir, alSalir, regresar } from "./navigation.js?v=15.1.2";
+import { estado, olvidarSala } from "./state.js?v=15.1.2";
+import { svg } from "./characters.js?v=15.1.2";
+import { cargarModos } from "./catalog.js?v=15.1.2";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=15.1.2";
+import { crearTransporteLocal } from "./transport-local.js?v=15.1.2";
+import { explicarError } from "./connection-status.js?v=15.1.2";
+import { barraSocial } from "./social.js?v=15.1.2";
+import * as E from "./game-engine.js?v=15.1.2";
 
 let cargaEventos, catalogoEventos;
 async function cargarJuego(modo) {
   // Este complemento nunca bloquea la entrada ni el reloj de la partida.
-  cargaEventos ??= fetch("data/content/eventos.json?v=15.1.1")
+  cargaEventos ??= fetch("data/content/eventos.json?v=15.1.2")
     .then(r => {
       if (!r.ok) throw Error("HTTP " + r.status);
       return r.json();
     })
     .then(datos => { catalogoEventos = datos; })
     .catch(() => { cargaEventos = undefined; });
-  return (await import(`../${modo.modulo}?v=15.1.1`)).default;
+  return (await import(`../${modo.modulo}?v=15.1.2`)).default;
 }
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
@@ -45,7 +46,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}
   try {
     modo = (await cargarModos()).find(m => m.id === modoId);
     [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=15.1.1")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
+    if(modo.mesa)return await (await import("./mesa-ui.js?v=15.1.2")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
     utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
 
@@ -107,14 +108,14 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=15.1.1"), import("./rooms.js?v=15.1.1")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=15.1.2"), import("./rooms.js?v=15.1.2")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
     if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
     const modo = (await cargarModos()).find(m => m.id === meta.game);
     if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=15.1.1")).jugarMesa(app,codigo,modo,contexto);
+    if(modo.mesa)return await (await import("./mesa-online.js?v=15.1.2")).jugarMesa(app,codigo,modo,contexto);
     const [items, juego] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
     if (!contexto.vigente()) return;
     const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);
@@ -520,13 +521,17 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     return partes;
   }
 
-  let ultimoDado = null, aceptaAdultos = false;
+  let ultimoDado, previaShot, aceptaAdultos = false;
+  contexto.alSalir(() => previaShot?.close());
   function pintarTurno(f) {
     const j = f.jugadores.find(j => j.id === f.turno);
     const puede = !online || f.yo === f.turno;
     const encabezado = cabecera(f);
     encabezado.setAttribute("class", "barra-turno barra-shot");
-    const shot = botonAccion("🎲 Shot · " + f.salvavidas + "/" + (f.total>10?2:1), "sec shot-lateral", () => transporte.salvavidas(f.q));
+    const shot = botonAccion("Shots", "sec shot-lateral", () => {
+      previaShot = abrirShot(botonAccion, () => transporte.salvavidas(f.q));
+    });
+    shot.append(el("span", {}, f.salvavidas + "/" + (f.total > 10 ? 2 : 1)));
     shot.disabled = !puede || f.fase !== "pregunta" || !!f.dado || !f.salvavidas;
     shot.setAttribute("aria-label", "Salvavidas Shot: " + f.salvavidas + " disponibles");
     encabezado.append(shot);
@@ -535,12 +540,11 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const escogio = Object.values(f.respuestas).some(v => v !== undefined);
     if (f.dado) {
       const clave = f.q + ":" + f.turno + ":" + f.dado;
-      const animar = ultimoDado !== clave; ultimoDado=clave;
-      const puntos = f.dado===1 ? [[50,50]] : f.dado===2 ? [[28,28],[72,72]] : [[28,28],[50,50],[72,72]];
-      const dado = conSvg("div", {class:"shot-dado" + (animar ? " shot-animado" : ""), "aria-hidden":"true"},
-        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" focusable="false"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#FFC83D" stroke-width="6"/>' +
-        puntos.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="8.5" fill="#24173D"/>').join("")+'</svg>');
-      partes.push(el("div",{class:"shot-resultado",role:"status"},dado,el("strong",{},"¡Salió " + f.dado + "!"),el("p",{},f.dado+" ficha"+(f.dado===1?"":"s")+" simbólica"+(f.dado===1?"":"s")+" · Turno salvado."),el("small",{},"Brindis opcional, también sin alcohol.")));
+      if (ultimoDado?.clave !== clave) {
+        ultimoDado = { clave, nodo: resultadoShot(f.dado, f.q, f.fase === "pregunta") };
+      }
+      if (f.fase === "resultados") ultimoDado.nodo.classList.remove("shot-tirada");
+      partes.push(ultimoDado.nodo);
     } else ultimoDado=null;
     if (f.fase === "resultados") {
       if (!f.dado) partes.push(el("h2", {}, f.item?.text || "Turno pasado"));
@@ -624,6 +628,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   const alFoto = f => {
     if (cerrado || !contexto.vigente()) return;
     const anterior = foto;
+    if (previaShot?.open && (f.error || f.q !== anterior?.q || f.fase !== "pregunta" || f.dado || f.turno !== anterior?.turno)) previaShot.close();
     const cambio = !anterior || f.fase !== faseVista || f.q !== qVista || f.finaliza !== anterior.finaliza || f.error !== anterior.error;
     if (anterior?.fase === "final" && f.fase === "pregunta") social.actualizar([], null, true);
     if (f.fase !== "final") faseCelebrada = false;

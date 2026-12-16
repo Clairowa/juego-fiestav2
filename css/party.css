@@ -1816,3 +1816,61 @@ button.ab-carta[aria-pressed="true"] {
 }
 :root[data-theme="dark"] .disco span:nth-of-type(n+7) { background: var(--epica); }
 :root[data-theme="dark"] .disco span:last-of-type { background: var(--legendaria); }
+
+/* Salvavidas de Verdad o Reto */
+.partida .shot-lateral {
+  display: flex; align-items: center; gap: 7px; border-radius: 24px;
+  font: 19px var(--title); transform: rotate(2deg);
+}
+.shot-lateral::before { content: "⚂"; font: 24px/1 sans-serif; }
+.shot-lateral span, .shot-sello {
+  padding: 4px 8px; border-radius: 20px; font: 15px var(--title);
+  background: var(--sobre-color); color: var(--sun);
+}
+.shot-previa {
+  width: min(330px, 90vw); margin: auto; padding: 18px;
+  text-align: center; background: var(--dialogo); color: var(--texto);
+  border: var(--edge); border-radius: 22px; box-shadow: 0 6px var(--linea);
+}
+.shot-previa::backdrop { background: var(--velo); }
+.shot-previa h2 { font: 26px var(--title); margin: 6px 0; }
+.shot-previa .btn { margin: 12px 0 0; width: 100%; }
+.shot-previa p, .shot-premio p { margin: 4px auto 8px; line-height: 1.25; }
+.shot-previa small, .shot-premio small { display: block; color: var(--suave); font-size: 13px; }
+.shot-vaso { display: inline-block; width: 42px; color: var(--linea); }
+.shot-vaso svg { display: block; width: 100%; }
+.shot-previa .shot-vaso { width: 64px; transform: rotate(10deg); }
+.shot-resultado { border-top: 7px solid var(--sun); width: 100%; }
+.shot-sello { background: var(--mint); color: var(--sobre-color); transform: rotate(-3deg); }
+.shot-dado { display: grid; margin: 6px; transform: rotate(9deg); }
+.shot-cara {
+  grid-area: 1/1; width: 68px; height: 68px; padding: 7px; display: grid;
+  grid-template: repeat(3,1fr) / repeat(3,1fr); place-items: center;
+  background: var(--sun); border: var(--edge); border-radius: 16px;
+  box-shadow: 0 5px var(--linea); opacity: 0;
+}
+.shot-cara:last-child { opacity: 1; }
+.shot-cara i { width: 13px; height: 13px; border-radius: 50%; background: var(--sobre-color); }
+.shot-cara i:nth-child(2), .shot-cara i:only-child { grid-area: 2/2; }
+.shot-cara i:last-child:not(:only-child) { grid-area: 3/3; }
+.shot-premio strong { font: 34px/1 var(--title); }
+.shot-vasos { display: flex; justify-content: center; margin: 4px 0 10px; }
+.shot-premio b { font: 18px var(--title); }
+@media (prefers-reduced-motion: no-preference) {
+  .shot-tirada .shot-dado { animation: shot-rebote 1.6s ease-out; }
+  .shot-tirada .shot-cara { animation: shot-cambio .3s steps(1) 4; }
+  .shot-tirada .shot-cara:nth-child(2) { animation-delay: -.2s; }
+  .shot-tirada .shot-cara:first-child { animation-delay: -.1s; }
+  .shot-tirada .shot-premio, .shot-tirada .shot-vaso { animation: shot-pop .32s 1.55s backwards; }
+  .shot-tirada .shot-vaso:nth-child(2) { animation-delay: 1.72s; }
+  .shot-tirada .shot-vaso:nth-child(3) { animation-delay: 1.89s; }
+}
+@keyframes shot-cambio { 0% { opacity: 1; } 33.33%,100% { opacity: 0; } }
+@keyframes shot-rebote {
+  0% { transform: translateX(-80px) rotate(-540deg) scale(.6); }
+  30% { transform: translate(52px,-14px) rotate(-180deg); }
+  55% { transform: translateX(-34px) rotate(-60deg); }
+  78% { transform: translateY(-10px) rotate(25deg) scale(1.18); }
+  91% { transform: rotate(-6deg) scale(.94); }
+}
+@keyframes shot-pop { from { opacity: 0; transform: translateY(12px) scale(.65); } 75% { transform: scale(1.08); } }

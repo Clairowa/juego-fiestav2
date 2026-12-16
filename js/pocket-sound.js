@@ -95,7 +95,7 @@
       )
         play("voto");
       else if (b.matches(".fc-card,.carta-verdad,.carta-reto")) play("carta");
-      else if (b.matches(".shot-lateral")) play("dado");
+      else if (b.matches(".shot-lanzar")) play("dado");
       else play("tap");
     },
     true,

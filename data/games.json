@@ -122,7 +122,7 @@
         "local": "El grupo comparte el teléfono y se sigue el orden de jugadores.",
         "extra": {
           "titulo": "Salvavidas",
-          "texto": "El dado muestra fichas simbólicas. No exige tomar alcohol. Puedes usarlo o elegir pasar."
+          "texto": "El dado marca de 1 a 3 shots y propone una dinámica al grupo. El brindis es opcional y puede ser sin alcohol."
         }
       }
     },
