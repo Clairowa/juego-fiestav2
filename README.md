@@ -48,6 +48,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 15.1.2
+## Novedades de la versión 15.1.3
 
-- Puedes cancelar antes de gastar el salvavidas. La tirada revela los shots y una propuesta para todo el grupo. El brindis es opcional.
+- La galería se abre debajo de la partida y permite avanzar o terminar sin cerrarla. La espera tras una reacción grupal se reinicia al cambiar de fase.
+- Confirmar el fin de la partida conserva los botones en pantalla.

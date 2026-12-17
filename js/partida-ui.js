@@ -1,32 +1,32 @@
-import { abrirShot, resultadoShot } from "./shot.js?v=15.1.2";
-import { celebrar } from "./marcador.js?v=15.1.2";
-import {crearMisiones} from "./misiones.js?v=15.1.2";
-import { premios, sorpresa } from "./dinamica.js?v=15.1.2";
+import { abrirShot, resultadoShot } from "./shot.js?v=15.1.3";
+import { celebrar } from "./marcador.js?v=15.1.3";
+import {crearMisiones} from "./misiones.js?v=15.1.3";
+import { premios, sorpresa } from "./dinamica.js?v=15.1.3";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=15.1.2";
-import { el, conSvg } from "./dom.js?v=15.1.2";
-import { ir, alSalir, regresar } from "./navigation.js?v=15.1.2";
-import { estado, olvidarSala } from "./state.js?v=15.1.2";
-import { svg } from "./characters.js?v=15.1.2";
-import { cargarModos } from "./catalog.js?v=15.1.2";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=15.1.2";
-import { crearTransporteLocal } from "./transport-local.js?v=15.1.2";
-import { explicarError } from "./connection-status.js?v=15.1.2";
-import { barraSocial } from "./social.js?v=15.1.2";
-import * as E from "./game-engine.js?v=15.1.2";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=15.1.3";
+import { el, conSvg } from "./dom.js?v=15.1.3";
+import { ir, alSalir, regresar } from "./navigation.js?v=15.1.3";
+import { estado, olvidarSala } from "./state.js?v=15.1.3";
+import { svg } from "./characters.js?v=15.1.3";
+import { cargarModos } from "./catalog.js?v=15.1.3";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=15.1.3";
+import { crearTransporteLocal } from "./transport-local.js?v=15.1.3";
+import { explicarError } from "./connection-status.js?v=15.1.3";
+import { barraSocial } from "./social.js?v=15.1.3";
+import * as E from "./game-engine.js?v=15.1.3";
 
 let cargaEventos, catalogoEventos;
 async function cargarJuego(modo) {
   // Este complemento nunca bloquea la entrada ni el reloj de la partida.
-  cargaEventos ??= fetch("data/content/eventos.json?v=15.1.2")
+  cargaEventos ??= fetch("data/content/eventos.json?v=15.1.3")
     .then(r => {
       if (!r.ok) throw Error("HTTP " + r.status);
       return r.json();
     })
     .then(datos => { catalogoEventos = datos; })
     .catch(() => { cargaEventos = undefined; });
-  return (await import(`../${modo.modulo}?v=15.1.2`)).default;
+  return (await import(`../${modo.modulo}?v=15.1.3`)).default;
 }
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
@@ -46,7 +46,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}
   try {
     modo = (await cargarModos()).find(m => m.id === modoId);
     [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=15.1.2")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
+    if(modo.mesa)return await (await import("./mesa-ui.js?v=15.1.3")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
     utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
 
@@ -108,14 +108,14 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=15.1.2"), import("./rooms.js?v=15.1.2")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=15.1.3"), import("./rooms.js?v=15.1.3")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
     if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
     const modo = (await cargarModos()).find(m => m.id === meta.game);
     if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=15.1.2")).jugarMesa(app,codigo,modo,contexto);
+    if(modo.mesa)return await (await import("./mesa-online.js?v=15.1.3")).jugarMesa(app,codigo,modo,contexto);
     const [items, juego] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
     if (!contexto.vigente()) return;
     const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);
@@ -232,6 +232,29 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     return partes;
   }
 
+  // No reconstruir la partida entre los dos toques de confirmación.
+  function botonTerminar() {
+    const normal = "Terminar partida";
+    const confirmar = "¿Seguro? Toca otra vez para terminar";
+    const boton = el("button", { type: "button", class: "btn sec" }, confirmandoFin ? confirmar : normal);
+    boton.addEventListener("click", () => {
+      clearTimeout(finT);
+      if (confirmandoFin) {
+        confirmandoFin = false;
+        boton.textContent = normal;
+        return acciones.terminar();
+      }
+      confirmandoFin = true;
+      boton.textContent = confirmar;
+      finT = setTimeout(() => {
+        confirmandoFin = false;
+        if (boton.isConnected) boton.textContent = normal;
+        else pintar();
+      }, 4000);
+    });
+    return boton;
+  }
+
   function resumenConfesion(r) {
     return el("div", { class: "confesion-resumen" },
       ...[["Sí lo hice",r.si], ["Nunca lo hice",r.no], ["Sin respuesta",r.sinRespuesta]].map(([nombre,total]) =>
@@ -242,12 +265,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), resumenConfesion(r)];
     if (f.esAnfitrion) {
       partes.push(botonAccion(f.q+1 >= f.total ? "Ver resultados finales" : "Siguiente frase", "play", () => transporte.siguiente(f.q)));
-      const t = el("button", { type:"button", class:"btn sec" }, confirmandoFin ? "¿Seguro? Toca otra vez para terminar" : "Terminar partida");
-      t.addEventListener("click", () => {
-        if (!confirmandoFin) { confirmandoFin = true; pintar(); clearTimeout(finT); finT = setTimeout(() => { confirmandoFin = false; pintar(); }, 4000); }
-        else { confirmandoFin = false; acciones.terminar(); }
-      });
-      partes.push(t);
+      partes.push(botonTerminar());
     }
     else partes.push(el("p", { class: "espera" }, "Esperando al anfitrión…"));
     return partes;
@@ -375,12 +393,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       el("p", {}, r.total ? "¿Por qué eligieron esa opción? Comenten si quieren." : "Pueden pasar a la siguiente pregunta.")];
     if (f.esAnfitrion) {
       partes.push(botonAccion(f.q+1 >= f.total ? "Ver resultados finales" : "Siguiente pregunta", "play", () => transporte.siguiente(f.q)));
-      const t = el("button", { type:"button", class:"btn sec" }, confirmandoFin ? "¿Seguro? Toca otra vez para terminar" : "Terminar partida");
-      t.addEventListener("click", () => {
-        if (!confirmandoFin) { confirmandoFin = true; pintar(); clearTimeout(finT); finT = setTimeout(() => { confirmandoFin = false; pintar(); }, 4000); }
-        else { confirmandoFin = false; acciones.terminar(); }
-      });
-      partes.push(t);
+      partes.push(botonTerminar());
     } else partes.push(el("p", { class:"espera" }, "Esperando al anfitrión…"));
     return partes;
   }
@@ -493,9 +506,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     }
     if (f.esAnfitrion) {
       partes.push(botonAccion(ultima ? "Ver resultados finales" : "Siguiente pregunta", "play", () => transporte.siguiente(f.q)));
-      const t = el("button", { type: "button", class: "btn sec" }, confirmandoFin ? "¿Seguro? Toca otra vez para terminar" : "Terminar partida");
-      t.addEventListener("click", () => { if (!confirmandoFin) { confirmandoFin = true; pintar(); clearTimeout(finT); finT = setTimeout(() => { confirmandoFin = false; pintar(); }, 4000); } else { confirmandoFin = false; acciones.terminar(); } });
-      partes.push(t);
+      partes.push(botonTerminar());
     } else partes.push(el("p", { class: "espera" }, "Esperando al anfitrión…"));
     return partes;
   }

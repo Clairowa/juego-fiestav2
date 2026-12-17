@@ -1874,3 +1874,15 @@ button.ab-carta[aria-pressed="true"] {
   91% { transform: rotate(-6deg) scale(.94); }
 }
 @keyframes shot-pop { from { opacity: 0; transform: translateY(12px) scale(.65); } 75% { transform: scale(1.08); } }
+
+/* La galería local se abre en la página, sin cubrir ni desactivar la partida. */
+.social .elenco-local {
+  position: static;
+  order: 4;
+  flex: 0 1 340px;
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  max-height: none;
+}
+.elenco-local .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); }

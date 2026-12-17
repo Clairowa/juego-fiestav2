@@ -1,6 +1,6 @@
-import { alarma } from "./ciclo.js?v=15.1.2";
-import { el, conSvg } from "./dom.js?v=15.1.2";
-import { svg } from "./characters.js?v=15.1.2";
+import { alarma } from "./ciclo.js?v=15.1.3";
+import { el, conSvg } from "./dom.js?v=15.1.3";
+import { svg } from "./characters.js?v=15.1.3";
 
 const arte = [
   [
@@ -279,6 +279,7 @@ export function instalar({
       boton("Cerrar", () => gente.replaceChildren()),
     );
     pintar();
+    gente.scrollIntoView({ block: "nearest" });
   }
   const crear = (i) => {
     const b = boton("", () => elegir(i));
@@ -286,9 +287,23 @@ export function instalar({
     b.append(icono(i));
     return b;
   };
+  const ampliar = boton("+", () => {
+    if (canal) return mas.showModal();
+    if (mas.open) return mas.close();
+    // En un solo celular, la galería comparte espacio con los controles de ronda.
+    gente.replaceChildren();
+    mas.show();
+    ampliar.setAttribute("aria-expanded", "true");
+    mas.scrollIntoView({ block: "nearest" });
+  });
+  if (!canal) {
+    mas.classList.add("elenco-local");
+    ampliar.setAttribute("aria-expanded", "false");
+    mas.addEventListener("close", () => ampliar.setAttribute("aria-expanded", String(mas.open)));
+  }
   botones.append(
     ...[1, 0, 2, 3, 4].map(crear),
-    boton("+", () => mas.showModal()),
+    ampliar,
   );
   botones.lastChild.setAttribute("aria-label", "Más reacciones");
   mas.append(
@@ -319,6 +334,7 @@ export function instalar({
     const clave = [f.q, f.fase, f.item?.id, ...activos().sort()].join("-");
     if (fase !== clave) {
       limpiarEfectos();
+      if (!canal) bloqueo = 0;
       fase = clave;
       desde = ahora() - 150;
       votos.clear();

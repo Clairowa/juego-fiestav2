@@ -6,8 +6,8 @@ import {
   aplicar,
   participantes,
   mazo,
-} from "../games/fiesta-cards.js?v=15.1.2";
-import { vistas, decode } from "../js/cards-protocol.js?v=15.1.2";
+} from "../games/fiesta-cards.js?v=15.1.3";
+import { vistas, decode } from "../js/cards-protocol.js?v=15.1.3";
 const datos = JSON.parse(
   readFileSync(
     new URL("../data/content/fiesta-cards/mazo.json", import.meta.url),
@@ -81,7 +81,7 @@ test("Un fantasma puede regresar una única vez y no interviene en la final", ()
 });
 
 test("Los tres mazos de preguntas +18 quedan separados en todas las categorías", async () => {
-  const {mazoPartida} = await import("../js/content-manager.js?v=15.1.2");
+  const {mazoPartida} = await import("../js/content-manager.js?v=15.1.3");
   const leer = ruta => JSON.parse(readFileSync(new URL("../data/"+ruta,import.meta.url)));
   for(const m of leer("games.json").modos.filter(m=>m.contenido?.includes("adultos.json"))){
     const items=m.contenido.flatMap(file=>leer("content/"+m.id+"/"+file).items);

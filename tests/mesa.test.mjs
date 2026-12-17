@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=15.1.2";
-import { filtrar } from "../js/content-manager.js?v=15.1.2";
-import imp from "../games/el-impostor.js?v=15.1.2";
-import bomba from "../games/bomba-de-palabras.js?v=15.1.2";
-import conoce from "../games/cuanto-me-conoces.js?v=15.1.2";
-import tabu from "../games/palabra-prohibida.js?v=15.1.2";
+import { crear, mover, pantalla } from "../js/mesa.js?v=15.1.3";
+import { filtrar } from "../js/content-manager.js?v=15.1.3";
+import imp from "../games/el-impostor.js?v=15.1.3";
+import bomba from "../games/bomba-de-palabras.js?v=15.1.3";
+import conoce from "../games/cuanto-me-conoces.js?v=15.1.3";
+import tabu from "../games/palabra-prohibida.js?v=15.1.3";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));

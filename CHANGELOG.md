@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 15.1.3 — Reacciones en un solo celular
+- La galería se abre debajo de la partida y permite avanzar o terminar sin cerrarla. La espera tras una reacción grupal se reinicia al cambiar de fase.
+- Confirmar el fin de la partida conserva los botones en pantalla.
+
 ## 15.1.2 — Shots en Verdad o Reto
 - Puedes cancelar antes de gastar el salvavidas. La tirada revela los shots y una propuesta para todo el grupo. El brindis es opcional.
 
