@@ -40,3 +40,11 @@ export function leer(codigo, datos, nivel) {
     codigo,
   };
 }
+
+// Una sola decisión para todo el grupo. En línea el anfitrión guarda también
+// las agendas vacías para que una reconexión no recupere misiones anteriores.
+export function planDePartida(ids, total, azar = Math.random) {
+  if (total >= 2 && ids.length >= 2 && azar() < 0.4)
+    return repartir(ids, total, azar);
+  return Object.fromEntries(ids.map(id => [id, {}]));
+}

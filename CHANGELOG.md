@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 15.2.3 — Mensajes privados ocasionales
+- Las misiones privadas se sortean una sola vez por partida, tanto en línea como en un solo celular.
+- En las partidas sin misiones, el grupo juega sin interrupciones del buzón.
+
 ## 15.2.2 — Insignias para la fiesta
 - La guía de eventos muestra ilustraciones por juego y tarjetas de colores para las sorpresas y los beneficios.
 - Las mismas insignias acompañan las sorpresas, los retos de equipo, las consignas y los poderes de la ruleta en partida.

@@ -1,5 +1,5 @@
 // Dibujos locales. El título solo elige el diseño, nunca se inserta en el SVG.
-import { conSvg } from "./dom.js?v=15.2.2";
+import { conSvg } from "./dom.js?v=15.2.3";
 
 const dibujos = {
   rayo: ["sun", '<path d="M22 3 6 23h11l-1 14 18-22H22z"/><path d="m13 7-3-3M6 14l-4-1m26 15 5 4"/>'],

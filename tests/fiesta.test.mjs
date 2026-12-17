@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { maxVueltas, rondaActual } from "../js/game-engine.js?v=15.2.2";
-import { elegirParejas, mazoPartida } from "../js/content-manager.js?v=15.2.2";
-import { crearTransporteLocal } from "../js/transport-local.js?v=15.2.2";
-import juego from "../games/verdad-o-reto.js?v=15.2.2";
-import probable from "../games/quien-es-mas-probable.js?v=15.2.2";
+import { maxVueltas, rondaActual } from "../js/game-engine.js?v=15.2.3";
+import { elegirParejas, mazoPartida } from "../js/content-manager.js?v=15.2.3";
+import { crearTransporteLocal } from "../js/transport-local.js?v=15.2.3";
+import juego from "../games/verdad-o-reto.js?v=15.2.3";
+import probable from "../games/quien-es-mas-probable.js?v=15.2.3";
 
 const leer = (ruta) =>
   JSON.parse(readFileSync(new URL("../data/" + ruta, import.meta.url)));

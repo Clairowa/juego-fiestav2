@@ -1,6 +1,6 @@
-import { alarma } from "./ciclo.js?v=15.2.2";
-import { el, conSvg } from "./dom.js?v=15.2.2";
-import { svg } from "./characters.js?v=15.2.2";
+import { alarma } from "./ciclo.js?v=15.2.3";
+import { el, conSvg } from "./dom.js?v=15.2.3";
+import { svg } from "./characters.js?v=15.2.3";
 
 const arte = [
   [

@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { premios, sorpresa } from "../js/dinamica.js?v=15.2.2";
-import ab from "../games/a-o-b.js?v=15.2.2";
-import nunca from "../games/yo-nunca-nunca.js?v=15.2.2";
-import quien from "../games/quien-es-mas-probable.js?v=15.2.2";
-import reto from "../games/verdad-o-reto.js?v=15.2.2";
+import { premios, sorpresa } from "../js/dinamica.js?v=15.2.3";
+import ab from "../games/a-o-b.js?v=15.2.3";
+import nunca from "../games/yo-nunca-nunca.js?v=15.2.3";
+import quien from "../games/quien-es-mas-probable.js?v=15.2.3";
+import reto from "../games/verdad-o-reto.js?v=15.2.3";
 const jugadores = ["Ana", "Leo", "Sol"].map((name) => ({ id: name, name }));
 const resumen = (j, respuestas) =>
   premios(j, { jugadores, historial: [{ respuestas }] });
@@ -100,7 +100,7 @@ test("El catálogo contiene títulos únicos e instrucciones completas", () => {
   }
 });
 
-import { grupos } from "../js/guia-eventos.js?v=15.2.2";
+import { grupos } from "../js/guia-eventos.js?v=15.2.3";
 test("La guía agrupa todas las sorpresas por juego y comparte las pausas", () => {
   const claves = Object.values(grupos).flatMap(g => Object.keys(g));
   assert.deepEqual([...claves, "pausa"].sort(), Object.keys(eventos).sort());

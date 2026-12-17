@@ -1,8 +1,8 @@
-import { insignia } from "./insignias.js?v=15.2.2";
-import { celebrar, retrato } from "./marcador.js?v=15.2.2";
-import { rarezas } from "./sorteo.js?v=15.2.2";
-import { el } from "./dom.js?v=15.2.2";
-import { leer, repartir } from "./sorteo.js?v=15.2.2";
+import { insignia } from "./insignias.js?v=15.2.3";
+import { celebrar, retrato } from "./marcador.js?v=15.2.3";
+import { rarezas } from "./sorteo.js?v=15.2.3";
+import { el } from "./dom.js?v=15.2.3";
+import { leer, planDePartida } from "./sorteo.js?v=15.2.3";
 export function crearMisiones({ canal, contexto, turnos }) {
   const zona = el("div", { class: "misiones" });
   const entrada = el("div", { class: "buzon" });
@@ -333,7 +333,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
       entrada.textContent = "Misiones no disponibles. La partida continúa.";
       return;
     }
-    if (!plan) return;
+    if (!plan || !datos) return;
     if (canal) {
       const m = encontrar(f.yo);
       if (m)
@@ -368,16 +368,15 @@ export function crearMisiones({ canal, contexto, turnos }) {
   async function preparar() {
     preparando = true;
     try {
+      if (!canal) {
+        plan = planDePartida(f.jugadores.map(j => j.id), total);
+        if (!Object.values(plan).some(agenda => Object.keys(agenda).length)) return;
+      }
       datos ??= await fetch("data/content/ruleta.json", {
         cache: "no-cache",
       }).then((res) => res.json());
       if (fin) return;
-      if (!canal)
-        plan = repartir(
-          f.jugadores.map((j) => j.id),
-          total,
-        );
-      else {
+      if (canal) {
         const propio = await canal.privado();
         if (fin) return;
         if (!propio || propio.primera !== f.sala.meta.order[0]) throw Error();

@@ -1,13 +1,13 @@
-import { insignia } from "./insignias.js?v=15.2.2";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=15.2.2";
-import { cicloPartida, alarma } from "./ciclo.js?v=15.2.2";
-import { marcador, celebrar } from "./marcador.js?v=15.2.2";
-import { el, conSvg } from "./dom.js?v=15.2.2";
-import { svg } from "./characters.js?v=15.2.2";
-import { ir, regresar } from "./navigation.js?v=15.2.2";
-import { crear, mover, pantalla } from "./mesa.js?v=15.2.2";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=15.2.2";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=15.2.2";
+import { insignia } from "./insignias.js?v=15.2.3";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=15.2.3";
+import { cicloPartida, alarma } from "./ciclo.js?v=15.2.3";
+import { marcador, celebrar } from "./marcador.js?v=15.2.3";
+import { el, conSvg } from "./dom.js?v=15.2.3";
+import { svg } from "./characters.js?v=15.2.3";
+import { ir, regresar } from "./navigation.js?v=15.2.3";
+import { crear, mover, pantalla } from "./mesa.js?v=15.2.3";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=15.2.3";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=15.2.3";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -215,7 +215,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=15.2.2")).default;
+  const j = (await import("../" + modo.modulo + "?v=15.2.3")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   let config = opciones();

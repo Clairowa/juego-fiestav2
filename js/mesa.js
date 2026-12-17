@@ -1,4 +1,4 @@
-import { barajar, elegirOrden } from "./content-manager.js?v=15.2.2";
+import { barajar, elegirOrden } from "./content-manager.js?v=15.2.3";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t

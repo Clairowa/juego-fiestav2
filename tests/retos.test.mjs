@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {capacidad, elegirParejas, mazoPartida, validar} from "../js/content-manager.js?v=15.2.2";
-import {opciones, confirmarGrupo} from "../js/ajustes-partida.js?v=15.2.2";
+import {capacidad, elegirParejas, mazoPartida, validar} from "../js/content-manager.js?v=15.2.3";
+import {opciones, confirmarGrupo} from "../js/ajustes-partida.js?v=15.2.3";
 
 const leer = ruta => JSON.parse(readFileSync(new URL("../data/" + ruta, import.meta.url), "utf8"));
 const modo = leer("games.json").modos.find(m => m.id === "verdad-o-reto");

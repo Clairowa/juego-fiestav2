@@ -1,8 +1,8 @@
-import { insignia } from "./insignias.js?v=15.2.2";
+import { insignia } from "./insignias.js?v=15.2.3";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el, conSvg } from "./dom.js?v=15.2.2";
-import { eventos } from "./dinamica.js?v=15.2.2";
-import { rarezas } from "./sorteo.js?v=15.2.2";
+import { el, conSvg } from "./dom.js?v=15.2.3";
+import { eventos } from "./dinamica.js?v=15.2.3";
+import { rarezas } from "./sorteo.js?v=15.2.3";
 
 export const grupos = {
   "quien-es-mas-probable": { "ganador-quien": "Una persona gana", "empate-quien": "Empate" },
@@ -38,7 +38,7 @@ async function leer(url) {
 
 export async function mostrarEventos(zona, modos) {
   const [catalogo, ruleta] = await Promise.all([
-    leer("data/content/eventos.json?v=15.2.2"), leer("data/content/ruleta.json?v=15.2.2"),
+    leer("data/content/eventos.json?v=15.2.3"), leer("data/content/ruleta.json?v=15.2.3"),
   ]);
   if (!zona.isConnected) return;
   const comunes = modos.filter(m => grupos[m.id]).map(m => m.nombre).join(" · ");
@@ -62,7 +62,7 @@ export async function mostrarEventos(zona, modos) {
     bloque("Reacción colectiva", "La mayoría activa una animación",
       ficha("¡Todos a una!", "Si más de la mitad elige la misma reacción en ocho segundos, se activa un efecto grupal. No cambia el resultado.")),
     bloque("Ruleta de misiones", "Completa tu misión para usar un poder",
-      el("p", {}, "Desde la segunda o tercera ronda, una o dos personas reciben una misión privada. Al cumplirla se anuncia el logro. Los poderes se acuerdan en grupo y no modifican votos ni puntos."),
+      el("p", {}, "Solo algunas partidas tienen misiones. Si salen, una o dos personas reciben un mensaje privado en la segunda o tercera ronda. Al cumplirla se anuncia el logro. Los poderes se acuerdan en grupo y no modifican votos ni puntos."),
       ...rarezas.map((nombre, i) => bloque(nombre, [60,30,10][i] + " % · Hasta " + (i+2) + " rondas",
         ...ruleta.niveles.slice(0,2).flatMap((nivel, n) => [
           el("h3", {}, n ? "Picante" : "Normal"),

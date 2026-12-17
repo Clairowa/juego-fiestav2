@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { leer, repartir } from "../js/sorteo.js?v=15.2.2";
+import { leer, repartir, planDePartida } from "../js/sorteo.js?v=15.2.3";
 const datos = JSON.parse(readFileSync("data/content/ruleta.json", "utf8"));
 test("Sin sorteo en la primera ronda y una sola misión en parejas", () => {
   assert.deepEqual(repartir(["a", "b"], 1), { a: {}, b: {} });
@@ -60,4 +60,18 @@ test("Cada misión y cada beneficio tienen texto propio entre niveles", () => {
   const filas = datos.niveles.flat();
   assert.equal(new Set(filas.flatMap((f) => f.retos)).size, 36);
   assert.equal(new Set(filas.flatMap((f) => f.poderes)).size, 27);
+});
+
+test("Una sola decisión por partida, con agendas vacías para todo el grupo si no hay misiones", () => {
+  const ids = ["a", "b", "c", "d", "e", "f"];
+  for (const total of [2, 3, 50]) {
+    let llamadas = 0;
+    const plan = planDePartida(ids, total, () => { llamadas++; return 0.4; });
+    assert.equal(llamadas, 1);
+    assert.deepEqual(Object.keys(plan), ids);
+    for (const id of ids) assert.deepEqual(plan[id], {});
+    const activo = planDePartida(ids, total, () => 0.399);
+    assert.equal(ids.filter(id => activo[id].m2).length, 2);
+  }
+  assert.deepEqual(planDePartida(["a", "b"], 1, () => 0), { a: {}, b: {} });
 });
