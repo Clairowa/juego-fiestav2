@@ -29,7 +29,7 @@ En **¿De quién es?**, cada participante puede cambiar de consigna una vez o pa
 
 En línea el borrador vive en memoria del celular. Al recargar antes de publicarlo hay que reescribirlo o retirarlo. Al publicar, la pantalla del grupo oculta la autoría hasta el recuento, pero el anfitrión puede deducirla en los datos de la mesa. El texto se elimina del estado y de las vistas al cerrar esa votación. Si todos abandonan sin terminar, la sala puede conservar la respuesta ya publicada de la votación en curso. Eviten información sensible.
 
-En Bomba de palabras, el anfitrión o quien configure el celular puede desactivar «Consignas al explotar» antes de empezar. Con la opción activa, quien pierde una vida recibe una propuesta breve, incluso en la última explosión. Se puede ignorar sin penalización. En las categorías personalizadas, `[nombre]` se sustituye por un participante y permanece igual hasta la explosión.
+En Bomba de palabras, el color y los temblores son falsas alarmas independientes del reloj secreto. El anfitrión o quien configure el celular puede desactivar «Consignas al explotar» antes de empezar. Con la opción activa, quien pierde una vida recibe una propuesta breve, incluso en la última explosión. Se puede ignorar sin penalización. En las categorías personalizadas, `[nombre]` se sustituye por un participante y permanece igual hasta la explosión.
 
 En Palabra prohibida, quien configura la partida puede combinar seis temas con Mezclado, Solo peruano o Solo general. Si el mazo se agota, se repite. En una de las dos vueltas, ambos equipos reciben un reto opcional antes de sus 45 segundos. Al final, el equipo que pierde recibe una misión de grupo opcional. En empate no hay misión. Estas dinámicas no cambian la puntuación.
 
@@ -40,6 +40,7 @@ Los cuatro juegos de preguntas tienen **1038 ítems activos**. Hay 948 de Normal
 En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picante. En local, quien maneja el teléfono confirma la edad y el acuerdo del grupo. En línea, el anfitrión confirma el acuerdo antes de iniciar y cada dispositivo acepta antes de ver cartas. La sala no espera una votación unánime. Es una declaración voluntaria y los JSON de GitHub Pages son públicos. Al volver al lobby desde +18 se restablece Normal.
 
 ## Dinámicas opcionales
+- En Modos de juego → Eventos y beneficios puedes consultar las sorpresas por juego, las misiones y sus poderes.
 - Cada tres rondas completas de los cuatro juegos de preguntas se propone una actividad opcional. En Verdad o reto cuenta la última elección de la vuelta. Si se pasa, se ofrece una actividad neutral. Los textos están en `data/content/eventos.json`. Al agotar una categoría se usan las propuestas generales. No se envían respuestas adicionales a Firebase.
 
 - El botón de sonido del inicio activa efectos de cartas, votos, resultados, ruleta y cuenta atrás. La preferencia queda guardada en el dispositivo.

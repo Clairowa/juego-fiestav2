@@ -1,4 +1,4 @@
-const eventos = [
+export const eventos = [
   [
     "¡Modo estatua!",
     "Congélense en una pose dramática. Quien se ría primero hace de fotógrafo imaginario.",

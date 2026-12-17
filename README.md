@@ -48,9 +48,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 15.2.0
+## Novedades de la versión 15.2.1
 
-- Palabra prohibida estrena 200 cartas, filtros por tema y origen, y retos de equipo.
-- Bomba de palabras suma 150 categorías en total, una mecha animada y consignas opcionales al explotar.
-- ¿Cuánto me conoces? renueva sus preguntas y añade ¿De quién es? con 40 consignas para adivinar quién escribió cada respuesta.
-- Los tres juegos estrenan animaciones. Se retira un logo sin uso.
+- La bomba salta, tiembla y se pone roja sin revelar cuándo explotará. Se retira la barra de tiempo.
+- En Modos de juego → Eventos y beneficios puedes consultar las sorpresas de cada juego y los poderes de la ruleta.

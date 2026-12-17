@@ -1,12 +1,12 @@
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=15.2.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=15.2.0";
-import { marcador, celebrar } from "./marcador.js?v=15.2.0";
-import { el, conSvg } from "./dom.js?v=15.2.0";
-import { svg } from "./characters.js?v=15.2.0";
-import { ir, regresar } from "./navigation.js?v=15.2.0";
-import { crear, mover, pantalla } from "./mesa.js?v=15.2.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=15.2.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=15.2.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=15.2.1";
+import { cicloPartida, alarma } from "./ciclo.js?v=15.2.1";
+import { marcador, celebrar } from "./marcador.js?v=15.2.1";
+import { el, conSvg } from "./dom.js?v=15.2.1";
+import { svg } from "./characters.js?v=15.2.1";
+import { ir, regresar } from "./navigation.js?v=15.2.1";
+import { crear, mover, pantalla } from "./mesa.js?v=15.2.1";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=15.2.1";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=15.2.1";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -152,7 +152,7 @@ export function interfaz(
           el("strong", {}, titulo), el("p", {}, lista[indice % lista.length])));
       }).catch(() => {}); // Un extra opcional nunca bloquea el turno.
     }
-    if (v.clock || v.fase === "bomba") mostrarTiempo(tarjeta, v, reloj, ahora);
+    if (v.clock) mostrarTiempo(tarjeta, v, reloj, ahora);
     box.append(tarjeta);
     const tablero = v.panel && marcador(v, personajes, local);
     if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
@@ -213,7 +213,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=15.2.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=15.2.1")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   let config = opciones();

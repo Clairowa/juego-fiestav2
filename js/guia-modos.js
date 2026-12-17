@@ -1,7 +1,7 @@
 // Guía de consulta del menú. No interviene en la selección ni en las partidas.
-import { el, conSvg } from "./dom.js?v=15.2.0";
-import { ir, regresar } from "./navigation.js?v=15.2.0";
-import { cargarModos } from "./catalog.js?v=15.2.0";
+import { el, conSvg } from "./dom.js?v=15.2.1";
+import { ir, regresar } from "./navigation.js?v=15.2.1";
+import { cargarModos } from "./catalog.js?v=15.2.1";
 
 const modalidad = { online: "En línea", local: "Un solo celular" };
 const estadoTexto = m => m.estado === "disponible" ? "Disponible" : "Próximamente";
@@ -88,10 +88,26 @@ export async function pintarGuiaModos(app, datos = {}, contexto) {
   }
   if (contexto && !contexto.vigente()) return;
   contenedor.replaceChildren();
+  if (datos.eventos) {
+    contenedor.append(volver("Modos de juego", () => regresar("catalogo", { consulta: true })),
+      cabecera("FIESTA PARTY", "Eventos", "Descubre qué puede pasar y qué puedes ganar. Participar siempre es opcional."));
+    const zona = el("div", {class:"guia-eventos"}, "Cargando eventos…");
+    contenedor.append(zona);
+    try {
+      const guia = await import("./guia-eventos.js?v=15.2.1");
+      if (zona.isConnected) await guia.mostrarEventos(zona, modos);
+    } catch {
+      zona.textContent = "No se pudieron cargar los eventos. Vuelve a abrir la guía.";
+    }
+    return;
+  }
+  const eventos = el("button", {class:"btn play enlace-eventos", type:"button"}, "⚡ Eventos y beneficios →");
+  eventos.onclick = () => ir("catalogo", {consulta:true, eventos:true});
   const m = datos.reglas && modos.find(x => x.id === datos.reglas);
   if (m) return detalle(contenedor, m);
   contenedor.append(volver("Volver al menú", () => regresar("menu")),
     cabecera("GUÍA DE LA FIESTA", "Modos de juego", "Conoce las reglas antes de empezar. Toca cualquier juego para descubrir cómo se juega."),
+    eventos,
     el("div", {class:"guia-resumen"}, chip(modos.filter(x=>x.estado==="disponible").length + " disponibles", "guia-disponible"),
       chip(modos.filter(x=>x.estado!=="disponible").length + " próximamente", "guia-pendiente")),
     el("div", {class:"guia-grid"}, ...modos.map(tarjeta)));

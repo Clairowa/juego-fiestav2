@@ -1,13 +1,13 @@
-import { progreso, transicion } from "../js/mesa-efectos.js?v=15.2.0";
+import { progreso, transicion } from "../js/mesa-efectos.js?v=15.2.1";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=15.2.0";
-import { filtrar, validar } from "../js/content-manager.js?v=15.2.0";
-import imp from "../games/el-impostor.js?v=15.2.0";
-import bomba from "../games/bomba-de-palabras.js?v=15.2.0";
-import conoce from "../games/cuanto-me-conoces.js?v=15.2.0";
-import tabu from "../games/palabra-prohibida.js?v=15.2.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=15.2.1";
+import { filtrar, validar } from "../js/content-manager.js?v=15.2.1";
+import imp from "../games/el-impostor.js?v=15.2.1";
+import bomba from "../games/bomba-de-palabras.js?v=15.2.1";
+import conoce from "../games/cuanto-me-conoces.js?v=15.2.1";
+import tabu from "../games/palabra-prohibida.js?v=15.2.1";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));
@@ -304,12 +304,17 @@ test("Bomba: la consigna pertenece a quien pierde vida, también en la última e
   }
 });
 
-test("Mecha compartida sin reiniciar al pasar ni repetir efectos al reconectar", () => {
+test("Bomba sin plazo visible ni efectos repetidos al reconectar", () => {
   const s = paso(bomba, paso(bomba, nuevo(bomba, 3, false)));
   const v = pantalla(bomba, s);
   const sig = paso(bomba, s);
   const pase = pantalla(bomba, sig);
-  assert.deepEqual(pase.efecto, v.efecto);
+  assert.equal(sig.end, s.end);
+  for (const vista of [v, pase, pantalla(bomba, paso(bomba, paso(bomba, nuevo(bomba, 3))), 1)]) {
+    assert.equal(vista.efecto, undefined);
+    assert.equal(vista.clock, undefined);
+    assert.equal(vista.end, undefined);
+  }
   assert.equal(progreso(0, s.end, s.end / 2), .5);
   assert.equal(progreso(0, s.end, -1), 1);
   assert.equal(progreso(0, s.end, s.end + 1), 0);

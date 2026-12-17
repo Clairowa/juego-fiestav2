@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 15.2.1 — Falsas alarmas y guía de eventos
+- La bomba salta, tiembla y se pone roja sin revelar cuándo explotará. Se retira la barra de tiempo.
+- En Modos de juego → Eventos y beneficios puedes consultar las sorpresas de cada juego y los poderes de la ruleta.
+
 ## 15.2.0 — Tres juegos con sabor peruano
 - Palabra prohibida estrena 200 cartas, filtros por tema y origen, y retos de equipo.
 - Bomba de palabras suma 150 categorías en total, una mecha animada y consignas opcionales al explotar.

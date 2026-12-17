@@ -1,4 +1,4 @@
-import { el, conSvg } from "./dom.js?v=15.2.0";
+import { el, conSvg } from "./dom.js?v=15.2.1";
 
 function vaso() {
   return conSvg("span", { class: "shot-vaso", "aria-hidden": "true" },

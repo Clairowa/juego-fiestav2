@@ -1,4 +1,4 @@
-import { azar, limpia } from "../js/mesa.js?v=15.2.0";
+import { azar, limpia } from "../js/mesa.js?v=15.2.1";
 function siguiente(s) {
   const otros = s.names.map((_, i) => i).filter((i) => s.lives[i] && i !== s.i);
   s.i =
@@ -40,7 +40,6 @@ export function vista(s) {
           .filter(Boolean)
           .join("\n"),
         panel: { tipo: "vidas", valores: s.lives },
-        efecto: { inicio: s.encendida ?? s.end - 45000, fin: s.end },
         campo: s.online ? "Tu respuesta" : null,
         buttons: ["Pasar bomba"],
       };
@@ -66,7 +65,6 @@ export function actuar(s, a, t, now) {
     if (s.deck[s.pos % s.deck.length].text.includes("[nombre]")) {
       s.protagonista = ((s.protagonista ?? s.semilla ?? 0) + 1) % s.names.length;
     }
-    s.encendida = now;
     s.end = now + 20000 + azar(25001);
     s.used = [];
     s.last = "";

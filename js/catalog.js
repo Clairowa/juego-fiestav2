@@ -1,8 +1,8 @@
 // Catálogo de modos de juego (Etapa 3). Lee data/games.json: agregar un modo es agregar una entrada ahí,
 // su archivo en games/ y su contenido en data/content/. Este archivo y el menú no se tocan.
-import { el, conSvg } from "./dom.js?v=15.2.0";
-import { ir, regresar } from "./navigation.js?v=15.2.0";
-import { estado } from "./state.js?v=15.2.0";
+import { el, conSvg } from "./dom.js?v=15.2.1";
+import { ir, regresar } from "./navigation.js?v=15.2.1";
+import { estado } from "./state.js?v=15.2.1";
 
 const ESTADOS = { disponible: "Disponible", proximamente: "Próximamente" };
 const MODALIDADES = { online: "En línea", local: "Un solo celular" };

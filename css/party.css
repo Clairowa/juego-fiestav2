@@ -1912,10 +1912,12 @@ button.ab-carta[aria-pressed="true"] {
   transform-origin: left;
   transform: scaleX(var(--restante));
 }
-.mecha .tiempo-mesa { width: 118px; }
-.mecha i, .mecha svg circle { background: var(--mesa); fill: var(--mesa); }
+.mecha > svg { width: 132px; height: 99px; overflow: visible; }
+.mecha svg circle { fill: var(--mesa); }
+.mecha svg .falsa-alarma { fill: var(--red); opacity: 0; }
+.mecha svg path:nth-of-type(2) { stroke: var(--sun); }
 .mecha svg text { fill: var(--sobre-color); }
-.urgente .tiempo-mesa i, .urgente .mecha svg circle {
+.urgente .tiempo-mesa i {
   background: var(--red);
   fill: var(--red);
 }
@@ -1941,9 +1943,30 @@ button.ab-carta[aria-pressed="true"] {
     to { transform: scaleX(0); }
   }
   .urgente .tiempo-mesa { animation: pulsoMesa .55s infinite alternate; }
-  .mecha > svg { animation: pulsoMesa 1s infinite alternate; }
-  .urgente .mecha > svg { animation: temblorMesa .36s infinite; }
-  .inminente .mecha > svg { animation-duration: .17s; }
+  .mecha > svg { animation: susto var(--ciclo) var(--salto) infinite; }
+  .mecha .falsa-alarma { animation: amago var(--ciclo) var(--salto) infinite; }
+  .mecha svg path:nth-of-type(2) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: chisporroteo .52s infinite alternate;
+  }
+  @keyframes chisporroteo {
+    from { transform: scale(.62) rotate(-25deg); opacity: .58; }
+    to { transform: scale(1.35) rotate(55deg); }
+  }
+  @keyframes amago {
+    0%, 15%, 44%, 70%, 91%, 100% { opacity: 0; }
+    25%, 38%, 76%, 83% { opacity: 1; }
+  }
+  @keyframes susto {
+    0%, 18%, 46%, 72%, 91%, 100% { transform: none; }
+    10%, 60% { transform: translateY(-6px) rotate(6deg); }
+    26%, 32%, 38% { transform: translateX(-4px) rotate(-8deg) scale(1.12); }
+    29%, 35% { transform: translateX(4px) rotate(8deg) scale(1.14); }
+    42%, 88% { transform: scale(1.09,.88); }
+    79% { transform: translateY(-12px) rotate(-12deg) scale(1.17); }
+    84% { transform: translateY(-5px) rotate(9deg); }
+  }
   @keyframes pulsoMesa {
     to { transform: scale(1.08); opacity: .76; }
   }
@@ -1955,6 +1978,7 @@ button.ab-carta[aria-pressed="true"] {
     display: block;
     top: 0;
     left: calc(50% - 44px);
+    margin-top: 16.5px;
     animation: lanzarMesa .48s ease-in both;
   }
   @keyframes lanzarMesa {

@@ -1,7 +1,7 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=15.2.0";
-import { celebrar } from "./marcador.js?v=15.2.0";
+import { el } from "./dom.js?v=15.2.1";
+import { celebrar } from "./marcador.js?v=15.2.1";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";
@@ -24,22 +24,18 @@ export function progreso(inicio, fin, ahora) {
 // Un solo reloj por pantalla. CSS interpola entre los extremos y la misma
 // alarma actualiza las cifras o la versión sin movimiento, sin recrear nodos.
 export function mostrarTiempo(tarjeta, v, reloj, ahora) {
-  const bomba = v.fase === "bomba";
-  const fin = bomba ? v.efecto?.fin : v.clock;
-  if (!fin) return;
-  const inicio = bomba ? v.efecto.inicio : fin - 45000;
+  const fin = v.clock;
+  const inicio = fin - 45000;
   const barra = el("div", { class: "tiempo-mesa", "aria-hidden": "true" }, el("i", {}));
-  const contador = bomba ? null : el("strong", { class: "chip suave" });
-  if (bomba) tarjeta.querySelector(".mecha").append(barra);
-  else tarjeta.prepend(contador, barra);
+  const contador = el("strong", { class: "chip suave" });
+  tarjeta.prepend(contador, barra);
   barra.style.setProperty("--duracion", (fin - inicio) + "ms");
   barra.style.setProperty("--desfase", Math.min(0, inicio - ahora()) + "ms");
   function tick() {
     const t = ahora();
     const segundos = Math.max(0, Math.ceil((fin - t) / 1000));
-    if (contador) contador.textContent = segundos + " s";
-    tarjeta.classList.toggle("urgente", segundos <= (bomba ? 6 : 10));
-    tarjeta.classList.toggle("inminente", segundos <= 3);
+    contador.textContent = segundos + " s";
+    tarjeta.classList.toggle("urgente", segundos <= 10);
     barra.style.setProperty("--restante", progreso(inicio, fin, t));
     if (segundos) reloj.hasta(fin - (segundos - 1) * 1000, tick);
   }
@@ -55,6 +51,19 @@ function temporal(padre, nodo) {
 }
 
 export function efectosMesa(box, tarjeta, antes, v) {
+  // Cada pase arranca en un punto distinto del susto. Nunca consulta el plazo real.
+  if (v.fase === "bomba") {
+    const mecha = tarjeta.querySelector(".mecha");
+    const cuerpo = mecha?.querySelector("circle");
+    if (cuerpo) {
+      const rojo = cuerpo.cloneNode();
+      rojo.classList.add("falsa-alarma");
+      cuerpo.after(rojo);
+      const ciclo = 5 + Math.random() * 5;
+      mecha.style.setProperty("--ciclo", ciclo + "s");
+      mecha.style.setProperty("--salto", -Math.random() * ciclo + "s");
+    }
+  }
   const cambio = transicion(antes, v);
   if (v.fase === "describe" && (cambio || antes?.fase !== "describe"))
     tarjeta.classList.add("nueva-carta");

@@ -111,3 +111,24 @@
 }
 
 :root[data-theme="dark"] .guia-num { color: var(--acento-texto); }
+
+.enlace-eventos { width: 100%; margin-top: 12px; }
+.guia-eventos { padding-bottom: 24px; }
+.guia-eventos h2 { margin: 22px 0 6px; font: 24px var(--title); }
+.guia-eventos h3 { margin: 15px 0 4px; font: 19px var(--title); }
+.guia-eventos details {
+  margin-top: 12px;
+  border: var(--edge);
+  border-radius: 15px;
+  box-shadow: var(--lift);
+  background: var(--panel);
+  padding: 12px;
+}
+.guia-eventos summary { cursor: pointer; font: 20px var(--title); }
+.guia-eventos small { display: block; margin-top: 3px; font: 800 14px var(--body, sans-serif); color: var(--suave); }
+.guia-eventos details[open] { border-top: 5px solid var(--sun); }
+.guia-eventos .guia-modalidad { background: var(--bg); }
+.guia-eventos p { margin: 7px 0; }
+.guia-eventos > details { border-left: 7px solid var(--evento, var(--sun)); }
+.guia-eventos summary::marker { color: var(--texto); }
+.guia-eventos summary { color: var(--texto); }
