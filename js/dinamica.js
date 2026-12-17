@@ -1,86 +1,106 @@
-export const eventos = [
-  [
-    "¡Modo estatua!",
-    "Congélense en una pose dramática. Quien se ría primero hace de fotógrafo imaginario.",
-  ],
-  [
-    "Juicio exprés",
-    "Alguien defiende el resultado con la peor excusa posible. El resto hace de jurado.",
-  ],
-  [
-    "¡En cámara lenta!",
-    "Repitan su reacción al resultado como si fuera el final de una telenovela.",
-  ],
-  [
-    "Festival de emojis",
-    "A la cuenta de tres, todos manden una reacción. ¿Cuántos coincidieron?",
-  ],
-  [
-    "Última hora",
-    "Den la noticia de esta ronda como si acabara de caer un meteorito.",
-  ],
-  [
-    "Premios de cine",
-    "Improvisen un discurso de agradecimiento de cinco palabras. ¡Se vale llorar de mentira!",
-  ],
-  [
-    "El doblaje",
-    "Una persona mueve los labios y otra le inventa una frase sobre esta ronda.",
-  ],
-  [
-    "Portada de disco",
-    "Pongan cara de banda recién separada. Inventen el nombre del álbum.",
-  ],
-];
+// El catálogo es opcional. Una conexión lenta no debe frenar el inicio.
+let carga;
+export function cargarEventos() {
+  if (!carga) {
+    const controlador = new AbortController();
+    const limite = setTimeout(() => controlador.abort(), 2500);
+    carga = fetch("data/content/eventos.json?v=16.0.0", { signal: controlador.signal })
+      .then(r => {
+        if (!r.ok) throw Error("No se pudo leer el catálogo de eventos");
+        return r.json();
+      })
+      .catch(() => { carga = null; return {}; })
+      .finally(() => clearTimeout(limite));
+  }
+  return carga;
+}
 
-// Cada grupo usa el resumen público del propio juego. Nunca leemos nombres
-// ni identificamos a quienes contestaron en Yo nunca nunca.
-function categoria(juego, ronda, jugadores) {
-  if (juego.tipoRespuesta === "turno") return ronda.item?.type ?? "pausa";
-  const r = juego.resumir(ronda.respuestas, jugadores);
-  if (!r.total) return "pausa";
-  switch (juego.id) {
-    case "a-o-b":
-      if (r.mayoria === "empate") return "empate-ab";
-      return r.a && r.b ? "mayoria-ab" : "acuerdo-ab";
-    case "quien-es-mas-probable":
-      return r.ganadores.length > 1 ? "empate-quien" : "ganador-quien";
-    case "yo-nunca-nunca":
-      return r.si && r.no ? "mezcla-nunca" : "coinciden-nunca";
+// Reproducible desde el mazo y el historial. Un repintado no vuelve a sortear.
+export function muestra(clave) {
+  let n = 2166136261;
+  for (const c of clave) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
+  n = Math.imul(n ^ n >>> 16, 0x45d9f3b);
+  return ((n ^ n >>> 16) >>> 0) / 4294967296;
+}
+
+export function detectar(juego, jugadores, rondas, online) {
+  const ids = jugadores.map(j => j.id), n = ids.length;
+  const actual = rondas.at(-1), votos = actual.respuestas || {};
+  const ultimas = (k, fn) => rondas.length >= k && rondas.slice(-k).every(fn);
+  const evento = (id, implicados = []) => ({ id, implicados });
+  if (juego.tipoRespuesta === "turno") {
+    if (actual.ultimoShot) return evento("seguro");
+    const autor = h => h.turno ?? Object.keys(h.respuestas)[0];
+    const turno = autor(actual);
+    if (!turno) return;
+    const propias = rondas.filter(h => autor(h) === turno);
+    const tipo = votos[turno] ?? votos.grupo;
+    const veces = tipo === "pass" ? 2 : 3;
+    if (propias.length >= veces && propias.slice(-veces).every(h =>
+      (h.respuestas[turno] ?? h.respuestas.grupo) === tipo)) {
+      if (tipo === "pass") return evento("pasar");
+      if (tipo === "truth") return evento("texto");
+      if (tipo === "dare") return evento("exito");
+    }
+    if (tipo === "dare") return evento("pacto");
+    return;
+  }
+  const r = juego.resumir(votos, jugadores);
+  if (!r.total || r.sinRespuesta) return;
+  if (juego.tipoRespuesta === "confesion") {
+    const si = (h,id) => h.respuestas.grupo?.includes(id) ?? h.respuestas[id] === true;
+    if (!r.si) return evento("limpio");
+    if (!r.no) return evento("cementerio");
+    if (n < 4) return;
+    if (r.si === 1) return evento("traidor", ids.filter(id => si(actual,id)));
+    if (r.no === 1) return evento("santo", ids.filter(id => !si(actual,id)));
+    const racha = ids.filter(id => ultimas(3,h => si(h,id)));
+    if (racha.length === 1) return evento("pasado",racha);
+    if (r.si === 2 && n >= 5) return evento("complices",ids.filter(id => si(actual,id)));
+  } else if (juego.tipoRespuesta === "eleccion") {
+    const voto = (h,id) => (h.respuestas.grupo ?? h.respuestas)[id];
+    if (n >= 4 && Math.min(r.a,r.b) === 1)
+      return evento("rarito",ids.filter(id => voto(actual,id) === (r.a === 1 ? "A" : "B")));
+    for (const igual of [false,true]) {
+      if (ids.some((a,i) => ids.slice(i+1).some(b => ultimas(5,h =>
+        voto(h,a) && voto(h,b) && (voto(h,a) === voto(h,b)) === igual))))
+        return evento(igual ? "almas" : "divorcio");
+    }
+    if (r.a === r.b) return evento("pais");
+    if (!r.a || !r.b) return evento("mente");
+  } else {
+    const marco = (h,a,b) => Object.values(h.respuestas[a] || {}).includes(b);
+    if (online && r.max === n) return evento("funado");
+    if (r.ganadores.length >= 3) return evento("guerra");
+    if (r.ganadores.length === 1 && ultimas(3,h => {
+      const g = juego.resumir(h.respuestas,jugadores).ganadores;
+      return g.length === 1 && g[0] === r.ganadores[0];
+    })) return evento("reincidente");
+    if (!online) return;
+    if (ids.some(a => ids.some(b => a !== b && ultimas(3,h => marco(h,a,b))))) return evento("obsesion");
+    if (ids.some(a => ids.some(b => a !== b && marco(actual,a,b) && marco(actual,b,a)))) return evento("duda");
+    if (ids.some(b => ultimas(5,h => Object.keys(h.respuestas).length && !ids.some(a => marco(h,a,b)))))
+      return evento("intocable");
   }
 }
 
-export function sorpresa(f, turnos, juego, catalogo) {
-  const paso = 3 * (turnos ? f.grupo || f.jugadores.length : 1);
-  if (f.fase !== "resultados" || (f.q + 1) % paso) return null;
-  // Misma secuencia al reconectar, incluso si se pasó una carta.
-  const inicio =
-    f.sala?.meta?.order?.[0] ?? f.historial.find((h) => h.item)?.item?.id ?? "";
-  let n = 0;
-  for (const c of String(inicio)) n = (31 * n + c.charCodeAt(0)) >>> 0;
-  const numero = (f.q + 1) / paso;
-  if (!juego || !catalogo) return eventos[(n + numero) % eventos.length];
-
-  // Reconstruir la selección a partir de las rondas cerradas permite volver
-  // a una sala sin guardar sorteos en Firebase ni sincronizar contadores.
-  const usos = new Map();
-  let generales = 0;
-  for (let q = paso - 1; q <= f.q; q += paso) {
-    const ronda = q === f.q ? f : f.historial[q];
-    if (!ronda) continue;
-    const clave = categoria(juego, ronda, f.jugadores);
-    const lista = catalogo[clave];
-    const usados = usos.get(clave) || 0;
-    if (Array.isArray(lista) && usados < lista.length) {
-      usos.set(clave, usados + 1);
-      const par = lista[(n + usados) % lista.length];
-      if (Array.isArray(par) && par.length === 2 && par.every(t => typeof t === "string" && t)) {
-        if (q === f.q) return par;
-        continue;
-      }
-    }
-    if (q === f.q) return eventos[(n + generales) % eventos.length];
-    generales++;
+export function sorpresa(f, turnos, juego, catalogo, azar = muestra) {
+  if (f.fase !== "resultados" || !catalogo) return;
+  const ronda = turnos ? f.grupo || f.jugadores.length : 1;
+  const semilla = f.semilla ?? JSON.stringify([f.sala?.meta.created,f.sala?.meta.order]);
+  const vistos = new Set(), historial = [];
+  let ultima = -3;
+  for (const h of [...f.historial, f]) {
+    historial.push(h);
+    const numero = Math.floor(h.q / ronda);
+    if (numero - ultima < 3) continue;
+    const candidato = detectar(juego,f.jugadores,historial,f.modalidad === "online");
+    if (!candidato || vistos.has(candidato.id)) continue;
+    const dato = catalogo[candidato.id];
+    if (!dato || dato.juego !== juego.id || azar(semilla + "/" + h.q + "/" + candidato.id) >= dato.probabilidad / 100) continue;
+    if (h === f) return { ...dato, ...candidato, suerte: muestra(semilla + "/poder/" + h.q) };
+    vistos.add(candidato.id);
+    ultima = numero;
   }
 }
 
@@ -145,6 +165,7 @@ export function premios(juego, { historial, jugadores }) {
           rs.filter((r, i) => {
             const v = historial[i].respuestas;
             return (
+              !(jugadores.length >= 4 && Math.min(r.a,r.b) === 1) &&
               r.a &&
               r.b &&
               r.a !== r.b &&
@@ -152,7 +173,7 @@ export function premios(juego, { historial, jugadores }) {
             );
           }).length,
       );
-      if (!premios.length && rs.some((r) => r.total >= 2))
+      if (!premios.length && !rs.some(r => r.a && r.b) && rs.some((r) => r.total >= 2))
         premios.push([
           "Mente colmena",
           "Todo el grupo",

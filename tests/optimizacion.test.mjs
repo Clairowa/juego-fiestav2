@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { alarma, cicloPartida } from "../js/ciclo.js?v=15.2.3";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=15.2.3";
-import { mover } from "../js/mesa.js?v=15.2.3";
-import bomba from "../games/bomba-de-palabras.js?v=15.2.3";
+import { alarma, cicloPartida } from "../js/ciclo.js?v=16.0.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=16.0.0";
+import { mover } from "../js/mesa.js?v=16.0.0";
+import bomba from "../games/bomba-de-palabras.js?v=16.0.0";
 
 test("Repetir y salir retira cada escucha una sola vez", () => {
   const salidas = [];
@@ -94,7 +94,7 @@ test("Solo el jugador activo recibe los términos privados", () => {
   assert.doesNotMatch(vistas.e, /secreto/);
 });
 
-import { crearReloj } from "../js/game-engine.js?v=15.2.3";
+import { crearReloj } from "../js/game-engine.js?v=16.0.0";
 
 test("La cuenta regresiva despierta al cambiar de segundo y omite segundos perdidos", () => {
   let tiempo = 450, aviso, finales = 0;

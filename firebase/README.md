@@ -60,3 +60,9 @@ firebase emulators:exec --only database --project demo-fiesta-pruebas "node --te
 ```
 
 Las pruebas solo aceptan un emulador en 127.0.0.1. Reemplazan las salas de prueba en el espacio `demo-fiesta-pruebas`. Comprueban permisos, plazos, reconexión concurrente, simulación y borrado. La prueba de métricas usa datos ficticios.
+
+## Encuestas de eventos desde 16.0.0
+
+Publica `database.rules.json` en Realtime Database. El bloque nuevo es `rooms/$code/consultas/$fin`. El anfitrión inicia un único plazo de cinco segundos con hora del servidor. Cada participante escribe su marcador una vez. Una negativa agrega un veto compartido sin autor en esa misma operación. El veto no tiene permiso de lectura. Los clientes comprueban que todos hayan participado y esperan a que el servidor acepte el cierre sin veto. Los datos de consulta permanecen hasta eliminar la sala. Con reglas anteriores no se puede confirmar y la interfaz conserva el secreto.
+
+La encuesta controla la revelación en pantalla. Los votos de la pregunta original se sincronizan por `votes`, que ya es legible por los miembros de la sala. No se garantiza anonimato frente a un participante que inspeccione esos datos.

@@ -2116,3 +2116,51 @@ button.ab-carta[aria-pressed="true"] {
 .mesa .reto-equipo p { grid-column: 1/-1; }
 .sorpresa strong { font: 22px var(--title); }
 .poder-icono { display: flex; align-items: center; gap: 10px; text-align: left; --tam: 36px; }
+
+.consulta-evento {
+  padding: 14px;
+  border: var(--edge);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--texto);
+  box-shadow: var(--lift);
+  text-align: center;
+}
+.consulta-evento header, .revelado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.consulta-evento h2 { font: 26px var(--title); margin: 0; }
+.consulta-evento > div { display: grid; gap: 10px; }
+.consulta-evento b { color: var(--suave); font-size: 16px; }
+.consulta-evento .btn { margin: 0; width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .consulta-evento .insignia { animation: acecho .72s ease-out both; }
+  .consulta-evento .revelado { animation: stamp .4s backwards; }
+  @keyframes acecho {
+    from { transform: translateX(-55px) rotate(-35deg) scale(.6); opacity: 0; }
+    55% { transform: translateX(6px) rotate(14deg) scale(1.2); }
+    80% { transform: rotate(-12deg); }
+  }
+}
+.sorpresa .extra-poder {
+  grid-column: 1/-1;
+  border-top: 2px dashed currentColor;
+  padding-top: 10px;
+  margin-top: 5px;
+  display: grid;
+  gap: 9px;
+}
+.mesa .sorpresa { margin-top: 12px; }
+.consulta-evento[data-evento="traidor"] { border-top: 7px solid var(--comun); }
+.consulta-evento[data-evento="santo"] { border-top: 7px solid var(--sun); }
+@media (prefers-reduced-motion: no-preference) {
+  .consulta-evento[data-evento="santo"] .insignia { animation-name: aureolaEvento; }
+  @keyframes aureolaEvento {
+    from { transform: translateY(-28px) scale(.7); opacity: 0; }
+    70% { transform: translateY(4px) scale(1.12); }
+  }
+}

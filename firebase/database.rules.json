@@ -155,6 +155,26 @@
             }
           }
         },
+        "consultas": {
+          "$fin": {
+            "inicio": {
+              ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid + '').exists() && root.child('rooms/' + $code + '/meta/state').val() === 'results' && (root.child('rooms/' + $code + '/meta/game').val() === 'yo-nunca-nunca' || root.child('rooms/' + $code + '/meta/game').val() === 'a-o-b') && $fin === root.child('rooms/' + $code + '/meta/endsAt').val() + ''",
+              ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid + '').exists() && root.child('rooms/' + $code + '/meta/state').val() === 'results' && (root.child('rooms/' + $code + '/meta/game').val() === 'yo-nunca-nunca' || root.child('rooms/' + $code + '/meta/game').val() === 'a-o-b') && $fin === root.child('rooms/' + $code + '/meta/endsAt').val() + '' && root.child('rooms/' + $code + '/players/' + auth.uid + '').child('online').val() === true && root.child('rooms/' + $code + '/meta/host').val() === auth.uid && !data.exists() && newData.val() === now"
+            },
+            "marcas": {
+              ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid + '').exists() && root.child('rooms/' + $code + '/meta/state').val() === 'results' && (root.child('rooms/' + $code + '/meta/game').val() === 'yo-nunca-nunca' || root.child('rooms/' + $code + '/meta/game').val() === 'a-o-b') && $fin === root.child('rooms/' + $code + '/meta/endsAt').val() + ''",
+              "$uid": {
+                ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid + '').exists() && root.child('rooms/' + $code + '/meta/state').val() === 'results' && (root.child('rooms/' + $code + '/meta/game').val() === 'yo-nunca-nunca' || root.child('rooms/' + $code + '/meta/game').val() === 'a-o-b') && $fin === root.child('rooms/' + $code + '/meta/endsAt').val() + '' && root.child('rooms/' + $code + '/players/' + auth.uid + '').child('online').val() === true && root.child('rooms/' + $code + '/consultas/' + $fin + '/inicio').isNumber() && now < root.child('rooms/' + $code + '/consultas/' + $fin + '/inicio').val() + 5000 && newData.val() === true && auth.uid === $uid && !data.exists()"
+              }
+            },
+            "veto": {
+              ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid + '').exists() && root.child('rooms/' + $code + '/meta/state').val() === 'results' && (root.child('rooms/' + $code + '/meta/game').val() === 'yo-nunca-nunca' || root.child('rooms/' + $code + '/meta/game').val() === 'a-o-b') && $fin === root.child('rooms/' + $code + '/meta/endsAt').val() + '' && root.child('rooms/' + $code + '/players/' + auth.uid + '').child('online').val() === true && root.child('rooms/' + $code + '/consultas/' + $fin + '/inicio').isNumber() && now < root.child('rooms/' + $code + '/consultas/' + $fin + '/inicio').val() + 5000 && newData.val() === true && !root.child('rooms/' + $code + '/consultas/' + $fin + '/marcas/' + auth.uid).exists() && newData.parent().child('marcas/' + auth.uid).val() === true"
+            },
+            "cierre": {
+              ".write": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid + '').exists() && root.child('rooms/' + $code + '/meta/state').val() === 'results' && (root.child('rooms/' + $code + '/meta/game').val() === 'yo-nunca-nunca' || root.child('rooms/' + $code + '/meta/game').val() === 'a-o-b') && $fin === root.child('rooms/' + $code + '/meta/endsAt').val() + '' && root.child('rooms/' + $code + '/players/' + auth.uid + '').child('online').val() === true && newData.val() === true && root.child('rooms/' + $code + '/consultas/' + $fin + '/inicio').isNumber() && now >= root.child('rooms/' + $code + '/consultas/' + $fin + '/inicio').val() + 5000 && !root.child('rooms/' + $code + '/consultas/' + $fin + '/veto').exists()"
+            }
+          }
+        },
         "votes": {
           ".read": "auth != null && root.child('rooms/' + $code + '/players/' + auth.uid).exists()",
           ".write": "auth != null && root.child('rooms/' + $code + '/meta/host').val() === auth.uid && !newData.exists()",

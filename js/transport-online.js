@@ -1,13 +1,13 @@
-import {leerDesfase} from "./reloj-sala.js?v=15.2.3";
-import {planDePartida} from "./sorteo.js?v=15.2.3";
+import {leerDesfase} from "./reloj-sala.js?v=16.0.0";
+import {planDePartida} from "./sorteo.js?v=16.0.0";
 // Transporte en línea (Etapa 6): la partida vive en Firebase y todos los celulares ven lo mismo.
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=15.2.3";
-import { ordenar } from "./rooms.js?v=15.2.3";
-import { desdeSala } from "./characters.js?v=15.2.3";
-import { firma } from "./content-manager.js?v=15.2.3";
+import { getDb, getUid } from "./firebase.js?v=16.0.0";
+import { ordenar } from "./rooms.js?v=16.0.0";
+import { desdeSala } from "./characters.js?v=16.0.0";
+import { firma } from "./content-manager.js?v=16.0.0";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
@@ -83,9 +83,10 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     let historial;
     const usos = Object.values(salvavidas?.[meta.turn] || {});
     const dado = usos.find(u=>u.q===q)?.dado || null;
+    const ultimoShot = i => turnos && Object.values(salvavidas).some(usos => usos[total > 10 ? 2 : 1]?.q === i);
     const propias = turnos ? { [meta.turn]: respuestas(q)[meta.turn] } : respuestas(q);
-    return { ...base, q, total, defensa: meta.phase === "defensa" ? meta.endsAt : null, item: turnos ? juego.elegir(propias, pareja(q)) : porId.get(order[q]), ...(turnos ? { grupo, pareja: pareja(q), turno: meta.turn, salvavidas: Math.max(0,(total>10?2:1)-usos.length), dado } : {}), finaliza: meta.endsAt, respuestas: propias,
-      get historial() { return historial ??= Array.from({ length: hechas }, (_, i) => ({ q: i, item: turnos ? juego.elegir(respuestas(i), pareja(i)) : porId.get(order[i]), respuestas: respuestas(i) })); } };
+    return { ...base, q, total, ultimoShot: ultimoShot(q), defensa: meta.phase === "defensa" ? meta.endsAt : null, item: turnos ? juego.elegir(propias, pareja(q)) : porId.get(order[q]), ...(turnos ? { grupo, pareja: pareja(q), turno: meta.turn, salvavidas: Math.max(0,(total>10?2:1)-usos.length), dado } : {}), finaliza: meta.endsAt, respuestas: propias,
+      get historial() { return historial ??= Array.from({ length: hechas }, (_, i) => ({ q: i, ultimoShot: ultimoShot(i), item: turnos ? juego.elegir(respuestas(i), pareja(i)) : porId.get(order[i]), respuestas: respuestas(i) })); } };
   }
   let pendiente = false;
   const emitir = () => {
@@ -187,4 +188,24 @@ export function canalMisiones(codigo){
    escuchar(fn,error){return onValue(R(codigo,"hazanas"),s=>fn(s.val()||{}),error)},
    cumplir(clave,valor){return set(R(codigo,"hazanas/"+uid+"/"+clave),valor)}
  };
+}
+
+// Los marcadores solo indican participación. Un no añade un veto sin autor
+// en la misma escritura. Firebase comprueba el veto sin exponerlo a clientes.
+export function consultaPrivada(codigo, finPregunta) {
+  const ruta = "consultas/" + finPregunta;
+  const nodo = sub => R(codigo, ruta + "/" + sub);
+  return {
+    observar(inicio, marcas, error) {
+      const a = onValue(nodo("inicio"), s => inicio(s.val()), error);
+      const b = onValue(nodo("marcas"), s => marcas(s.val() || {}), error);
+      return () => { a(); b(); };
+    },
+    iniciar: () => set(nodo("inicio"), { ".sv": "timestamp" }),
+    votar: acepta => update(R(codigo,ruta), {
+      ["marcas/" + getUid()]: true, ...(acepta ? {} : { veto: true }),
+    }),
+    // Solo una confirmación del servidor permite mostrar el nombre.
+    confirmar: () => set(nodo("cierre"), true),
+  };
 }

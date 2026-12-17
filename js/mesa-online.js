@@ -1,3 +1,4 @@
+import { prepararEventos } from "./eventos-mesa.js?v=16.0.0";
 import {
   ref,
   set,
@@ -5,21 +6,21 @@ import {
   update,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=15.2.3";
-import { alarma } from "./ciclo.js?v=15.2.3";
-import { paquete, lectorMesa } from "./mesa-sync.js?v=15.2.3";
-import { observarDesfase } from "./reloj-sala.js?v=15.2.3";
-import { crear, mover } from "./mesa.js?v=15.2.3";
-import { interfaz } from "./mesa-ui.js?v=15.2.3";
-import { registrarOrden } from "./content-manager.js?v=15.2.3";
-import { ir } from "./navigation.js?v=15.2.3";
-import { observarSala, vigilarRelevo } from "./rooms.js?v=15.2.3";
-import { desdeSala } from "./characters.js?v=15.2.3";
-import { el } from "./dom.js?v=15.2.3";
+import { getDb, getUid } from "./firebase.js?v=16.0.0";
+import { alarma } from "./ciclo.js?v=16.0.0";
+import { paquete, lectorMesa } from "./mesa-sync.js?v=16.0.0";
+import { observarDesfase } from "./reloj-sala.js?v=16.0.0";
+import { crear, mover } from "./mesa.js?v=16.0.0";
+import { interfaz } from "./mesa-ui.js?v=16.0.0";
+import { registrarOrden } from "./content-manager.js?v=16.0.0";
+import { ir } from "./navigation.js?v=16.0.0";
+import { observarSala, vigilarRelevo } from "./rooms.js?v=16.0.0";
+import { desdeSala } from "./characters.js?v=16.0.0";
+import { el } from "./dom.js?v=16.0.0";
 
 const ruta = (c, p) => ref(getDb(), "rooms/" + c + "/" + p);
 const cargar = async (m) =>
-  (await import("../" + m.modulo + "?v=15.2.3")).default;
+  (await import("../" + m.modulo + "?v=16.0.0")).default;
 export async function iniciarMesa(codigo, modo, est, items, opciones) {
   const j = await cargar(modo);
   const grupo = est.jugadores
@@ -33,7 +34,7 @@ export async function iniciarMesa(codigo, modo, est, items, opciones) {
     grupo.map((x) => x.name),
     items,
     true,
-    opciones,
+    { ...opciones, eventos: await prepararEventos(modo) },
   );
   s.ids = grupo.map((x) => x.uid);
   const meta = (await get(ruta(codigo, "meta"))).val();

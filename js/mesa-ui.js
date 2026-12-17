@@ -1,13 +1,15 @@
-import { insignia } from "./insignias.js?v=15.2.3";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=15.2.3";
-import { cicloPartida, alarma } from "./ciclo.js?v=15.2.3";
-import { marcador, celebrar } from "./marcador.js?v=15.2.3";
-import { el, conSvg } from "./dom.js?v=15.2.3";
-import { svg } from "./characters.js?v=15.2.3";
-import { ir, regresar } from "./navigation.js?v=15.2.3";
-import { crear, mover, pantalla } from "./mesa.js?v=15.2.3";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=15.2.3";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=15.2.3";
+import { cargarEventos } from "./dinamica.js?v=16.0.0";
+import { prepararEventos } from "./eventos-mesa.js?v=16.0.0";
+import { insignia } from "./insignias.js?v=16.0.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=16.0.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=16.0.0";
+import { marcador, celebrar } from "./marcador.js?v=16.0.0";
+import { el, conSvg } from "./dom.js?v=16.0.0";
+import { svg } from "./characters.js?v=16.0.0";
+import { ir, regresar } from "./navigation.js?v=16.0.0";
+import { crear, mover, pantalla } from "./mesa.js?v=16.0.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=16.0.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=16.0.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -143,6 +145,16 @@ export function interfaz(
         ),
       );
     if (v.note) tarjeta.append(el("p", {}, v.note));
+    if (v.evento) cargarEventos().then(datos => {
+      const e = datos[v.evento];
+      if (!contexto.vigente() || !tarjeta.isConnected) return;
+      if (!e) {
+        if (v.fase === "rescate") tarjeta.append(el("p",{}, "Di tres colores en cinco segundos."));
+        return;
+      }
+      tarjeta.append(el("aside",{class:"sorpresa",role:"status"},insignia(e.titulo),
+        el("small",{},"EVENTO"),el("strong",{},e.titulo),el("span",{},e.frases[(v.nivelEvento || 1)-1])));
+    });
     if (v.dinamica) {
       const { titulo, grupo, indice } = v.dinamica;
       cargarMisiones().then(datos => {
@@ -215,7 +227,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=15.2.3")).default;
+  const j = (await import("../" + modo.modulo + "?v=16.0.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   let config = opciones();
@@ -259,16 +271,18 @@ export async function localMesa(
     if (modo.id === "palabra-prohibida") caja.append(resumenMazo(mazo.length));
     if (mazo.length) caja.append(boton("Empezar", () => iniciar(mazo)));
   }
-  function iniciar(mazo) {
+  async function iniciar(mazo) {
     const ciclo = partidas.iniciar();
     const timer = alarma(Date.now);
     ciclo.alSalir(timer.parar);
+    const eventos = await prepararEventos(modo);
+    if (!ciclo.vigente()) return;
     let s = crear(
       modo,
       grupo.map((p) => p.nombre),
       mazo,
       false,
-      config,
+      { ...config, eventos },
     );
     const ver = interfaz(
       app,

@@ -1,4 +1,5 @@
-import { barajar, elegirOrden } from "./content-manager.js?v=15.2.3";
+import { eventoMesa } from "./eventos-mesa.js?v=16.0.0";
+import { barajar, elegirOrden } from "./content-manager.js?v=16.0.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -14,6 +15,7 @@ export function crear(modo, names, items, online, opciones = {}) {
   if (!items.length) throw Error("No hay cartas disponibles");
   return {
     names,
+    ...(opciones.eventos ? { eventos: opciones.eventos } : {}),
     online,
     i: 0,
     phase: "inicio",
@@ -42,6 +44,7 @@ export function pantalla(j, s, yo = s.i) {
     clock: v.clock,
     dinamica: v.dinamica,
     efecto: v.efecto,
+    ...(s.evento ? { evento: s.evento, nivelEvento: s.deck[0].intensity } : {}),
     panel: v.panel ? { ...v.panel, nombres: s.names } : undefined,
     prohibidas: actor ? v.prohibidas : undefined,
     fase: s.phase,
@@ -64,6 +67,7 @@ export function mover(j, s, yo, rev, a, t = "", now = Date.now()) {
     const error = j.actuar(next, a, t.trim(), now);
     if (error) return error;
   }
+  eventoMesa(s,next,now);
   next.rev++;
   return next;
 }

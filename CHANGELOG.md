@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 16.0.0 — Que se sepa… o que se salve
+- 38 eventos dependen de coincidencias, rachas y resultados en ocho juegos. La guía explica cuándo aparecen.
+- El traidor y otras encuestas solo muestran nombres si todos aceptan. Para activarlas en línea hay que actualizar las reglas de Firebase.
+- Bomba de palabras ofrece una oportunidad excepcional de recuperar una vida. Verdad o reto incorpora poderes opcionales.
+
 ## 15.2.3 — Mensajes privados ocasionales
 - Las misiones privadas se sortean una sola vez por partida, tanto en línea como en un solo celular.
 - En las partidas sin misiones, el grupo juega sin interrupciones del buzón.

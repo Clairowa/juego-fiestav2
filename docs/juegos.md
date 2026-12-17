@@ -41,7 +41,8 @@ En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picant
 
 ## Dinámicas opcionales
 - En Modos de juego → Eventos y beneficios puedes consultar las sorpresas por juego, las misiones y sus poderes.
-- Cada tres rondas completas de los cuatro juegos de preguntas se propone una actividad opcional. En Verdad o reto cuenta la última elección de la vuelta. Si se pasa, se ofrece una actividad neutral. Los textos están en `data/content/eventos.json`. Al agotar una categoría se usan las propuestas generales. No se envían respuestas adicionales a Firebase.
+- Los eventos dependen de los resultados, las rachas y las coincidencias en ocho juegos. No se repiten y pueden no aparecer. Fiesta Cards conserva sus propias dinámicas.
+- En Yo nunca nunca y A o B, con cuatro o más personas, puede aparecer una encuesta para revelar nombres. Solo se muestran si todos aceptan, incluida la persona implicada. Hay cinco segundos en línea y cinco por persona en un solo celular. Dejar pasar el tiempo protege el secreto.
 
 - El botón de sonido del inicio activa efectos de cartas, votos, resultados, ruleta y cuenta atrás. La preferencia queda guardada en el dispositivo.
 - En los cuatro juegos de preguntas con al menos dos rondas hay un 40 % de probabilidad de activar misiones privadas para la partida completa. Si se activan, la primera ruleta llega en la ronda 2 o 3. Con dos rondas llega en la segunda y con una no hay misiones. Una ronda de Verdad o reto incluye un turno por participante. Hay dos destinatarios desde seis personas y uno en grupos más pequeños. El reparto alterna jugadores hasta dar una oportunidad a todos.
@@ -63,3 +64,9 @@ Solo en línea para 2–8 personas. Todos empiezan con tres vidas. Al tocar el m
 
 ## Reacciones colectivas
 En los cuatro juegos de preguntas la mayoría es más de la mitad de los jugadores conectados. En un solo celular elige una reacción y cada participante toca su nombre. Cada persona cuenta una vez y su elección dura ocho segundos. El progreso se reinicia al cambiar de fase o de participantes. Los mensajes se editan en `data/content/reacciones.json` en orden Normal, Picante y +18. Las animaciones respetan el movimiento reducido y los sonidos usan el control de audio del juego.
+
+## Eventos de resultados
+
+Los 38 eventos de `data/content/eventos.json` tienen condición, probabilidad y una frase por intensidad. La regla habitual es 30 %, 20 %, 10 % o 5 % al cumplir la condición. El traidor tiene 25 % cuando hay un único sí y todos respondieron. Entre dos eventos deben avanzar al menos tres rondas. En Verdad o reto se cuentan vueltas completas y las rachas se basan en elecciones, porque el juego no exige demostrar que se completó el reto. Los desempates son sociales y no cambian el marcador.
+
+En las encuestas, la pantalla solo muestra cuántos han votado. Una negativa, un voto ausente o un fallo al confirmar impiden revelar. En local, quien registró las respuestas ya las conoce. En línea, los votos de la pregunta original siguen siendo técnicamente legibles para los participantes. Ver [reglas de Firebase](../firebase/README.md).

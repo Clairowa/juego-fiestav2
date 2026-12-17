@@ -1,52 +1,425 @@
 {
-  "empate-ab": [
-    ["Plan C", "Inventen una opción C tan mala que de pronto A y B parezcan un lujo."],
-    ["Cambio de camiseta", "Defiendan la opción que descartaron como si les pagaran por venderla."],
-    ["Fusión imposible", "Junten A y B en una sola situación. ¿Cómo explican ese desastre al llegar a casa?"]
-  ],
-  "mayoria-ab": [
-    ["Publicidad engañosa", "Vendan la opción menos votada como un viaje de lujo. Al final, lean la letra pequeña."],
-    ["Se acepta soborno", "¿Qué tendrían que regalarles para que cambien de bando? Empiecen con el presupuesto de un pan con queso."],
-    ["Reseña de una estrella", "Inventen la peor reseña posible de la opción ganadora. Que empiece con «Todo iba bien hasta que…»."]
-  ],
-  "acuerdo-ab": [
-    ["Oferta sospechosa", "Nadie votó por la otra opción. ¿Qué detalle absurdo la volvería irresistible?"],
-    ["Arrepentimiento grupal", "Imaginen que ya eligieron y suena una alarma. ¿Qué decía la letra pequeña?"],
-    ["Mente colmena", "A la cuenta de tres, digan una palabra que explique su elección. ¿Coincidieron otra vez?"]
-  ],
-  "empate-quien": [
-    ["Socios del desastre", "Las personas empatadas fundan una empresa dedicada a esto. Inventen el nombre y el eslogan."],
-    ["Coartada compartida", "Inventen una excusa que sirva para todas las personas empatadas. Debe incluir una llama y un taxi."],
-    ["Póster de película", "Pongan título a la película que protagonizarían quienes empataron. ¿Comedia o documental de crímenes?"]
-  ],
-  "ganador-quien": [
-    ["El comunicado", "El grupo hace de equipo de prensa. Terminen la frase «Mi cliente jamás haría eso sin antes…»."],
-    ["Prueba pericial", "Inventen la prueba más ridícula del caso. Solo se admite como evidencia algo que quepa en un bolsillo."],
-    ["Biografía oficial", "Si esta ronda fuera un capítulo de la vida de la persona más votada, ¿cómo se llamaría?"]
-  ],
-  "coinciden-nunca": [
-    ["Universo paralelo", "Inventen cómo sería este grupo si la respuesta hubiera sido la contraria."],
-    ["Pacto sospechoso", "Hagan de detectives. ¿Qué pista absurda les haría dudar de tanta coincidencia?"],
-    ["Lema del club", "Bauticen el club de quienes respondieron igual. ¿Qué frase iría en la camiseta?"]
-  ],
-  "mezcla-nunca": [
-    ["Excusa de película", "Inventen cómo acabaría en esta situación un espía en su primer día de trabajo."],
-    ["Manual de emergencia", "Propongan el peor consejo posible para un personaje de comedia que se mete en esta situación."],
-    ["Parte policial", "Cuenten una versión ficticia de lo ocurrido desde el punto de vista de una paloma testigo."]
-  ],
-  "truth": [
-    ["Fuente poco fiable", "Inventen la respuesta que daría un villano de telenovela a esa misma pregunta."],
-    ["Rueda de prensa", "¿Cómo esquivaría esa pregunta un político que acaba de descubrir que el micrófono sigue encendido?"],
-    ["Horóscopo barato", "Conviertan la pregunta en una predicción para mañana. Incluyan un número de la suerte."]
-  ],
-  "dare": [
-    ["Doble de riesgo", "¿Qué objeto de casa contratarían como doble para este reto? Expliquen su experiencia laboral."],
-    ["Narración deportiva", "Narren el reto como el último minuto de una final. El resto puede hacer de tribuna."],
-    ["Presupuesto agotado", "Imaginen que hay que filmar el reto con presupuesto cero. ¿Qué usarían como efecto especial?"]
-  ],
-  "pausa": [
-    ["Banda sonora", "Inventen entre todos el sonido que debería hacer el juego al cambiar de ronda."],
-    ["Se busca mascota", "Elijan una mascota para el grupo y denle un nombre de señor que cobra alquiler."],
-    ["Mensaje del futuro", "Un mensaje llega desde el final de la partida. Solo dice «Por favor, no…». ¿Cómo termina?"]
-  ]
+  "traidor": {
+    "juego": "yo-nunca-nunca",
+    "titulo": "El traidor",
+    "cuando": "Solo una persona lo hizo.",
+    "probabilidad": 25,
+    "frases": [
+      "Hay una serpiente entre nosotros.",
+      "Una confesión y un grupo de detectives.",
+      "El abogado del grupo acaba de apagar el celular."
+    ],
+    "consulta": true
+  },
+  "santo": {
+    "juego": "yo-nunca-nunca",
+    "titulo": "El santo",
+    "cuando": "Solo una persona nunca lo hizo.",
+    "probabilidad": 20,
+    "frases": [
+      "Queda una aureola en esta mesa.",
+      "Uno todavía puede mirar a su mamá a los ojos.",
+      "Queda un testigo sin antecedentes."
+    ],
+    "consulta": true
+  },
+  "complices": {
+    "juego": "yo-nunca-nunca",
+    "titulo": "Cómplices",
+    "cuando": "Solo dos lo hicieron y hay al menos cinco jugadores.",
+    "probabilidad": 10,
+    "frases": [
+      "Hay dos versiones de esta historia.",
+      "Dos personas acaban de evitar mirarse.",
+      "Dos coartadas por el precio de una."
+    ],
+    "consulta": true
+  },
+  "cementerio": {
+    "juego": "yo-nunca-nunca",
+    "titulo": "Cementerio de secretos",
+    "cuando": "Todos lo hicieron.",
+    "probabilidad": 30,
+    "frases": [
+      "Y yo que los puse de referencia personal.",
+      "A mi mamá le dije que eran buenas influencias.",
+      "Si cae uno, el chat del grupo se entierra con él."
+    ]
+  },
+  "limpio": {
+    "juego": "yo-nunca-nunca",
+    "titulo": "Expediente limpio",
+    "cuando": "Todos marcaron «Nunca».",
+    "probabilidad": 30,
+    "frases": [
+      "Qué raro, justo hoy vinieron todos los santos.",
+      "Ni en una entrevista de trabajo mienten tan bonito.",
+      "Se declara inocente al grupo por falta de capturas."
+    ]
+  },
+  "pasado": {
+    "juego": "yo-nunca-nunca",
+    "titulo": "Su pasado lo condena",
+    "cuando": "Una sola persona lleva tres síes seguidos.",
+    "probabilidad": 5,
+    "frases": [
+      "Una trilogía en tres rondas.",
+      "Hay material para un documental.",
+      "El historial pesa más que el testamento."
+    ],
+    "consulta": true
+  },
+  "rarito": {
+    "juego": "a-o-b",
+    "titulo": "El rarito",
+    "cuando": "Una sola persona eligió un lado entre cuatro o más.",
+    "probabilidad": 20,
+    "frases": [
+      "Hay un voto en otra dimensión.",
+      "Un voto y cero refuerzos.",
+      "El abogado de la minoría acaba de renunciar."
+    ],
+    "consulta": true
+  },
+  "pais": {
+    "juego": "a-o-b",
+    "titulo": "País dividido",
+    "cuando": "Empate perfecto. Desempate opcional de palabra, sin cambiar el resultado registrado.",
+    "probabilidad": 30,
+    "frases": [
+      "Dos bandos y un solo chat. Defiendan su opción y vuelvan a votar a mano alzada.",
+      "Ni para elegir dónde comer se complican tanto. Defiendan su opción y vuelvan a votar a mano alzada.",
+      "La tregua duró lo que tardaron en votar. Defiendan su opción y vuelvan a votar a mano alzada."
+    ]
+  },
+  "mente": {
+    "juego": "a-o-b",
+    "titulo": "Pensamiento colectivo",
+    "cuando": "Todos eligieron lo mismo.",
+    "probabilidad": 30,
+    "frases": [
+      "Una sola neurona. Excelente trabajo en equipo.",
+      "¿Quién les pasó la clave del examen?",
+      "Pensamiento independiente, en paz descanse."
+    ]
+  },
+  "almas": {
+    "juego": "a-o-b",
+    "titulo": "Almas gemelas",
+    "cuando": "Dos personas coinciden cinco veces seguidas.",
+    "probabilidad": 10,
+    "frases": [
+      "Ya compartan Spotify Premium.",
+      "Hay dos que hasta piden lo mismo en el chifa.",
+      "Ni el notario ha visto tanta compatibilidad."
+    ]
+  },
+  "divorcio": {
+    "juego": "a-o-b",
+    "titulo": "Divorcio express",
+    "cuando": "Dos personas discrepan cinco veces seguidas.",
+    "probabilidad": 10,
+    "frases": [
+      "Menos mal no compraron depa juntos.",
+      "Hay dos que no se ponen de acuerdo ni para pelear.",
+      "Hasta el abogado pidió que le paguen por separado."
+    ]
+  },
+  "funado": {
+    "juego": "quien-es-mas-probable",
+    "titulo": "Funado nacional",
+    "cuando": "Todos votaron por la misma persona en línea.",
+    "probabilidad": 30,
+    "frases": [
+      "El jurado ni tuvo que conversar.",
+      "Unanimidad hasta para el chisme.",
+      "La defensa se fue por un pan y no volvió."
+    ]
+  },
+  "guerra": {
+    "juego": "quien-es-mas-probable",
+    "titulo": "Guerra civil",
+    "cuando": "Empate entre tres o más. Desempate opcional de palabra, sin cambiar el resultado registrado.",
+    "probabilidad": 20,
+    "frases": [
+      "Hay más candidatos que votos útiles. Desempaten señalando solo a quienes empataron.",
+      "El chisme acaba de abrir sucursales. Desempaten señalando solo a quienes empataron.",
+      "El grupo se fracturó y nadie trajo el yeso. Desempaten señalando solo a quienes empataron."
+    ]
+  },
+  "reincidente": {
+    "juego": "quien-es-mas-probable",
+    "titulo": "Reincidente",
+    "cuando": "Gana la misma persona tres veces seguidas.",
+    "probabilidad": 20,
+    "frases": [
+      "Ya estamos haciendo una biografía.",
+      "Tres portadas seguidas. Que cobre regalías.",
+      "El expediente ya necesita ascensor."
+    ]
+  },
+  "obsesion": {
+    "juego": "quien-es-mas-probable",
+    "titulo": "Obsesión",
+    "cuando": "En línea alguien elige al mismo jugador tres veces seguidas.",
+    "probabilidad": 10,
+    "frases": [
+      "¿Voto frecuente o declaración de amor?",
+      "Alguien tiene un nombre en favoritos.",
+      "Esa fidelidad ya merece herencia."
+    ]
+  },
+  "duda": {
+    "juego": "quien-es-mas-probable",
+    "titulo": "Amistad en duda",
+    "cuando": "Dos personas se votaron mutuamente en línea.",
+    "probabilidad": 20,
+    "frases": [
+      "Hubo intercambio de favores.",
+      "Dos se tiraron al agua al mismo tiempo.",
+      "Dos puñales, un solo abrazo."
+    ]
+  },
+  "intocable": {
+    "juego": "quien-es-mas-probable",
+    "titulo": "El intocable",
+    "cuando": "Cinco rondas sin recibir votos en línea.",
+    "probabilidad": 10,
+    "frases": [
+      "Hay alguien en modo incógnito.",
+      "Hasta el algoritmo le perdió el rastro.",
+      "En el registro civil juran que existe."
+    ]
+  },
+  "seguro": {
+    "juego": "verdad-o-reto",
+    "titulo": "Última voluntad",
+    "cuando": "Se usa el último salvavidas.",
+    "probabilidad": 30,
+    "frases": [
+      "Se acabó la cobertura del seguro.",
+      "Tu último salvavidas se fue en taxi.",
+      "El seguro acaba de pedir su propia indemnización."
+    ]
+  },
+  "texto": {
+    "juego": "verdad-o-reto",
+    "titulo": "Mucho texto",
+    "cuando": "Tres verdades seguidas. Puedes aceptar un reto extra a cambio de un poder.",
+    "probabilidad": 20,
+    "frases": [
+      "Ya hay material para un podcast.",
+      "La entrevista ya tiene segunda temporada.",
+      "El archivo de confesiones sobrevivirá al grupo."
+    ]
+  },
+  "exito": {
+    "juego": "verdad-o-reto",
+    "titulo": "Sin miedo al éxito",
+    "cuando": "Elige tres retos seguidos y gana un poder aleatorio.",
+    "probabilidad": 10,
+    "frases": [
+      "Tres retos. Puedes elegir el próximo aplauso del grupo.",
+      "Te ganaste una ovación con acento de narrador deportivo.",
+      "Tienes derecho a un minuto de gloria. El silencio lo dejamos para después."
+    ]
+  },
+  "pasar": {
+    "juego": "verdad-o-reto",
+    "titulo": "Botón con memoria",
+    "cuando": "La misma persona pasa dos veces seguidas.",
+    "probabilidad": 20,
+    "frases": [
+      "Hoy se respeta el derecho al misterio.",
+      "La producción se quedó sin primicia.",
+      "La prensa perdió otro titular. Se aceptan condolencias."
+    ]
+  },
+  "pacto": {
+    "juego": "verdad-o-reto",
+    "titulo": "Pacto con el diablo",
+    "cuando": "Tras elegir un reto, acepta una segunda toma para conseguir un poder legendario.",
+    "probabilidad": 5,
+    "frases": [
+      "Si quieres, repite el reto a cámara lenta y elige la siguiente canción.",
+      "Dale una segunda toma de telenovela y elige la próxima canción.",
+      "Haz la versión de ultratumba y toma el control de la música por una canción."
+    ]
+  },
+  "destino": {
+    "juego": "bomba-de-palabras",
+    "titulo": "Destino final",
+    "cuando": "La bomba explota dos veces seguidas en las mismas manos.",
+    "probabilidad": 20,
+    "frases": [
+      "Esa bomba tiene favoritos.",
+      "El delivery llegó otra vez a la misma dirección.",
+      "Hasta la muerte tiene clientes frecuentes."
+    ]
+  },
+  "testamento": {
+    "juego": "bomba-de-palabras",
+    "titulo": "Testamento",
+    "cuando": "A quien le explotó le queda una vida.",
+    "probabilidad": 30,
+    "frases": [
+      "¿A quién le dejamos tus deudas?",
+      "Anda dejando la clave del Yape.",
+      "El notario pregunta si tu cargador entra en la herencia."
+    ]
+  },
+  "sobrevive": {
+    "juego": "bomba-de-palabras",
+    "titulo": "Sobreviviente",
+    "cuando": "Alguien sobrevive tres explosiones ajenas con una vida.",
+    "probabilidad": 10,
+    "frases": [
+      "Una vida y más aguante que la batería del Nokia.",
+      "La bomba ya te debe tres disculpas.",
+      "Ya van tres veces que cancelan el velorio."
+    ]
+  },
+  "judas": {
+    "juego": "el-impostor",
+    "titulo": "El Judas",
+    "cuando": "Todos los votos posibles acusan a un inocente.",
+    "probabilidad": 30,
+    "frases": [
+      "El detective del grupo se acaba de jubilar.",
+      "El impostor ni tuvo que mentir.",
+      "La justicia llegó. A la dirección equivocada."
+    ]
+  },
+  "manipula": {
+    "juego": "el-impostor",
+    "titulo": "Manipulador profesional",
+    "cuando": "El impostor gana sin recibir votos en la votación decisiva.",
+    "probabilidad": 20,
+    "frases": [
+      "Salió sin despeinarse.",
+      "Encima le iban a pedir ayuda para investigar.",
+      "El culpable acaba de inaugurar la comisaría."
+    ]
+  },
+  "solo": {
+    "juego": "el-impostor",
+    "titulo": "Se vendió solo",
+    "cuando": "Todos los demás votan por el impostor.",
+    "probabilidad": 30,
+    "frases": [
+      "Le faltó ponerse un letrero.",
+      "Más evidente que el visto a las tres de la mañana.",
+      "La coartada falleció en la primera pista."
+    ]
+  },
+  "involuntarios": {
+    "juego": "el-impostor",
+    "titulo": "Cómplices involuntarios",
+    "cuando": "Dos inocentes se acusan mutuamente y gana el impostor.",
+    "probabilidad": 10,
+    "frases": [
+      "Dos detectives, un solo despiste.",
+      "El impostor se quedó viendo el partido.",
+      "Se hundieron juntos y el capitán se fue en taxi."
+    ]
+  },
+  "utileria": {
+    "juego": "cuanto-me-conoces",
+    "titulo": "Amigo de utilería",
+    "cuando": "Nadie acierta la respuesta en Preguntas.",
+    "probabilidad": 30,
+    "frases": [
+      "¿Seguro que están en el chat correcto?",
+      "Conocen tu pedido de chifa. Hasta ahí.",
+      "En caso de emergencia, mejor llama al delivery."
+    ]
+  },
+  "confianza": {
+    "juego": "cuanto-me-conoces",
+    "titulo": "Demasiada confianza",
+    "cuando": "Alguien acierta cinco predicciones seguidas en Preguntas.",
+    "probabilidad": 10,
+    "frases": [
+      "Cinco aciertos. Que elija los números de la Tinka.",
+      "Ya puede contestar por ti en el chat familiar.",
+      "Sabe demasiado. Cámbiale la clave al testamento."
+    ]
+  },
+  "recuerdos": {
+    "juego": "cuanto-me-conoces",
+    "titulo": "Desconocidos con recuerdos",
+    "cuando": "Dos personas fallan mutuamente en Preguntas.",
+    "probabilidad": 10,
+    "frases": [
+      "Tantas fotos y tan pocos datos.",
+      "Tienen más recuerdos que respuestas.",
+      "La amistad sigue viva. La memoria, no tanto."
+    ]
+  },
+  "infiltrado": {
+    "juego": "cuanto-me-conoces",
+    "titulo": "El infiltrado",
+    "cuando": "Con cuatro o más, solo una predicción falla en Preguntas.",
+    "probabilidad": 20,
+    "frases": [
+      "Hay alguien que se perdió ese capítulo.",
+      "Alguien solo vino por la comida.",
+      "Un testigo protegido y todo el grupo de detectives."
+    ]
+  },
+  "lengua": {
+    "juego": "palabra-prohibida",
+    "titulo": "Lengua criminal",
+    "cuando": "Se anulan tres cartas en un turno.",
+    "probabilidad": 30,
+    "frases": [
+      "El diccionario acaba de pedir tiempo fuera.",
+      "Tres anuladas. El VAR ya ni se sienta.",
+      "La lengua acaba de quedarse sin libertad condicional."
+    ]
+  },
+  "milagro": {
+    "juego": "palabra-prohibida",
+    "titulo": "Milagro médico",
+    "cuando": "Un acierto en el último segundo.",
+    "probabilidad": 10,
+    "frases": [
+      "¡Justo en la bocina!",
+      "Llegó más justo que el sueldo a fin de mes.",
+      "Ya estaban firmando el certificado de defunción del turno."
+    ]
+  },
+  "cero": {
+    "juego": "palabra-prohibida",
+    "titulo": "Cero absoluto",
+    "cuando": "Un turno termina sin aciertos.",
+    "probabilidad": 20,
+    "frases": [
+      "El marcador está en modo avión.",
+      "Más movimiento tuvo la cola del banco.",
+      "El marcador no presenta signos vitales."
+    ]
+  },
+  "remonta": {
+    "juego": "palabra-prohibida",
+    "titulo": "Remontada bíblica",
+    "cuando": "El equipo que iba perdiendo gana en el último turno.",
+    "probabilidad": 5,
+    "frases": [
+      "¡Le dieron vuelta en el último turno!",
+      "Devuelvan la copa, hubo cambio de dueño.",
+      "Ya habían comprado flores y el equipo resucitó."
+    ]
+  },
+  "rescate": {
+    "juego": "bomba-de-palabras",
+    "titulo": "Resurrección",
+    "cuando": "Al perder la última vida, con consignas activadas, puedes superar un reto y recuperar una vida.",
+    "probabilidad": 5,
+    "frases": [
+      "Di tres cosas que no llevarías a una boda en cinco segundos.",
+      "Inventa tres excusas para no pagar la cuenta en cinco segundos.",
+      "Di tres frases pésimas para un velorio en cinco segundos."
+    ]
+  }
 }

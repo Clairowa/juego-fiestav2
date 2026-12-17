@@ -1,7 +1,9 @@
 // Dibujos locales. El título solo elige el diseño, nunca se inserta en el SVG.
-import { conSvg } from "./dom.js?v=15.2.3";
+import { conSvg } from "./dom.js?v=16.0.0";
 
 const dibujos = {
+  serpiente: ["comun", '<path d="M10 33Q0 30 10 24L24 23Q30 22 24 18H15C1 15 7 3 20 4Q34 3 31 13L25 15Q40 26 26 31Z" fill="var(--sun)"/><path d="M19 10h1m7 0h1M14 29h8"/><path d="m12 15-6 3-3-2m3 2-1 3" stroke="var(--red)"/>'],
+  halo: ["equipo", '<ellipse cx="20" cy="8" rx="14" ry="5" fill="var(--sun)"/><circle cx="20" cy="24" r="12"/><path d="M15 21h1m8 0h1m-10 6q5 5 10 0"/>'],
   rayo: ["sun", '<path d="M22 3 6 23h11l-1 14 18-22H22z"/><path d="m13 7-3-3M6 14l-4-1m26 15 5 4"/>'],
   micro: ["pink", '<path d="M15 17 4 32l4 4 16-12z"/><circle cx="24" cy="15" r="11" fill="var(--sun)"/><path d="m15 9 15 15M9 27l4 4"/>'],
   cine: ["equipo", '<path d="M5 15h30v19H5zM4 15 3 9l29-6 2 6z"/><path d="m10 8 5 4m5-6 5 4M17 20l8 5-8 5z" fill="var(--red)"/>'],
@@ -17,6 +19,15 @@ const dibujos = {
   equipo: ["comun", '<path d="M8 36V4m1 2q7-5 14 0t12-1v17q-6 5-13 0T9 22z" fill="var(--sun)"/><path d="m16 13 4 4 7-6" fill="none"/>'],
 };
 const porNombre = new Map([
+  ["Testamento","cine"], ["Destino final","bomba"], ["Resurrección","halo"], ["Sobreviviente","corona"],
+  ["El Judas","serpiente"], ["Manipulador profesional","lupa"], ["Se vendió solo","micro"],
+  ["Cómplices involuntarios","gesto"], ["Amigo de utilería","cine"], ["Demasiada confianza","gema"],
+  ["Desconocidos con recuerdos","lupa"], ["El infiltrado","serpiente"], ["Lengua criminal","micro"],
+  ["Milagro médico","halo"], ["Cero absoluto","dado"], ["Remontada bíblica","corona"],
+  ["Pacto con el diablo","corona"], ["Sin miedo al éxito","regalo"], ["Mucho texto","micro"],
+  ["El traidor","serpiente"], ["El santo","halo"], ["Cómplices","lupa"],
+  ["Cementerio de secretos","bomba"], ["Expediente limpio","halo"], ["Su pasado lo condena","cine"],
+  ["El rarito","gesto"], ["Almas gemelas","regalo"], ["Funado nacional","micro"],
   ["Común","estrella"], ["Épica","gema"], ["Legendaria","corona"],
   ["Ruleta de misiones","rueda"], ["Sorpresas compartidas","regalo"],
   ["Reacción colectiva","gesto"], ["¡Todos a una!","gesto"], ["¡Boom!","bomba"],

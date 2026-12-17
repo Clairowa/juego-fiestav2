@@ -73,6 +73,7 @@
         "reglas": [
           "No hay respuestas correctas ni ganadores.",
           "En línea puedes dejar pasar la ronda sin responder.",
+          "Con cuatro o más y todos los votos, puede aparecer El traidor u otra encuesta de 5 s. Solo se muestran nombres si todos aceptan.",
           "Contar detalles personales es opcional; beber no es un requisito.",
           "El nivel +18 es opcional y solo para grupos de adultos que estén de acuerdo."
         ],
@@ -156,6 +157,7 @@
         "reglas": [
           "No hay respuestas correctas ni puntuaciones individuales.",
           "El porcentaje se calcula solamente sobre los votos emitidos.",
+          "Con cuatro o más, una minoría de una sola persona puede activar una encuesta. Su nombre solo se muestra por unanimidad.",
           "Si ambas opciones tienen los mismos votos, se muestra un empate.",
           "El nivel +18 es opcional y solo para grupos de adultos que estén de acuerdo."
         ],
@@ -277,6 +279,7 @@
         "reglas": [
           "No se pueden repetir respuestas.",
           "Cada jugador comienza con dos vidas.",
+          "Con consignas activas, Resurrección puede ofrecer un reto opcional al perder la última vida. Si lo logras, recuperas una vida.",
           "Algunas categorías usan nombres del grupo. El nombre se mantiene durante toda la categoría.",
           "Quien pierde una vida puede recibir una consigna opcional, incluso al final. Se desactivan en los ajustes de la partida.",
           "Categorías, letra sorpresa (debe aparecer en la respuesta) u orden caótico. El grupo valida si encaja y en local vigila las repeticiones."

@@ -1,13 +1,13 @@
-import { progreso, transicion } from "../js/mesa-efectos.js?v=15.2.3";
+import { progreso, transicion } from "../js/mesa-efectos.js?v=16.0.0";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=15.2.3";
-import { filtrar, validar } from "../js/content-manager.js?v=15.2.3";
-import imp from "../games/el-impostor.js?v=15.2.3";
-import bomba from "../games/bomba-de-palabras.js?v=15.2.3";
-import conoce from "../games/cuanto-me-conoces.js?v=15.2.3";
-import tabu from "../games/palabra-prohibida.js?v=15.2.3";
+import { crear, mover, pantalla } from "../js/mesa.js?v=16.0.0";
+import { filtrar, validar } from "../js/content-manager.js?v=16.0.0";
+import imp from "../games/el-impostor.js?v=16.0.0";
+import bomba from "../games/bomba-de-palabras.js?v=16.0.0";
+import conoce from "../games/cuanto-me-conoces.js?v=16.0.0";
+import tabu from "../games/palabra-prohibida.js?v=16.0.0";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));
@@ -338,4 +338,25 @@ test("Tabú distingue pista, nueva carta y equipo sin enviar palabras en el efec
     assert.equal(otra.clock, v.clock);
   }
   assert.equal(transicion(v, pantalla(tabu, paso(tabu, s, 1, "", s.end))), "equipo");
+});
+
+test("Resurrección se ofrece una sola vez, respeta el pase y la opción de consignas", () => {
+  for (const online of [true, false]) {
+    const s = paso(bomba, paso(bomba, nuevo(bomba, 2, online)));
+    s.lives = [1, 2];
+    s.eventos = { tasas:{rescate:100}, vistos:[], ronda:0, ultima:-3, semilla:1 };
+    const explotar = estado => paso(bomba,estado,-1,"",estado.end);
+    const rescate = explotar(s);
+    assert.equal(rescate.phase,"rescate");
+    assert.equal(rescate.i,0);
+    assert.equal(pantalla(bomba,rescate,1).buttons.length,0);
+    const pasa = paso(bomba,rescate,1);
+    assert.equal(pasa.phase,"fin");
+    assert.equal(pasa.i,1);
+    const vuelve = paso(bomba,rescate,0);
+    assert.equal(vuelve.phase,"prepara");
+    assert.deepEqual(vuelve.lives,[1,2]);
+    assert.equal(explotar({...s,consignas:false}).phase,"fin");
+    assert.equal(explotar({...s,eventos:{...s.eventos,vistos:["rescate"]}}).phase,"fin");
+  }
 });

@@ -108,3 +108,28 @@ test("Mesa: solo el anfitrión lee el motor y cada invitado recibe su propia vis
   assert.equal(await solicitar("sol", "mesa/pedido"), 401);
   assert.equal(await solicitar("ana", "mesa", "DELETE"), 200);
 });
+
+test("Consulta de 5 s: veto anónimo, participación única y cierre solo sin vetos", async () => {
+  await pedir(".settings/rules.json", {method:"PUT", body:readFileSync(new URL("./database.rules.json",import.meta.url))});
+  const fin = Date.now();
+  const path = "consultas/" + fin;
+  await escribir("rooms/TEST", {meta:{...meta,game:"yo-nunca-nunca",endsAt:fin,state:"results"},
+    players:{ana:{online:true},leo:{online:true}}});
+  const fecha = {".sv":"timestamp"};
+  assert.equal(await solicitar("leo",path+"/inicio","PUT",fecha),401);
+  assert.equal(await solicitar("ana",path+"/inicio","PUT",fecha),200);
+  assert.equal(await solicitar("ana",path+"/inicio","PUT",fecha),401);
+  assert.equal(await solicitar("ana",path+"/marcas/leo","PUT",true),401);
+  assert.equal(await solicitar("ana",path+"/marcas/ana","PUT",true),200);
+  assert.equal(await solicitar("ana",path+"/marcas/ana","PUT",true),401);
+  assert.equal(await solicitar("ana",path+"/cierre","PUT",true),401);
+  assert.equal(await solicitar("leo",path,"PATCH",{"marcas/leo":true,veto:true}),200);
+  assert.equal(await solicitar("ana",path+"/veto","GET"),401);
+  assert.equal(await solicitar("ana",path+"/marcas","GET"),200);
+  await escribir("rooms/TEST/"+path+"/inicio",fin-6000);
+  assert.equal(await solicitar("ana",path+"/cierre","PUT",true),401);
+  await escribir("rooms/TEST/"+path+"/veto",null);
+  assert.equal(await solicitar("ana",path+"/cierre","PUT",true),200);
+  await escribir("rooms/TEST/"+path+"/marcas/ana",null);
+  assert.equal(await solicitar("ana",path+"/marcas/ana","PUT",true),401);
+});

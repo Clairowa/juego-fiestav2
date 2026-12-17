@@ -1,12 +1,12 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=15.2.3";
-import { celebrar } from "./marcador.js?v=15.2.3";
+import { el } from "./dom.js?v=16.0.0";
+import { celebrar } from "./marcador.js?v=16.0.0";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";
   if (antes.fase === "bomba") {
-    if (v.fase === "fin" || v.fase === "prepara") return "explosion";
+    if (v.fase === "fin" || v.fase === "prepara" || v.fase === "rescate") return "explosion";
     if (v.fase === "bomba" && antes.turn !== v.turn) return "pase";
   }
   if (v.fase === "listo" && v.panel?.tipo === "equipos" && antes.fase !== "listo")

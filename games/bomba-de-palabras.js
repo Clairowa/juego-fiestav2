@@ -1,4 +1,4 @@
-import { azar, limpia } from "../js/mesa.js?v=15.2.3";
+import { azar, limpia } from "../js/mesa.js?v=16.0.0";
 function siguiente(s) {
   const otros = s.names.map((_, i) => i).filter((i) => s.lives[i] && i !== s.i);
   s.i =
@@ -22,6 +22,12 @@ export function vista(s) {
         title: "Dos vidas por persona",
         note: "La bomba explota en 20 a 45 segundos. El grupo decide si la respuesta encaja. No repitan dentro de la categoría.",
         buttons: ["Categorías", "Letra sorpresa", "Orden caótico"],
+      };
+    case "rescate":
+      return {
+        title: s.explosion,
+        note: "El grupo cuenta cinco segundos y decide si lo lograste. Si pasas, se mantiene el resultado.",
+        buttons: ["Lo logré · Recuperar vida", "Pasar"],
       };
     case "prepara":
       return {
@@ -53,6 +59,17 @@ export function vista(s) {
   }
 }
 export function actuar(s, a, t, now) {
+  if (s.phase === "rescate") {
+    if (!a) {
+      s.lives[s.i] = 1;
+      s.explosion = s.names[s.i] + " vuelve con una vida";
+    }
+    s.i = s.relevo;
+    delete s.relevo;
+    delete s.afectado;
+    s.phase = s.lives.filter(Boolean).length === 1 ? "fin" : "prepara";
+    return;
+  }
   if (s.phase === "inicio") {
     s.tipo = a;
     s.semilla = now % 10000;

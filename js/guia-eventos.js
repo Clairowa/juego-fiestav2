@@ -1,15 +1,10 @@
-import { insignia } from "./insignias.js?v=15.2.3";
+import { insignia } from "./insignias.js?v=16.0.0";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el, conSvg } from "./dom.js?v=15.2.3";
-import { eventos } from "./dinamica.js?v=15.2.3";
-import { rarezas } from "./sorteo.js?v=15.2.3";
+import { el, conSvg } from "./dom.js?v=16.0.0";
 
-export const grupos = {
-  "quien-es-mas-probable": { "ganador-quien": "Una persona gana", "empate-quien": "Empate" },
-  "yo-nunca-nunca": { "coinciden-nunca": "Todos coinciden", "mezcla-nunca": "Respuestas divididas" },
-  "verdad-o-reto": { truth: "Verdad", dare: "Reto" },
-  "a-o-b": { "empate-ab": "Empate", "mayoria-ab": "Mayoría", "acuerdo-ab": "Unanimidad" },
-};
+import { cargarEventos } from "./dinamica.js?v=16.0.0";
+import { rarezas } from "./sorteo.js?v=16.0.0";
+
 const ficha = (titulo, texto, tipo = titulo) => el("div", { class: "guia-modalidad" }, insignia(tipo),
   el("strong", {}, titulo), el("p", {}, texto));
 function bloque(item, detalle, ...contenido) {
@@ -38,27 +33,30 @@ async function leer(url) {
 
 export async function mostrarEventos(zona, modos) {
   const [catalogo, ruleta] = await Promise.all([
-    leer("data/content/eventos.json?v=15.2.3"), leer("data/content/ruleta.json?v=15.2.3"),
+    cargarEventos(), leer("data/content/ruleta.json?v=16.0.0"),
   ]);
   if (!zona.isConnected) return;
-  const comunes = modos.filter(m => grupos[m.id]).map(m => m.nombre).join(" · ");
+  if (!Object.keys(catalogo).length) throw Error("Falta el catálogo de eventos");
+  const grupos = {};
+  for (const e of Object.values(catalogo)) (grupos[e.juego] ??= []).push(e);
+  const comunes = modos.filter(m => grupos[m.id] && !m.mesa)
+    .map(m => m.nombre).join(" · ");
   zona.replaceChildren(
     el("h2", {}, "Sorpresas de ronda"),
-    el("p", {}, "Cada tres rondas completas puede salir una actividad según el resultado. No da puntos ni poderes."),
+    el("p", {}, "Dependen de lo que ocurra al jugar. Pueden pasar partidas sin eventos. Nunca se repiten y hay al menos tres rondas entre ellos."),
   );
   for (const m of modos) {
     const categorias = grupos[m.id];
     if (!categorias) continue;
     const lista = bloque(m, "En línea y un solo celular");
     if (extras[m.id]) lista.append(actividad(extras[m.id]));
-    for (const [clave, nombre] of Object.entries(categorias))
-      lista.append(el("h3", {}, nombre), ...catalogo[clave].map(actividad));
+    if (categorias.some(e => e.consulta))
+      lista.append(el("p",{}, "Con 4 o más, la encuesta dura 5 s en línea o 5 s por persona al pasar el celular. Solo se revela con unanimidad. Quien anota en local ya conoce las respuestas."));
+    for (const e of categorias)
+      lista.append(ficha(e.titulo, e.cuando + (e.consulta ? " Votación para revelar." : " «"+e.frases[0]+"»")));
     zona.append(lista);
   }
-  zona.append(el("h2", {}, "En los cuatro juegos"), el("p", {}, comunes),
-    bloque("Sorpresas compartidas", "Cuando se pasa o se agotan las propuestas",
-      el("h3", {}, "Sin respuesta o carta pasada"), ...catalogo.pausa.map(actividad),
-      el("h3", {}, "Al agotar un grupo"), ...eventos.map(actividad)),
+  zona.append(el("h2", {}, "Misiones y reacciones"), el("p", {}, comunes),
     bloque("Reacción colectiva", "La mayoría activa una animación",
       ficha("¡Todos a una!", "Si más de la mitad elige la misma reacción en ocho segundos, se activa un efecto grupal. No cambia el resultado.")),
     bloque("Ruleta de misiones", "Completa tu misión para usar un poder",
