@@ -126,9 +126,40 @@
 }
 .guia-eventos summary { cursor: pointer; font: 20px var(--title); }
 .guia-eventos small { display: block; margin-top: 3px; font: 800 14px var(--body, sans-serif); color: var(--suave); }
-.guia-eventos details[open] { border-top: 5px solid var(--sun); }
-.guia-eventos .guia-modalidad { background: var(--bg); }
+.guia-eventos summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto);
+}
+.guia-eventos summary::-webkit-details-marker { display: none; }
+.guia-eventos summary::after {
+  content: "+";
+  border: var(--edge);
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--sobre-color);
+  text-align: center;
+  width: 23px;
+  font: 22px/23px var(--title);
+}
+.guia-eventos details[open] > summary::after { content: "−"; background: var(--mint); }
+.guia-eventos details[open] > summary { padding-bottom: 10px; border-bottom: 2px dashed var(--suave); }
 .guia-eventos p { margin: 7px 0; }
-.guia-eventos > details { border-left: 7px solid var(--evento, var(--sun)); }
-.guia-eventos summary::marker { color: var(--texto); }
-.guia-eventos summary { color: var(--texto); }
+.guia-eventos .guia-modalidad {
+  background: var(--bg);
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 7px 10px;
+  padding: 10px;
+}
+.guia-eventos .guia-modalidad strong { font: 19px var(--title); }
+.guia-eventos .guia-modalidad p { grid-column: 1/-1; margin: 0; }
+.guia-eventos .guia-modalidad .insignia { --tam: 35px; }
+.guia-eventos details details { padding: 9px; background: var(--bg); }
+.guia-eventos details details .guia-modalidad { background: var(--panel); }
+.guia-eventos details details summary { gap: 6px; --tam: 34px; }
+.guia-eventos .juego-evento { --tam: clamp(45px, 14vw, 58px); }

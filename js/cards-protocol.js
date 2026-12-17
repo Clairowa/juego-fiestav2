@@ -1,4 +1,4 @@
-export { nueva, aplicar, GAME } from "../games/fiesta-cards.js?v=15.2.1";
+export { nueva, aplicar, GAME } from "../games/fiesta-cards.js?v=15.2.2";
 export const encode = JSON.stringify,
   decode = (v) => (v?.body ? JSON.parse(v.body) : null);
 export function vistas(m) {

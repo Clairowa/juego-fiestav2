@@ -1,7 +1,8 @@
-import { celebrar, retrato } from "./marcador.js?v=15.2.1";
-import { rarezas } from "./sorteo.js?v=15.2.1";
-import { el } from "./dom.js?v=15.2.1";
-import { leer, repartir } from "./sorteo.js?v=15.2.1";
+import { insignia } from "./insignias.js?v=15.2.2";
+import { celebrar, retrato } from "./marcador.js?v=15.2.2";
+import { rarezas } from "./sorteo.js?v=15.2.2";
+import { el } from "./dom.js?v=15.2.2";
+import { leer, repartir } from "./sorteo.js?v=15.2.2";
 export function crearMisiones({ canal, contexto, turnos }) {
   const zona = el("div", { class: "misiones" });
   const entrada = el("div", { class: "buzon" });
@@ -117,7 +118,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
         "section",
         { class: "premio-publico" },
         el("small", {}, "RECOMPENSA DESBLOQUEADA"),
-        el("b", {}, m.poder),
+        el("b", {class:"poder-icono"}, insignia(m.rareza), m.poder),
       ),
       el("small", {}, "Participar es voluntario."),
       b("Listo", listo),
@@ -139,7 +140,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
         {},
         el("strong", {}, titulo),
         el("p", {}, m.reto),
-        el("b", {}, m.poder),
+        el("b", {class:"poder-icono"}, insignia(m.rareza), m.poder),
       ),
     );
     const recibo = "logro:" + id + ":" + key;
@@ -182,7 +183,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
         ? [
             titulo,
             el("small", {}, "TU BENEFICIO"),
-            el("p", { class: "beneficio" }, m.poder),
+            el("p", { class: "beneficio poder-icono" }, insignia(m.rareza), m.poder),
             el("strong", {}, "Tu misión"),
             el("p", {}, m.reto),
             el(

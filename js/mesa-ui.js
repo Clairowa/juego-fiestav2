@@ -1,12 +1,13 @@
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=15.2.1";
-import { cicloPartida, alarma } from "./ciclo.js?v=15.2.1";
-import { marcador, celebrar } from "./marcador.js?v=15.2.1";
-import { el, conSvg } from "./dom.js?v=15.2.1";
-import { svg } from "./characters.js?v=15.2.1";
-import { ir, regresar } from "./navigation.js?v=15.2.1";
-import { crear, mover, pantalla } from "./mesa.js?v=15.2.1";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=15.2.1";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=15.2.1";
+import { insignia } from "./insignias.js?v=15.2.2";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=15.2.2";
+import { cicloPartida, alarma } from "./ciclo.js?v=15.2.2";
+import { marcador, celebrar } from "./marcador.js?v=15.2.2";
+import { el, conSvg } from "./dom.js?v=15.2.2";
+import { svg } from "./characters.js?v=15.2.2";
+import { ir, regresar } from "./navigation.js?v=15.2.2";
+import { crear, mover, pantalla } from "./mesa.js?v=15.2.2";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=15.2.2";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=15.2.2";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -149,6 +150,7 @@ export function interfaz(
         const lista = grupo === "grupo" ? datos.grupo : datos[modo.id]?.[grupo];
         if (!lista?.length) return;
         tarjeta.append(el("aside", { class: "reto-equipo" },
+          insignia(grupo === "explosion" ? "¡Boom!" : "Reto de equipo"),
           el("strong", {}, titulo), el("p", {}, lista[indice % lista.length])));
       }).catch(() => {}); // Un extra opcional nunca bloquea el turno.
     }
@@ -213,7 +215,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=15.2.1")).default;
+  const j = (await import("../" + modo.modulo + "?v=15.2.2")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   let config = opciones();

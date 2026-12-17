@@ -2086,3 +2086,33 @@ button.ab-carta[aria-pressed="true"] {
     pointer-events: none;
   }
 }
+
+/* Insignias compartidas por la guía y las partidas. */
+.insignia {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tam, 44px);
+  height: var(--tam, 44px);
+  flex: none;
+  background: var(--placa);
+  border: var(--edge);
+  border-radius: 30%;
+  box-shadow: 0 3px var(--linea);
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+.insignia > svg { display: block; width: 80%; height: 80%; }
+.juego-evento > svg { width: 100%; height: 100%; }
+.sorpresa, .mesa .reto-equipo {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  text-align: left;
+  column-gap: 12px;
+}
+:is(.sorpresa, .reto-equipo) .insignia { grid-row: 1/3; }
+.sorpresa > span:last-child { grid-column: 1/-1; margin-top: 5px; }
+.mesa .reto-equipo .insignia { grid-row: 1; }
+.mesa .reto-equipo p { grid-column: 1/-1; }
+.sorpresa strong { font: 22px var(--title); }
+.poder-icono { display: flex; align-items: center; gap: 10px; text-align: left; --tam: 36px; }

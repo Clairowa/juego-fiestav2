@@ -1,13 +1,13 @@
-import {leerDesfase} from "./reloj-sala.js?v=15.2.1";
-import {repartir} from "./sorteo.js?v=15.2.1";
+import {leerDesfase} from "./reloj-sala.js?v=15.2.2";
+import {repartir} from "./sorteo.js?v=15.2.2";
 // Transporte en línea (Etapa 6): la partida vive en Firebase y todos los celulares ven lo mismo.
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=15.2.1";
-import { ordenar } from "./rooms.js?v=15.2.1";
-import { desdeSala } from "./characters.js?v=15.2.1";
-import { firma } from "./content-manager.js?v=15.2.1";
+import { getDb, getUid } from "./firebase.js?v=15.2.2";
+import { ordenar } from "./rooms.js?v=15.2.2";
+import { desdeSala } from "./characters.js?v=15.2.2";
+import { firma } from "./content-manager.js?v=15.2.2";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves

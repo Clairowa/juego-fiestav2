@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 15.2.2 — Insignias para la fiesta
+- La guía de eventos muestra ilustraciones por juego y tarjetas de colores para las sorpresas y los beneficios.
+- Las mismas insignias acompañan las sorpresas, los retos de equipo, las consignas y los poderes de la ruleta en partida.
+
 ## 15.2.1 — Falsas alarmas y guía de eventos
 - La bomba salta, tiembla y se pone roja sin revelar cuándo explotará. Se retira la barra de tiempo.
 - En Modos de juego → Eventos y beneficios puedes consultar las sorpresas de cada juego y los poderes de la ruleta.

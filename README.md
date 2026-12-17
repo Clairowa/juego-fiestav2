@@ -48,7 +48,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 15.2.1
+## Novedades de la versión 15.2.2
 
-- La bomba salta, tiembla y se pone roja sin revelar cuándo explotará. Se retira la barra de tiempo.
-- En Modos de juego → Eventos y beneficios puedes consultar las sorpresas de cada juego y los poderes de la ruleta.
+- La guía de eventos muestra ilustraciones por juego y tarjetas de colores para las sorpresas y los beneficios.
+- Las mismas insignias acompañan las sorpresas, los retos de equipo, las consignas y los poderes de la ruleta en partida.

@@ -1,7 +1,8 @@
+import { insignia } from "./insignias.js?v=15.2.2";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el } from "./dom.js?v=15.2.1";
-import { eventos } from "./dinamica.js?v=15.2.1";
-import { rarezas } from "./sorteo.js?v=15.2.1";
+import { el, conSvg } from "./dom.js?v=15.2.2";
+import { eventos } from "./dinamica.js?v=15.2.2";
+import { rarezas } from "./sorteo.js?v=15.2.2";
 
 export const grupos = {
   "quien-es-mas-probable": { "ganador-quien": "Una persona gana", "empate-quien": "Empate" },
@@ -9,10 +10,17 @@ export const grupos = {
   "verdad-o-reto": { truth: "Verdad", dare: "Reto" },
   "a-o-b": { "empate-ab": "Empate", "mayoria-ab": "Mayoría", "acuerdo-ab": "Unanimidad" },
 };
-const ficha = (titulo, texto) => el("div", { class: "guia-modalidad" },
+const ficha = (titulo, texto, tipo = titulo) => el("div", { class: "guia-modalidad" }, insignia(tipo),
   el("strong", {}, titulo), el("p", {}, texto));
-const bloque = (titulo, detalle, ...contenido) => el("details", {},
-  el("summary", {}, titulo, el("small", {}, detalle)), ...contenido);
+function bloque(item, detalle, ...contenido) {
+  const juego = typeof item !== "string";
+  const titulo = juego ? item.nombre : item;
+  const icono = juego ? conSvg("span", {
+    class: "insignia juego-evento", "aria-hidden": "true", style: "--placa:" + item.color,
+  }, item.ilustracion) : insignia(titulo);
+  return el("details", {}, el("summary", {}, icono,
+    el("span", {}, titulo, el("small", {}, detalle))), ...contenido);
+}
 const actividad = ([titulo, texto]) => ficha(titulo, texto);
 const extras = {
   "quien-es-mas-probable": ["¡Defiéndete!", "Si gana una sola persona, puede defenderse durante 20 segundos en la primera ronda y cada tres después. El resultado se mantiene."],
@@ -30,7 +38,7 @@ async function leer(url) {
 
 export async function mostrarEventos(zona, modos) {
   const [catalogo, ruleta] = await Promise.all([
-    leer("data/content/eventos.json?v=15.2.1"), leer("data/content/ruleta.json?v=15.2.1"),
+    leer("data/content/eventos.json?v=15.2.2"), leer("data/content/ruleta.json?v=15.2.2"),
   ]);
   if (!zona.isConnected) return;
   const comunes = modos.filter(m => grupos[m.id]).map(m => m.nombre).join(" · ");
@@ -41,8 +49,7 @@ export async function mostrarEventos(zona, modos) {
   for (const m of modos) {
     const categorias = grupos[m.id];
     if (!categorias) continue;
-    const lista = bloque(m.nombre, "En línea y un solo celular");
-    lista.style.setProperty("--evento", m.color);
+    const lista = bloque(m, "En línea y un solo celular");
     if (extras[m.id]) lista.append(actividad(extras[m.id]));
     for (const [clave, nombre] of Object.entries(categorias))
       lista.append(el("h3", {}, nombre), ...catalogo[clave].map(actividad));
@@ -59,13 +66,11 @@ export async function mostrarEventos(zona, modos) {
       ...rarezas.map((nombre, i) => bloque(nombre, [60,30,10][i] + " % · Hasta " + (i+2) + " rondas",
         ...ruleta.niveles.slice(0,2).flatMap((nivel, n) => [
           el("h3", {}, n ? "Picante" : "Normal"),
-          ...nivel[i].poderes.map(p => actividad(p.split(" · "))),
+          ...nivel[i].poderes.map(p => ficha(...p.split(" · "), nombre)),
         ]), el("p", {}, "La intensidad +18 tiene poderes propios, solo para partidas habilitadas.")))),
     el("h2", {}, "Otros juegos"));
-  for (const m of modos)
-    if (!grupos[m.id] && extras[m.id]) {
-        const lista = bloque(m.nombre, extras[m.id][0], el("p", {}, extras[m.id][1]));
-        lista.style.setProperty("--evento", m.color);
-        zona.append(lista);
-      }
+  for (const m of modos) {
+    if (!grupos[m.id] && extras[m.id])
+      zona.append(bloque(m, extras[m.id][0], actividad(extras[m.id])));
+  }
 }

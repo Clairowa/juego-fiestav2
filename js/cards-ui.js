@@ -1,11 +1,11 @@
-import { barraSocial } from "./social.js?v=15.2.1";
-import { el, conSvg } from "./dom.js?v=15.2.1";
-import { svg, desdeSala } from "./characters.js?v=15.2.1";
-import { ir } from "./navigation.js?v=15.2.1";
-import { olvidarSala } from "./state.js?v=15.2.1";
-import * as S from "./rooms.js?v=15.2.1";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=15.2.1";
-import { crearPantallaActiva } from "./wake-lock.js?v=15.2.1";
+import { barraSocial } from "./social.js?v=15.2.2";
+import { el, conSvg } from "./dom.js?v=15.2.2";
+import { svg, desdeSala } from "./characters.js?v=15.2.2";
+import { ir } from "./navigation.js?v=15.2.2";
+import { olvidarSala } from "./state.js?v=15.2.2";
+import * as S from "./rooms.js?v=15.2.2";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=15.2.2";
+import { crearPantallaActiva } from "./wake-lock.js?v=15.2.2";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
 function avatar(p) {
   return conSvg(
@@ -14,7 +14,7 @@ function avatar(p) {
     svg(desdeSala(p.character), p.name),
   );
 }
-import { participantes, GAME } from "../games/fiesta-cards.js?v=15.2.1";
+import { participantes, GAME } from "../games/fiesta-cards.js?v=15.2.2";
 const tipos = {
   voto: [
     "☝️",
