@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "consigna-1-1",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La cosa más inútil que guardo por si acaso.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-2",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Mi peor intento de arreglar algo viendo un tutorial.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-3",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Algo rarísimo que hago cuando la casa queda vacía.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-4",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Lo que compré con mis primeros soles y nunca olvidé.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-5",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un apodo que le pondría a mi yo de primaria.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-6",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La frase que digo justo antes de perderme.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-7",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un lugar donde me quedé dormido sin querer.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-8",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Mi combinación de comida más difícil de defender.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-9",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una regla inventada que había en mi casa.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-10",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Algo que me pasó por tomar la combi equivocada.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-11",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un talento mío que no sirve para conseguir chamba.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-12",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una canción que cantaría aunque me quiten el micro.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-13",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El peor recuerdo que traje de un paseo.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-14",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Lo que escondería en una piñata para este grupo.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-15",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un objeto que se me ha caído en el peor momento.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-16",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La excusa más creativa que escuché para no hacer una tarea.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-17",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una superstición que sigo aunque diga que no.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-18",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una cosa que de pequeño creía que venía gratis con la casa.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-19",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Mi pedido secreto cuando nadie quiere compartir el chifa.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-1-20",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una metida de pata que ahora sería un buen sticker.",
+      "active": true,
+      "category": "todas",
+      "intensity": 1
+    },
+    {
+      "id": "consigna-2-1",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Mi peor excusa para escapar de una cita, real o inventada.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-2",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Algo que me dio roche en clase y todavía recuerdo.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-3",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una indirecta que entendí varios meses tarde.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-4",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El concepto de Yape que jamás pondría en el chat familiar.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-5",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Mi peor intento de parecer interesante frente a alguien.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-6",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una mentira pequeña que se me complicó demasiado.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-7",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El mensaje que escribí y nunca me animé a enviar, sin nombres.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-8",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La razón más absurda por la que me dieron celos.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-9",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un momento en que fingí saber bailar en un tono.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-10",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Algo que haría si pudiera salir de una conversación sin que se note.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-11",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La peor idea que tuve después de medianoche.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-12",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una señal que me haría pedir rescate en la primera cita.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-13",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La canción de despecho que negaría conocer en público.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-14",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Lo que diría si me descubren revisando un perfil antiguo.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-15",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El rumor más ridículo que inventaría sobre mi propia vida.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-16",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Mi estrategia para evitar una pregunta incómoda en una pollada.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-17",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Lo más extraño que hice para no saludar a alguien.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-18",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una costumbre mía que sería motivo de discusión en un viaje en pareja.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-19",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una promesa que solo hago cuando quiero que me perdonen.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    },
+    {
+      "id": "consigna-2-20",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Mi reacción si proyectan mis borradores de mensajes en la universidad.",
+      "active": true,
+      "category": "todas",
+      "intensity": 2
+    }
+  ]
+}

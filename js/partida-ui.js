@@ -1,32 +1,32 @@
-import { abrirShot, resultadoShot } from "./shot.js?v=15.1.3";
-import { celebrar } from "./marcador.js?v=15.1.3";
-import {crearMisiones} from "./misiones.js?v=15.1.3";
-import { premios, sorpresa } from "./dinamica.js?v=15.1.3";
+import { abrirShot, resultadoShot } from "./shot.js?v=15.2.0";
+import { celebrar } from "./marcador.js?v=15.2.0";
+import {crearMisiones} from "./misiones.js?v=15.2.0";
+import { premios, sorpresa } from "./dinamica.js?v=15.2.0";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=15.1.3";
-import { el, conSvg } from "./dom.js?v=15.1.3";
-import { ir, alSalir, regresar } from "./navigation.js?v=15.1.3";
-import { estado, olvidarSala } from "./state.js?v=15.1.3";
-import { svg } from "./characters.js?v=15.1.3";
-import { cargarModos } from "./catalog.js?v=15.1.3";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=15.1.3";
-import { crearTransporteLocal } from "./transport-local.js?v=15.1.3";
-import { explicarError } from "./connection-status.js?v=15.1.3";
-import { barraSocial } from "./social.js?v=15.1.3";
-import * as E from "./game-engine.js?v=15.1.3";
+import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=15.2.0";
+import { el, conSvg } from "./dom.js?v=15.2.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=15.2.0";
+import { estado, olvidarSala } from "./state.js?v=15.2.0";
+import { svg } from "./characters.js?v=15.2.0";
+import { cargarModos } from "./catalog.js?v=15.2.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=15.2.0";
+import { crearTransporteLocal } from "./transport-local.js?v=15.2.0";
+import { explicarError } from "./connection-status.js?v=15.2.0";
+import { barraSocial } from "./social.js?v=15.2.0";
+import * as E from "./game-engine.js?v=15.2.0";
 
 let cargaEventos, catalogoEventos;
 async function cargarJuego(modo) {
   // Este complemento nunca bloquea la entrada ni el reloj de la partida.
-  cargaEventos ??= fetch("data/content/eventos.json?v=15.1.3")
+  cargaEventos ??= fetch("data/content/eventos.json?v=15.2.0")
     .then(r => {
       if (!r.ok) throw Error("HTTP " + r.status);
       return r.json();
     })
     .then(datos => { catalogoEventos = datos; })
     .catch(() => { cargaEventos = undefined; });
-  return (await import(`../${modo.modulo}?v=15.1.3`)).default;
+  return (await import(`../${modo.modulo}?v=15.2.0`)).default;
 }
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
@@ -46,7 +46,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}
   try {
     modo = (await cargarModos()).find(m => m.id === modoId);
     [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=15.1.3")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
+    if(modo.mesa)return await (await import("./mesa-ui.js?v=15.2.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
     utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
 
@@ -108,14 +108,14 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=15.1.3"), import("./rooms.js?v=15.1.3")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=15.2.0"), import("./rooms.js?v=15.2.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
     if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
     const modo = (await cargarModos()).find(m => m.id === meta.game);
     if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=15.1.3")).jugarMesa(app,codigo,modo,contexto);
+    if(modo.mesa)return await (await import("./mesa-online.js?v=15.2.0")).jugarMesa(app,codigo,modo,contexto);
     const [items, juego] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
     if (!contexto.vigente()) return;
     const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);

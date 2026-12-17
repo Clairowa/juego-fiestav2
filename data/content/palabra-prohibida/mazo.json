@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "tabu-1-1",
@@ -15,7 +15,9 @@
         "olas",
         "verano",
         "sol"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-2",
@@ -31,7 +33,9 @@
         "horno",
         "italiana",
         "pepperoni"
-      ]
+      ],
+      "tema": "comida",
+      "region": "general"
     },
     {
       "id": "tabu-1-3",
@@ -47,7 +51,9 @@
         "música",
         "letra",
         "canción"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-1-4",
@@ -63,7 +69,9 @@
         "cama",
         "urgencias",
         "enfermera"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-5",
@@ -79,7 +87,9 @@
         "piloto",
         "alas",
         "viaje"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-6",
@@ -95,7 +105,9 @@
         "historia",
         "exposición",
         "pinturas"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-7",
@@ -111,7 +123,9 @@
         "escamas",
         "monstruo",
         "volar"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-8",
@@ -127,7 +141,9 @@
         "silencio",
         "estudiar",
         "préstamo"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-1-9",
@@ -143,7 +159,9 @@
         "desayuno",
         "grano",
         "negro"
-      ]
+      ],
+      "tema": "comida",
+      "region": "general"
     },
     {
       "id": "tabu-1-10",
@@ -159,7 +177,9 @@
         "aleta",
         "pez",
         "peligro"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-11",
@@ -175,7 +195,9 @@
         "redondo",
         "gol",
         "patear"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-1-12",
@@ -191,7 +213,9 @@
         "palomitas",
         "sala",
         "actores"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-1-13",
@@ -207,7 +231,9 @@
         "mojar",
         "paraguas",
         "gotas"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-1-14",
@@ -223,7 +249,9 @@
         "tecnología",
         "inteligencia",
         "artificial"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-1-15",
@@ -239,7 +267,9 @@
         "cono",
         "dulce",
         "crema"
-      ]
+      ],
+      "tema": "comida",
+      "region": "general"
     },
     {
       "id": "tabu-1-16",
@@ -255,7 +285,9 @@
         "minutos",
         "muñeca",
         "alarma"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-1-17",
@@ -271,7 +303,9 @@
         "aeropuerto",
         "equipaje",
         "ruedas"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-1-18",
@@ -287,7 +321,9 @@
         "costa",
         "mar",
         "noche"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-19",
@@ -303,7 +339,9 @@
         "mirar",
         "cara",
         "baño"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-1-20",
@@ -319,7 +357,9 @@
         "bajar",
         "edificio",
         "botones"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-1-21",
@@ -335,7 +375,9 @@
         "sábana",
         "muerto",
         "espíritu"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-22",
@@ -351,7 +393,9 @@
         "amarillo",
         "calle",
         "viaje"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-1-23",
@@ -367,7 +411,9 @@
         "tocar",
         "instrumento",
         "banda"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-1-24",
@@ -383,7 +429,9 @@
         "masa",
         "comprar",
         "desayuno"
-      ]
+      ],
+      "tema": "comida",
+      "region": "general"
     },
     {
       "id": "tabu-1-25",
@@ -399,7 +447,9 @@
         "erupción",
         "cráter",
         "caliente"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-26",
@@ -415,7 +465,9 @@
         "imagen",
         "video",
         "grabar"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-1-27",
@@ -431,7 +483,9 @@
         "sol",
         "órbita",
         "mundo"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-28",
@@ -447,7 +501,9 @@
         "animales",
         "espectáculo",
         "trapecio"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-1-29",
@@ -463,7 +519,9 @@
         "parche",
         "espada",
         "mar"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-30",
@@ -479,7 +537,9 @@
         "bolsa",
         "animal",
         "bebé"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-31",
@@ -495,7 +555,9 @@
         "marrón",
         "leche",
         "barra"
-      ]
+      ],
+      "tema": "comida",
+      "region": "general"
     },
     {
       "id": "tabu-1-32",
@@ -511,7 +573,9 @@
         "investigar",
         "policía",
         "misterio"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-1-33",
@@ -529,7 +593,9 @@
         "patio",
         "descanso",
         "amigos"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-1-34",
@@ -547,7 +613,9 @@
         "comida",
         "cesta",
         "campo"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-1-35",
@@ -565,7 +633,9 @@
         "música",
         "gente",
         "conciertos"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-2-1",
@@ -581,7 +651,9 @@
         "enamorado",
         "cita",
         "atracción"
-      ]
+      ],
+      "tema": "jerga",
+      "region": "general"
     },
     {
       "id": "tabu-2-2",
@@ -597,7 +669,9 @@
         "cariño",
         "lengua",
         "besar"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-3",
@@ -613,7 +687,9 @@
         "otra",
         "miedo",
         "posesivo"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-4",
@@ -629,7 +705,9 @@
         "sonrisa",
         "gustar",
         "indirecta"
-      ]
+      ],
+      "tema": "jerga",
+      "region": "general"
     },
     {
       "id": "tabu-2-5",
@@ -645,7 +723,9 @@
         "verdad",
         "mentira",
         "gente"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-2-6",
@@ -661,7 +741,9 @@
         "romántica",
         "conocer",
         "pareja"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-2-7",
@@ -677,7 +759,9 @@
         "directa",
         "canción",
         "pista"
-      ]
+      ],
+      "tema": "jerga",
+      "region": "general"
     },
     {
       "id": "tabu-2-8",
@@ -693,7 +777,9 @@
         "oro",
         "compromiso",
         "joya"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-2-9",
@@ -709,7 +795,9 @@
         "llorar",
         "canción",
         "tristeza"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-2-10",
@@ -725,7 +813,9 @@
         "dibujo",
         "aguja",
         "permanente"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-11",
@@ -741,7 +831,9 @@
         "aroma",
         "cuello",
         "botella"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-12",
@@ -757,7 +849,9 @@
         "mensaje",
         "redes",
         "eliminar"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-2-13",
@@ -773,7 +867,9 @@
         "razón",
         "pretexto",
         "inventar"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-2-14",
@@ -789,7 +885,9 @@
         "prohibido",
         "resistir",
         "querer"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-15",
@@ -805,7 +903,9 @@
         "exagerar",
         "novela",
         "problema"
-      ]
+      ],
+      "tema": "jerga",
+      "region": "general"
     },
     {
       "id": "tabu-2-16",
@@ -821,7 +921,9 @@
         "ventana",
         "guitarra",
         "amor"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-2-17",
@@ -837,7 +939,9 @@
         "cubrir",
         "cara",
         "misterio"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-2-18",
@@ -853,7 +957,9 @@
         "redes",
         "compartir",
         "famoso"
-      ]
+      ],
+      "tema": "jerga",
+      "region": "general"
     },
     {
       "id": "tabu-2-19",
@@ -869,7 +975,9 @@
         "solo",
         "cita",
         "faltar"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-20",
@@ -885,7 +993,9 @@
         "enemigo",
         "pelea",
         "contra"
-      ]
+      ],
+      "tema": "estudio",
+      "region": "general"
     },
     {
       "id": "tabu-2-21",
@@ -901,7 +1011,9 @@
         "cara",
         "público",
         "esconder"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-22",
@@ -917,7 +1029,9 @@
         "verdad",
         "admitir",
         "contar"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-23",
@@ -933,7 +1047,9 @@
         "pelear",
         "arreglar",
         "paz"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-24",
@@ -949,7 +1065,9 @@
         "escrito",
         "camino",
         "vida"
-      ]
+      ],
+      "tema": "lugares",
+      "region": "general"
     },
     {
       "id": "tabu-2-25",
@@ -965,7 +1083,9 @@
         "chat",
         "texto",
         "enviar"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-26",
@@ -981,7 +1101,9 @@
         "abrazo",
         "viaje",
         "final"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-27",
@@ -997,7 +1119,9 @@
         "futuro",
         "asegurar",
         "compromiso"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-28",
@@ -1013,7 +1137,9 @@
         "novia",
         "anillo",
         "fiesta"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-2-29",
@@ -1029,7 +1155,9 @@
         "rumor",
         "secreto",
         "historia"
-      ]
+      ],
+      "tema": "jerga",
+      "region": "general"
     },
     {
       "id": "tabu-2-30",
@@ -1045,7 +1173,9 @@
         "observar",
         "fijar",
         "intenso"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-31",
@@ -1061,7 +1191,9 @@
         "teléfono",
         "cara",
         "posar"
-      ]
+      ],
+      "tema": "fiesta",
+      "region": "general"
     },
     {
       "id": "tabu-2-32",
@@ -1077,7 +1209,9 @@
         "pareja",
         "hijo",
         "novio"
-      ]
+      ],
+      "tema": "diario",
+      "region": "general"
     },
     {
       "id": "tabu-2-33",
@@ -1095,7 +1229,9 @@
         "amigos",
         "sobrenombre",
         "grupo"
-      ]
+      ],
+      "tema": "jerga",
+      "region": "general"
     },
     {
       "id": "tabu-2-34",
@@ -1113,7 +1249,9 @@
         "alas",
         "amor",
         "sentir"
-      ]
+      ],
+      "tema": "jerga",
+      "region": "general"
     },
     {
       "id": "tabu-2-35",
@@ -1131,6 +1269,2348 @@
         "luces",
         "música",
         "fiesta"
+      ],
+      "tema": "fiesta",
+      "region": "general"
+    },
+    {
+      "id": "tabu-pe-71",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pollo a la brasa",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "rostizado",
+        "papas",
+        "pollería",
+        "cremas",
+        "carbón"
+      ]
+    },
+    {
+      "id": "tabu-pe-72",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Chifa",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "chaufa",
+        "chino",
+        "sillao",
+        "wantán",
+        "tallarín"
+      ]
+    },
+    {
+      "id": "tabu-pe-73",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Anticucho",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "corazón",
+        "palito",
+        "parrilla",
+        "vaca",
+        "ají"
+      ]
+    },
+    {
+      "id": "tabu-pe-74",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Inca Kola",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "dorada",
+        "gaseosa",
+        "Perú",
+        "dulce",
+        "botella"
+      ]
+    },
+    {
+      "id": "tabu-pe-75",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Ceviche",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "pescado",
+        "limón",
+        "cebolla",
+        "camote",
+        "leche"
+      ]
+    },
+    {
+      "id": "tabu-pe-76",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Picarones",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "miel",
+        "zapallo",
+        "anillos",
+        "postre",
+        "fritura"
+      ]
+    },
+    {
+      "id": "tabu-pe-77",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Chicha morada",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "maíz",
+        "piña",
+        "canela",
+        "jarra",
+        "refresco"
+      ]
+    },
+    {
+      "id": "tabu-pe-78",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Papa a la huancaína",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "queso",
+        "amarilla",
+        "salsa",
+        "huevo",
+        "aceituna"
+      ]
+    },
+    {
+      "id": "tabu-pe-79",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pan con chicharrón",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "cerdo",
+        "desayuno",
+        "camote",
+        "criolla",
+        "domingo"
+      ]
+    },
+    {
+      "id": "tabu-pe-80",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Lomo saltado",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "carne",
+        "wok",
+        "tomate",
+        "cebolla",
+        "papas"
+      ]
+    },
+    {
+      "id": "tabu-pe-81",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Yape",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "morada",
+        "pago",
+        "número",
+        "banco",
+        "enviar"
+      ]
+    },
+    {
+      "id": "tabu-pe-82",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Combi",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "china",
+        "pasaje",
+        "chofer",
+        "esquina",
+        "cobrador"
+      ]
+    },
+    {
+      "id": "tabu-pe-83",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Mototaxi",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "tres",
+        "ruedas",
+        "moto",
+        "techo",
+        "pasajero"
+      ]
+    },
+    {
+      "id": "tabu-pe-84",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Mercado de Surquillo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Lima",
+        "frutas",
+        "puestos",
+        "casera",
+        "distrito"
+      ]
+    },
+    {
+      "id": "tabu-pe-85",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Tarjeta del Metropolitano",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "recargar",
+        "bus",
+        "saldo",
+        "Lima",
+        "estación"
+      ]
+    },
+    {
+      "id": "tabu-pe-86",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Caldo de gallina",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "huevo",
+        "presa",
+        "sopa",
+        "fideos",
+        "madrugada"
+      ]
+    },
+    {
+      "id": "tabu-pe-87",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Emoliente",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "carretilla",
+        "linaza",
+        "caliente",
+        "hierbas",
+        "noche"
+      ]
+    },
+    {
+      "id": "tabu-pe-88",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cancha del barrio",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "pichanga",
+        "arco",
+        "vecinos",
+        "losa",
+        "fútbol"
+      ]
+    },
+    {
+      "id": "tabu-pe-89",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "China al fondo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "cobrador",
+        "asiento",
+        "moneda",
+        "pasaje",
+        "avanzar"
+      ]
+    },
+    {
+      "id": "tabu-pe-90",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Al toque",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "rápido",
+        "ahora",
+        "inmediato",
+        "demora",
+        "instante"
+      ]
+    },
+    {
+      "id": "tabu-pe-91",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Qué palta",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "vergüenza",
+        "roche",
+        "fruta",
+        "incómodo",
+        "tierra"
+      ]
+    },
+    {
+      "id": "tabu-pe-92",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Una luca",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "sol",
+        "moneda",
+        "precio",
+        "plata",
+        "sencillo"
+      ]
+    },
+    {
+      "id": "tabu-pe-93",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Jato",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "casa",
+        "dormir",
+        "hogar",
+        "cama",
+        "techo"
+      ]
+    },
+    {
+      "id": "tabu-pe-94",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Chamba",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "trabajo",
+        "empleo",
+        "oficina",
+        "jefe",
+        "sueldo"
+      ]
+    },
+    {
+      "id": "tabu-pe-95",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pata",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "amigo",
+        "pierna",
+        "causa",
+        "compañero",
+        "confianza"
+      ]
+    },
+    {
+      "id": "tabu-pe-96",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Qué piña",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "suerte",
+        "mala",
+        "fruta",
+        "salado",
+        "perdedor"
+      ]
+    },
+    {
+      "id": "tabu-pe-97",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pollada",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "tarjeta",
+        "pollo",
+        "colaboración",
+        "recaudar",
+        "parrilla"
+      ]
+    },
+    {
+      "id": "tabu-pe-98",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Tono",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "fiesta",
+        "parlante",
+        "previa",
+        "baile",
+        "música"
+      ]
+    },
+    {
+      "id": "tabu-pe-99",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cumbia peruana",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "orquesta",
+        "baile",
+        "norte",
+        "tropical",
+        "grupo"
+      ]
+    },
+    {
+      "id": "tabu-pe-100",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cajón peruano",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "madera",
+        "sentarse",
+        "ritmo",
+        "percusión",
+        "manos"
+      ]
+    },
+    {
+      "id": "tabu-pe-101",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Marinera",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "pañuelo",
+        "caballo",
+        "pareja",
+        "baile",
+        "norte"
+      ]
+    },
+    {
+      "id": "tabu-pe-102",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Huayno",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "Andes",
+        "zapateo",
+        "arpa",
+        "fiesta",
+        "baile"
+      ]
+    },
+    {
+      "id": "tabu-pe-103",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cachimbo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "ingreso",
+        "universidad",
+        "primer",
+        "ciclo",
+        "novato"
+      ]
+    },
+    {
+      "id": "tabu-pe-104",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Carné universitario",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "medio",
+        "pasaje",
+        "estudiante",
+        "descuento",
+        "foto"
+      ]
+    },
+    {
+      "id": "tabu-pe-105",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Academia preuniversitaria",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "ingreso",
+        "examen",
+        "preparación",
+        "postulante",
+        "clases"
+      ]
+    },
+    {
+      "id": "tabu-pe-106",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Beca 18",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "estudios",
+        "Pronabec",
+        "universidad",
+        "postular",
+        "apoyo"
+      ]
+    },
+    {
+      "id": "tabu-pe-107",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Desfile de julio",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "colegio",
+        "marcha",
+        "bandera",
+        "escolar",
+        "patrias"
+      ]
+    },
+    {
+      "id": "tabu-pe-108",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Quiosco de la universidad",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "fotocopia",
+        "sánguche",
+        "recreo",
+        "comprar",
+        "campus"
+      ]
+    },
+    {
+      "id": "tabu-pe-109",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Práctica calificada",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "nota",
+        "prueba",
+        "aula",
+        "preguntas",
+        "examen"
+      ]
+    },
+    {
+      "id": "tabu-pe-110",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Machu Picchu",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Cusco",
+        "tren",
+        "maravilla",
+        "piedra",
+        "inca"
+      ]
+    },
+    {
+      "id": "tabu-pe-111",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Líneas de Nazca",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "avioneta",
+        "desierto",
+        "mono",
+        "colibrí",
+        "figuras"
+      ]
+    },
+    {
+      "id": "tabu-pe-112",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Lago Titicaca",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Puno",
+        "islas",
+        "agua",
+        "Bolivia",
+        "totora"
+      ]
+    },
+    {
+      "id": "tabu-pe-113",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Señor de los Milagros",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "morado",
+        "octubre",
+        "procesión",
+        "Lima",
+        "turrón"
+      ]
+    },
+    {
+      "id": "tabu-pe-114",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Inti Raymi",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "sol",
+        "Cusco",
+        "fiesta",
+        "junio",
+        "inca"
+      ]
+    },
+    {
+      "id": "tabu-pe-115",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Caballito de totora",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Huanchaco",
+        "pescador",
+        "mar",
+        "olas",
+        "embarcación"
+      ]
+    },
+    {
+      "id": "tabu-pe-116",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Fiestas Patrias",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "julio",
+        "bandera",
+        "desfile",
+        "Perú",
+        "rojo"
+      ]
+    },
+    {
+      "id": "tabu-pe-117",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Gamarra",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "ropa",
+        "Lima",
+        "tiendas",
+        "tela",
+        "emporio"
+      ]
+    },
+    {
+      "id": "tabu-pe-118",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Barranco",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "puente",
+        "suspiros",
+        "distrito",
+        "Lima",
+        "bohemio"
+      ]
+    },
+    {
+      "id": "tabu-pe-119",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Costa Verde",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "playa",
+        "Lima",
+        "acantilado",
+        "carretera",
+        "mar"
+      ]
+    },
+    {
+      "id": "tabu-pe-120",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Huacachina",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "oasis",
+        "Ica",
+        "dunas",
+        "arena",
+        "laguna"
+      ]
+    },
+    {
+      "id": "tabu-pe-121",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Leche de tigre",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "ceviche",
+        "jugo",
+        "pescado",
+        "vaso",
+        "limón"
+      ]
+    },
+    {
+      "id": "tabu-pe-122",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Mostrito",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "chaufa",
+        "pollo",
+        "papas",
+        "combo",
+        "brasa"
+      ]
+    },
+    {
+      "id": "tabu-pe-123",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Salchipapa",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "hotdog",
+        "fritas",
+        "cremas",
+        "calle",
+        "tenedor"
+      ]
+    },
+    {
+      "id": "tabu-pe-124",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Panetón con mantequilla",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "Navidad",
+        "pasas",
+        "tajada",
+        "untar",
+        "chocolate"
+      ]
+    },
+    {
+      "id": "tabu-pe-125",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Ají de gallina",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "amarillo",
+        "pollo",
+        "pan",
+        "crema",
+        "arroz"
+      ]
+    },
+    {
+      "id": "tabu-pe-126",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Suspiro a la limeña",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "merengue",
+        "postre",
+        "dulce",
+        "manjar",
+        "copa"
+      ]
+    },
+    {
+      "id": "tabu-pe-127",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Causa rellena",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "papa",
+        "atún",
+        "capas",
+        "mayonesa",
+        "fría"
+      ]
+    },
+    {
+      "id": "tabu-pe-128",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Jalea mixta",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "fritura",
+        "pescado",
+        "mariscos",
+        "yuca",
+        "limón"
+      ]
+    },
+    {
+      "id": "tabu-pe-129",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Tacu tacu",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "frejoles",
+        "arroz",
+        "sartén",
+        "sobras",
+        "dorado"
+      ]
+    },
+    {
+      "id": "tabu-pe-130",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Aeropuerto de chifa",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "chaufa",
+        "tallarín",
+        "mezcla",
+        "comida",
+        "avión"
+      ]
+    },
+    {
+      "id": "tabu-pe-131",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Arroz con mango",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "desorden",
+        "fruta",
+        "mezcla",
+        "confusión",
+        "lío"
+      ]
+    },
+    {
+      "id": "tabu-pe-132",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Yape falso",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "captura",
+        "pago",
+        "estafa",
+        "pantalla",
+        "comprobante"
+      ]
+    },
+    {
+      "id": "tabu-pe-133",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pasaje hasta la esquina",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "bajar",
+        "combi",
+        "corto",
+        "china",
+        "cobrador"
+      ]
+    },
+    {
+      "id": "tabu-pe-134",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Plin",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "banco",
+        "celular",
+        "transferir",
+        "Yape",
+        "número"
+      ]
+    },
+    {
+      "id": "tabu-pe-135",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cancha serrana",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "maíz",
+        "tostar",
+        "sal",
+        "ceviche",
+        "crujiente"
+      ]
+    },
+    {
+      "id": "tabu-pe-136",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pedir sencillo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "moneda",
+        "vuelto",
+        "chofer",
+        "billete",
+        "pasaje"
+      ]
+    },
+    {
+      "id": "tabu-pe-137",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pichanga de madrugada",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "cancha",
+        "pelota",
+        "amigos",
+        "fútbol",
+        "noche"
+      ]
+    },
+    {
+      "id": "tabu-pe-138",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Menú de carretilla",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "calle",
+        "comida",
+        "esquina",
+        "emoliente",
+        "puesto"
+      ]
+    },
+    {
+      "id": "tabu-pe-139",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Ají de pollería",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "verde",
+        "crema",
+        "picante",
+        "papas",
+        "brasa"
+      ]
+    },
+    {
+      "id": "tabu-pe-140",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Floro",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "cuento",
+        "convencer",
+        "palabras",
+        "mentira",
+        "hablar"
+      ]
+    },
+    {
+      "id": "tabu-pe-141",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Arrugar",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "miedo",
+        "cancelar",
+        "plan",
+        "cobarde",
+        "ropa"
+      ]
+    },
+    {
+      "id": "tabu-pe-142",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Sacar la vuelta",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "engañar",
+        "pareja",
+        "infiel",
+        "cuernos",
+        "amante"
+      ]
+    },
+    {
+      "id": "tabu-pe-143",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hacer la chancha",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "juntar",
+        "plata",
+        "todos",
+        "pagar",
+        "colecta"
+      ]
+    },
+    {
+      "id": "tabu-pe-144",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Sacar cachita",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "presumir",
+        "ganar",
+        "molestar",
+        "burla",
+        "rival"
+      ]
+    },
+    {
+      "id": "tabu-pe-145",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Dar bola",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "caso",
+        "interés",
+        "atención",
+        "coquetear",
+        "pelota"
+      ]
+    },
+    {
+      "id": "tabu-pe-146",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Qué tal concha",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "descaro",
+        "marisco",
+        "vergüenza",
+        "abuso",
+        "atrevido"
+      ]
+    },
+    {
+      "id": "tabu-pe-147",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Orquesta de la selva",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "cumbia",
+        "Amazonía",
+        "grupo",
+        "Iquitos",
+        "música"
+      ]
+    },
+    {
+      "id": "tabu-pe-148",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Estar misio",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "plata",
+        "dinero",
+        "bolsillo",
+        "pobre",
+        "quincena"
+      ]
+    },
+    {
+      "id": "tabu-pe-149",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Irse de largo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "amanecer",
+        "dormir",
+        "seguir",
+        "noche",
+        "fiesta"
+      ]
+    },
+    {
+      "id": "tabu-pe-150",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Música chicha",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "guitarra",
+        "cumbia",
+        "carteles",
+        "música",
+        "tropical"
+      ]
+    },
+    {
+      "id": "tabu-pe-151",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hora loca",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "fiesta",
+        "cotillón",
+        "disfraces",
+        "boda",
+        "baile"
+      ]
+    },
+    {
+      "id": "tabu-pe-152",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pisco sour",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "limón",
+        "huevo",
+        "cóctel",
+        "peruano",
+        "copa"
+      ]
+    },
+    {
+      "id": "tabu-pe-153",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Baile del Anaconda",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "selva",
+        "serpiente",
+        "danza",
+        "música",
+        "amazónica"
+      ]
+    },
+    {
+      "id": "tabu-pe-154",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cortamonte",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "árbol",
+        "regalos",
+        "cortar",
+        "fiesta",
+        "yunza"
+      ]
+    },
+    {
+      "id": "tabu-pe-155",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Salsa en el Callao",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "puerto",
+        "baile",
+        "orquesta",
+        "chalaco",
+        "ritmo"
+      ]
+    },
+    {
+      "id": "tabu-pe-156",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Padrino de promoción",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "fiesta",
+        "colegio",
+        "invitado",
+        "regalo",
+        "generación"
+      ]
+    },
+    {
+      "id": "tabu-pe-157",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Festejo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "baile",
+        "afroperuano",
+        "cajón",
+        "ritmo",
+        "costa"
+      ]
+    },
+    {
+      "id": "tabu-pe-158",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Ciclo de verano",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "universidad",
+        "vacaciones",
+        "curso",
+        "enero",
+        "adelantar"
+      ]
+    },
+    {
+      "id": "tabu-pe-159",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Examen sustitutorio",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "nota",
+        "reemplazar",
+        "final",
+        "aprobar",
+        "curso"
+      ]
+    },
+    {
+      "id": "tabu-pe-160",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Amanecida de entrega",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "dormir",
+        "proyecto",
+        "noche",
+        "café",
+        "plazo"
+      ]
+    },
+    {
+      "id": "tabu-pe-161",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "CTS",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "depósito",
+        "trabajo",
+        "banco",
+        "beneficios",
+        "retiro"
+      ]
+    },
+    {
+      "id": "tabu-pe-162",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Recibo por honorarios",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "SUNAT",
+        "independiente",
+        "emitir",
+        "trabajo",
+        "pago"
+      ]
+    },
+    {
+      "id": "tabu-pe-163",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Gratificación de julio",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "sueldo",
+        "extra",
+        "fiestas",
+        "pago",
+        "trabajo"
+      ]
+    },
+    {
+      "id": "tabu-pe-164",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Vacaciones útiles",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "verano",
+        "talleres",
+        "colegio",
+        "enero",
+        "clases"
+      ]
+    },
+    {
+      "id": "tabu-pe-165",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Admisión a San Marcos",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "ingreso",
+        "universidad",
+        "postulante",
+        "admisión",
+        "Lima"
+      ]
+    },
+    {
+      "id": "tabu-pe-166",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Puente de los Suspiros",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Barranco",
+        "aire",
+        "deseo",
+        "cruzar",
+        "respirar"
+      ]
+    },
+    {
+      "id": "tabu-pe-167",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Baños del Inca",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Cajamarca",
+        "termales",
+        "agua",
+        "caliente",
+        "piscina"
+      ]
+    },
+    {
+      "id": "tabu-pe-168",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Puente Q’eswachaka",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Cusco",
+        "cuerda",
+        "inca",
+        "río",
+        "tejido"
+      ]
+    },
+    {
+      "id": "tabu-pe-169",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pachamanca",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "tierra",
+        "horno",
+        "piedras",
+        "carne",
+        "comida"
+      ]
+    },
+    {
+      "id": "tabu-pe-170",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Carnaval de Cajamarca",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "agua",
+        "pintura",
+        "febrero",
+        "fiesta",
+        "comparsa"
+      ]
+    },
+    {
+      "id": "tabu-general-171",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Guacamole",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "palta",
+        "nachos",
+        "verde",
+        "México",
+        "dip"
+      ]
+    },
+    {
+      "id": "tabu-general-172",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Palomitas de maíz",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "cine",
+        "película",
+        "mantequilla",
+        "sal",
+        "balde"
+      ]
+    },
+    {
+      "id": "tabu-general-173",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Limonada",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "limón",
+        "agua",
+        "azúcar",
+        "hielo",
+        "jarra"
+      ]
+    },
+    {
+      "id": "tabu-general-174",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Sushi",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "arroz",
+        "Japón",
+        "pescado",
+        "rollo",
+        "palitos"
+      ]
+    },
+    {
+      "id": "tabu-general-175",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Paraguas",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "lluvia",
+        "mojar",
+        "abrir",
+        "mango",
+        "agua"
+      ]
+    },
+    {
+      "id": "tabu-general-176",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Contraseña",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "clave",
+        "acceso",
+        "cuenta",
+        "olvidar",
+        "letras"
+      ]
+    },
+    {
+      "id": "tabu-general-177",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Ser un libro abierto",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "leer",
+        "secreto",
+        "contar",
+        "transparente",
+        "páginas"
+      ]
+    },
+    {
+      "id": "tabu-general-178",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Estar en las nubes",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "cielo",
+        "distraído",
+        "pensar",
+        "atención",
+        "volar"
+      ]
+    },
+    {
+      "id": "tabu-general-179",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hablar hasta por los codos",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "brazos",
+        "callar",
+        "mucho",
+        "boca",
+        "conversar"
+      ]
+    },
+    {
+      "id": "tabu-general-180",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Dormir como piedra",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "cama",
+        "despertar",
+        "profundo",
+        "roncar",
+        "duro"
+      ]
+    },
+    {
+      "id": "tabu-general-181",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Piñata",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "dulces",
+        "palo",
+        "romper",
+        "cumpleaños",
+        "niños"
+      ]
+    },
+    {
+      "id": "tabu-general-182",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Calculadora",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "números",
+        "suma",
+        "matemática",
+        "cuenta",
+        "botones"
+      ]
+    },
+    {
+      "id": "tabu-general-183",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pizarra",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "tiza",
+        "plumón",
+        "profesor",
+        "borrar",
+        "aula"
+      ]
+    },
+    {
+      "id": "tabu-general-184",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Trabajo en grupo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "equipo",
+        "compañeros",
+        "tarea",
+        "repartir",
+        "juntos"
+      ]
+    },
+    {
+      "id": "tabu-general-185",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Camping",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "tema": "lugares",
+      "region": "general",
+      "evitar": [
+        "carpa",
+        "fogata",
+        "naturaleza",
+        "dormir",
+        "bosque"
+      ]
+    },
+    {
+      "id": "tabu-general-186",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cena a oscuras",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "cita",
+        "restaurante",
+        "ojos",
+        "sorpresa",
+        "comer"
+      ]
+    },
+    {
+      "id": "tabu-general-187",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Desayuno en la cama",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "bandeja",
+        "mañana",
+        "pareja",
+        "café",
+        "despertar"
+      ]
+    },
+    {
+      "id": "tabu-general-188",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Última porción",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "pizza",
+        "compartir",
+        "queda",
+        "pedazo",
+        "hambre"
+      ]
+    },
+    {
+      "id": "tabu-general-189",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Comida de madrugada",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "noche",
+        "antojo",
+        "hambre",
+        "cocina",
+        "pedir"
+      ]
+    },
+    {
+      "id": "tabu-general-190",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Picante extremo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "ají",
+        "lengua",
+        "fuego",
+        "arde",
+        "agua"
+      ]
+    },
+    {
+      "id": "tabu-general-191",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pantallazo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "captura",
+        "pantalla",
+        "chat",
+        "prueba",
+        "guardar"
+      ]
+    },
+    {
+      "id": "tabu-general-192",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cuenta secundaria",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "perfil",
+        "secreto",
+        "redes",
+        "falso",
+        "usuario"
+      ]
+    },
+    {
+      "id": "tabu-general-193",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Audio de la tía del grupo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "WhatsApp",
+        "familia",
+        "mensaje",
+        "cadena",
+        "escuchar"
+      ]
+    },
+    {
+      "id": "tabu-general-194",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Romper el hielo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "conversación",
+        "empezar",
+        "frío",
+        "silencio",
+        "hablar"
+      ]
+    },
+    {
+      "id": "tabu-general-195",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hacer de cupido",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "amor",
+        "presentar",
+        "amigos",
+        "flecha",
+        "pareja"
+      ]
+    },
+    {
+      "id": "tabu-general-196",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Baile de despedida",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "último",
+        "canción",
+        "pareja",
+        "pista",
+        "noche"
+      ]
+    },
+    {
+      "id": "tabu-general-197",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Brindis incómodo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "discurso",
+        "copa",
+        "silencio",
+        "vergüenza",
+        "amigos"
+      ]
+    },
+    {
+      "id": "tabu-general-198",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Entrevista de trabajo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "puesto",
+        "preguntas",
+        "empleo",
+        "currículum",
+        "jefe"
+      ]
+    },
+    {
+      "id": "tabu-general-199",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Micrófono abierto",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "reunión",
+        "escuchar",
+        "silencio",
+        "llamada",
+        "audio"
+      ]
+    },
+    {
+      "id": "tabu-general-200",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Escapada romántica",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "tema": "lugares",
+      "region": "general",
+      "evitar": [
+        "viaje",
+        "pareja",
+        "fin",
+        "amor",
+        "semana"
       ]
     }
   ]

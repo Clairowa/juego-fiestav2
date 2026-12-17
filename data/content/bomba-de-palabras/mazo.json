@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "categoria-1-1",
@@ -8,7 +8,9 @@
       "text": "Cosas que caben en un bolsillo",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "objetos"
     },
     {
       "id": "categoria-1-2",
@@ -17,7 +19,9 @@
       "text": "Animales que nadan",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "naturaleza"
     },
     {
       "id": "categoria-1-3",
@@ -26,7 +30,9 @@
       "text": "Comidas para compartir",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "comida"
     },
     {
       "id": "categoria-1-4",
@@ -35,7 +41,9 @@
       "text": "Cosas que hacen ruido",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "sonidos"
     },
     {
       "id": "categoria-1-5",
@@ -44,7 +52,9 @@
       "text": "Nombres de ciudades",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "viaje"
     },
     {
       "id": "categoria-1-6",
@@ -53,7 +63,9 @@
       "text": "Palabras que terminan en vocal",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "palabras"
     },
     {
       "id": "categoria-1-7",
@@ -62,7 +74,9 @@
       "text": "Objetos que hay en un baño",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "objetos"
     },
     {
       "id": "categoria-1-8",
@@ -71,7 +85,9 @@
       "text": "Personajes de cuentos",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "cuentos"
     },
     {
       "id": "categoria-1-9",
@@ -80,7 +96,9 @@
       "text": "Profesiones",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "trabajo"
     },
     {
       "id": "categoria-1-10",
@@ -89,7 +107,9 @@
       "text": "Cosas que puedes perder",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "objetos"
     },
     {
       "id": "categoria-1-11",
@@ -98,7 +118,9 @@
       "text": "Excusas para llegar tarde",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-1-12",
@@ -107,7 +129,9 @@
       "text": "Países del mundo",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "viaje"
     },
     {
       "id": "categoria-1-13",
@@ -116,7 +140,9 @@
       "text": "Cosas que llevan ruedas",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "objetos"
     },
     {
       "id": "categoria-1-14",
@@ -125,7 +151,9 @@
       "text": "Títulos de canciones",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "musica"
     },
     {
       "id": "categoria-1-15",
@@ -134,7 +162,9 @@
       "text": "Ingredientes de una ensalada",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "comida"
     },
     {
       "id": "categoria-1-16",
@@ -143,7 +173,9 @@
       "text": "Apodos para una mascota",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "nombres"
     },
     {
       "id": "categoria-1-17",
@@ -152,7 +184,9 @@
       "text": "Cosas que dan miedo",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "miedo"
     },
     {
       "id": "categoria-1-18",
@@ -161,7 +195,9 @@
       "text": "Objetos de color rojo",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "objetos"
     },
     {
       "id": "categoria-1-19",
@@ -170,7 +206,9 @@
       "text": "Cosas que nunca prestarías",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-1-20",
@@ -179,7 +217,9 @@
       "text": "Cosas que comprarías si fueras millonario",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "compras"
     },
     {
       "id": "categoria-1-21",
@@ -188,7 +228,9 @@
       "text": "Deportes y juegos",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "deportes"
     },
     {
       "id": "categoria-1-22",
@@ -197,7 +239,9 @@
       "text": "Cosas que pueden volar",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "naturaleza"
     },
     {
       "id": "categoria-1-23",
@@ -206,7 +250,9 @@
       "text": "Regalos de cumpleaños",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "fiesta"
     },
     {
       "id": "categoria-1-24",
@@ -215,7 +261,9 @@
       "text": "Cosas que encuentras en la playa",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "viaje"
     },
     {
       "id": "categoria-1-25",
@@ -224,7 +272,9 @@
       "text": "Series de televisión",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "cine"
     },
     {
       "id": "categoria-1-26",
@@ -233,7 +283,9 @@
       "text": "Cosas que se rompen",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "objetos"
     },
     {
       "id": "categoria-1-27",
@@ -242,7 +294,9 @@
       "text": "Cosas que llevan pilas",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "objetos"
     },
     {
       "id": "categoria-1-28",
@@ -251,7 +305,9 @@
       "text": "Instrumentos musicales",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "musica"
     },
     {
       "id": "categoria-1-29",
@@ -260,7 +316,9 @@
       "text": "Cosas que llevarías de campamento",
       "active": true,
       "category": "todas",
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "viaje"
     },
     {
       "id": "categoria-1-30",
@@ -271,7 +329,9 @@
       "category": [
         "amigos"
       ],
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-1-31",
@@ -282,7 +342,9 @@
       "category": [
         "pareja"
       ],
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "pareja"
     },
     {
       "id": "categoria-1-32",
@@ -293,7 +355,9 @@
       "category": [
         "fiesta"
       ],
-      "intensity": 1
+      "intensity": 1,
+      "region": "general",
+      "tema": "fiesta"
     },
     {
       "id": "categoria-2-1",
@@ -302,7 +366,9 @@
       "text": "Excusas para hablarle a tu ex",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "pareja"
     },
     {
       "id": "categoria-2-2",
@@ -311,7 +377,9 @@
       "text": "Lugares incómodos para una cita",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "viaje"
     },
     {
       "id": "categoria-2-3",
@@ -320,7 +388,9 @@
       "text": "Cosas que arruinan un beso",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "pareja"
     },
     {
       "id": "categoria-2-4",
@@ -329,7 +399,9 @@
       "text": "Frases para romper el hielo",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "citas"
     },
     {
       "id": "categoria-2-5",
@@ -338,7 +410,9 @@
       "text": "Señales de que le gustas a alguien",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "citas"
     },
     {
       "id": "categoria-2-6",
@@ -347,7 +421,9 @@
       "text": "Apodos cursis",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "nombres"
     },
     {
       "id": "categoria-2-7",
@@ -356,7 +432,9 @@
       "text": "Mentiras en un perfil de citas",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "citas"
     },
     {
       "id": "categoria-2-8",
@@ -365,7 +443,9 @@
       "text": "Motivos para dejar a alguien en visto",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-2-9",
@@ -374,7 +454,9 @@
       "text": "Títulos para una novela dramática",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "cine"
     },
     {
       "id": "categoria-2-10",
@@ -383,7 +465,9 @@
       "text": "Regalos que dan vergüenza",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "fiesta"
     },
     {
       "id": "categoria-2-11",
@@ -392,7 +476,9 @@
       "text": "Cosas que borrarías de tu historial",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-2-12",
@@ -401,7 +487,9 @@
       "text": "Excusas para salir de una reunión",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "trabajo"
     },
     {
       "id": "categoria-2-13",
@@ -410,7 +498,9 @@
       "text": "Canciones para cantar con despecho",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "musica"
     },
     {
       "id": "categoria-2-14",
@@ -419,7 +509,9 @@
       "text": "Preguntas que evitarías en una primera cita",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "citas"
     },
     {
       "id": "categoria-2-15",
@@ -428,7 +520,9 @@
       "text": "Mensajes que no mandarías a tu jefe",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "trabajo"
     },
     {
       "id": "categoria-2-16",
@@ -437,7 +531,9 @@
       "text": "Formas de pedir perdón",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-2-17",
@@ -446,7 +542,9 @@
       "text": "Cosas que delatan una mentira",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-2-18",
@@ -455,7 +553,9 @@
       "text": "Situaciones en las que te pondrías rojo",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-2-19",
@@ -464,7 +564,9 @@
       "text": "Personas que no invitarías a tu boda",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "fiesta"
     },
     {
       "id": "categoria-2-20",
@@ -473,7 +575,9 @@
       "text": "Motivos absurdos para terminar una relación",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "pareja"
     },
     {
       "id": "categoria-2-21",
@@ -482,7 +586,9 @@
       "text": "Maneras de cambiar de tema",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-2-22",
@@ -491,7 +597,9 @@
       "text": "Cosas que generan celos",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "pareja"
     },
     {
       "id": "categoria-2-23",
@@ -500,7 +608,9 @@
       "text": "Lugares donde esconder una carta de amor",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "pareja"
     },
     {
       "id": "categoria-2-24",
@@ -509,7 +619,9 @@
       "text": "Señales de que una fiesta terminó mal",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "fiesta"
     },
     {
       "id": "categoria-2-25",
@@ -518,7 +630,9 @@
       "text": "Cosas que jamás dirías en voz alta",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-2-26",
@@ -527,7 +641,9 @@
       "text": "Razones para bloquear a alguien",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
     },
     {
       "id": "categoria-2-27",
@@ -536,7 +652,9 @@
       "text": "Secretos de una telenovela",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "cine"
     },
     {
       "id": "categoria-2-28",
@@ -545,7 +663,9 @@
       "text": "Halagos inesperados",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "citas"
     },
     {
       "id": "categoria-2-29",
@@ -554,7 +674,9 @@
       "text": "Malas ideas después de medianoche",
       "active": true,
       "category": "todas",
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "fiesta"
     },
     {
       "id": "categoria-2-30",
@@ -565,7 +687,9 @@
       "category": [
         "amigos"
       ],
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "nombres"
     },
     {
       "id": "categoria-2-31",
@@ -576,7 +700,9 @@
       "category": [
         "pareja"
       ],
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "pareja"
     },
     {
       "id": "categoria-2-32",
@@ -587,7 +713,955 @@
       "category": [
         "fiesta"
       ],
-      "intensity": 2
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-1",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Frases que se oyen cuando la combi ya va llena",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "combi"
+    },
+    {
+      "id": "bomba-1-2",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Pedidos que salen de la cocina de un chifa",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-1-3",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Destinos para escapar de Lima en feriado largo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-1-4",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que vende la bodega de la esquina por unidad",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "barrio"
+    },
+    {
+      "id": "bomba-1-5",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Lo que hay que conseguir para armar una pollada",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-1-6",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Acompañamientos que se pelean al repartir el pollo a la brasa",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-1-7",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que se intercambian en el recreo por una galleta de soda",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "cole"
+    },
+    {
+      "id": "bomba-1-8",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Nombres para el grupo de Yape de la pichanga",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-9",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Canciones que harían bailar a todos en una yunza",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "musica"
+    },
+    {
+      "id": "bomba-1-10",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que empacarías para subir a Machu Picchu",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-1-11",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Sonidos que se escuchan en el mercado un domingo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "barrio"
+    },
+    {
+      "id": "bomba-1-12",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Ingredientes que reconocerías a ciegas en una causa",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-1-13",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Premios para una tómbola de kermés del cole",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-14",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Lugares del Perú que le mostrarías a [nombre]",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-1-15",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que un animador gritaría en la hora loca",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-1-16",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Sabores que probarías en una carretilla de raspadilla",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-1-17",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que la gente intenta subir a un mototaxi",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "combi"
+    },
+    {
+      "id": "bomba-1-18",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Reglas inventadas para una pichanga sin árbitro",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-19",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Platos peruanos que [nombre] pediría en su cumpleaños",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-1-20",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Paradas obligatorias en un paseo por el Centro de Lima",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-1-21",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Servicios que anunciarías con megáfono por tu cuadra",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "barrio"
+    },
+    {
+      "id": "bomba-1-22",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Adornos caseros para un salón por Fiestas Patrias",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-1-23",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Nombres para una sanguchería que abre de madrugada en Barranco",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-1-24",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que siempre faltan en un paseo a la playa en Chorrillos",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-25",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Recuerdos que traerías de un viaje a Cusco",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-1-26",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Lo que puede aparecer dentro de un táper de helado en casa peruana",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-1-27",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Instrumentos que sumarías a una banda de fiesta patronal",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "musica"
+    },
+    {
+      "id": "bomba-1-28",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que puedes comprar con cinco soles para compartir",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-29",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Disfraces para representar una leyenda peruana en el cole",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "cole"
+    },
+    {
+      "id": "bomba-1-30",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Puestos que buscarías primero en una feria gastronómica del Perú",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-1-31",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Pregones para vender picarones bajo la lluvia",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "barrio"
+    },
+    {
+      "id": "bomba-1-32",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que [nombre] llevaría a un paseo a la Huacachina",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-33",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Superpoderes inútiles para [nombre] en un ascensor",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-34",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Objetos que [nombre] olvidaría al bajar del avión",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-1-35",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Pruebas para una olimpiada de sala sin romper nada",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-1-36",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Leyes que aprobaría [nombre] si mandara en el grupo",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-37",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Títulos de cursos que [nombre] podría dictar sin estudiar",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "cole"
+    },
+    {
+      "id": "bomba-1-38",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Nombres para una banda formada por los de esta sala",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "musica"
+    },
+    {
+      "id": "bomba-1-39",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que nadie quiere lavar después de cocinar juntos",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-40",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Temas para una fiesta de disfraces con presupuesto cero",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-1-41",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Objetos que [nombre] usaría de micrófono",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-1-42",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Inventos que salvarían un trabajo en grupo a última hora",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "cole"
+    },
+    {
+      "id": "bomba-1-43",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que el grupo intentaría rescatar de una carpa inundada",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "region": "general",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-2-1",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Excusas para zafar de la pollada después de pedir tres tarjetas",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-2-2",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Conceptos de Yape que daría roche enseñar en una cita",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-3",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Mentiras de quien dice «ya bajé de la combi» y sigue en casa",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "combi"
+    },
+    {
+      "id": "bomba-2-4",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Reclamos cuando llega la cuenta del chifa y alguien pidió pato",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-2-5",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que un cachimbo finge saber en su primer ciclo",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "cole"
+    },
+    {
+      "id": "bomba-2-6",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Chismes que se enteraría [nombre] atendiendo una bodega",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "barrio"
+    },
+    {
+      "id": "bomba-2-7",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Razones para que te expulsen del grupo de la pichanga",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-8",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Señales de que el tono terminó en la cocina",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-2-9",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Frases para negociar la última presa del pollo a la brasa",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-2-10",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Apodos para quien nunca devuelve ni una luca",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-11",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Situaciones que arruinarían una cita en el Puente de los Suspiros",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-2-12",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Discursos de padrino de promoción que acabarían en memes",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-2-13",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Lo que piensas cuando pagas con cincuenta soles en la combi",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "combi"
+    },
+    {
+      "id": "bomba-2-14",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Títulos de cumbia sobre un Plin que nunca llegó",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "musica"
+    },
+    {
+      "id": "bomba-2-15",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Gastos absurdos que [nombre] metería en la chancha",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-16",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que nadie confesaría en la cola del caldo de gallina de madrugada",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-2-17",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Pretextos para pedirle al delegado que mueva la práctica calificada",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "cole"
+    },
+    {
+      "id": "bomba-2-18",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Piropos ridículos que incluirían la palabra «palta»",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "barrio"
+    },
+    {
+      "id": "bomba-2-19",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Promesas que haces cuando cobras la grati y olvidas al día siguiente",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-20",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Motivos para desaparecer justo cuando toca recoger las sillas de la pollada",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-2-21",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Nombres de platos para un menú de despechados en una cevichería",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-2-22",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Frases que diría [nombre] al descubrir un Yape de diez céntimos",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-23",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que ocultarías en las fotos de un paseo a Máncora",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-2-24",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Dedicatorias que darían roche pedirle a una orquesta de cumbia",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "musica"
+    },
+    {
+      "id": "bomba-2-25",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Lo que te diría la casera si intentaras comprar fiado otra vez",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "barrio"
+    },
+    {
+      "id": "bomba-2-26",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que jamás deberían ir en la invitación a un tono de cachimbos",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-2-27",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Excusas para no cederle la ventana de la cúster a [nombre]",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "combi"
+    },
+    {
+      "id": "bomba-2-28",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Maneras de disimular que el ají de la pollería te ganó",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "comida"
+    },
+    {
+      "id": "bomba-2-29",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Compras que te hacen perder el medio pasaje de la semana",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "cole"
+    },
+    {
+      "id": "bomba-2-30",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Situaciones en las que «ahorita» significa «ni en sueños» en Perú",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-31",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Tratos que harías por un asiento en el Metropolitano en hora punta",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-2-32",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que [nombre] diría al ver a su crush en una yunza",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "pe",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-2-33",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Mensajes que [nombre] borraría antes de compartir pantalla",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-34",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Verdades que se escapan cuando alguien deja el micrófono abierto",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-2-35",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que [nombre] haría por no ser la tercera rueda",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-36",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Señales de que el viaje de amigos no saldrá del chat",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-2-37",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Premios incómodos que ganaría [nombre] por unanimidad",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-38",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Frases de quien no hizo nada y presenta las conclusiones",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "cole"
+    },
+    {
+      "id": "bomba-2-39",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que [nombre] negaría después de un karaoke",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "fiesta"
+    },
+    {
+      "id": "bomba-2-40",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Capturas de pantalla que acabarían con una amistad ficticia",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-41",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Cosas que delatan que te llevaste algo del hotel",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "viaje"
+    },
+    {
+      "id": "bomba-2-42",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Estafas absurdas que [nombre] detectaría demasiado tarde",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "grupo"
+    },
+    {
+      "id": "bomba-2-43",
+      "game": "bomba-de-palabras",
+      "type": "categoria",
+      "text": "Letras de canciones que sonarían fatal como disculpa",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "region": "general",
+      "tema": "musica"
     }
   ]
 }

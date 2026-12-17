@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 15.2.0 — Tres juegos con sabor peruano
+- Palabra prohibida estrena 200 cartas, filtros por tema y origen, y retos de equipo.
+- Bomba de palabras suma 150 categorías en total, una mecha animada y consignas opcionales al explotar.
+- ¿Cuánto me conoces? renueva sus preguntas y añade ¿De quién es? con 40 consignas para adivinar quién escribió cada respuesta.
+- Los tres juegos estrenan animaciones. Se retira un logo sin uso.
+
 ## 15.1.3 — Reacciones en un solo celular
 - La galería se abre debajo de la partida y permite avanzar o terminar sin cerrarla. La espera tras una reacción grupal se reinicia al cambiar de fase.
 - Confirmar el fin de la partida conserva los botones en pantalla.

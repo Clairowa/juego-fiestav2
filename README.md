@@ -25,7 +25,7 @@ Todos funcionan en ambas modalidades salvo **Fiesta Cards**, que solo se juega e
 | Fiesta Cards | 2–8 | Empiecen con tres vidas. Cada carta propone una prueba o votación que puede costar una vida. Los dos finalistas juegan un duelo y gana quien consiga dos victorias. |
 | El impostor | 3–12 | Den pistas sin decir la palabra. Una mayoría puede pedir otra vuelta. Debatan y voten sin autovoto. Repitan un empate entre los sospechosos empatados. Si vuelve a empatar o acusan a un inocente, gana el bando impostor. Si descubren a un impostor, el grupo gana solo si falla al adivinar la palabra. |
 | Bomba de palabras | 2–15 | Respondan sin repetir y pasen la bomba. El reloj oculto dura de 20 a 45 s. Quien la tenga al explotar pierde una de sus dos vidas. Gana la última persona con vidas. |
-| ¿Cuánto me conoces? | 2–15 | El protagonista responde en secreto y los demás intentan acertar. Se revela la respuesta al cerrar las predicciones. Cada acierto suma un punto. Tras una vuelta completa gana quien más aciertos tenga. Se puede pasar. |
+| ¿Cuánto me conoces? | 2–15 | En Preguntas, predigan la elección de cada protagonista. En ¿De quién es? (3–15), adivinen la autoría de cada respuesta. Un punto por acierto y otro para el autor si despista a la mayoría de los demás. Pasar es opcional. |
 | Palabra prohibida | 4–14 | Dos equipos alternan dos turnos de 45 s cada uno. Expliquen sin decir la palabra, sus derivados ni los cinco términos prohibidos. Una infracción anula la carta. Hay dos pases por turno y un punto por acierto. Gana el equipo con más puntos. |
 
 ## Elijan el tono de la partida
@@ -48,7 +48,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 15.1.3
+## Novedades de la versión 15.2.0
 
-- La galería se abre debajo de la partida y permite avanzar o terminar sin cerrarla. La espera tras una reacción grupal se reinicia al cambiar de fase.
-- Confirmar el fin de la partida conserva los botones en pantalla.
+- Palabra prohibida estrena 200 cartas, filtros por tema y origen, y retos de equipo.
+- Bomba de palabras suma 150 categorías en total, una mecha animada y consignas opcionales al explotar.
+- ¿Cuánto me conoces? renueva sus preguntas y añade ¿De quién es? con 40 consignas para adivinar quién escribió cada respuesta.
+- Los tres juegos estrenan animaciones. Se retira un logo sin uso.

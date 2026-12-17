@@ -1420,20 +1420,6 @@ button.ab-carta[aria-pressed="true"] {
   width: 88px;
   height: 66px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .mecha svg {
-    animation: mecha 1s ease-in-out infinite alternate;
-  }
-  @keyframes mecha {
-    from {
-      transform: rotate(-7deg);
-    }
-    to {
-      transform: rotate(7deg);
-    }
-  }
-}
-
 .marcador {
   display: grid;
   gap: 9px;
@@ -1886,3 +1872,193 @@ button.ab-carta[aria-pressed="true"] {
   max-height: none;
 }
 .elenco-local .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.mesa .reto-equipo {
+  margin-top: 12px;
+  padding: 12px;
+  border: var(--edge);
+  border-radius: var(--radio);
+  background: var(--mint);
+  color: var(--sobre-color);
+  box-shadow: 0 3px var(--linea);
+}
+.mesa .reto-equipo strong { font: 20px var(--title); }
+.mesa .reto-equipo p { color: inherit; margin: 5px 0 0; line-height: 1.3; }
+.ajustes-mazo .ajustes-opciones .btn {
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+.ajustes-mazo .temas-mazo .btn { flex: 1 1 43%; }
+.ajustes-mazo .temas-mazo .btn:first-child { flex-basis: 100%; }
+
+/* Mesa compartida. El reloj también funciona sin animaciones. */
+.mesa-carta, .mecha, .sumo .puntaje { position: relative; }
+.tiempo-mesa {
+  width: 80%;
+  height: 10px;
+  margin: 8px auto;
+  border: var(--edge);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--pagina);
+}
+.tiempo-mesa i {
+  display: block;
+  height: 100%;
+  background: var(--mint);
+  transform-origin: left;
+  transform: scaleX(var(--restante));
+}
+.mecha .tiempo-mesa { width: 118px; }
+.mecha i, .mecha svg circle { background: var(--mesa); fill: var(--mesa); }
+.mecha svg text { fill: var(--sobre-color); }
+.urgente .tiempo-mesa i, .urgente .mecha svg circle {
+  background: var(--red);
+  fill: var(--red);
+}
+.mesa:is([data-fase="describe"], [data-fase="listo"]) .mesa-carta { overflow: clip; }
+.puesto-equipo {
+  background: var(--pagina);
+  color: var(--texto);
+  border-radius: 12px;
+  padding: 3px 8px;
+}
+.bando.primer-equipo { box-shadow: 0 4px var(--linea), inset 0 0 0 3px var(--sun); }
+.vuelo-bomba, .vida-rota, .anuncio-equipo, .salida-tabu {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mesa:is([data-fase="describe"], [data-fase="bomba"]) .mesa-carta { animation: none; }
+  .tiempo-mesa i { animation: consumir var(--duracion) linear var(--desfase) both; }
+  @keyframes consumir {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+  .urgente .tiempo-mesa { animation: pulsoMesa .55s infinite alternate; }
+  .mecha > svg { animation: pulsoMesa 1s infinite alternate; }
+  .urgente .mecha > svg { animation: temblorMesa .36s infinite; }
+  .inminente .mecha > svg { animation-duration: .17s; }
+  @keyframes pulsoMesa {
+    to { transform: scale(1.08); opacity: .76; }
+  }
+  @keyframes temblorMesa {
+    25% { transform: translateX(-3px) rotate(-4deg) scale(1.06); }
+    60% { transform: translateX(3px) rotate(4deg) scale(1.12); }
+  }
+  .vuelo-bomba {
+    display: block;
+    top: 0;
+    left: calc(50% - 44px);
+    animation: lanzarMesa .48s ease-in both;
+  }
+  @keyframes lanzarMesa {
+    50% { transform: translate(calc(var(--dx) * .5), calc(var(--dy) * .5 - 26px)) rotate(170deg) scale(.8); }
+    85%, 100% { transform: translate(var(--dx),var(--dy)) rotate(360deg) scale(.4); }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  .mesa:has(.explosion-bomba) { animation: impactoMesa .26s; }
+  @keyframes impactoMesa {
+    20%, 60% { transform: translate(-3px,2px); }
+    40%, 80% { transform: translate(3px,-2px); }
+  }
+  .chispas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--sun);
+    animation: destelloMesa .32s both;
+  }
+  @keyframes destelloMesa { from { opacity: .28; } to { opacity: 0; } }
+  .papelitos.chispas i { top: 30vh; animation-name: chispaMesa; animation-duration: .75s; }
+  @keyframes chispaMesa {
+    from { transform: translateY(0) scale(.4); }
+    38% { transform: translate(var(--x),-13vh) rotate(160deg); }
+    to { transform: translate(var(--x),18vh) rotate(390deg); opacity: 0; }
+  }
+  .gran-final .vida-rota { color: var(--sobre-color); }
+  .vida-rota {
+    display: grid;
+    inset: 6px 0 auto;
+    justify-content: center;
+    font-size: 64px;
+    color: var(--corazon);
+    animation: romperMesa .78s both;
+  }
+  .vida-rota span {
+    grid-area: 1/1;
+    clip-path: polygon(0 0,55% 0,45% 45%,55% 52%,40% 100%,0 100%);
+    animation: mitadMesa .78s both;
+  }
+  .vida-rota span + span {
+    --lado: 1;
+    clip-path: polygon(55% 0,100% 0,100% 100%,40% 100%,55% 52%,45% 45%);
+  }
+  @keyframes mitadMesa {
+    to { transform: translate(calc(36px * var(--lado,-1)),24px) rotate(calc(28deg * var(--lado,-1))); }
+  }
+  @keyframes romperMesa { 60% { opacity: 1; } to { opacity: 0; } }
+
+  .nueva-carta > :is(h1, .vetos, p) { animation: flipIn .35s backwards; }
+  .nueva-carta:has(.salida-tabu) > :is(h1, .vetos, p) { animation-delay: .24s; }
+  .nueva-carta .vetos span { animation: temblorMesa .22s .32s; }
+  .salida-tabu, .anuncio-equipo {
+    display: grid;
+    place-content: center;
+    inset: 4px;
+    background: var(--panel);
+    border-radius: 16px;
+    font: 1.4rem var(--title);
+  }
+  .salida-tabu b, .anuncio-equipo {
+    padding: 6px 14px;
+    color: var(--sobre-color);
+    background: var(--sun);
+    border: var(--edge);
+    border-radius: 12px;
+  }
+  .salida-acierto b { background: var(--mint); animation: stamp .24s both; }
+  .salida-anular b { background: var(--red); }
+  .salida-anular strong { position: relative; }
+  .salida-anular strong::after {
+    content: "";
+    position: absolute;
+    inset: 48% 0 auto;
+    border-top: 4px solid var(--linea-veto);
+    animation: tally .22s both;
+  }
+  .salida-acierto { animation: deslizarMesa .28s .22s both; }
+  .salida-pasar { --salida: 105%; animation: deslizarMesa .34s both; }
+  .salida-anular { animation: romperMesa .48s both; }
+  .salida-anular strong { animation: temblorMesa .32s; }
+  @keyframes deslizarMesa { to { transform: translateX(var(--salida,-105%)); opacity: 0; } }
+  .anuncio-equipo { inset: 14px 6px auto; animation: bannerMesa 1.15s both; }
+  .anuncio-equipo.luna { background: var(--equipo); }
+  @keyframes bannerMesa {
+    from { transform: translateX(-110%); }
+    23%, 77% { transform: translateX(0); }
+    to { transform: translateX(110%); }
+  }
+  .mesa[data-juego="cuanto-me-conoces"]:is([data-fase="revela"],[data-fase="autoria"],[data-fase="adivina"]) .mesa-carta > :is(h1,p) {
+    animation: destapar .48s backwards;
+  }
+  .mesa:is([data-fase="revela"],[data-fase="autoria"]) .fila-mesa .rostro-mini {
+    animation: flipIn .38s var(--demora,0s) backwards;
+  }
+  .sumo .puntaje { animation: tally .38s var(--demora,0s) backwards; }
+  .sumo .puntaje::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 12px 4px var(--sun);
+    animation: romperMesa .75s var(--demora,0s) both;
+    pointer-events: none;
+  }
+}

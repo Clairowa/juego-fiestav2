@@ -1,9 +1,22 @@
-import { limpia } from "../js/mesa.js?v=15.1.3";
+import { limpia } from "../js/mesa.js?v=15.2.0";
 function turno(s) {
   return s.teams[s.round % 2][
     Math.floor(s.round / 2) % s.teams[s.round % 2].length
   ];
 }
+// La semilla es independiente de la palabra secreta y sobrevive al relevo.
+function dinamica(s) {
+  const semilla = s.semillaReto ?? 0;
+  if (s.phase === "fin") {
+    if (s.points[0] === s.points[1]) return;
+    const perdedor = s.points[0] < s.points[1] ? "Sol" : "Luna";
+    return { titulo: "Misión opcional · " + perdedor, grupo: "grupo", indice: semilla };
+  }
+  // Un reto por equipo, en el mismo par de turnos y antes del reloj.
+  if (Math.floor(s.round / 2) !== semilla % 2) return;
+  return { titulo: "Reto de equipo · Opcional", grupo: s.tipo, indice: (semilla >>> 1) + s.round % 2 };
+}
+
 export function vista(s) {
   if (s.phase === "inicio")
     return {
@@ -25,11 +38,13 @@ export function vista(s) {
           ? "¡Empate!"
           : "¡Ganó " + (s.points[0] > s.points[1] ? "Sol" : "Luna") + "!",
       panel,
+      dinamica: dinamica(s),
     };
   if (s.phase === "listo")
     return {
       title: "Equipo " + team + " · " + s.tipo,
       panel,
+      dinamica: dinamica(s),
       note: "Solo quien explica debe mirar la carta.",
       buttons: ["Empezar 45 s"],
     };
@@ -45,6 +60,7 @@ export function vista(s) {
     note: publico + "\nPases restantes · " + (2 - s.passes),
     publico,
     clock: s.end,
+    efecto: { carta: s.pos, accion: s.accion },
     campo: escrito ? "Pista escrita (opcional)" : null,
     buttons: [
       ...(escrito ? ["Enviar pista"] : []),
@@ -56,6 +72,7 @@ export function vista(s) {
 }
 export function actuar(s, a, t, now) {
   if (s.phase === "inicio") {
+    s.semillaReto = now % 120;
     s.teams = [[], []];
     s.names.forEach((_, i) => s.teams[i % 2].push(i));
     s.round = 0;
@@ -68,6 +85,7 @@ export function actuar(s, a, t, now) {
     s.phase = "describe";
     s.end = now + 45000;
     s.passes = 0;
+    delete s.accion;
     s.enviada = false;
     s.clue = "";
     return;
@@ -89,6 +107,7 @@ export function actuar(s, a, t, now) {
       return;
     }
   }
+  s.accion = accion === "Acierto" ? "acierto" : accion === "Pasar" ? "pasar" : "anular";
   if (accion === "Acierto") s.points[s.round % 2]++;
   if (accion === "Pasar") s.passes++;
   s.pos++;

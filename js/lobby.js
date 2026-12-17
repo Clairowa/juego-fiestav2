@@ -1,17 +1,17 @@
 // Pantallas de las salas (Etapa 4): crear sala, unirse con código y lobby. La parte de Firebase está en rooms.js.
-import { cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=15.1.3";
-import { el, conSvg } from "./dom.js?v=15.1.3";
-import { ir, alSalir, regresar } from "./navigation.js?v=15.1.3";
-import { estado, olvidarSala } from "./state.js?v=15.1.3";
-import { svg, desdeSala } from "./characters.js?v=15.1.3";
-import { cargarModos } from "./catalog.js?v=15.1.3";
-import { explicarError } from "./connection-status.js?v=15.1.3";
-import * as S from "./rooms.js?v=15.1.3";
-import * as T from "./transport-online.js?v=15.1.3";
-import * as E from "./game-engine.js?v=15.1.3";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=15.1.3";
+import { cargarAjustes, opciones, resumenMazo, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=15.2.0";
+import { el, conSvg } from "./dom.js?v=15.2.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=15.2.0";
+import { estado, olvidarSala } from "./state.js?v=15.2.0";
+import { svg, desdeSala } from "./characters.js?v=15.2.0";
+import { cargarModos } from "./catalog.js?v=15.2.0";
+import { explicarError } from "./connection-status.js?v=15.2.0";
+import * as S from "./rooms.js?v=15.2.0";
+import * as T from "./transport-online.js?v=15.2.0";
+import * as E from "./game-engine.js?v=15.2.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=15.2.0";
 
-import { iniciarCards, fijarModalidad } from "./cards-online.js?v=15.1.3";
+import { iniciarCards, fijarModalidad } from "./cards-online.js?v=15.2.0";
 const CARDS = "fiesta-cards";
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -95,6 +95,7 @@ const CORONA = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="tru
 
 export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, alSalir }) {
   const uid = S.miUid();
+  let filtrosMazo = {}, consignas = true;
   let permisoMesa, comprobando=false;
   let ajustes = null, guardando = false, iniciando = false;
   let ultimo = null, modos = null, errorModos = "", info = null, cargandoInfo = null, redirigido = false, confirmando = false, avisoT = null;
@@ -202,14 +203,26 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
         el("small",{},activo?"Incluye retos físicos opcionales.":"Solo dinámicas desde el celular."));
       return;
     }
-    if (elegido && ajustes) modoCaja.append(selectorAjustes(ajustes, opciones(est.meta), est.esAnfitrion && !guardando && !iniciando, async nuevo => {
+    if (elegido && ajustes) modoCaja.append(selectorAjustes(ajustes, { ...opciones(est.meta), ...filtrosMazo, consignas }, est.esAnfitrion && !guardando && !iniciando, async nuevo => {
       if (guardando || iniciando) return;
+      const { region, temas, categoria, intensidad } = nuevo;
+      if (elegido.mesa) {
+        // Los extras del anfitrión se transmiten al iniciar, sin escrituras por pulsación.
+        if (elegido.id === "palabra-prohibida") filtrosMazo = { region, temas };
+        if (elegido.id === "bomba-de-palabras") consignas = nuevo.consignas;
+        const previo = opciones(est.meta);
+        if (categoria === previo.categoria && intensidad === previo.intensidad) {
+          pintarModo(ultimo);
+          pintarAcciones(ultimo);
+          return;
+        }
+      }
       guardando = true;
       pintarModo(ultimo); pintarAcciones(ultimo);
-      try { await S.fijarAjustes(codigo, nuevo); }
+      try { await S.fijarAjustes(codigo, { categoria, intensidad }); }
       catch (err) { anunciar("No se pudieron guardar los ajustes."); }
       finally { guardando = false; pintarModo(ultimo); pintarAcciones(ultimo); }
-    }, elegido.mesa?null:elegido.id));
+    }, elegido.mesa && !["palabra-prohibida", "bomba-de-palabras"].includes(elegido.id) ? null : elegido.id));
     if(elegido?.mesa){
       if(permisoMesa===undefined&&!comprobando){
         comprobando=true;
@@ -260,12 +273,20 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
     }
   }
 
+  function filtrosSala(est) {
+    return { ...opciones(est.meta), modalidad: "online",
+      jugadores: est.jugadores.filter(j => j.online).length,
+      ...(est.meta.game === "palabra-prohibida" ? filtrosMazo : {}) };
+  }
+
   function pintarAcciones(est) {
     acciones.replaceChildren();
     const enLinea = est.jugadores.filter(j => j.online).length, faltan = Math.max(0, S.MIN_JUGADORES - enLinea);
     if (est.esAnfitrion) {
       const modo = modos && modos.find(m => m.id === est.meta.game);
-      const listo = !faltan && !!modo && modo.estado === "disponible" && !guardando && !iniciando && (!modo.mesa || (permisoMesa===true && enLinea>=modo.min && enLinea<=modo.max)) && (modo.id === CARDS ? enLinea <= 8 : !!ajustes && !!info && info.id === modo.id && capacidad(mazoPartida(info.items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" })) > 0);
+      const cartas = modo && modo.id !== CARDS && info?.id === modo.id ? capacidad(mazoPartida(info.items, filtrosSala(est))) : null;
+      if (modo?.id === "palabra-prohibida" && cartas !== null) acciones.append(resumenMazo(cartas));
+      const listo = !faltan && !!modo && modo.estado === "disponible" && !guardando && !iniciando && (!modo.mesa || (permisoMesa===true && enLinea>=modo.min && enLinea<=modo.max)) && (modo.id === CARDS ? enLinea <= 8 : !!ajustes && cartas > 0);
       const iniciar = el("button", { type: "button", class: "btn play", "aria-disabled": String(!listo) }, "Iniciar partida");
       iniciar.addEventListener("click", async () => {
         if (faltan) return anunciar(`Faltan ${faltan} jugador${faltan > 1 ? "es conectados" : " conectado"} para empezar.`);
@@ -279,12 +300,12 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
         iniciar.setAttribute("aria-disabled", "true"); pintarModo(est);
         try {
           if (modo.id === CARDS) { await iniciarCards(codigo,est); return; }
-          const items = await cargarContenido(modo), utiles = mazoPartida(items, { ...opciones(est.meta), jugadores: est.jugadores.filter(j => j.online).length, modalidad: "online" });
-          if(modo.mesa){await (await import("./mesa-online.js?v=15.1.3")).iniciarMesa(codigo,modo,est,utiles);return}
+          const items = await cargarContenido(modo), utiles = mazoPartida(items, filtrosSala(est));
+          if(modo.mesa){await (await import("./mesa-online.js?v=15.2.0")).iniciarMesa(codigo,modo,est,utiles,{ consignas });return}
           const grupo = modo.id === "verdad-o-reto" ? enLinea : 1;
           const rondas = grupo > 1 ? E.limitarRondas(est.meta.rounds ?? 3, E.maxVueltas(grupo)) * grupo
             : E.limitarRondas(est.meta.rounds ?? E.rondasIniciales(capacidad(utiles)), capacidad(utiles));
-          const juego = (await import(`../${modo.modulo}?v=15.1.3`)).default;
+          const juego = (await import(`../${modo.modulo}?v=15.2.0`)).default;
           await iniciarConMazo(utiles, rondas, async orden => {
             const metaActual = await T.leerMeta(codigo);
             if (grupo > 1 && ultimo.jugadores.filter(j => j.online).length !== grupo) throw new Error("Cambió el grupo");

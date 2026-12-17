@@ -3,8 +3,8 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { validar } from "./content-schema.js?v=15.1.3";
-export { validar } from "./content-schema.js?v=15.1.3";
+import { validar } from "./content-schema.js?v=15.2.0";
+export { validar } from "./content-schema.js?v=15.2.0";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
@@ -35,7 +35,9 @@ export async function cargarContenido(modo) {
 }
 
 // Solo ítems activos de la categoría y la intensidad EXACTA pedidas (y de la modalidad, si el ítem la limita).
-export const filtrar = (items, { categoria, intensidad, modalidad, jugadores }) => items.filter(it => it.active
+export const filtrar = (items, { categoria, intensidad, modalidad, jugadores, region, temas }) => items.filter(it => it.active
+  && (!region || region === "mezcla" || it.region === region)
+  && (!temas?.length || temas.includes(it.tema))
   && (jugadores !== 2 || (it.votos || 1) === 1)
   && (it.category === "todas" || it.category.includes(categoria)) && it.intensity === intensidad
   && (!it.modalidades || !modalidad || it.modalidades.includes(modalidad)));
@@ -75,7 +77,7 @@ export function registrarOrden(items) {
   memoria.set(juego, historial);
   try { localStorage.setItem(claveMazo(juego), JSON.stringify(historial)); sinPersistir.delete(juego); } catch { sinPersistir.add(juego); }
 }
-function barajar(items, azar) {
+export function barajar(items, azar = Math.random) {
   const r = [...items];
   for (let i = r.length - 1; i > 0; i--) {
     const k = Math.floor(azar() * (i + 1));
@@ -159,3 +161,12 @@ export function firma(items) {
   for (let i = 0; i < contenido.length; i++) h = ((h * 33) ^ contenido.charCodeAt(i)) >>> 0;
   return `${items[0]?.game === "verdad-o-reto" ? "v4" : "v2"}-${items.length}-${h.toString(36)}`;
 }
+
+let carga;
+export const cargarMisiones = () =>
+  (carga ??= fetch("data/content/misiones.json", { cache: "no-cache" })
+    .then((r) => r.json())
+    .catch((err) => {
+      carga = null;
+      throw err;
+    }));

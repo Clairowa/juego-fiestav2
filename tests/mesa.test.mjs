@@ -1,12 +1,13 @@
+import { progreso, transicion } from "../js/mesa-efectos.js?v=15.2.0";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=15.1.3";
-import { filtrar } from "../js/content-manager.js?v=15.1.3";
-import imp from "../games/el-impostor.js?v=15.1.3";
-import bomba from "../games/bomba-de-palabras.js?v=15.1.3";
-import conoce from "../games/cuanto-me-conoces.js?v=15.1.3";
-import tabu from "../games/palabra-prohibida.js?v=15.1.3";
+import { crear, mover, pantalla } from "../js/mesa.js?v=15.2.0";
+import { filtrar, validar } from "../js/content-manager.js?v=15.2.0";
+import imp from "../games/el-impostor.js?v=15.2.0";
+import bomba from "../games/bomba-de-palabras.js?v=15.2.0";
+import conoce from "../games/cuanto-me-conoces.js?v=15.2.0";
+import tabu from "../games/palabra-prohibida.js?v=15.2.0";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));
@@ -111,6 +112,9 @@ test("Conoces: predicciones ocultas, aciertos, pases y protagonistas equitativos
       assert.ok(!Object.hasOwn(pantalla(conoce, s), "answer"));
       s = paso(conoce, s);
       s = paso(conoce, s, 1);
+      assert.equal(s.phase, "confirma");
+      assert.equal(s.answer, undefined);
+      s = paso(conoce, s, 0);
     }
     assert.equal(s.phase, "revela");
     s = paso(conoce, s);
@@ -154,6 +158,7 @@ test("Marcadores públicos sin filtrar las cartas, el rol o las predicciones", (
   s = paso(conoce, s, 0);
   assert.equal(pantalla(conoce, s).panel, undefined);
   s = paso(conoce, paso(conoce, s, 0), 1);
+  s = paso(conoce, s, 0);
   assert.deepEqual(pantalla(conoce, s).panel.valores, [0, 1, 0]);
   assert.deepEqual(pantalla(conoce, s).panel.aciertos, ["J1"]);
   const b = paso(bomba, nuevo(bomba, 3));
@@ -163,4 +168,169 @@ test("Marcadores públicos sin filtrar las cartas, el rol o las predicciones", (
   i.phase = "fin";
   i.result = "Final";
   assert.deepEqual(pantalla(imp, i, 1).panel.indices, i.spies);
+});
+
+test("Palabra prohibida: región, intensidad y temas se combinan sin mezclar mazos", () => {
+  const { items } = leer("content/palabra-prohibida/mazo");
+  assert.equal(items.length, 200);
+  assert.equal(new Set(items.map(i => i.text.toLowerCase())).size, 200);
+  const temas = ["comida", "diario", "jerga", "fiesta", "estudio", "lugares"];
+  for (const region of ["general", "pe"]) {
+    for (const intensidad of [1, 2]) {
+      assert.equal(items.filter(i => i.region === region && i.intensity === intensidad).length, 50);
+      for (const categoria of ["amigos", "fiesta", "pareja"]) {
+        for (const modalidad of ["online", "local"]) {
+          const base = { categoria, modalidad, intensidad, jugadores: 4 };
+          const todos = filtrar(items, { ...base, region: "mezcla", temas: [] });
+          assert.deepEqual(todos, filtrar(items, base));
+          for (const seleccion of [...temas.map(t => [t]), ["diario", "jerga"]]) {
+            const cartas = filtrar(items, { ...base, region, temas: seleccion });
+            assert.ok(cartas.length);
+            assert.deepEqual(cartas, todos.filter(i => i.region === region && seleccion.includes(i.tema)));
+          }
+        }
+      }
+    }
+  }
+});
+
+test("Palabra prohibida: el esquema rechaza regiones desconocidas y vetos vacíos o repetidos", () => {
+  const carta = leer("content/palabra-prohibida/mazo").items[0];
+  const errores = cambio => validar({ version: 1, items: [{ ...carta, ...cambio }] }, carta.game);
+  assert.deepEqual(errores({ region: "pe" }), []);
+  assert.ok(errores({ region: "mezcla" }).length);
+  assert.ok(errores({ tema: " " }).length);
+  for (const termino of [" ", " A ", null]) {
+    assert.ok(errores({ evitar: ["a", "b", "c", "d", termino] }).length);
+  }
+});
+
+test("Cada variante ofrece retos equilibrados antes del reloj y una misión solo al equipo perdedor", () => {
+  const datos = leer("content/misiones");
+  for (const online of [false, true]) {
+    for (const variante of [0, 1, 2, 3]) {
+      for (const ganador of [0, 1, -1]) {
+        let s = paso(tabu, nuevo(tabu, 4, online), variante, "", variante);
+        const retos = [];
+        for (let turno = 0; turno < 4; turno++) {
+          const d = pantalla(tabu, s).dinamica;
+          assert.equal(!!s.end, false);
+          if (d) {
+            assert.deepEqual(d, pantalla(tabu, structuredClone(s), (s.i + 1) % 4).dinamica);
+            assert.equal(d.grupo, s.tipo);
+            const lista = datos["palabra-prohibida"][d.grupo];
+            retos.push(lista[d.indice % lista.length]);
+          }
+          s = paso(tabu, s);
+          assert.equal(s.end, 45000);
+          assert.equal(pantalla(tabu, s).dinamica, undefined);
+          if (turno % 2 === ganador) s = paso(tabu, s, tabu.vista(s).buttons.indexOf("Acierto"));
+          s = paso(tabu, s, -1, "", 45000);
+        }
+        assert.equal(retos.length, 2);
+        assert.equal(new Set(retos).size, 2);
+        const final = pantalla(tabu, s).dinamica;
+        if (ganador < 0) assert.equal(final, undefined);
+        else {
+          assert.equal(final.grupo, "grupo");
+          assert.ok(final.titulo.endsWith(ganador === 0 ? "Luna" : "Sol"));
+          assert.ok(datos.grupo[final.indice % datos.grupo.length]);
+        }
+      }
+    }
+  }
+});
+
+test("Bomba: 150 categorías únicas con sabor peruano y nombres en ambas intensidades", () => {
+  const { items } = leer("content/bomba-de-palabras/mazo");
+  assert.equal(items.length, 150);
+  assert.equal(new Set(items.map(x => x.text)).size, items.length);
+  for (const intensidad of [1, 2]) {
+    for (const categoria of ["amigos", "pareja", "fiesta"]) {
+      const cartas = filtrar(items, { intensidad, categoria, jugadores: 2 });
+      assert.ok(cartas.filter(x => x.region === "pe").length >= cartas.length * 0.4);
+      assert.ok(cartas.some(x => x.text.includes("[nombre]")));
+      assert.ok(cartas.every(x => x.intensity === intensidad && x.tema));
+    }
+  }
+});
+
+test("Bomba: el nombre es literal y no cambia con el pase ni la reconexión", () => {
+  const s = nuevo(bomba, 2);
+  s.names = ["Ana", "<b>$&</b>"];
+  s.deck = [{ ...s.deck[0], text: "Planes de [nombre]" }];
+  const encendida = paso(bomba, paso(bomba, s));
+  const pasada = paso(bomba, encendida, 0, "viajar");
+  for (const estado of [encendida, pasada, JSON.parse(JSON.stringify(pasada))]) {
+    for (const i of [0, 1]) {
+      assert.equal(pantalla(bomba, estado, i).title, "Planes de <b>$&</b>");
+      assert.equal(pantalla(bomba, estado, i).clock, undefined);
+    }
+  }
+  const siguiente = paso(bomba, paso(bomba, pasada, -1, "", pasada.end));
+  assert.equal(pantalla(bomba, siguiente).title, "Planes de Ana");
+});
+
+test("Bomba: la consigna pertenece a quien pierde vida, también en la última explosión", () => {
+  const modo = modos.find(m => m.id === "bomba-de-palabras");
+  const retos = leer("content/misiones")[modo.id].explosion;
+  const cartas = leer("content/" + modo.id + "/mazo").items.slice(0, 30);
+  for (const online of [true, false]) {
+    for (const consignas of [true, false]) {
+      for (const variante of [0, 1, 2]) {
+        const nombres = Array.from({ length: 15 }, (_, i) => "J" + i);
+        let s = paso(bomba, crear(modo, nombres, cartas, online, { consignas }), variante);
+        const vistas = new Set();
+        assert.equal(pantalla(bomba, s).dinamica, undefined);
+        while (s.phase !== "fin") {
+          s = paso(bomba, s);
+          assert.equal(pantalla(bomba, s).dinamica, undefined);
+          const { i, end, lives } = s;
+          s = paso(bomba, s, -1, "", end);
+          assert.equal(s.lives[i], lives[i] - 1);
+          const d = pantalla(bomba, s).dinamica;
+          if (!consignas) assert.equal(d, undefined);
+          else {
+            assert.equal(d.titulo, "Consigna opcional · " + nombres[i]);
+            assert.deepEqual(d, pantalla(bomba, s, i).dinamica);
+            const texto = retos[d.indice % retos.length];
+            assert.ok(texto && !vistas.has(texto));
+            vistas.add(texto);
+          }
+        }
+        assert.equal(s.lives.filter(Boolean).length, 1);
+      }
+    }
+  }
+});
+
+test("Mecha compartida sin reiniciar al pasar ni repetir efectos al reconectar", () => {
+  const s = paso(bomba, paso(bomba, nuevo(bomba, 3, false)));
+  const v = pantalla(bomba, s);
+  const sig = paso(bomba, s);
+  const pase = pantalla(bomba, sig);
+  assert.deepEqual(pase.efecto, v.efecto);
+  assert.equal(progreso(0, s.end, s.end / 2), .5);
+  assert.equal(progreso(0, s.end, -1), 1);
+  assert.equal(progreso(0, s.end, s.end + 1), 0);
+  assert.equal(transicion(null, pase), "");
+  assert.equal(transicion(v, pase), "pase");
+  assert.equal(transicion(pase, { ...pase }), "");
+  const fin = pantalla(bomba, paso(bomba, sig, 0, "", s.end));
+  assert.equal(transicion(pase, fin), "explosion");
+  assert.equal(fin.efecto, undefined);
+});
+
+test("Tabú distingue pista, nueva carta y equipo sin enviar palabras en el efecto", () => {
+  const s = paso(tabu, paso(tabu, nuevo(tabu, 4)));
+  const v = pantalla(tabu, s, 1);
+  const pista = paso(tabu, s, 0, "xyz");
+  assert.equal(transicion(v, pantalla(tabu, pista, 1)), "");
+  for (const [a, accion] of [[1, "acierto"], [2, "anular"], [3, "pasar"]]) {
+    const otra = pantalla(tabu, paso(tabu, pista, a), 1);
+    assert.equal(transicion(v, otra), accion);
+    assert.deepEqual(otra.efecto, { carta: s.pos + 1, accion });
+    assert.equal(otra.clock, v.clock);
+  }
+  assert.equal(transicion(v, pantalla(tabu, paso(tabu, s, 1, "", s.end))), "equipo");
 });

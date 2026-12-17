@@ -90,3 +90,21 @@ test("Las métricas diferencian sumas, picos y series sin muestras", async () =>
   assert.equal(r.picoConexiones,7);
   assert.equal(r.picoBytesAlmacenados,null);
 });
+
+test("Mesa: solo el anfitrión lee el motor y cada invitado recibe su propia vista", async () => {
+  await pedir(".settings/rules.json", { method: "PUT", body: readFileSync(new URL("./database.rules.json", import.meta.url)) });
+  await escribir("rooms/TEST", {
+    meta: { ...meta, state: "question", game: "cuanto-me-conoces" },
+    players: { ana: { online: true }, leo: { online: true }, sol: { online: true } },
+    mesa: { turn: "leo", rev: 7, motor: "{}", vistas: { leo: "{}", sol: "{}" } }
+  });
+  assert.equal(await solicitar("ana", "mesa/motor"), 200);
+  assert.equal(await solicitar("leo", "mesa/motor"), 401);
+  assert.equal(await solicitar("leo", "mesa/vistas/leo"), 200);
+  assert.equal(await solicitar("sol", "mesa/vistas/leo"), 401);
+  const listo = { rev: 7, a: 0, t: "listo" };
+  assert.equal(await solicitar("sol", "mesa/pedido", "PUT", listo), 401);
+  assert.equal(await solicitar("leo", "mesa/pedido", "PUT", listo), 200);
+  assert.equal(await solicitar("sol", "mesa/pedido"), 401);
+  assert.equal(await solicitar("ana", "mesa", "DELETE"), 200);
+});

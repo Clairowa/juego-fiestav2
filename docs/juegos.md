@@ -18,10 +18,20 @@
 |---|---|---|
 | El impostor | 3–12 | Una segunda vuelta requiere mayoría estricta. Sin autovoto. Segundo empate a favor del impostor. Clásico, Camuflado, Doble desde seis y sorpresa opcional del 10 %. |
 | Bomba de palabras | 2–15 | Dos vidas, 20–45 segundos ocultos, categorías, letra sorpresa y orden caótico. |
-| ¿Cuánto me conoces? | 2–15 | Una vuelta equitativa, respuestas privadas y un punto por acierto. Pasar es voluntario. |
+| ¿Cuánto me conoces? | 2–15 | Preguntas (2–15) o ¿De quién es? (3–15). Adivina una elección o la autoría de una respuesta. Pasar es voluntario. |
 | Palabra prohibida | 4–14 | Dos turnos de 45 segundos por equipo con cinco prohibidas y dos pases. Quien explica registra los aciertos y las infracciones. |
 
 Los cuatro se pueden jugar en un celular. Para habilitarlos en línea incorpora el bloque `mesa` de `firebase/database.rules.json` dentro de `rooms/$code`. El lobby comprueba el permiso. El anfitrión coordina el estado completo y es de confianza. Cada invitado solo lee su pantalla. El relevo del anfitrión transfiere también esa responsabilidad. Si falta alguien en un turno privado, puede volver a la misma sala desde su navegador. Se conserva el turno. El reloj de los juegos cronometrados sigue corriendo.
+
+En **Preguntas**, todos protagonizan una vez. Cada acierto suma un punto. Si el protagonista pasa, nadie puntúa. En línea elige en su dispositivo y confirma la revelación tras las predicciones. Si recarga antes de revelar, pasa esa pregunta.
+
+En **¿De quién es?**, cada participante puede cambiar de consigna una vez o pasar. El orden se mezcla y cada respuesta se muestra por separado. Todos pasan por la votación, incluido el autor para no delatarlo. No se permite elegirse y el voto del autor no puntúa. Cada acierto vale un punto. El autor gana otro si más de la mitad de los demás vota por alguien equivocado. Las abstenciones no son errores. Si no hay respuestas, todos empatan.
+
+En línea el borrador vive en memoria del celular. Al recargar antes de publicarlo hay que reescribirlo o retirarlo. Al publicar, la pantalla del grupo oculta la autoría hasta el recuento, pero el anfitrión puede deducirla en los datos de la mesa. El texto se elimina del estado y de las vistas al cerrar esa votación. Si todos abandonan sin terminar, la sala puede conservar la respuesta ya publicada de la votación en curso. Eviten información sensible.
+
+En Bomba de palabras, el anfitrión o quien configure el celular puede desactivar «Consignas al explotar» antes de empezar. Con la opción activa, quien pierde una vida recibe una propuesta breve, incluso en la última explosión. Se puede ignorar sin penalización. En las categorías personalizadas, `[nombre]` se sustituye por un participante y permanece igual hasta la explosión.
+
+En Palabra prohibida, quien configura la partida puede combinar seis temas con Mezclado, Solo peruano o Solo general. Si el mazo se agota, se repite. En una de las dos vueltas, ambos equipos reciben un reto opcional antes de sus 45 segundos. Al final, el equipo que pierde recibe una misión de grupo opcional. En empate no hay misión. Estas dinámicas no cambian la puntuación.
 
 En El impostor se escriben las pistas en línea. En Palabra prohibida se pueden escribir o decir por llamada. En Bomba de palabras el grupo juzga si la respuesta encaja y en local verifica que no se repita. Los nuevos mazos se editan en `data/content/<id>/mazo.json` y usan Normal o Picante por separado.
 

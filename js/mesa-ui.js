@@ -1,11 +1,12 @@
-import { cicloPartida, alarma } from "./ciclo.js?v=15.1.3";
-import { marcador, celebrar } from "./marcador.js?v=15.1.3";
-import { el, conSvg } from "./dom.js?v=15.1.3";
-import { svg } from "./characters.js?v=15.1.3";
-import { ir, regresar } from "./navigation.js?v=15.1.3";
-import { crear, mover, pantalla } from "./mesa.js?v=15.1.3";
-import { mazoPartida, registrarOrden } from "./content-manager.js?v=15.1.3";
-import { opciones, selectorAjustes } from "./ajustes-partida.js?v=15.1.3";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=15.2.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=15.2.0";
+import { marcador, celebrar } from "./marcador.js?v=15.2.0";
+import { el, conSvg } from "./dom.js?v=15.2.0";
+import { svg } from "./characters.js?v=15.2.0";
+import { ir, regresar } from "./navigation.js?v=15.2.0";
+import { crear, mover, pantalla } from "./mesa.js?v=15.2.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=15.2.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=15.2.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -55,6 +56,7 @@ export function interfaz(
         v.fin ? "final" : v.title.startsWith("¡Boom") ? "dado" : "turno",
       );
     }
+    const antes = actual;
     const estreno = v.fin && !actual?.fin;
     actual = v;
     const volver = boton(
@@ -72,7 +74,7 @@ export function interfaz(
       },
       "sec",
     );
-    const face = local ? personajes?.[v.turn] : personajes?.[v.name];
+    const face = v.turn === null ? null : local ? personajes?.[v.turn] : personajes?.[v.name];
     const top = el(
       "div",
       { class: "barra-turno" },
@@ -83,10 +85,12 @@ export function interfaz(
         v.fin ? "Final" : v.actor && !local ? "Tu turno" : v.name,
       ),
     );
-    if (face && !v.fin)
+    if ((face || v.fase === "bomba") && !v.fin)
       top.lastChild.prepend(
         conSvg("span", { class: "turn-avatar" }, svg(face, v.name)),
       );
+    box.dataset.fase = v.fase;
+    box.dataset.juego = modo.id;
     box.replaceChildren(top);
     if (v.privado && v.actor && !abierto) {
       box.append(
@@ -118,7 +122,7 @@ export function interfaz(
           {
             class:
               "mesa-arte" +
-              (modo.id === "bomba-de-palabras" && !v.fin ? " mecha" : ""),
+              (v.fase === "bomba" ? " mecha" : ""),
           },
           modo.ilustracion,
         ),
@@ -126,7 +130,7 @@ export function interfaz(
     if (v.fin) {
       tarjeta.classList.add("gran-final");
       tarjeta.prepend(el("small", {}, "FIN DE PARTIDA"));
-      if (estreno) box.append(celebrar());
+      if (estreno && antes?.fase !== "bomba") box.append(celebrar());
     }
     if (v.prohibidas)
       tarjeta.append(
@@ -138,17 +142,17 @@ export function interfaz(
         ),
       );
     if (v.note) tarjeta.append(el("p", {}, v.note));
-    if (v.clock) {
-      const contador = el("strong", { class: "chip suave" });
-      const tick = () => {
-        const segundos = Math.max(0, Math.ceil((v.clock - ahora()) / 1000));
-        contador.textContent = segundos + " s";
-        if (segundos > 0) reloj.hasta(v.clock - (segundos - 1) * 1000, tick);
-      };
-      tick();
-      tarjeta.prepend(contador);
+    if (v.dinamica) {
+      const { titulo, grupo, indice } = v.dinamica;
+      cargarMisiones().then(datos => {
+        if (!contexto.vigente() || !tarjeta.isConnected) return;
+        const lista = grupo === "grupo" ? datos.grupo : datos[modo.id]?.[grupo];
+        if (!lista?.length) return;
+        tarjeta.append(el("aside", { class: "reto-equipo" },
+          el("strong", {}, titulo), el("p", {}, lista[indice % lista.length])));
+      }).catch(() => {}); // Un extra opcional nunca bloquea el turno.
     }
-    box.dataset.fase = v.fase;
+    if (v.clock || v.fase === "bomba") mostrarTiempo(tarjeta, v, reloj, ahora);
     box.append(tarjeta);
     const tablero = v.panel && marcador(v, personajes, local);
     if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
@@ -165,7 +169,7 @@ export function interfaz(
     let ocupado = false;
     const pulsar = async (a) => {
       if (ocupado || actual !== v) return;
-      if (!a && campo && !campo.value.trim()) {
+      if (!a && campo && v.fase !== "escribe" && !campo.value.trim()) {
         campo.focus();
         return;
       }
@@ -180,12 +184,13 @@ export function interfaz(
       }
     };
     if (campo) {
+      if (v.fase === "publica") campo.value = v.borrador || "";
       campo.onkeydown = (e) => {
-        if (e.key === "Enter") pulsar(0);
+        if (e.key === "Enter" && !e.isComposing && v.fase !== "publica") pulsar(0);
       };
       box.append(campo);
     }
-    if (!v.actor && !v.fin)
+    if (!v.actor && !v.fin && v.turn !== null)
       box.append(el("p", {}, "Esperando a " + v.name + "…"));
     v.buttons?.forEach((label, a) =>
       acciones.append(boton(label, () => pulsar(a), a ? "sec" : "play")),
@@ -195,6 +200,7 @@ export function interfaz(
     if (v.fin && local)
       box.append(boton("Volver al menú", () => ir("menu"), "sec"));
     box.append(volver);
+    efectosMesa(box, tarjeta, antes, v);
   }
   return render;
 }
@@ -207,7 +213,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=15.1.3")).default;
+  const j = (await import("../" + modo.modulo + "?v=15.2.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   let config = opciones();
@@ -241,27 +247,26 @@ export async function localMesa(
       );
       return;
     }
+    const mazo = mazoPartida(items, { ...config, jugadores: grupo.length, modalidad: "local" });
     caja.append(
       selectorAjustes(ajustes, config, true, (o) => {
         config = o;
         preparar();
-      }),
-      boton("Empezar", iniciar),
+      }, ["palabra-prohibida", "bomba-de-palabras"].includes(modo.id) ? modo.id : null),
     );
+    if (modo.id === "palabra-prohibida") caja.append(resumenMazo(mazo.length));
+    if (mazo.length) caja.append(boton("Empezar", () => iniciar(mazo)));
   }
-  function iniciar() {
+  function iniciar(mazo) {
     const ciclo = partidas.iniciar();
     const timer = alarma(Date.now);
     ciclo.alSalir(timer.parar);
     let s = crear(
       modo,
       grupo.map((p) => p.nombre),
-      mazoPartida(items, {
-        ...config,
-        jugadores: grupo.length,
-        modalidad: "local",
-      }),
+      mazo,
       false,
+      config,
     );
     const ver = interfaz(
       app,

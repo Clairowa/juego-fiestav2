@@ -1,4 +1,4 @@
-import { elegirOrden } from "./content-manager.js?v=15.1.3";
+import { barajar, elegirOrden } from "./content-manager.js?v=15.2.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -8,7 +8,7 @@ export const limpia = (t) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
-export function crear(modo, names, items, online) {
+export function crear(modo, names, items, online, opciones = {}) {
   if (names.length < modo.min || names.length > modo.max)
     throw Error("Se necesitan " + modo.guia.jugadores + " jugadores.");
   if (!items.length) throw Error("No hay cartas disponibles");
@@ -17,6 +17,9 @@ export function crear(modo, names, items, online) {
     online,
     i: 0,
     phase: "inicio",
+    ...(modo.id === "bomba-de-palabras" && opciones.consignas === false ? { consignas: false } : {}),
+    ...(modo.id === "cuanto-me-conoces" && names.length >= 3 && items.some(i => i.type === "consigna")
+      ? { orden: barajar(names.map((_, i) => i)) } : {}),
     rev: 0,
     deck: elegirOrden(items, items.length),
     pos: 0,
@@ -28,15 +31,17 @@ export function pantalla(j, s, yo = s.i) {
   const visible = actor || !v.privado;
   return {
     rev: s.rev,
-    turn: s.i,
-    name: s.names[s.i],
+    turn: v.ocultarTurno ? null : s.i,
+    name: v.ocultarTurno ? "Respuesta anónima" : s.names[s.i],
     fin: s.phase === "fin",
-    title: visible ? v.title : "Turno privado",
+    title: visible ? v.title : v.ocultarTurno ? "¿De quién es?" : "Turno privado",
     note: visible ? v.note : v.publico,
     buttons: actor ? v.buttons : [],
     campo: actor ? v.campo : null,
     privado: !!v.privado,
     clock: v.clock,
+    dinamica: v.dinamica,
+    efecto: v.efecto,
     panel: v.panel ? { ...v.panel, nombres: s.names } : undefined,
     prohibidas: actor ? v.prohibidas : undefined,
     fase: s.phase,
@@ -54,7 +59,7 @@ export function mover(j, s, yo, rev, a, t = "", now = Date.now()) {
     if (!Number.isInteger(a) || typeof t !== "string") return;
     const v = j.vista(s);
     if (!v.buttons?.[a]) return;
-    if (!a && v.campo && (!limpia(t) || t.length > 80))
+    if (!a && v.campo && (t.length > 80 || (!v.textoLibre && !limpia(t))))
       return "Escribe una respuesta válida.";
     const error = j.actuar(next, a, t.trim(), now);
     if (error) return error;

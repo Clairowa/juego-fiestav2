@@ -1,5 +1,5 @@
-import { el, conSvg } from "./dom.js?v=15.1.3";
-import { svg } from "./characters.js?v=15.1.3";
+import { el, conSvg } from "./dom.js?v=15.2.0";
+import { svg } from "./characters.js?v=15.2.0";
 
 export function retrato(personaje, nombre) {
   return conSvg(
@@ -57,6 +57,13 @@ export function marcador(v, personajes, local) {
           el("b", {}, String(valores[i])),
         ),
       );
+      if (v.fin) {
+        const empate = valores[0] === valores[1];
+        const primero = valores[i] > valores[1 - i];
+        cuadro.classList.toggle("primer-equipo", primero);
+        cuadro.append(el("strong", { class: "puesto-equipo" },
+          empate ? "Empate" : primero ? "1.er lugar" : "2.º lugar"));
+      }
       if (!v.clock)
         for (const k of grupo)
           cuadro.append(el("div", {}, cara(k), el("span", {}, nombres[k])));
@@ -120,6 +127,7 @@ export function marcador(v, personajes, local) {
         ),
       );
     fila.append(cara(i), el("strong", {}, nombres[i]));
+    if (acerto) fila.classList.add("sumo");
     if (acerto) fila.append(el("b", { class: "acierto" }, "+1"));
     if (vidas)
       fila.append(

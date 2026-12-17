@@ -3,7 +3,7 @@ export const CATEGORIAS = ["amigos", "pareja", "fiesta"];
 export const INTENSIDADES = [1, 2];
 export const TIPOS = {
   "el-impostor":["clave"],"bomba-de-palabras":["categoria"],
-  "palabra-prohibida":["tabu"],"cuanto-me-conoces":["personal"],
+  "palabra-prohibida":["tabu"],"cuanto-me-conoces":["personal","consigna"],
   "quien-es-mas-probable": ["question"],
   "yo-nunca-nunca": ["statement"],
   "verdad-o-reto": ["truth", "dare"],
@@ -31,10 +31,12 @@ export function validar(json, juego, ruta = "contenido") {
     if (typeof it.text !== "string" || !it.text.trim()) error("falta texto");
     if (typeof it.active !== "boolean") error("active debe ser true o false");
     if (it.votos !== undefined && ![1, 2, 3].includes(it.votos)) error("votos debe ser 1, 2 o 3");
+    if (it.region !== undefined && !["pe", "general"].includes(it.region)) error("región inválida");
     if (it.tema !== undefined && (typeof it.tema !== "string" || !it.tema.trim())) error("tema inválido");
     if (it.modalidades !== undefined && !(Array.isArray(it.modalidades) && it.modalidades.length && new Set(it.modalidades).size===it.modalidades.length && it.modalidades.every(m => m === "online" || m === "local"))) error("modalidades inválidas");
     if(it.type==="clave"&&(!it.par||it.par===it.text))error("falta la palabra parecida");
-    if(it.type==="tabu"&&(!Array.isArray(it.evitar)||it.evitar.length!==5||new Set(it.evitar).size!==5))error("se necesitan cinco términos");
+    if(it.type==="tabu"&&(!Array.isArray(it.evitar)||it.evitar.length!==5||it.evitar.some(t=>typeof t!=="string"||!t.trim())||new Set(it.evitar.map(t=>t.trim().toLowerCase())).size!==5))error("se necesitan cinco términos");
+    if (it.type === "consigna" && (it.opciones !== undefined || it.personas !== undefined)) error("la consigna admite texto libre");
     if(it.type==="personal"&&!it.personas&&(!Array.isArray(it.opciones)||it.opciones.length<2))error("faltan las opciones");
     if (juego === "a-o-b" && !(Array.isArray(it.opciones) && it.opciones.length===2 && it.opciones.every(x=>typeof x==="string" && x.trim()) && it.opciones[0].trim()!==it.opciones[1].trim())) error("se requieren dos opciones distintas");
     if (juego === "verdad-o-reto") {

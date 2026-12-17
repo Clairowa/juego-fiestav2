@@ -1,4 +1,4 @@
-import { azar, limpia } from "../js/mesa.js?v=15.1.3";
+import { azar, limpia } from "../js/mesa.js?v=15.2.0";
 function siguiente(s) {
   const otros = s.names.map((_, i) => i).filter((i) => s.lives[i] && i !== s.i);
   s.i =
@@ -6,6 +6,15 @@ function siguiente(s) {
       ? otros[azar(otros.length)]
       : (otros.find((i) => i > s.i) ?? otros[0]);
 }
+function consigna(s) {
+  if (s.consignas === false || s.afectado == null) return;
+  return {
+    titulo: "Consigna opcional · " + s.names[s.afectado],
+    grupo: "explosion",
+    indice: (s.semilla ?? 0) + s.pos - 1,
+  };
+}
+
 export function vista(s) {
   switch (s.phase) {
     case "inicio":
@@ -17,16 +26,21 @@ export function vista(s) {
     case "prepara":
       return {
         title: s.explosion || "¿Listos?",
+        dinamica: consigna(s),
         panel: { tipo: "vidas", valores: s.lives },
         buttons: ["Encender bomba"],
       };
     case "bomba":
       return {
-        title: s.deck[s.pos % s.deck.length].text,
+        // Sustitución literal: un nombre con $& o etiquetas nunca se interpreta.
+        title: s.deck[s.pos % s.deck.length].text.replace(
+          "[nombre]", () => s.names[s.protagonista ?? 0],
+        ),
         note: [s.letra ? "Debe contener la letra " + s.letra : "", s.last]
           .filter(Boolean)
           .join("\n"),
         panel: { tipo: "vidas", valores: s.lives },
+        efecto: { inicio: s.encendida ?? s.end - 45000, fin: s.end },
         campo: s.online ? "Tu respuesta" : null,
         buttons: ["Pasar bomba"],
       };
@@ -34,6 +48,7 @@ export function vista(s) {
       return {
         title: "¡Ganó " + s.names[s.i] + "!",
         note: s.explosion,
+        dinamica: consigna(s),
         panel: { tipo: "vidas", valores: s.lives },
       };
   }
@@ -41,12 +56,17 @@ export function vista(s) {
 export function actuar(s, a, t, now) {
   if (s.phase === "inicio") {
     s.tipo = a;
+    s.semilla = now % 10000;
     s.lives = s.names.map(() => 2);
     s.phase = "prepara";
     return;
   }
   if (s.phase === "prepara") {
     s.phase = "bomba";
+    if (s.deck[s.pos % s.deck.length].text.includes("[nombre]")) {
+      s.protagonista = ((s.protagonista ?? s.semilla ?? 0) + 1) % s.names.length;
+    }
+    s.encendida = now;
     s.end = now + 20000 + azar(25001);
     s.used = [];
     s.last = "";
@@ -65,6 +85,7 @@ export function actuar(s, a, t, now) {
 }
 export function tiempo(s) {
   s.end = 0;
+  s.afectado = s.i;
   s.explosion =
     "¡Boom! " +
     s.names[s.i] +

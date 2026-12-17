@@ -277,6 +277,8 @@
         "reglas": [
           "No se pueden repetir respuestas.",
           "Cada jugador comienza con dos vidas.",
+          "Algunas categorías usan nombres del grupo. El nombre se mantiene durante toda la categoría.",
+          "Quien pierde una vida puede recibir una consigna opcional, incluso al final. Se desactivan en los ajustes de la partida.",
           "Categorías, letra sorpresa (debe aparecer en la respuesta) u orden caótico. El grupo valida si encaja y en local vigila las repeticiones."
         ],
         "online": "Escribe tu respuesta y pasa la bomba desde el celular.",
@@ -293,7 +295,7 @@
     {
       "id": "cuanto-me-conoces",
       "nombre": "¿Cuánto me conoces?",
-      "descripcion": "Un jugador responde en secreto. Adivina sus gustos, decisiones y preferencias para sumar puntos.",
+      "descripcion": "Predice las elecciones de tus amigos o adivina quién escribió cada anécdota.",
       "color": "#3DDC97",
       "estado": "disponible",
       "modalidades": [
@@ -303,31 +305,30 @@
       "modulo": "games/cuanto-me-conoces.js",
       "estilo": "turnos",
       "contenido": [
-        "mazo.json"
+        "mazo.json",
+        "consignas.json"
       ],
       "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"13\" y=\"13\" width=\"94\" height=\"65\" rx=\"10\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"M36 78l-8 8v-9\" fill=\"#fff8ed\" stroke=\"#211831\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"23\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#70e3f7\"/><rect x=\"63\" y=\"23\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#ff80ad\"/><rect x=\"23\" y=\"49\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#ffd24b\"/><rect x=\"63\" y=\"49\" width=\"34\" height=\"20\" rx=\"5\" fill=\"#b49aff\"/><g stroke=\"#211831\" stroke-width=\"2.8\" stroke-linecap=\"round\"><path d=\"M30 32h19m20 0h20m-59 26h19m20 0h20\"/></g><circle cx=\"90\" cy=\"60\" r=\"16\" fill=\"#a5efb0\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m83 60 5 5 9-11\" fill=\"none\" stroke=\"#211831\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
       "guia": {
         "jugadores": "2–15",
         "tiempo": "10–15 min aprox.",
-        "objetivo": "Adivina lo que responderían tus amigos o tu pareja y acumula aciertos.",
+        "objetivo": "Adivina qué elegiría cada persona o descubre quién escribió cada respuesta.",
         "pasos": [
-          "Cada turno elige a un protagonista.",
-          "El protagonista responde una pregunta sobre sí mismo sin mostrar su elección.",
-          "Los demás intentan adivinar qué respondió.",
-          "Se revela la respuesta, se suman puntos y cambia el protagonista."
+          "Preguntas (2–15) · El protagonista responde en privado y los demás predicen. Cada acierto vale un punto. Todos protagonizan una vez.",
+          "¿De quién es? (3–15) · Cada persona escribe una respuesta breve. Puede cambiar de consigna una vez, dejarla en blanco o pasar.",
+          "Las respuestas se leen de una en una en orden aleatorio. Todos votan en privado. El voto del autor se ignora para que el turno no lo delate.",
+          "Se revela la autoría y se suman los puntos. Gana quien tenga más al final."
         ],
         "reglas": [
-          "Cada acierto concede un punto.",
-          "Todos tienen el mismo número de turnos como protagonistas.",
-          "Algunas preguntas usarán personas del grupo como opciones.",
-          "Gana quien acumule más aciertos; las preguntas personales serán voluntarias.",
-          "Una vuelta completa por partida. Si el protagonista pasa, nadie puntúa esa pregunta."
+          "No incluyas nombres ni datos privados. Puedes pasar sin perder puntos.",
+          "En Preguntas, si el protagonista pasa, nadie puntúa esa pregunta.",
+          "En ¿De quién es?, cada acierto vale un punto. El autor suma uno si más de la mitad de los demás elige un nombre equivocado. Pasar no cuenta como error."
         ],
-        "online": "La respuesta del protagonista queda oculta hasta cerrar las predicciones.",
-        "local": "El protagonista y los demás se pasan el teléfono para elegir sin mostrar sus respuestas.",
+        "online": "En Preguntas, el protagonista revela su elección al cerrar las predicciones. En ¿De quién es?, el borrador queda en tu celular hasta que pulses Publicar sin nombre. Puedes retirarlo antes. Si recargas, se pierde. El anfitrión puede identificar al autor al publicarse.",
+        "local": "Pasen el teléfono con la pantalla tapada entre turnos. Solo quien juega toca Ver en privado.",
         "extra": {
           "titulo": "Ejemplo",
-          "texto": "¿Qué haría Alexis si su ex le escribe a las 2 de la mañana? Adivinen antes de revelar su elección."
+          "texto": "En un grupo de cuatro, si dos eligen un nombre equivocado y una persona acierta, el autor y quien acertó suman un punto cada uno."
         }
       },
       "mesa": true,
@@ -361,6 +362,9 @@
           "Cambia el equipo y suma los aciertos hasta completar los turnos de ambos."
         ],
         "reglas": [
+          "Antes de empezar, elijan uno o varios mazos y el sabor local. Si se agotan las cartas, vuelven a circular.",
+          "Cada equipo recibe un reto opcional para su primera carta en uno de sus turnos. Se lee antes de encender el reloj.",
+          "Si hay ganador, el otro equipo recibe una misión opcional sin alterar los puntos.",
           "Cada palabra acertada vale un punto; si dices una prohibida, se anula la carta.",
           "Máximo dos pases por turno.",
           "No vale decir la palabra ni sus derivados directos.",

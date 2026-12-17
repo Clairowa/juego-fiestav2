@@ -1,16 +1,8 @@
-import { instalar } from "./reacciones.js?v=15.1.3";
-import { el } from "./dom.js?v=15.1.3";
+import { cargarMisiones } from "./content-manager.js?v=15.2.0";
+import { instalar } from "./reacciones.js?v=15.2.0";
+import { el } from "./dom.js?v=15.2.0";
 
 const reacciones = ["😂", "😱", "🔥", "💀", "👏"];
-let carga;
-const cargar = () =>
-  (carga ??= fetch("data/content/misiones.json", { cache: "no-cache" })
-    .then((r) => r.json())
-    .catch((err) => {
-      carga = null;
-      throw err;
-    }));
-
 export function barraSocial({ juego, contexto, canal }) {
   const barra = el("div", {
     class: "social",
@@ -77,7 +69,7 @@ export function barraSocial({ juego, contexto, canal }) {
   }
   const mision = boton("✦ Misión", async () => {
     try {
-      const datos = await cargar();
+      const datos = await cargarMisiones();
       if (cerrado || !jugadores.length || barra.hidden) return;
       if (!mazo) {
         const barajar = (lista) => {

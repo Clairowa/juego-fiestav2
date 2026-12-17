@@ -63,5 +63,65 @@
     "Acierta dos veces qué opción será la favorita en A o B.",
     "Ajusta el pulso a menos de medio segundo del objetivo.",
     "Termina tres cartas seguidas sin perder una vida."
-  ]
+  ],
+  "palabra-prohibida": {
+    "Clásico": [
+      "Durante la primera carta, vende la idea como si subieras a una combi.",
+      "Narra la primera carta como el último minuto de una final.",
+      "Explica la primera carta como si reclamaras un Yape que nunca llegó.",
+      "En la primera carta, presenta una noticia de último minuto."
+    ],
+    "Una palabra": [
+      "En la primera carta, da tu única pista como un grito de gol. Por escrito, usa mayúsculas.",
+      "Para la primera carta, tu única pista tiene que ser un verbo.",
+      "En la primera carta, usa una sola pista de cinco letras o menos.",
+      "La primera pista debe ser una sola palabra que termine en vocal."
+    ],
+    "Preguntas": [
+      "En la primera carta, empieza con «¿Cuánto pagarías por…?».",
+      "Pregunta por la primera carta como si investigaras un robo en la pollada.",
+      "En la primera carta, todas las preguntas empiezan por «¿Y si…?».",
+      "En la primera carta, pregunta como si estuvieras en una entrevista de trabajo."
+    ],
+    "Mímica": [
+      "Actúa la primera carta como si la combi frenara de golpe.",
+      "En la primera carta, muévete a cámara lenta.",
+      "En la primera carta, deja una mano detrás de la espalda.",
+      "Representa la primera carta sin mover los pies."
+    ]
+  },
+  "bomba-de-palabras": {
+    "explosion": [
+      "Vende la bomba como si fuera el último asiento de una combi.",
+      "Da un discurso de despedida de cinco palabras.",
+      "Imita el sonido de una olla a presión.",
+      "Inventa un nombre de cumbia para tu derrota.",
+      "Ponle voz de villano a la bomba por cinco segundos.",
+      "Pide una vida extra como si fuera un aumento de sueldo.",
+      "Celebra tu derrota como un gol en el último minuto.",
+      "Cuenta tu versión de los hechos sin usar la letra A.",
+      "Bautiza al grupo como si fuera un equipo de fútbol.",
+      "Actúa como si el piso se hubiera vuelto gelatina.",
+      "Improvisa un comercial de bloqueador contra explosiones.",
+      "Explica con mímica por qué no pudiste pasar la bomba.",
+      "Di una frase dramática mirando al horizonte.",
+      "Haz de reportero desde el lugar de la explosión.",
+      "Pide disculpas a la bomba con voz de robot.",
+      "Narra la repetición en cámara lenta.",
+      "Inventa un lema para quienes pierden con estilo.",
+      "Haz el brindis más corto del mundo con un vaso imaginario.",
+      "Presenta a alguien del grupo como estrella de rock.",
+      "Canta tu nombre como si fuera un anuncio de radio.",
+      "Haz una pose para la portada del diario de mañana.",
+      "Describe la explosión en tres efectos de sonido.",
+      "Inventa una multa absurda por tener la bomba.",
+      "Convoca una reunión de emergencia con voz de locutor.",
+      "Reclama la garantía de la bomba en una sola frase.",
+      "Dale un consejo terrible a tu yo de hace diez segundos.",
+      "Imita la alarma de un carro que ya se quedó sin batería.",
+      "Inventa un titular de chisme sobre la bomba.",
+      "Responde a la explosión como si te hubieran dejado en visto.",
+      "Haz una reverencia y agradece a tu público imaginario."
+    ]
+  }
 }

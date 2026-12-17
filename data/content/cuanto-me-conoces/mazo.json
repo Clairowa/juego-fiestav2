@@ -1,166 +1,161 @@
 {
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "id": "personal-1-1",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué plan elegiría con un día libre?",
+      "text": "Si la combi se pasa mi paradero, ¿qué hago?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Dormir",
-        "Salir de viaje",
-        "Ver una serie",
-        "Hacer deporte"
+        "Grito «¡baja!»",
+        "Camino con dignidad",
+        "Sigo hasta una zona conocida"
       ]
     },
     {
       "id": "personal-1-2",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué superpoder pediría?",
+      "text": "¿Qué salvaría primero de una pollada bajo la lluvia?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Volar",
-        "Leer mentes",
-        "Invisibilidad",
-        "Viajar en el tiempo"
+        "El parlante",
+        "El ají",
+        "Las tarjetas sin cobrar"
       ]
     },
     {
       "id": "personal-1-3",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿A quién confiaría las llaves de mi casa?",
+      "text": "Me ofrecen el micro en un matrimonio. ¿Cómo arranco?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Con un chiste malo",
+        "Con «no preparé nada»",
+        "Pasándoselo a otra persona"
+      ]
+    },
+    {
+      "id": "personal-1-4",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién del grupo le confiaría las llaves de una casa llena de plantas?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "personas": true
     },
     {
-      "id": "personal-1-4",
-      "game": "cuanto-me-conoces",
-      "type": "personal",
-      "text": "¿Qué me cuesta más dejar?",
-      "active": true,
-      "category": "todas",
-      "intensity": 1,
-      "opciones": [
-        "El celular",
-        "El café",
-        "La música",
-        "Los dulces"
-      ]
-    },
-    {
       "id": "personal-1-5",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué mascota adoptaría?",
+      "text": "¿Qué pista me haría ganar una búsqueda del tesoro?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Gato",
-        "Perro",
-        "Conejo",
-        "Ninguna"
+        "Un acertijo",
+        "Un mapa dibujado",
+        "El olor a comida"
       ]
     },
     {
       "id": "personal-1-6",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Cómo reacciono cuando algo sale mal?",
+      "text": "Si el delivery trae una porción extra por error, ¿qué hago primero?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Me río",
-        "Me estreso",
-        "Busco una solución",
-        "Pido ayuda"
+        "Pregunto al repartidor",
+        "Reviso el recibo",
+        "Aviso al grupo"
       ]
     },
     {
       "id": "personal-1-7",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿En qué gastaría un premio?",
+      "text": "¿Qué terminaría vendiendo en una feria de madrugada?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Viaje",
-        "Casa",
-        "Tecnología",
-        "Ahorros"
+        "Caldo de gallina",
+        "Cargadores prestados",
+        "Fotos instantáneas"
       ]
     },
     {
       "id": "personal-1-8",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿A quién elegiría para salir de una isla?",
+      "text": "Se va la luz en pleno cumpleaños. ¿Qué propongo?",
       "active": true,
       "category": "todas",
       "intensity": 1,
-      "personas": true
+      "opciones": [
+        "Cantar a oscuras",
+        "Contar historias de miedo",
+        "Usar las velas de la torta"
+      ]
     },
     {
       "id": "personal-1-9",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Cuál es mi momento favorito del día?",
+      "text": "¿Qué excusa daría por llegar tarde al bus del paseo?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Mañana",
-        "Mediodía",
-        "Tarde",
-        "Noche"
+        "Me equivoqué de puerta",
+        "Fui por pan",
+        "Pensé que era mañana"
       ]
     },
     {
       "id": "personal-1-10",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué quiero aprender?",
+      "text": "Cuando la casera ofrece yapa, ¿qué pido?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Un idioma",
-        "Cocina",
-        "Baile",
-        "Un instrumento"
+        "Más salsa",
+        "Una muestra nueva",
+        "Lo que recomiende"
       ]
     },
     {
       "id": "personal-1-11",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué tipo de película prefiero?",
+      "text": "¿Qué haría con una hora libre en el aeropuerto?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Comedia",
-        "Terror",
-        "Acción",
-        "Romance"
+        "Buscar un enchufe",
+        "Inventar vidas de pasajeros",
+        "Probar perfumes"
       ]
     },
     {
       "id": "personal-1-12",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿A quién pediría que me cubra en el trabajo?",
+      "text": "¿Quién sería mi cómplice para colar una torta sorpresa sin que se note?",
       "active": true,
       "category": "todas",
       "intensity": 1,
@@ -170,82 +165,77 @@
       "id": "personal-1-13",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué sabor elijo primero?",
+      "text": "¿Qué parte del pollo a la brasa defendería hasta el final?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Dulce",
-        "Salado",
-        "Ácido",
-        "Picante"
+        "Las papas crujientes",
+        "La piel dorada",
+        "Las cremas"
       ]
     },
     {
       "id": "personal-1-14",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Cómo me muevo en una ciudad nueva?",
+      "text": "Un loro aprende una frase mía. ¿Cuál repite todo el día?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "A pie",
-        "En taxi",
-        "En transporte público",
-        "Me pierdo"
+        "Ya voy",
+        "Tengo hambre",
+        "¿Qué pasó?"
       ]
     },
     {
       "id": "personal-1-15",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué me molestaría perder más?",
+      "text": "¿Qué pondría en una cápsula del tiempo de este grupo?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Fotos",
-        "Documentos",
-        "Dinero",
-        "Contactos"
+        "Una foto sin contexto",
+        "Un audio de diez minutos",
+        "La cuenta pendiente"
       ]
     },
     {
       "id": "personal-1-16",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué llevaría a un concurso de talentos?",
+      "text": "Si mi mochila hablara, ¿qué reclamaría?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Canción",
-        "Chiste",
-        "Truco de magia",
-        "Nada, soy público"
+        "Que saque los recibos",
+        "Que deje de llenarla",
+        "Que la use más seguido"
       ]
     },
     {
       "id": "personal-1-17",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué clima me hace feliz?",
+      "text": "¿Qué hago cuando me toca dibujar un caballo en veinte segundos?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Sol",
-        "Lluvia",
-        "Nieve",
-        "Fresco con viento"
+        "Un perro con crin",
+        "Una herradura gigante",
+        "Cuatro palitos y fe"
       ]
     },
     {
       "id": "personal-1-18",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Quién me haría reír en pleno silencio?",
+      "text": "¿A quién elegiría para improvisar una coreografía conmigo en la plaza?",
       "active": true,
       "category": "todas",
       "intensity": 1,
@@ -255,93 +245,477 @@
       "id": "personal-1-19",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué detalle me alegra más?",
+      "text": "En un chifa nuevo, ¿qué delata mi forma de pedir?",
       "active": true,
       "category": "todas",
       "intensity": 1,
       "opciones": [
-        "Un audio",
-        "Una visita",
-        "Un meme",
-        "Un postre"
+        "Pregunto qué alcanza para todos",
+        "Repito mi clásico",
+        "Elijo por la foto"
       ]
     },
     {
       "id": "personal-1-20",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Con quién compartiría un emprendimiento?",
+      "text": "¿Qué plan de amigos me convencería de salir en pijama?",
       "active": true,
       "category": [
         "amigos"
       ],
       "intensity": 1,
-      "personas": true
+      "opciones": [
+        "Pan recién hecho",
+        "Ver un eclipse",
+        "Rescatar a alguien sin llaves"
+      ]
     },
     {
       "id": "personal-1-21",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué recuerdo guardaría de un viaje en pareja?",
+      "text": "¿Qué detalle escogería para una cita de cinco soles?",
       "active": true,
       "category": [
         "pareja"
       ],
       "intensity": 1,
       "opciones": [
-        "Fotos",
-        "Entradas",
-        "Una carta",
-        "Un objeto"
+        "Una flor suelta",
+        "Dos marcianos de fruta",
+        "Una foto en el malecón"
       ]
     },
     {
       "id": "personal-1-22",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Con quién abriría la pista de baile?",
+      "text": "En una fiesta donde no conozco a nadie, ¿dónde me instalo?",
       "active": true,
       "category": [
         "fiesta"
       ],
       "intensity": 1,
+      "opciones": [
+        "Al lado del piqueo",
+        "Cerca del DJ",
+        "Con la mascota"
+      ]
+    },
+    {
+      "id": "personal-1-23",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cómo reacciono si un niño me reta a una carrera?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Le dejo ganar",
+        "Compito en serio",
+        "Invento una meta más cerca"
+      ]
+    },
+    {
+      "id": "personal-1-24",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría si mi voz saliera por los altavoces del supermercado?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Anuncio un ofertón",
+        "Busco al encargado",
+        "Saludo a mi mamá"
+      ]
+    },
+    {
+      "id": "personal-1-25",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si la pichanga se queda sin árbitro, ¿qué papel tomo?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Juez con silbato imaginario",
+        "Comentarista",
+        "Encargado del agua"
+      ]
+    },
+    {
+      "id": "personal-1-26",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué nombre tendría mi puesto de emoliente?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Sana sana",
+        "Calientito y con fe",
+        "La última parada"
+      ]
+    },
+    {
+      "id": "personal-1-27",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si una receta dice «al gusto», ¿cómo calculo?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Mido igual",
+        "Pruebo cinco veces",
+        "Confío en mi mano"
+      ]
+    },
+    {
+      "id": "personal-1-28",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me distraería en una videollamada importante?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Mi propio reflejo",
+        "El fondo de otra persona",
+        "Una notificación"
+      ]
+    },
+    {
+      "id": "personal-1-29",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué recuerdo traería de Cusco en una maleta ya llena?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Un imán",
+        "Un gorro",
+        "Solo fotos"
+      ]
+    },
+    {
+      "id": "personal-1-30",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién mandaría a regatear el precio de un taxi para todos?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
       "personas": true
+    },
+    {
+      "id": "personal-1-31",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Se me rompe una sandalia en la playa. ¿Qué hago?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Camino sin las dos",
+        "La arreglo con una liga",
+        "Pido que me carguen"
+      ]
+    },
+    {
+      "id": "personal-1-32",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué sería lo primero que organizaría si ganamos una rifa entre todos?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Repartir el premio",
+        "Repetir la apuesta",
+        "Una cena de celebración"
+      ]
+    },
+    {
+      "id": "personal-1-33",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cómo elegiría asiento en un viaje de ocho horas?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Ventana para dormir",
+        "Pasillo para caminar",
+        "Al fondo con la bulla"
+      ]
+    },
+    {
+      "id": "personal-1-34",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué objeto convertiría en trofeo del grupo?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Una cuchara doblada",
+        "Un táper sin tapa",
+        "Un control sin pilas"
+      ]
+    },
+    {
+      "id": "personal-1-35",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué hago si me cantan cumpleaños dos veces porque faltó grabar?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Actúo sorprendido",
+        "Pido otra tajada",
+        "Dirijo el coro"
+      ]
+    },
+    {
+      "id": "personal-1-36",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me tentaría más en un mercado sin lista de compras?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Una fruta desconocida",
+        "Un utensilio milagroso",
+        "Una prueba gratis"
+      ]
+    },
+    {
+      "id": "personal-1-37",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Con quién me anotaría para una competencia de armar muebles sin instrucciones?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "personas": true
+    },
+    {
+      "id": "personal-1-38",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si el grupo alquila una casa, ¿qué reviso primero?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "La piscina",
+        "La cocina",
+        "Dónde voy a dormir"
+      ]
+    },
+    {
+      "id": "personal-1-39",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me haría levantar la mano en una clase de cocina?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Ser quien prueba",
+        "Aprender a flambear",
+        "Preguntar por sustitutos"
+      ]
+    },
+    {
+      "id": "personal-1-40",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué hago cuando nadie entiende mis indicaciones para llegar?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Mando ubicación",
+        "Salgo a buscarlos",
+        "Repito todo más lento"
+      ]
+    },
+    {
+      "id": "personal-1-41",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué talento estrenaría en un circo de barrio?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Malabares con limones",
+        "Imitar bocinas",
+        "Domar una silla plegable"
+      ]
+    },
+    {
+      "id": "personal-1-42",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si encuentro una moneda en un bolsillo olvidado, ¿en qué termina?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "En el vuelto del pasaje",
+        "En un antojo",
+        "En el mismo bolsillo"
+      ]
+    },
+    {
+      "id": "personal-1-43",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cómo marcaría mi vaso en una reunión de veinte personas?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Con mi apodo",
+        "Con un dibujo raro",
+        "Lo llevo a todas partes"
+      ]
+    },
+    {
+      "id": "personal-1-44",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién elegiría para narrar un documental sobre un lunes mío?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "personas": true
+    },
+    {
+      "id": "personal-1-45",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me despierto antes que todos en el paseo. ¿Qué hago?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Vuelvo a dormir",
+        "Preparo desayuno",
+        "Busco el amanecer"
+      ]
+    },
+    {
+      "id": "personal-1-46",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué dejaría para el final al comer un menú de tres platos?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "El refresco helado",
+        "El bocado perfecto",
+        "El postre"
+      ]
+    },
+    {
+      "id": "personal-1-47",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si me pierdo en un museo, ¿dónde me encuentran?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "En la tienda",
+        "Leyendo cada cartel",
+        "Siguiendo a otro guía"
+      ]
+    },
+    {
+      "id": "personal-1-48",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría con una caja enorme de cartón vacía?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Una casa para mascotas",
+        "Un disfraz de robot",
+        "La guardo por si acaso"
+      ]
+    },
+    {
+      "id": "personal-1-49",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué sonido elegiría para avisar que ya llegó mi Yape?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Gol de final",
+        "Campana de recreo",
+        "Aplausos grabados"
+      ]
+    },
+    {
+      "id": "personal-1-50",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "En un concurso de cocina sin fuego, ¿cuál sería mi apuesta?",
+      "active": true,
+      "category": "todas",
+      "intensity": 1,
+      "opciones": [
+        "Causa de atún",
+        "Ensalada de frutas",
+        "Sánguches gigantes"
+      ]
     },
     {
       "id": "personal-2-1",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué haría si mi ex me escribe a las dos?",
+      "text": "Si mi crush me pide el Instagram y no recuerdo mi usuario, ¿qué hago?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Responder",
-        "Bloquear",
-        "Dormir",
-        "Mandar captura"
+        "Le paso el QR",
+        "Le pido el suyo",
+        "Culpo al cambio de cuenta"
       ]
     },
     {
       "id": "personal-2-2",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Cómo demuestro interés?",
+      "text": "¿Qué haría al escuchar mi propio audio de despecho en un tono?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Bromas",
-        "Mensajes",
-        "Miradas",
-        "Me escondo"
+        "Pido regalías",
+        "Busco al DJ",
+        "Canto encima"
       ]
     },
     {
       "id": "personal-2-3",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿A quién confiaría mi peor secreto?",
+      "text": "¿A quién le pediría una señal de rescate para una cita interminable?",
       "active": true,
       "category": "todas",
       "intensity": 2,
@@ -351,177 +725,171 @@
       "id": "personal-2-4",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué me da más vergüenza?",
+      "text": "Mi ex me devuelve un táper con comida. ¿Qué pienso primero?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Un audio filtrado",
-        "Un tropiezo",
-        "Un rechazo",
-        "Un silencio incómodo"
+        "Quiere volver",
+        "Por fin apareció la tapa",
+        "¿Quién cocinó?"
       ]
     },
     {
       "id": "personal-2-5",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Cuál sería mi peor cita?",
+      "text": "¿Cuál sería mi defensa si aparece un like mío en una foto de hace seis años?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Con su familia",
-        "Sin conversación",
-        "Sin dinero",
-        "Con mi ex cerca"
+        "Fue el algoritmo",
+        "Me hago cargo",
+        "Niego tener pulgares"
       ]
     },
     {
       "id": "personal-2-6",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué no perdonaría?",
+      "text": "¿Qué detalle me haría sospechar que me están preparando una encerrona romántica?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Mentiras",
-        "Control",
-        "Desinterés",
-        "Faltas de respeto"
+        "Todos cancelan a la vez",
+        "Reservaron para dos",
+        "Me preguntan qué llevo puesto"
       ]
     },
     {
       "id": "personal-2-7",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Quién detectaría que estoy mintiendo?",
+      "text": "Si alguien dice «tenemos que hablar» en plena cena, ¿qué hago?",
       "active": true,
       "category": "todas",
       "intensity": 2,
-      "personas": true
+      "opciones": [
+        "Pido la cuenta",
+        "Pregunto de frente",
+        "Termino las papas"
+      ]
     },
     {
       "id": "personal-2-8",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué me atrae primero?",
+      "text": "¿Qué me daría más roche que se proyectara en la pared del salón?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "La voz",
-        "La mirada",
-        "El humor",
-        "La seguridad"
+        "Mis búsquedas",
+        "Mis selfies descartadas",
+        "El nombre de mis alarmas"
       ]
     },
     {
       "id": "personal-2-9",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿De qué huiría antes?",
-      "active": true,
-      "category": "todas",
-      "intensity": 2,
-      "opciones": [
-        "Los celos",
-        "Los dramas",
-        "La rutina",
-        "Las indirectas"
-      ]
-    },
-    {
-      "id": "personal-2-10",
-      "game": "cuanto-me-conoces",
-      "type": "personal",
-      "text": "¿Qué hago si veo a mi crush?",
-      "active": true,
-      "category": "todas",
-      "intensity": 2,
-      "opciones": [
-        "Saludo",
-        "Disimulo",
-        "Me río",
-        "Me voy"
-      ]
-    },
-    {
-      "id": "personal-2-11",
-      "game": "cuanto-me-conoces",
-      "type": "personal",
-      "text": "¿Qué me haría cambiar de opinión sobre alguien?",
-      "active": true,
-      "category": "todas",
-      "intensity": 2,
-      "opciones": [
-        "Su trato",
-        "Su música",
-        "Su perfume",
-        "Sus mensajes"
-      ]
-    },
-    {
-      "id": "personal-2-12",
-      "game": "cuanto-me-conoces",
-      "type": "personal",
-      "text": "¿Quién descubriría mi cita secreta?",
+      "text": "¿A quién confiaría la misión de revisar mi mensaje antes de que lo envíe?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "personas": true
     },
     {
-      "id": "personal-2-13",
+      "id": "personal-2-10",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Con qué me conquistarían?",
+      "text": "Si me coquetean en la cola de la pollería, ¿cuándo me doy cuenta?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Comida",
-        "Una aventura",
-        "Una conversación",
-        "Un gesto romántico"
+        "En el momento",
+        "Ya en mi casa",
+        "Cuando me lo cuentan"
+      ]
+    },
+    {
+      "id": "personal-2-11",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría al descubrir que dos personas me invitaron a la misma fiesta como su cita?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Voy con amigos",
+        "Lo aclaro en privado",
+        "Me quedo viendo series"
+      ]
+    },
+    {
+      "id": "personal-2-12",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me convencería de salir de un grupo de chismes?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Que cobren membresía",
+        "Que manden cien audios",
+        "Que empiecen a hablar de mí"
+      ]
+    },
+    {
+      "id": "personal-2-13",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cómo reacciono si mi cita le dice «amor» al mesero por costumbre?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Me río",
+        "Pregunto si se conocen",
+        "Pido también un apodo"
       ]
     },
     {
       "id": "personal-2-14",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué prefiero después de una discusión?",
+      "text": "¿Con qué frase me vendería en una app de citas?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Hablar",
-        "Tiempo a solas",
-        "Un abrazo",
-        "Una disculpa"
+        "Tengo beneficios en el chifa",
+        "Contesto antes del siguiente feriado",
+        "Sé doblar sábanas"
       ]
     },
     {
       "id": "personal-2-15",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué clase de mensaje me pone nervioso?",
+      "text": "¿Qué haría con un regalo romántico que lleva otro nombre?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Tenemos que hablar",
-        "Te extraño",
-        "Sé lo que hiciste",
-        "¿Estás despierto?"
+        "Pido la historia completa",
+        "Me quedo el chocolate",
+        "Le saco foto para el grupo"
       ]
     },
     {
       "id": "personal-2-16",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿A quién le contaría un chisme primero?",
+      "text": "¿Quién sabría antes que yo que me está gustando alguien?",
       "active": true,
       "category": "todas",
       "intensity": 2,
@@ -531,82 +899,467 @@
       "id": "personal-2-17",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué borraría antes de prestar mi celular?",
+      "text": "Mi jefe ve mi meme sobre los lunes. ¿Cómo salgo del paso?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "Fotos",
-        "Chats",
-        "Búsquedas",
-        "Nada"
+        "Le paso la plantilla",
+        "Lo llamo humor corporativo",
+        "Me pongo a trabajar"
       ]
     },
     {
       "id": "personal-2-18",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Dónde daría un primer beso?",
+      "text": "¿Qué sería más difícil ocultar en una cita doble?",
       "active": true,
       "category": "todas",
       "intensity": 2,
       "opciones": [
-        "En el cine",
-        "En la calle",
-        "En casa",
-        "En una fiesta"
+        "Que olvidé un nombre",
+        "Que me quiero ir",
+        "Que ya me contaron el final del chisme"
       ]
     },
     {
       "id": "personal-2-19",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Quién sería mi abogado en un escándalo?",
+      "text": "¿Qué haría si llega un Yape de mi ex con el mensaje «te extraño»?",
       "active": true,
       "category": "todas",
       "intensity": 2,
-      "personas": true
+      "opciones": [
+        "Devuelvo el monto",
+        "Pregunto si faltó un cero",
+        "Respondo por chat"
+      ]
     },
     {
       "id": "personal-2-20",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Quién me ayudaría a salir de una cita incómoda?",
+      "text": "Mis amigos apuestan a que volveré a escribirle a alguien. ¿Qué hago?",
       "active": true,
       "category": [
         "amigos"
       ],
       "intensity": 2,
-      "personas": true
+      "opciones": [
+        "Entro a la apuesta",
+        "Les quito el celular",
+        "Pido saber cuánto pagan"
+      ]
     },
     {
       "id": "personal-2-21",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Qué plan íntimo prefiero?",
+      "text": "¿Qué plan de pareja me haría negociar una cláusula de salida?",
       "active": true,
       "category": [
         "pareja"
       ],
       "intensity": 2,
       "opciones": [
-        "Cocinar juntos",
-        "Hablar hasta tarde",
-        "Bailar",
-        "Una escapada"
+        "Baile ante la familia",
+        "Ropa combinada",
+        "Cuenta de redes compartida"
       ]
     },
     {
       "id": "personal-2-22",
       "game": "cuanto-me-conoces",
       "type": "personal",
-      "text": "¿Quién inventaría el mejor rumor sobre mí?",
+      "text": "¿Cuál sería mi peor error al intentar impresionar en un tono?",
       "active": true,
       "category": [
         "fiesta"
       ],
       "intensity": 2,
+      "opciones": [
+        "Fingir que sé salsa",
+        "Presumir mi mal inglés",
+        "Llamar al DJ por otro nombre"
+      ]
+    },
+    {
+      "id": "personal-2-23",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué diría si me preguntan en una boda cuándo me toca?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Cuando bajen los precios",
+        "Hoy vine por la torta",
+        "Acepto candidatos"
+      ]
+    },
+    {
+      "id": "personal-2-24",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién le encargaría elegir una foto mía para una cita a ciegas?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
       "personas": true
+    },
+    {
+      "id": "personal-2-25",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si alguien me manda «soñé contigo», ¿qué quiero saber primero?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Si salí bien",
+        "Si hice algo malo",
+        "Si hay segunda parte"
+      ]
+    },
+    {
+      "id": "personal-2-26",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me costaría más explicar en un control de equipaje?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Un disfraz de boda",
+        "Doce cartas perfumadas",
+        "Cinco celulares viejos"
+      ]
+    },
+    {
+      "id": "personal-2-27",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cómo reacciono si me dedican una canción que detesto?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Agradezco la intención",
+        "Propongo un remix",
+        "Confieso la verdad"
+      ]
+    },
+    {
+      "id": "personal-2-28",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría al ver a mi crush vendiendo entradas para una pollada?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Compro para toda la mesa",
+        "Pido entrega personal",
+        "Pregunto por opción vegetariana"
+      ]
+    },
+    {
+      "id": "personal-2-29",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me haría descubrir que soy el plan B de una salida?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Me avisan en la puerta",
+        "Ya hay una reserva a otro nombre",
+        "Me piden que use una entrada ajena"
+      ]
+    },
+    {
+      "id": "personal-2-30",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "En una pelea por quién paga la primera cita, ¿qué hago?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Yapeo mi mitad",
+        "Invito el postre",
+        "Dejo que gane la otra persona"
+      ]
+    },
+    {
+      "id": "personal-2-31",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién del grupo le creería una historia de romance secreto sin pedir pruebas?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "personas": true
+    },
+    {
+      "id": "personal-2-32",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué borraría primero si me piden prestar el celular para poner música?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "La cola de despecho",
+        "El historial de karaoke",
+        "Las búsquedas de letras tristes"
+      ]
+    },
+    {
+      "id": "personal-2-33",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si me confunden con la pareja de mi mejor amigo, ¿qué digo?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Solo compartimos deudas",
+        "Aclaro de inmediato",
+        "Le dejo responder"
+      ]
+    },
+    {
+      "id": "personal-2-34",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cómo reacciono si me invitan a conocer a la familia en la segunda cita?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Llevo postre",
+        "Pregunto si era broma",
+        "Pido una semana más"
+      ]
+    },
+    {
+      "id": "personal-2-35",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cuál sería mi papel en un reality de convivencia?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Hacer alianzas",
+        "Dar entrevistas dramáticas",
+        "Esconder los snacks"
+      ]
+    },
+    {
+      "id": "personal-2-36",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me haría dejar una cita antes del postre?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Que maltraten al personal",
+        "Que hagan una transmisión en vivo",
+        "Que me pidan un préstamo"
+      ]
+    },
+    {
+      "id": "personal-2-37",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si me entero de que alguien usa mi foto en un meme familiar, ¿qué hago?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Exijo crédito",
+        "Mando una versión peor",
+        "Llamo al administrador"
+      ]
+    },
+    {
+      "id": "personal-2-38",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Con quién fingiría una discusión de telenovela para ganar un concurso?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "personas": true
+    },
+    {
+      "id": "personal-2-39",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Un amigo quiere que le cubra una mentira sobre dónde está. ¿Qué respondo?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Yo no sé nada",
+        "A mí no me metas",
+        "Tienes cinco minutos para aclararlo"
+      ]
+    },
+    {
+      "id": "personal-2-40",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me pondría más nervioso al presentar a alguien al grupo?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Mis apodos viejos",
+        "El interrogatorio",
+        "Que saquen videos"
+      ]
+    },
+    {
+      "id": "personal-2-41",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me delataría al fingir que entendí una indirecta?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "La risa tardía",
+        "La mirada de auxilio",
+        "Cambiar de tema"
+      ]
+    },
+    {
+      "id": "personal-2-42",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría si me dejan plantado con una reserva para dos?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Pido doble entrada",
+        "Invito a alguien del grupo",
+        "Acepto la cita conmigo"
+      ]
+    },
+    {
+      "id": "personal-2-43",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cuál sería mi límite en un juego de verdades?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Mostrar un chat",
+        "Hablar de dinero",
+        "Decir quién me gusta"
+      ]
+    },
+    {
+      "id": "personal-2-44",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría si alguien se declara por el parlante de una combi?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Pido bajar",
+        "Espero el desenlace",
+        "Aplaudo por los nervios"
+      ]
+    },
+    {
+      "id": "personal-2-45",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién elegiría para negociar la paz después de una pelea en el chat?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "personas": true
+    },
+    {
+      "id": "personal-2-46",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué título le pondría a mi peor intento de ligar?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Error de cálculo",
+        "Se cayó el sistema",
+        "Era por el descuento"
+      ]
+    },
+    {
+      "id": "personal-2-47",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si mi cita se queda dormida en el cine, ¿qué hago?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Le cuento otro final",
+        "La despierto en los créditos",
+        "Aprovecho toda la canchita"
+      ]
+    },
+    {
+      "id": "personal-2-48",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué frase me asustaría más al volver de vacaciones?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Tenemos capturas",
+        "Tu mamá preguntó por ti",
+        "Nos debes una explicación"
+      ]
+    },
+    {
+      "id": "personal-2-49",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué trato aceptaría por contar mi anécdota más vergonzosa?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Que nadie grabe",
+        "Que todos cuenten una",
+        "Que me inviten la cena"
+      ]
+    },
+    {
+      "id": "personal-2-50",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué foto me costaría más recrear diez años después?",
+      "active": true,
+      "category": "todas",
+      "intensity": 2,
+      "opciones": [
+        "Mi pose de promoción",
+        "Mi primer look de fiesta",
+        "Mi etapa de frases profundas"
+      ]
     }
   ]
 }

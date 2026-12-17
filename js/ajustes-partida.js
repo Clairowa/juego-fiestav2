@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=15.1.3";
+import { el } from "./dom.js?v=15.2.0";
 
 let carga;
 export function cargarAjustes() {
@@ -21,16 +21,41 @@ export function confirmarGrupo(actual) {
   );
 }
 
+export function resumenMazo(n) {
+  const texto = n === 0 ? "Sin cartas. Elige otro mazo." :
+    n + (n === 1 ? " carta" : " cartas") + (n < 20 ? " · Combina más temas para evitar repeticiones." : " disponibles");
+  return el("small", { role: "status" }, texto);
+}
+
+const temasTabu = {
+  "": "Todos", comida: "Comida y bebida", diario: "Vida diaria", jerga: "Expresiones",
+  fiesta: "Fiesta y música", estudio: "Estudio y trabajo", lugares: "Lugares y costumbres"
+};
+
 export function selectorAjustes(config, actual, editable, cambiar, juego) {
   const caja = el("div", { class: "ajustes-partida" });
-  for (const [campo, titulo, lista] of [
+  if (["palabra-prohibida", "bomba-de-palabras"].includes(juego)) caja.classList.add("ajustes-mazo");
+  const valores = { region: "mezcla", consignas: true };
+  const grupos = [
     ["categoria", "Categoría", config.categorias],
-    ["intensidad", "Intensidad", config.intensidades]
-  ]) {
+    ["intensidad", "Intensidad", config.intensidades],
+  ];
+  if (editable && juego === "bomba-de-palabras") {
+    grupos.push(["consignas", "Consignas al explotar", [
+      { id: true, nombre: "Activadas" }, { id: false, nombre: "Desactivadas" }
+    ]]);
+  }
+  if (editable && juego === "palabra-prohibida") {
+    grupos.push(["region", "Sabor local", [
+      { id: "mezcla", nombre: "Mezclado" }, { id: "pe", nombre: "Solo peruano" },
+      { id: "general", nombre: "Solo general" }
+    ]]);
+  }
+  for (const [campo, titulo, lista] of grupos) {
     const grupo = el("div", { class: "ajustes-grupo", role: "group", "aria-label": titulo }, el("strong", {}, titulo));
     const botones = el("div", { class: "ajustes-opciones" });
     for (const item of lista) {
-      const elegido = actual[campo] === item.id;
+      const elegido = (actual[campo] ?? valores[campo]) === item.id;
       const b = el("button", { type: "button", class: "btn sec", "aria-pressed": String(elegido), disabled: !editable }, item.nombre);
       if (editable && !elegido) b.addEventListener("click", () => cambiar({ ...actual, [campo]: item.id }));
       botones.append(b);
@@ -38,7 +63,23 @@ export function selectorAjustes(config, actual, editable, cambiar, juego) {
     grupo.append(botones);
     caja.append(grupo);
   }
-  if (juego) {
+  if (juego === "palabra-prohibida") {
+    if (editable) {
+      const temas = actual.temas || [];
+      const grupo = el("div", { class: "ajustes-grupo temas-mazo", role: "group", "aria-label": "Mazos" },
+        el("strong", {}, "Mazos"), el("small", {}, " Elige uno o varios"));
+      const filas = el("div", { class: "ajustes-opciones" });
+      for (const [id, nombre] of Object.entries(temasTabu)) {
+        const activo = id ? temas.includes(id) : !temas.length;
+        const b = el("button", { type: "button", class: "btn sec", "aria-pressed": String(activo) }, nombre);
+        b.onclick = () => cambiar({ ...actual, temas: !id ? [] :
+          activo ? temas.filter(t => t !== id) : [...temas, id] });
+        filas.append(b);
+      }
+      grupo.append(filas);
+      caja.append(grupo);
+    }
+  } else if (juego && juego !== "bomba-de-palabras") {
     const reto = juego === "verdad-o-reto";
     const activo = actual.intensidad === 3;
     const b = el("button", { type: "button", class: "btn sec", disabled: !editable,
