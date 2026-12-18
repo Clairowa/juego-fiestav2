@@ -49,8 +49,6 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 16.1.0
+## Novedades de la versión 16.1.1
 
-- Desliza las tarjetas destacadas para elegir juego. El carrusel cambia cada cinco segundos y se detiene al interactuar.
-- Filtra por modalidad y categoría, guarda favoritos o toca Sorpréndeme.
-- En un solo celular eliges el juego antes de registrar al grupo.
+- El catálogo anuncia Charadas, Dibuja y adivina y ¿Quién soy? en ambas modalidades.

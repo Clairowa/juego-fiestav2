@@ -1,5 +1,8 @@
 # Cambios de Fiesta Party
 
+## 16.1.1 — Próximamente
+- El catálogo anuncia Charadas, Dibuja y adivina y ¿Quién soy? en ambas modalidades.
+
 ## 16.1.0 — Fiesta Express
 - Desliza las tarjetas destacadas para elegir juego. El carrusel cambia cada cinco segundos y se detiene al interactuar.
 - Filtra por modalidad y categoría, guarda favoritos o toca Sorpréndeme.
