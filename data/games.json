@@ -4,6 +4,8 @@
     {
       "id": "quien-es-mas-probable",
       "nombre": "¿Quién es más probable?",
+      "etiquetas": ["Votación"],
+      "express": "¿A quién señalarías?",
       "descripcion": "Una pregunta, todos votan por la persona que mejor encaja. ¡Sorpresas y venganzas aseguradas!",
       "color": "#FF5DA2",
       "estado": "disponible",
@@ -46,6 +48,8 @@
     {
       "id": "yo-nunca-nunca",
       "nombre": "Yo nunca nunca",
+      "etiquetas": ["Confesiones"],
+      "express": "Confiesa o guarda el secreto",
       "descripcion": "Se lee algo que nunca has hecho. Si a ti sí te pasó, toca confesarlo.",
       "color": "#FFC83D",
       "estado": "disponible",
@@ -88,6 +92,7 @@
     {
       "id": "verdad-o-reto",
       "nombre": "Verdad o reto",
+      "etiquetas": ["Confesiones"],
       "descripcion": "Te toca elegir: contestar con la verdad o cumplir un reto.",
       "color": "#3DDC97",
       "estado": "disponible",
@@ -130,6 +135,8 @@
     {
       "id": "a-o-b",
       "nombre": "A o B",
+      "etiquetas": ["Votación"],
+      "express": "Elige tu bando",
       "descripcion": "Dos opciones, solo puedes escoger una. Luego a explicar tu decisión.",
       "color": "#4CC9F0",
       "estado": "disponible",
@@ -172,6 +179,7 @@
     {
       "id": "fiesta-cards",
       "nombre": "Fiesta Cards",
+      "etiquetas": ["Cartas"],
       "descripcion": "Toca el mazo, supera pruebas con tus amigos y gana el duelo final.",
       "color": "#9D6BFF",
       "estado": "disponible",
@@ -209,6 +217,7 @@
     {
       "id": "el-impostor",
       "nombre": "El impostor",
+      "etiquetas": ["Deducción"],
       "descripcion": "Todos saben la palabra menos el impostor. Da pistas, sospecha y descubre quién está fingiendo.",
       "color": "#FF5DA2",
       "estado": "disponible",
@@ -253,6 +262,8 @@
     {
       "id": "bomba-de-palabras",
       "nombre": "Bomba de palabras",
+      "etiquetas": ["Palabras"],
+      "express": "Responde y pásala",
       "descripcion": "Responde rápido, no repitas palabras y pasa la bomba antes de que explote. ¡Que no te toque!",
       "color": "#FF9F1C",
       "estado": "disponible",
@@ -298,6 +309,7 @@
     {
       "id": "cuanto-me-conoces",
       "nombre": "¿Cuánto me conoces?",
+      "etiquetas": ["Confesiones"],
       "descripcion": "Predice las elecciones de tus amigos o adivina quién escribió cada anécdota.",
       "color": "#3DDC97",
       "estado": "disponible",
@@ -341,6 +353,7 @@
     {
       "id": "palabra-prohibida",
       "nombre": "Palabra prohibida",
+      "etiquetas": ["Palabras", "Equipos"],
       "descripcion": "Juega por equipos y describe la palabra sin decir las pistas prohibidas. Adivinen antes de que se agote el tiempo.",
       "color": "#FFB743",
       "estado": "disponible",

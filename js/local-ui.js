@@ -1,12 +1,12 @@
 // Pantallas de un solo celular (Etapa 5): quiénes juegan y a quién le toca. No usa Firebase.
 // La lógica está en local-game.js; la tarjeta de contenido de la partida la llenará el motor de juegos (Etapa 6).
-import { el, conSvg } from "./dom.js?v=16.0.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=16.0.0";
-import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=16.0.0";
-import { svg, normalizar } from "./characters.js?v=16.0.0";
-import { cargarModos } from "./catalog.js?v=16.0.0";
-import * as L from "./local-game.js?v=16.0.0";
-import { MAX_NOMBRE } from "./players.js?v=16.0.0";
+import { el, conSvg } from "./dom.js?v=16.1.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=16.1.0";
+import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=16.1.0";
+import { svg, normalizar } from "./characters.js?v=16.1.0";
+import { cargarModos } from "./catalog.js?v=16.1.0";
+import * as L from "./local-game.js?v=16.1.0";
+import { MAX_NOMBRE } from "./players.js?v=16.1.0";
 
 const botonVolver = (destino, datos, texto = "← Volver") => {
   const b = el("button", { type: "button", class: "volver" }, texto);
@@ -29,6 +29,7 @@ export function asegurarSesionLocal() {
 /* ---------- ¿Quiénes juegan? ---------- */
 export function pintarLocalJugadores(app, datos = {}) {
   const sesion = asegurarSesionLocal();
+  const min = datos.min || L.MIN_JUGADORES, max = datos.max || L.MAX_JUGADORES;
   const volverA = datos.volverA || null; // "local-partida" cuando se editan jugadores en plena partida
   let lista = sesion.jugadores, avisoT = null;
 
@@ -60,14 +61,15 @@ export function pintarLocalJugadores(app, datos = {}) {
         conSvg("div", { class: "av" }, svg(j.personaje, j.nombre)),
         el("strong", { class: "nombre" }, j.nombre), cambiar, quitar));
     });
-    const faltan = Math.max(0, L.MIN_JUGADORES - lista.length);
-    conteo.textContent = `${lista.length} de ${L.MAX_JUGADORES} jugadores` + (faltan ? ` · agrega ${faltan} más para empezar` : "");
-    continuar.setAttribute("aria-disabled", String(lista.length < L.MIN_JUGADORES));
+    const faltan = Math.max(0, min - lista.length);
+    conteo.textContent = `${lista.length} de ${max} jugadores` + (faltan ? ` · agrega ${faltan} más para empezar` : "");
+    continuar.setAttribute("aria-disabled", String(lista.length < min || lista.length > max));
     mezclar.setAttribute("aria-disabled", String(lista.length < 2));
   }
 
   function sumar() {
     error.textContent = ""; entrada.removeAttribute("aria-invalid");
+    if (lista.length >= max) { error.textContent = `Este juego admite hasta ${max} personas.`; return; }
     const r = L.agregarJugador(lista, entrada.value);
     if (r.error) {
       error.textContent = r.error === "lleno" ? `Ya son ${L.MAX_JUGADORES} jugadores, el máximo.` : "Escribe un nombre.";
@@ -89,7 +91,8 @@ export function pintarLocalJugadores(app, datos = {}) {
     anunciar("Lista reiniciada."); entrada.focus();
   });
   continuar.addEventListener("click", () => {
-    if (lista.length < L.MIN_JUGADORES) { anunciar(`Faltan ${L.MIN_JUGADORES - lista.length} jugador${L.MIN_JUGADORES - lista.length > 1 ? "es" : ""} para empezar.`); return; }
+    if (lista.length > max) { anunciar(`Este juego admite hasta ${max} personas.`); return; }
+    if (lista.length < min) { anunciar(`Faltan ${min - lista.length} jugador${min - lista.length > 1 ? "es" : ""} para empezar.`); return; }
     if (volverA) {
       if (sesion.turnos && L.sincronizarTurnos(sesion.turnos, lista).eraActual) sesion.turnos.siguiente();
       ir(volverA, { modo: datos.modo });
@@ -99,8 +102,9 @@ export function pintarLocalJugadores(app, datos = {}) {
 
   app.append(el("section", { class: "tarjeta ancho" },
     regreso,
+    ...(datos.titulo ? [el("strong", {}, datos.titulo)] : []),
     el("h1", {}, "¿Quiénes juegan?"),
-    el("p", {}, `Escribe el nombre de cada persona (de ${L.MIN_JUGADORES} a ${L.MAX_JUGADORES}). Cada una recibe un personaje al azar.`),
+    el("p", {}, `Escribe el nombre de cada persona (de ${min} a ${max}). Cada una recibe un personaje al azar.`),
     el("div", { class: "fila-agregar" }, el("label", { for: "nuevo-jugador", class: "solo-lectores" }, "Nombre del jugador"), entrada, agregar),
     error, conteo, ul, el("div", { class: "fila-botones" }, mezclar, desdeCero), continuar, aviso));
   pintar();

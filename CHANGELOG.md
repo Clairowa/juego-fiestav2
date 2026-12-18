@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 16.1.0 — Fiesta Express
+- Desliza las tarjetas destacadas para elegir juego. El carrusel cambia cada cinco segundos y se detiene al interactuar.
+- Filtra por modalidad y categoría, guarda favoritos o toca Sorpréndeme.
+- En un solo celular eliges el juego antes de registrar al grupo.
+
 ## 16.0.0 — Que se sepa… o que se salve
 - 38 eventos dependen de coincidencias, rachas y resultados en ocho juegos. La guía explica cuándo aparecen.
 - El traidor y otras encuestas solo muestran nombres si todos aceptan. Para activarlas en línea hay que actualizar las reglas de Firebase.

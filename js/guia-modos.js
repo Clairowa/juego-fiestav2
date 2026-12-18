@@ -1,7 +1,7 @@
 // Guía de consulta del menú. No interviene en la selección ni en las partidas.
-import { el, conSvg } from "./dom.js?v=16.0.0";
-import { ir, regresar } from "./navigation.js?v=16.0.0";
-import { cargarModos } from "./catalog.js?v=16.0.0";
+import { el, conSvg } from "./dom.js?v=16.1.0";
+import { ir, regresar } from "./navigation.js?v=16.1.0";
+import { cargarModos } from "./catalog.js?v=16.1.0";
 
 const modalidad = { online: "En línea", local: "Un solo celular" };
 const estadoTexto = m => m.estado === "disponible" ? "Disponible" : "Próximamente";
@@ -67,7 +67,7 @@ function detalle(contenedor, m) {
     contenedor.append(play);
     if(m.modalidades.includes("local")){
       const local=el("button",{class:"btn sec"},"Un solo celular");
-      local.onclick=()=>ir("local-jugadores",{juegoGuia:m.id});
+      local.onclick=()=>ir("local-jugadores",{juegoGuia:m.id,titulo:m.nombre,min:m.min,max:m.max});
       contenedor.append(local);
     }
   }
@@ -94,7 +94,7 @@ export async function pintarGuiaModos(app, datos = {}, contexto) {
     const zona = el("div", {class:"guia-eventos"}, "Cargando eventos…");
     contenedor.append(zona);
     try {
-      const guia = await import("./guia-eventos.js?v=16.0.0");
+      const guia = await import("./guia-eventos.js?v=16.1.0");
       if (zona.isConnected) await guia.mostrarEventos(zona, modos);
     } catch {
       zona.textContent = "No se pudieron cargar los eventos. Vuelve a abrir la guía.";

@@ -1,9 +1,9 @@
-import {frame,button,face} from "./studio.js?v=16.0.0";
-import {cast,encode} from "./portrait.js?v=16.0.0";
+import {frame,button,face} from "./studio.js?v=16.1.0";
+import {cast,encode} from "./portrait.js?v=16.1.0";
 // Menú principal y pantallas de paso (Etapa 3): menú, modalidad, ajustes y avisos de "próximamente".
-import { el, conSvg } from "./dom.js?v=16.0.0";
-import { ir, regresar } from "./navigation.js?v=16.0.0";
-import { estado, salaGuardada } from "./state.js?v=16.0.0";
+import { el, conSvg } from "./dom.js?v=16.1.0";
+import { ir, regresar } from "./navigation.js?v=16.1.0";
+import { estado, salaGuardada } from "./state.js?v=16.1.0";
 
 const ICONS = {
   sol:'<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
@@ -20,15 +20,7 @@ function botonVolver(destino, datos) {
   return b;
 }
 
-export function pintarMenu(app, datos = {}, contexto) {
-  const perfil = estado.perfil;
-  if (!perfil) { ir("perfil"); return; }
-  const shell=frame(app,contexto);
-  const editar=()=>ir("perfil",{volver:true});
-  const guia=()=>ir("catalogo",{consulta:true});
-  const jugador=button(perfil.nombre,editar,"chip");
-  jugador.prepend(face(perfil.personaje,36));
-  jugador.ariaLabel="Editar mi personaje";
+export function controlesRapidos(contexto) {
   const esNoche = () => document.documentElement.dataset.theme === "dark";
   const tema = button("", () => window.fiestaTema.elegir(esNoche() ? "light" : "dark"), "icon-btn");
   function pintarTema() {
@@ -51,6 +43,19 @@ export function pintarMenu(app, datos = {}, contexto) {
   }
   sonido.addEventListener("click", () => { window.fiestaSound?.toggle(); pintarSonido(); });
   pintarSonido();
+  return [tema, sonido];
+}
+
+export function pintarMenu(app, datos = {}, contexto) {
+  const perfil = estado.perfil;
+  if (!perfil) { ir("perfil"); return; }
+  const shell=frame(app,contexto);
+  const editar=()=>ir("perfil",{volver:true});
+  const guia=()=>ir("catalogo",{consulta:true});
+  const jugador=button(perfil.nombre,editar,"chip");
+  jugador.prepend(face(perfil.personaje,36));
+  jugador.ariaLabel="Editar mi personaje";
+  const [tema, sonido] = controlesRapidos(contexto);
   const settings=button("",()=>ir("ajustes"),"icon-btn");
   settings.ariaLabel="Ajustes";settings.append(icon("settings"));
   shell.append(el("header",{},jugador,tema,sonido,settings),
@@ -60,7 +65,7 @@ export function pintarMenu(app, datos = {}, contexto) {
   const sala=salaGuardada();
   if(sala)shell.append(button("Volver a tu sala · "+sala,()=>ir("unirse",{codigo:sala,auto:true},{sinHistorial:true}),"t"));
   shell.append(button("JUGAR",()=>ir("modalidad"),"y playNow"),
-    button("Un solo celular",()=>{estado.modalidad="local";ir("local-jugadores")},"single"),
+    button("Un solo celular",()=>{estado.modalidad="local";ir("catalogo",{modalidad:"local",origen:"menu"})},"single"),
     el("div",{class:"row"},button("Crear sala",()=>ir("sala-nueva"),"t"),button("Unirme",()=>ir("unirse"),"b")),
     button("Modos de juego",guia,"guide"),
     el("nav",{},button("Inicio",()=>window.scrollTo(0,0),"y"),button("Modos",guia),button("Personaje",editar)));
@@ -69,7 +74,7 @@ export function pintarModalidad(app) {
   const opcion = (id, titulo, texto, color) => {
     const b = el("button", { type: "button", class: "modalidad", style: `--m:${color}` },
       el("strong", {}, titulo), el("span", {}, texto));
-    b.addEventListener("click", () => { estado.modalidad = id; if (id === "local") ir("local-jugadores", { desdeModalidad: true }); else ir("catalogo", { modalidad: id }); });
+    b.addEventListener("click", () => { estado.modalidad = id; ir("catalogo", { modalidad: id, origen:"modalidad" }); });
     return b;
   };
   app.append(el("section", { class: "tarjeta" },
@@ -111,7 +116,7 @@ export function pintarAjustes(app) {
   const sonido = el("button", {type:"button", class:"btn sec"}, window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado");
   sonido.addEventListener("click", () => { window.fiestaSound?.toggle(); sonido.textContent = window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado"; });
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
-  probar.addEventListener("click", () => import("./connection-status.js?v=16.0.0").then(m => m.probarConexion(zona)));
+  probar.addEventListener("click", () => import("./connection-status.js?v=16.1.0").then(m => m.probarConexion(zona)));
   app.append(el("section", { class: "tarjeta" },
     botonVolver("menu"),
     el("h1", {}, "Ajustes"),
