@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 18.5.1 — Juegos presenciales
+- El impostor y Bomba de palabras se juegan exclusivamente con un solo celular.
+- La guía y las salas muestran las modalidades disponibles para cada juego.
+
 ## 18.5.0 — Fiesta Cards
 - Cinco cartas por persona, una pila central y manos privadas. Gana quien se quede sin cartas primero.
 - Combina color, número o símbolo. Bloquea, invierte el sentido y acumula +2, +4 y +5.

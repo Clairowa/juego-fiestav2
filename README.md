@@ -14,7 +14,7 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 
 ## Los doce juegos
 
-Todos funcionan en ambas modalidades salvo **Fiesta Cards**, que solo se juega en línea.
+**El impostor** y **Bomba de palabras** se juegan en persona con un solo celular. **Fiesta Cards** es exclusivo de las salas en línea. Los demás admiten ambas modalidades.
 
 | Juego | Personas | Cómo se juega y cómo termina |
 |---|---:|---|
@@ -52,8 +52,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.5.0
+## Novedades de la versión 18.5.1
 
-- Cinco cartas por persona, una pila central y manos privadas. Gana quien se quede sin cartas primero.
-- Combina color, número o símbolo. Bloquea, invierte el sentido y acumula +2, +4 y +5.
-- Si no puedes jugar, roba hasta encontrar una carta válida.
+- El impostor y Bomba de palabras se juegan exclusivamente con un solo celular.
+- La guía y las salas muestran las modalidades disponibles para cada juego.

@@ -219,7 +219,6 @@
       "color": "#FF5DA2",
       "estado": "disponible",
       "modalidades": [
-        "online",
         "local"
       ],
       "modulo": "games/el-impostor.js",
@@ -245,7 +244,6 @@
           "Clásico, Camuflado o Doble impostor desde seis jugadores. En Doble, descubrir a uno basta para darle el intento final.",
           "La segunda vuelta requiere más de la mitad de los votos. La opción Clásico + sorpresa da un 10 % de probabilidad de que todos sean impostores."
         ],
-        "online": "Cada participante revela su rol en su celular. Escriban las pistas y voten por turnos. Para debatir pueden usar una llamada.",
         "local": "Pasen el celular para que cada persona vea su rol sin mostrarlo a las demás.",
         "extra": {
           "titulo": "Ejemplo",
@@ -265,7 +263,6 @@
       "color": "#FF9F1C",
       "estado": "disponible",
       "modalidades": [
-        "online",
         "local"
       ],
       "modulo": "games/bomba-de-palabras.js",
@@ -280,7 +277,7 @@
         "objetivo": "Responde rápido y conserva tus vidas mientras la bomba circula.",
         "pasos": [
           "Aparece una categoría y arranca el reloj secreto. ¡La bomba puede ponerse roja y calmarse o explotar sin avisar!",
-          "Di o escribe una respuesta que encaje y pasa la bomba al siguiente jugador.",
+          "Di en voz alta una respuesta que encaje y pasa la bomba al siguiente jugador.",
           "Cuando explote, quien la tenga pierde una vida y empieza otra categoría.",
           "La última persona con vidas gana."
         ],
@@ -290,9 +287,8 @@
           "Con consignas activas, Resurrección puede ofrecer un reto opcional al perder la última vida. Si lo logras, recuperas una vida.",
           "Algunas categorías usan nombres del grupo. El nombre se mantiene durante toda la categoría.",
           "Quien pierde una vida puede recibir una consigna opcional, incluso al final. Se desactivan en los ajustes de la partida.",
-          "Categorías, letra sorpresa (debe aparecer en la respuesta) u orden caótico. El grupo valida si encaja y en local vigila las repeticiones."
+          "Categorías, letra sorpresa (debe aparecer en la respuesta) u orden caótico. El grupo valida si encaja y vigila las repeticiones."
         ],
-        "online": "Escribe tu respuesta y pasa la bomba desde el celular.",
         "local": "Digan las respuestas en voz alta y registren cada pase en el dispositivo compartido.",
         "extra": {
           "titulo": "Ejemplo",

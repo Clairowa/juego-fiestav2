@@ -1,13 +1,13 @@
-import { podioVivo } from "./podio.js?v=18.5.0";
-import { compartir } from "./resumen.js?v=18.5.0";
-import { barraSocial } from "./social.js?v=18.5.0";
-import { el, conSvg } from "./dom.js?v=18.5.0";
-import { svg, desdeSala } from "./characters.js?v=18.5.0";
-import { ir } from "./navigation.js?v=18.5.0";
-import { olvidarSala } from "./state.js?v=18.5.0";
-import * as S from "./rooms.js?v=18.5.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.5.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=18.5.0";
+import { podioVivo } from "./podio.js?v=18.5.1";
+import { compartir } from "./resumen.js?v=18.5.1";
+import { barraSocial } from "./social.js?v=18.5.1";
+import { el, conSvg } from "./dom.js?v=18.5.1";
+import { svg, desdeSala } from "./characters.js?v=18.5.1";
+import { ir } from "./navigation.js?v=18.5.1";
+import { olvidarSala } from "./state.js?v=18.5.1";
+import * as S from "./rooms.js?v=18.5.1";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.5.1";
+import { crearPantallaActiva } from "./wake-lock.js?v=18.5.1";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
 function avatar(p) {
   return conSvg(
@@ -16,7 +16,7 @@ function avatar(p) {
     svg(desdeSala(p.character), p.name),
   );
 }
-import { colores, jugable, GAME } from "../games/fiesta-cards.js?v=18.5.0";
+import { colores, jugable, GAME } from "../games/fiesta-cards.js?v=18.5.1";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;

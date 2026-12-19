@@ -24,7 +24,7 @@
 | Dibuja y adivina | 2–15 | Elige una de tres palabras. El grupo adivina por voz y quien dibuja marca el acierto. Cada 20 segundos aparece una pista y el premio baja de 3 a 2 y luego a 1. Máximo 80 trazos por dibujo. |
 | ¿Quién soy? | 2–15 | Una identidad por persona, al azar o escrita por otra. Tienes 60 segundos para adivinar con preguntas de sí o no. Un acierto vale un punto. |
 
-Los siete se pueden jugar en un celular. Para habilitarlos en línea incorpora el bloque `mesa` de `firebase/database.rules.json` dentro de `rooms/$code`. El lobby comprueba el permiso. El anfitrión coordina el estado completo y es de confianza. Cada invitado solo lee su pantalla. El relevo del anfitrión transfiere también esa responsabilidad. Si falta alguien en un turno privado, puede volver a la misma sala desde su navegador. Se conserva el turno. El reloj de los juegos cronometrados sigue corriendo.
+Los siete se pueden jugar en un celular. El impostor y Bomba de palabras son exclusivamente presenciales. Para habilitar los otros cinco en línea incorpora el bloque `mesa` de `firebase/database.rules.json` dentro de `rooms/$code`. El lobby comprueba el permiso. El anfitrión coordina el estado completo y es de confianza. Cada invitado solo lee su pantalla. El relevo del anfitrión transfiere también esa responsabilidad. Si falta alguien en un turno privado, puede volver a la misma sala desde su navegador. Se conserva el turno. El reloj de los juegos cronometrados sigue corriendo.
 
 En **Preguntas**, todos protagonizan una vez. Cada acierto suma un punto. Si el protagonista pasa, nadie puntúa. En línea elige en su dispositivo y confirma la revelación tras las predicciones. Si recarga antes de revelar, pasa esa pregunta.
 
@@ -36,7 +36,7 @@ En Bomba de palabras, el color y los temblores son falsas alarmas independientes
 
 En Palabra prohibida, quien configura la partida puede combinar seis temas con Mezclado, Solo peruano o Solo general. Si el mazo se agota, se repite. En una de las dos vueltas, ambos equipos reciben un reto opcional antes de sus 45 segundos. Al final, el equipo que pierde recibe una misión de grupo opcional. En empate no hay misión. Estas dinámicas no cambian la puntuación.
 
-En El impostor se escriben las pistas en línea. En Palabra prohibida se pueden escribir o decir por llamada. En Bomba de palabras el grupo juzga si la respuesta encaja y en local verifica que no se repita. Los nuevos mazos se editan en `data/content/<id>/mazo.json` y usan Normal o Picante por separado.
+En El impostor se dan pistas en voz alta. En Palabra prohibida se pueden escribir o decir por llamada. En Bomba de palabras el grupo juzga si la respuesta encaja y verifica que no se repita. Los nuevos mazos se editan en `data/content/<id>/mazo.json` y usan Normal o Picante por separado.
 
 Los cuatro juegos de preguntas tienen **1038 ítems activos**. Hay 948 de Normal (1) y Picante (2), más 45 retos y 45 preguntas opcionales para adultos (3). Las categorías son Amigos, Pareja y Fiesta.
 
