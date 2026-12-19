@@ -1,8 +1,8 @@
-import { insignia } from "./insignias.js?v=18.5.4";
-import { celebrar, retrato } from "./marcador.js?v=18.5.4";
-import { rarezas } from "./sorteo.js?v=18.5.4";
-import { el } from "./dom.js?v=18.5.4";
-import { leer, planDePartida } from "./sorteo.js?v=18.5.4";
+import { insignia } from "./insignias.js?v=18.6.0";
+import { celebrar, retrato } from "./marcador.js?v=18.6.0";
+import { rarezas } from "./sorteo.js?v=18.6.0";
+import { el } from "./dom.js?v=18.6.0";
+import { leer, planDePartida } from "./sorteo.js?v=18.6.0";
 export function crearMisiones({ canal, contexto, turnos }) {
   const zona = el("div", { class: "misiones" });
   const entrada = el("div", { class: "buzon" });
@@ -283,7 +283,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
         );
         pulsos = [
           210, 470, 750, 1050, 1370, 1710, 2090, 2510, 2980, 3520, 4160,
-        ].map((ms) => setTimeout(() => window.fiestaSound?.play("tap"), ms));
+        ].map((ms) => setTimeout(() => window.fiestaSound?.play("clic"), ms));
       } else disco.style.transform = "rotate(" + grados + "deg)";
       rueda = setTimeout(
         () => {

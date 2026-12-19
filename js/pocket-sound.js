@@ -10,7 +10,12 @@
   const sonidos = {
     tap: [510],
     voto: [659, 988],
-    carta: [392, 587, 784],
+    duelo: [392, 784, 392],
+    confesion: [494, 587, 440],
+    foco: [523, 659, 784],
+    identidad: [440, 659, 554, 740],
+    escena: [330, 494, 660],
+    tabu: [330, 349, 523],
     ronda: [440, 659],
     resultado: [523, 659, 784, 1047],
     final: [523, 784, 988, 1047, 1319],
@@ -31,12 +36,10 @@
     combo10: [520, 520, 330],
     combo11: [392, 523, 660, 784, 1047],
     reaccion: [880, 1175],
-    ruleta: [392, 494, 587, 784, 988, 1175],
-    dado: [240, 300, 260, 440],
     turno: [784, 988],
   };
   function preparar() {
-    if (!enabled) return;
+    if (!enabled || document.hidden) return;
     try {
       if (!ctx) {
         ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -46,39 +49,106 @@
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
     } catch {}
   }
-  function play(nombre) {
-    if (!enabled || !bus || document.hidden || !sonidos[nombre]) return;
-    const t = ctx.currentTime;
-    if (nombre === "tap" && t - last < 0.09) return;
-    last = t;
-    const corto = ["tap", "reloj", "dado"].includes(nombre);
-    sonidos[nombre].forEach((hz, i) => {
-      const inicio = t + i * (corto ? 0.048 : 0.078);
-      const fin = inicio + (corto ? 0.08 : 0.22);
-      const o = ctx.createOscillator(),
-        g = ctx.createGain();
-      o.type = nombre === "defensa" || nombre === "dado" ? "triangle" : "sine";
-      o.frequency.setValueAtTime(hz * (corto ? 1.35 : 0.96), inicio);
-      o.frequency.exponentialRampToValueAtTime(hz, inicio + 0.025);
-      g.gain.setValueAtTime(0, inicio);
-      g.gain.linearRampToValueAtTime(corto ? 0.045 : 0.075, inicio + 0.007);
-      g.gain.exponentialRampToValueAtTime(0.0001, fin);
-      o.connect(g).connect(bus);
-      o.start(inicio);
-      o.stop(fin + 0.01);
-    });
+  // Un único búfer de ruido para papel, percusión y explosiones.
+  let ruido;
+  const activos = new Set();
+  function parar() {
+    for (const fuente of activos) { try { fuente.stop(); } catch {} }
+    activos.clear();
   }
+  function emitir(fuente, salida, t, duracion, volumen, ataque = .005) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(volumen,t+ataque);
+    g.gain.exponentialRampToValueAtTime(.0001,t+duracion);
+    salida.connect(g).connect(bus);
+    fuente.onended = () => activos.delete(fuente);
+    activos.add(fuente);
+    fuente.start(t);
+    fuente.stop(t+duracion+.01);
+  }
+  function nota(t, desde, hasta, duracion, volumen=.07, forma="triangle") {
+    const o=ctx.createOscillator();
+    o.type=forma;
+    o.frequency.setValueAtTime(desde,t);
+    o.frequency.exponentialRampToValueAtTime(hasta,t+duracion*.7);
+    emitir(o,o,t,duracion,volumen);
+  }
+  function roce(t, hz, fin, duracion, volumen=.12) {
+    if (!ruido) {
+      ruido=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+      const datos=ruido.getChannelData(0);
+      let estado=1234567;
+      for(let i=0;i<datos.length;i++) {
+        estado=Math.imul(1664525,estado)+1013904223|0;
+        datos[i]=estado/2147483648;
+      }
+    }
+    const n=ctx.createBufferSource(), filtro=ctx.createBiquadFilter();
+    n.buffer=ruido;
+    filtro.type="bandpass";
+    filtro.frequency.setValueAtTime(hz,t);
+    filtro.frequency.exponentialRampToValueAtTime(fin,t+duracion*.8);
+    n.connect(filtro);
+    emitir(n,filtro,t,duracion,volumen,.012);
+  }
+  const efectos = {
+    carta(t) { roce(t,900,5200,.16); nota(t+.09,290,90,.13,.11); },
+    robo(t) { for(let i=0;i<3;i++) roce(t+i*.065,3700,800,.11); },
+    ataque(t) { efectos.carta(t); nota(t+.1,420,75,.37,.11); nota(t+.19,630,140,.29); },
+    bloqueo(t) { nota(t,165,150,.22,.045,"square"); nota(t+.11,130,110,.17); },
+    giro(t) { nota(t,350,980,.15); nota(t+.12,980,350,.18); },
+    explosion(t) { roce(t,1250,100,.8,.23); nota(t,195,42,.72,.18,"sine"); },
+    alarma(t) { nota(t,360,710,.16); nota(t+.15,710,360,.17); },
+    pase(t) { roce(t,500,2800,.22); nota(t,300,610,.15); },
+    pasar(t) { roce(t,3100,420,.23); },
+    lapiz(t) { [0,.09,.2].forEach(d=>roce(t+d,5200,1700,.09,.08)); },
+    acierto(t) { nota(t,660,660,.2); nota(t+.075,990,990,.35); },
+    anular(t) { roce(t,1200,220,.15); nota(t,240,115,.23); },
+    secreto(t) { nota(t,392,370,.28); nota(t+.12,277,247,.4); },
+    suspenso(t) { [0,.19,.34,.45].forEach(d=>nota(t+d,205,98,.14,.105)); },
+    revelar(t) { efectos.suspenso(t); sonidos.resultado.forEach((n,i)=>nota(t+.55+i*.06,n,n,.34)); },
+    clic(t) { roce(t,3300,1200,.045); nota(t,1260,710,.062); },
+    dado(t) {
+      [0,.07,.15,.25,.38,.54,.74,.99,1.3].forEach((d,i)=>{
+        roce(t+d,2800,850,.07);
+        nota(t+d,i%2?540:410,180,.09,.09);
+      });
+      efectos.acierto(t+1.45);
+    },
+  };
+  function play(nombre) {
+    if (!enabled || !bus || document.hidden || ctx.state !== "running") return;
+    const t = ctx.currentTime;
+    if (nombre === "tap" && t - last < .09) return;
+    last = t;
+    try {
+      if (Object.hasOwn(efectos,nombre)) return efectos[nombre](t);
+      const corto = nombre==="tap" || nombre==="reloj";
+      sonidos[nombre]?.forEach((hz,i)=>{
+        const inicio=t+i*(corto ? .048:.078);
+        const o=ctx.createOscillator();
+        o.type=nombre==="defensa"?"triangle":"sine";
+        o.frequency.setValueAtTime(hz*(corto?1.35:.96),inicio);
+        o.frequency.exponentialRampToValueAtTime(hz,inicio+.025);
+        emitir(o,o,inicio,corto ? .08:.22,corto ? .045:.07);
+      });
+    } catch { /* El audio es opcional incluso en navegadores con soporte parcial. */ }
+  }
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) parar(); });
+  window.addEventListener("pagehide",parar);
   window.fiestaSound = {
     enabled: () => enabled,
-    play,
+    play, parar,
     toggle() {
+      parar();
       enabled = !enabled;
       try {
         localStorage.setItem("fiesta-pocket-sound", enabled ? "1" : "0");
       } catch {}
       preparar();
       if (bus) bus.gain.value = enabled ? 1 : 0;
-      if (enabled) play("resultado");
+      if (enabled) play("acierto");
     },
   };
   document.addEventListener("pointerdown", preparar, { passive: true });
@@ -90,13 +160,12 @@
         return;
       preparar();
       if (
-        b.matches(".objetivo,.ab-voto") ||
+        b.matches(".objetivo,.ab-voto,button.ab-carta,.consulta-evento.votando button") ||
         /confirmar voto/i.test(b.textContent)
       )
         play("voto");
-      else if (b.matches(".fc-card,.carta-verdad,.carta-reto")) play("carta");
-      else if (b.matches(".shot-lanzar")) play("dado");
-      else play("tap");
+      else if (b.matches(".carta-verdad,.carta-reto")) play("carta");
+      else if (!b.matches(".shot-lanzar,.fc-card,.mazofp,.mesa-acciones button,.rol-secreto")) play("tap");
     },
     true,
   );

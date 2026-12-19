@@ -54,7 +54,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.5.4
+## Novedades de la versión 18.6.0
 
-- Se retira la misión personal y se conservan las reacciones.
-- Picante y Con alcohol (+18) añaden un dado voluntario para quienes pierden y una excusa sorpresa ocasional. Normal sigue sin dado.
+- Los doce juegos tienen efectos propios, desde el roce de las cartas hasta el lápiz y las falsas alarmas de Bomba.
+- Las votaciones ganan una cuenta atrás sonora, el dado rebota y la ruleta desacelera con clics.
+- Silenciar, cambiar de pantalla u ocultar la pestaña corta los sonidos pendientes. Sin música de fondo.

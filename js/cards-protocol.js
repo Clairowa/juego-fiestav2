@@ -1,4 +1,4 @@
-export { nueva, aplicar, retirar, GAME } from "../games/fiesta-cards.js?v=18.5.4";
+export { nueva, aplicar, retirar, GAME } from "../games/fiesta-cards.js?v=18.6.0";
 export const encode = JSON.stringify,
   decode = (v) => (v?.body ? JSON.parse(v.body) : null);
 
@@ -18,4 +18,16 @@ export function vistas(m) {
 export function manoActual(p, me, hand) {
   if (hand?.match !== p.match || hand.rev !== p.handRev?.[me]) return null;
   return decode(hand);
+}
+
+// Compara únicamente el descarte y los recuentos públicos.
+export function sonidoCartas(previa,p,me) {
+  if (p.phase === "over") return p.winner === me ? "final" : "fin";
+  if (p.phase !== "play") return null;
+  if (previa?.match !== p.match) return "robo";
+  if (previa.seq === p.seq) return null;
+  if (previa.top.id === p.top.id)
+    return p.counts.some((n,i)=>n>previa.counts[i]) && p.counts.length===previa.counts.length ? "robo" : null;
+  if (p.debt) return "ataque";
+  return ["bloqueo","giro"].includes(p.top.valor) ? p.top.valor : "carta";
 }

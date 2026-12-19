@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.6.0 — Sonidos de partida
+- Los doce juegos tienen efectos propios, desde el roce de las cartas hasta el lápiz y las falsas alarmas de Bomba.
+- Las votaciones ganan una cuenta atrás sonora, el dado rebota y la ruleta desacelera con clics.
+- Silenciar, cambiar de pantalla u ocultar la pestaña corta los sonidos pendientes. Sin música de fondo.
+
 ## 18.5.4 — Final de Fiesta Cards
 - Se retira la misión personal y se conservan las reacciones.
 - Picante y Con alcohol (+18) añaden un dado voluntario para quienes pierden y una excusa sorpresa ocasional. Normal sigue sin dado.

@@ -1,5 +1,5 @@
-import { eventoMesa } from "./eventos-mesa.js?v=18.5.4";
-import { barajar, elegirOrden } from "./content-manager.js?v=18.5.4";
+import { eventoMesa } from "./eventos-mesa.js?v=18.6.0";
+import { barajar, elegirOrden } from "./content-manager.js?v=18.6.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t

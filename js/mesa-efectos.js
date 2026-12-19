@@ -1,7 +1,7 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=18.5.4";
-import { celebrar } from "./marcador.js?v=18.5.4";
+import { el } from "./dom.js?v=18.6.0";
+import { celebrar } from "./marcador.js?v=18.6.0";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";
@@ -66,7 +66,7 @@ function temporal(padre, nodo) {
   padre.append(nodo);
 }
 
-export function efectosMesa(box, tarjeta, antes, v) {
+export function efectosMesa(box, tarjeta, antes, v, programarAviso) {
   // Cada pase arranca en un punto distinto del susto. Nunca consulta el plazo real.
   if (v.fase === "bomba") {
     const mecha = tarjeta.querySelector(".mecha");
@@ -77,7 +77,11 @@ export function efectosMesa(box, tarjeta, antes, v) {
       cuerpo.after(rojo);
       const ciclo = 5 + Math.random() * 5;
       mecha.style.setProperty("--ciclo", ciclo + "s");
-      mecha.style.setProperty("--salto", -Math.random() * ciclo + "s");
+      const salto = Math.random() * ciclo;
+      mecha.style.setProperty("--salto", -salto + "s");
+      // Primer destello rojo del ciclo visual, independiente de la explosión.
+      const retraso = (1.25*ciclo-salto)%ciclo;
+      if (retraso>.5 && window.fiestaSound?.enabled()) programarAviso?.(1000*retraso);
     }
   }
   const cambio = transicion(antes, v);
@@ -112,4 +116,23 @@ export function efectosMesa(box, tarjeta, antes, v) {
       el("strong", {}, antes.actor && v.actor ? antes.title : "Palabra prohibida"),
       el("b", {}, sello)));
   }
+}
+
+// Solo información pública de la fase. El sonido nunca distingue roles o respuestas.
+export function sonidoMesa(antes,v) {
+  const efecto = transicion(antes,v);
+  if (efecto === "explosion") return efecto;
+  if (v.fin) return "final";
+  if (efecto && efecto !== "equipo") return efecto;
+  if (antes?.fase === v.fase && antes.turn === v.turn) {
+    if (antes.rev === v.rev) return null;
+    if (v.fase === "actuar") return v.efecto?.racha ? "acierto" : "pasar";
+    if (v.fase === "dibujar" || v.fase === "describe") return null;
+  }
+  return ({
+    rol:"secreto", debate:"suspenso", empate:"suspenso", voto:"voto",
+    bomba:"alarma", secreto:"secreto", predice:"voto", revela:"revelar",
+    autoria:"revelar", describe:"tabu", actuar:"escena", dibujar:"lapiz",
+    cuadro:"resultado", preguntar:"identidad", identidad:"revelar"
+  })[v.fase] || "turno";
 }

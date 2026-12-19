@@ -3,11 +3,11 @@
 //                         rooms/{CODIGO}/players/{uid} { name, character, online, joinedAt }
 // Este archivo solo habla con Firebase; la pantalla vive en lobby.js. Se carga cuando se necesita una sala.
 import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { connect, getDb, getUid } from "./firebase.js?v=18.5.4";
-import { guardarSala, olvidarSala } from "./state.js?v=18.5.4";
-import { paraSala } from "./characters.js?v=18.5.4";
+import { connect, getDb, getUid } from "./firebase.js?v=18.6.0";
+import { guardarSala, olvidarSala } from "./state.js?v=18.6.0";
+import { paraSala } from "./characters.js?v=18.6.0";
 
-import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=18.5.4";
+import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=18.6.0";
 export { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico };
 export const RELEVO_MS = 6000;
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ"; // sin I, L ni O para que no se confundan con 1 y 0

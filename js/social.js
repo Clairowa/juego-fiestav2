@@ -1,6 +1,6 @@
-import { cargarMisiones } from "./content-manager.js?v=18.5.4";
-import { instalar } from "./reacciones.js?v=18.5.4";
-import { el } from "./dom.js?v=18.5.4";
+import { cargarMisiones } from "./content-manager.js?v=18.6.0";
+import { instalar } from "./reacciones.js?v=18.6.0";
+import { el } from "./dom.js?v=18.6.0";
 
 const reacciones = ["😂", "😱", "🔥", "💀", "👏"];
 export function barraSocial({ juego, contexto, canal }) {

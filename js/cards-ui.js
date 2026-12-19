@@ -1,13 +1,13 @@
-import { podioVivo } from "./podio.js?v=18.5.4";
-import { compartir } from "./resumen.js?v=18.5.4";
-import { barraSocial } from "./social.js?v=18.5.4";
-import { el, conSvg } from "./dom.js?v=18.5.4";
-import { svg, desdeSala } from "./characters.js?v=18.5.4";
-import { ir } from "./navigation.js?v=18.5.4";
-import { olvidarSala } from "./state.js?v=18.5.4";
-import * as S from "./rooms.js?v=18.5.4";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.5.4";
-import { crearPantallaActiva } from "./wake-lock.js?v=18.5.4";
+import { podioVivo } from "./podio.js?v=18.6.0";
+import { compartir } from "./resumen.js?v=18.6.0";
+import { barraSocial } from "./social.js?v=18.6.0";
+import { el, conSvg } from "./dom.js?v=18.6.0";
+import { svg, desdeSala } from "./characters.js?v=18.6.0";
+import { ir } from "./navigation.js?v=18.6.0";
+import { olvidarSala } from "./state.js?v=18.6.0";
+import * as S from "./rooms.js?v=18.6.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.6.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=18.6.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
 function avatar(p) {
   return conSvg(
@@ -16,8 +16,9 @@ function avatar(p) {
     svg(desdeSala(p.character), p.name),
   );
 }
-import { resultadoShot } from "./shot.js?v=18.5.4";
-import { colores, jugable, GAME, finalCards } from "../games/fiesta-cards.js?v=18.5.4";
+import { sonidoCartas } from "./cards-protocol.js?v=18.6.0";
+import { resultadoShot } from "./shot.js?v=18.6.0";
+import { colores, jugable, GAME, finalCards } from "../games/fiesta-cards.js?v=18.6.0";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -88,6 +89,8 @@ export function pintarCards(app, { codigo }, ctx) {
     const fin = p.phase !== "play";
     if (view?.p.match === p.match && view.p.seq === p.seq &&
         view.room.esAnfitrion === room.esAnfitrion) return;
+    const sonido=sonidoCartas(view?.p,p,me);
+    if (sonido) window.fiestaSound?.play(sonido);
     view = v;
     sent = false;
     msg.textContent = "";
@@ -116,7 +119,6 @@ export function pintarCards(app, { codigo }, ctx) {
         },"principal"),btn("Pasar",()=>panel.remove()));
         stage.querySelector(".podio-vivo").after(panel);
       }
-      window.fiestaSound?.play("final");
       return;
     }
     tick();
@@ -152,7 +154,6 @@ export function pintarCards(app, { codigo }, ctx) {
         p.top.valor === "bloqueo" ? "Bloqueo · salta a una persona" : "Combina color, número o símbolo"),
       node("strong","fc-titulo","Tu mano · "+cards.length),mano);
     if (turno) mano.querySelector(":enabled")?.scrollIntoView({block:"nearest",inline:"nearest"});
-    window.fiestaSound?.play(turno ? "turno" : "carta");
   }
   const transport = conectarCards(codigo, {
     alCambiar:pintar,
