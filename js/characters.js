@@ -1,4 +1,4 @@
-import {encode, decode, portrait, cast} from "./portrait.js?v=18.5.3";
+import {encode, decode, portrait, cast} from "./portrait.js?v=18.5.4";
 
 // Los clientes antiguos aún pueden enviar piezas clásicas. El mismo conjunto
 // siempre produce el mismo retrato en el perfil, la lista local y las salas.

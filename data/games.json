@@ -202,7 +202,8 @@
         "reglas": [
           "Sobre un robo puedes sumar cualquier +2, +4 o +5, aunque sea de otro color. Si aceptas el total, robas y pierdes el turno.",
           "Al agotarse el mazo, se mezclan los descartes salvo la carta central. Los robos usados vuelven como números del mismo color (+5 pasa a 5). Si faltan cartas robas lo disponible y pasas.",
-          "Si vence el reloj, se juega la primera carta válida de tu mano o se roba por ti."
+          "Si vence el reloj, se juega la primera carta válida de tu mano o se roba por ti.",
+          "En Picante y Con alcohol (+18), quienes pierden pueden tirar el dado de 1 a 3 shots o pasar. A veces toca improvisar una excusa. El brindis puede ser sin alcohol."
         ],
         "online": "Cada persona ve su mano en su celular. El anfitrión coordina el mazo y debe mantener la pestaña activa.",
         "extra": {

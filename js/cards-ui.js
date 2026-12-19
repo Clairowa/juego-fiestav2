@@ -1,13 +1,13 @@
-import { podioVivo } from "./podio.js?v=18.5.3";
-import { compartir } from "./resumen.js?v=18.5.3";
-import { barraSocial } from "./social.js?v=18.5.3";
-import { el, conSvg } from "./dom.js?v=18.5.3";
-import { svg, desdeSala } from "./characters.js?v=18.5.3";
-import { ir } from "./navigation.js?v=18.5.3";
-import { olvidarSala } from "./state.js?v=18.5.3";
-import * as S from "./rooms.js?v=18.5.3";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.5.3";
-import { crearPantallaActiva } from "./wake-lock.js?v=18.5.3";
+import { podioVivo } from "./podio.js?v=18.5.4";
+import { compartir } from "./resumen.js?v=18.5.4";
+import { barraSocial } from "./social.js?v=18.5.4";
+import { el, conSvg } from "./dom.js?v=18.5.4";
+import { svg, desdeSala } from "./characters.js?v=18.5.4";
+import { ir } from "./navigation.js?v=18.5.4";
+import { olvidarSala } from "./state.js?v=18.5.4";
+import * as S from "./rooms.js?v=18.5.4";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.5.4";
+import { crearPantallaActiva } from "./wake-lock.js?v=18.5.4";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
 function avatar(p) {
   return conSvg(
@@ -16,7 +16,8 @@ function avatar(p) {
     svg(desdeSala(p.character), p.name),
   );
 }
-import { colores, jugable, GAME } from "../games/fiesta-cards.js?v=18.5.3";
+import { resultadoShot } from "./shot.js?v=18.5.4";
+import { colores, jugable, GAME, finalCards } from "../games/fiesta-cards.js?v=18.5.4";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -104,6 +105,17 @@ export function pintarCards(app, { codigo }, ctx) {
         podioVivo([{name:j.name,personaje:desdeSala(j.character)}]),
         node("p","","Última carta"),carta(p.top),compartir("Fiesta Cards",titulo),
         room.esAnfitrion ? btn("Volver a la sala",volver,"principal") : node("p","","Esperando al anfitrión…"));
+      const evento = finalCards(p,me,room.meta.intensity);
+      if (evento) {
+        const panel = node("section","fc-final",
+          node("strong","","Dado de la derrota"),
+          node("p","","De 1 a 3 shots. "+evento.aviso));
+        panel.append(btn("Lanzar el dado",()=>{
+          window.fiestaSound?.play("dado");
+          panel.replaceWith(resultadoShot(evento.numero,0,true,evento));
+        },"principal"),btn("Pasar",()=>panel.remove()));
+        stage.querySelector(".podio-vivo").after(panel);
+      }
       window.fiestaSound?.play("final");
       return;
     }

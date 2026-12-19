@@ -5,8 +5,8 @@ import {
   update,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=18.5.3";
-import * as S from "./rooms.js?v=18.5.3";
+import { getDb, getUid } from "./firebase.js?v=18.5.4";
+import * as S from "./rooms.js?v=18.5.4";
 import {
   nueva,
   vistas,
@@ -16,7 +16,7 @@ import {
   decode,
   encode,
   GAME,
-} from "./cards-protocol.js?v=18.5.3";
+} from "./cards-protocol.js?v=18.5.4";
 const path = (codigo, s = "") =>
   ref(getDb(), "rooms/" + codigo + (s ? "/" + s : ""));
 // .info es un nodo local del SDK; no se consulta con get() al servidor.
@@ -49,7 +49,7 @@ function leerDesfase() {
     }
   });
 }
-export async function iniciarCards(codigo) {
+export async function iniciarCards(codigo, nivel = 1) {
   const meta = (await get(path(codigo, "meta"))).val();
   const players = S.ordenar((await get(path(codigo, "players"))).val()).filter(
     (j) => j.online,
@@ -58,6 +58,7 @@ export async function iniciarCards(codigo) {
     meta?.host !== getUid() ||
     meta.state !== "lobby" ||
     meta.game !== GAME ||
+    (meta.intensity ?? 1) !== nivel ||
     players.length < 2 ||
     players.length > 8
   )

@@ -1,4 +1,4 @@
-import { el, conSvg } from "./dom.js?v=18.5.3";
+import { el, conSvg } from "./dom.js?v=18.5.4";
 
 let carga;
 export function cargarAjustes() {
@@ -42,7 +42,7 @@ export function avisoAdultos(juego) {
 
 // Una sola confirmación pendiente por pantalla, también al repetir la partida.
 const confirmaciones=new WeakMap();
-export function confirmarGrupo(actual,contexto) {
+export function confirmarGrupo(actual,contexto, aviso="Hay temas sexuales. Si alguien duda, cancela y elige otro nivel.") {
   if(actual.intensidad!==3) return true;
   if(!contexto.vigente() || confirmaciones.get(contexto)) return false;
   if(!confirmaciones.has(contexto)) contexto.alSalir?.(()=>confirmaciones.get(contexto)?.close());
@@ -51,7 +51,7 @@ export function confirmarGrupo(actual,contexto) {
   const dialogo=el("dialog",{class:"pase-edad","aria-labelledby":"edad-titulo","aria-describedby":"edad-info"},
     el("div",{class:"entrada-edad"},sello(),el("strong",{},"Solo para adultos")),
     el("h2",{id:"edad-titulo"},"¿Todos tienen 18 años o más y quieren jugar?"),
-    el("p",{id:"edad-info"},"Hay temas sexuales. Si alguien duda, cancela y elige otro nivel."),
+    el("p",{id:"edad-info"},aviso),
     aceptar,volver);
   confirmaciones.set(contexto,dialogo);
   document.body.append(dialogo);

@@ -1,4 +1,4 @@
-import { prepararEventos } from "./eventos-mesa.js?v=18.5.3";
+import { prepararEventos } from "./eventos-mesa.js?v=18.5.4";
 import {
   ref,
   set,
@@ -6,21 +6,21 @@ import {
   update,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=18.5.3";
-import { alarma } from "./ciclo.js?v=18.5.3";
-import { paquete, lectorMesa } from "./mesa-sync.js?v=18.5.3";
-import { observarDesfase } from "./reloj-sala.js?v=18.5.3";
-import { crear, mover } from "./mesa.js?v=18.5.3";
-import { interfaz } from "./mesa-ui.js?v=18.5.3";
-import { registrarOrden } from "./content-manager.js?v=18.5.3";
-import { ir } from "./navigation.js?v=18.5.3";
-import { observarSala, vigilarRelevo } from "./rooms.js?v=18.5.3";
-import { desdeSala } from "./characters.js?v=18.5.3";
-import { el } from "./dom.js?v=18.5.3";
+import { getDb, getUid } from "./firebase.js?v=18.5.4";
+import { alarma } from "./ciclo.js?v=18.5.4";
+import { paquete, lectorMesa } from "./mesa-sync.js?v=18.5.4";
+import { observarDesfase } from "./reloj-sala.js?v=18.5.4";
+import { crear, mover } from "./mesa.js?v=18.5.4";
+import { interfaz } from "./mesa-ui.js?v=18.5.4";
+import { registrarOrden } from "./content-manager.js?v=18.5.4";
+import { ir } from "./navigation.js?v=18.5.4";
+import { observarSala, vigilarRelevo } from "./rooms.js?v=18.5.4";
+import { desdeSala } from "./characters.js?v=18.5.4";
+import { el } from "./dom.js?v=18.5.4";
 
 const ruta = (c, p) => ref(getDb(), "rooms/" + c + "/" + p);
 const cargar = async (m) =>
-  (await import("../" + m.modulo + "?v=18.5.3")).default;
+  (await import("../" + m.modulo + "?v=18.5.4")).default;
 export async function iniciarMesa(codigo, modo, est, items, opciones) {
   if (!modo.modalidades.includes("online")) throw Error("Este juego es solo para un celular.");
   const j = await cargar(modo);

@@ -1,6 +1,6 @@
-import { cargarMisiones } from "./content-manager.js?v=18.5.3";
-import { instalar } from "./reacciones.js?v=18.5.3";
-import { el } from "./dom.js?v=18.5.3";
+import { cargarMisiones } from "./content-manager.js?v=18.5.4";
+import { instalar } from "./reacciones.js?v=18.5.4";
+import { el } from "./dom.js?v=18.5.4";
 
 const reacciones = ["😂", "😱", "🔥", "💀", "👏"];
 export function barraSocial({ juego, contexto, canal }) {
@@ -132,7 +132,7 @@ export function barraSocial({ juego, contexto, canal }) {
       );
       botones.append(b);
     });
-  if(!colectiva) barra.append(mision);
+  if(!colectiva && juego !== "fiesta-cards") barra.append(mision);
   barra.append(botones, aviso, capa, panel);
   barra.hidden = true;
   const conexion = compartir;
@@ -152,7 +152,7 @@ export function barraSocial({ juego, contexto, canal }) {
         clave = id;
         mapa = {};
         mazo = null;
-        if (id)
+        if (id && juego !== "fiesta-cards")
           try {
             const previa = JSON.parse(sessionStorage.getItem("fp-mision"));
             if (previa?.clave === id) mapa = previa.mapa;

@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { filtrarGuia, avisoGrupo } from "../js/portada.js?v=18.5.3";
-import { podio } from "../js/resumen.js?v=18.5.3";
-import { crear, mover, pantalla } from "../js/mesa.js?v=18.5.3";
-import bomba from "../games/bomba-de-palabras.js?v=18.5.3";
+import { filtrarGuia, avisoGrupo } from "../js/portada.js?v=18.5.4";
+import { podio } from "../js/resumen.js?v=18.5.4";
+import { crear, mover, pantalla } from "../js/mesa.js?v=18.5.4";
+import bomba from "../games/bomba-de-palabras.js?v=18.5.4";
 const {modos}=JSON.parse(readFileSync("data/games.json","utf8"));
 test("Búsqueda de la guía tolera tildes y respeta filtros",()=>{
   assert.equal(filtrarGuia(modos,"Express","QUIEN SOY")[0].id,"quien-soy");

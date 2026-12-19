@@ -113,3 +113,10 @@
 .fc-mano:not(:has(:nth-child(6))) > .fc-card:last-child:not(:only-child) { rotate:9deg }
 .fc-mano:has(:nth-child(5):last-child) > .fc-card:nth-child(2) { rotate:-4deg }
 .fc-mano:has(:nth-child(5):last-child) > .fc-card:nth-child(4) { rotate:4deg }
+.fc-final {
+  width:100%; background:var(--panel); color:var(--texto); border:var(--edge);
+  border-radius:18px; box-shadow:var(--lift); padding:14px;
+}
+.fc-final strong { font:24px var(--title) }
+.fc-final p { margin:7px 0; font-weight:800 }
+.fc-final button { margin:5px }

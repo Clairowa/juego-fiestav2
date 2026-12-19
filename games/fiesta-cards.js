@@ -135,3 +135,27 @@ export function retirar(model, uid, now) {
   s.seq++;
   return m;
 }
+
+// El identificador aleatorio del reparto conserva la tirada al reconectar.
+// No guardamos quién decidió participar.
+const excusas = [
+  "Explica tu derrota como si el árbitro te hubiera robado la final.",
+  "Culpa a la última carta como si fuera tu ex en un programa de chismes.",
+  "Convence al grupo de que perder era parte de tu plan maestro.",
+  "Anuncia tu retiro con un discurso de cinco segundos.",
+  "Defiende tu jugada más dudosa como si fueras tu propio abogado.",
+  "Explica en tono de documental por qué tu mano nunca dejó de crecer."
+];
+export function finalCards(p, me, nivel) {
+  if (p.phase !== "over" || !p.people[me] || !p.people[p.winner] ||
+      me === p.winner || ![2,3].includes(nivel)) return null;
+  let semilla = 2166136261;
+  for (const c of p.match + ":" + p.people[me].uid)
+    semilla = Math.imul(semilla ^ c.charCodeAt(0),16777619);
+  const valor = semilla >>> 0;
+  return {
+    numero: 1 + valor % 3,
+    excusa: valor % 2 ? excusas[Math.floor(valor / 6) % excusas.length] : null,
+    aviso: nivel === 2 ? "Brindis opcional y sin alcohol." : "Solo adultos. Puedes pasar o brindar sin alcohol."
+  };
+}

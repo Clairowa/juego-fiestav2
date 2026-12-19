@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nueva, aplicar, retirar, jugable, mazo} from "../games/fiesta-cards.js?v=18.5.3";
-import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=18.5.3";
+import {nueva, aplicar, retirar, jugable, mazo, finalCards} from "../games/fiesta-cards.js?v=18.5.4";
+import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=18.5.4";
 const datos=JSON.parse(readFileSync(new URL("../data/content/fiesta-cards/mazo.json",import.meta.url)));
 const gente=Array.from({length:9},(_,i)=>({uid:"u"+i,name:"J"+i,character:null}));
 const partida=(n=3)=>nueva(gente.slice(0,n),0,"test",datos);
@@ -106,7 +106,7 @@ test("La vista pública excluye manos y mazo. Solo cambia la mano activa y se re
   assert.deepEqual(manoActual(p,0,b.hands.u0),r.hands[0]);
 });
 test("Los tres mazos de preguntas +18 quedan separados en todas las categorías", async () => {
-  const {mazoPartida} = await import("../js/content-manager.js?v=18.5.3");
+  const {mazoPartida} = await import("../js/content-manager.js?v=18.5.4");
   const leer = ruta => JSON.parse(readFileSync(new URL("../data/"+ruta,import.meta.url)));
   for(const m of leer("games.json").modos.filter(m=>m.contenido?.includes("adultos.json"))){
     const items=m.contenido.flatMap(file=>leer("content/"+m.id+"/"+file).items);
@@ -140,4 +140,27 @@ test("Al salir se mantiene la mano de cada invitado y se respeta el sentido",()=
   assert.deepEqual(r.hands[0],m.hands[1]);
   assert.deepEqual(vistas(r).hands,{});
   assert.equal(retirar(partida(2),"u1",10).state.phase,"cancel");
+});
+
+test("Dado solo para perdedores de una partida terminada en Picante o Con alcohol",()=>{
+  const p={match:"reparto",people:gente.slice(0,3),phase:"over",winner:0};
+  for(const nivel of [1,undefined,0,4]) assert.equal(finalCards(p,1,nivel),null);
+  for(const nivel of [2,3]){
+    for(const me of [-1,0,3]) assert.equal(finalCards(p,me,nivel),null);
+    for(const phase of ["play","cancel"]) assert.equal(finalCards({...p,phase},1,nivel),null);
+    for(const me of [1,2]) assert.ok(finalCards(p,me,nivel));
+  }
+});
+
+test("La tirada se conserva al reconectar y la excusa es ocasional",()=>{
+  const caras=new Set(), extras=new Set();
+  for(let i=0;i<100;i++){
+    const p={match:"partida"+i,people:gente.slice(0,2),phase:"over",winner:1};
+    const evento=finalCards(p,0,2);
+    assert.deepEqual(finalCards(structuredClone(p),0,2),evento);
+    caras.add(evento.numero);
+    extras.add(Boolean(evento.excusa));
+  }
+  assert.deepEqual(caras,new Set([1,2,3]));
+  assert.equal(extras.size,2);
 });

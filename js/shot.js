@@ -1,4 +1,4 @@
-import { el, conSvg } from "./dom.js?v=18.5.3";
+import { el, conSvg } from "./dom.js?v=18.5.4";
 
 function vaso() {
   return conSvg("span", { class: "shot-vaso", "aria-hidden": "true" },
@@ -36,19 +36,20 @@ const consignas = [
   "Denle una ovación como si acabara de ganar un Óscar."
 ];
 
-export function resultadoShot(numero, turno, animar) {
+export function resultadoShot(numero, turno, animar, final = null) {
   const caras = [1, 2, 3].map(n => el("span", { class: "shot-cara" },
     ...Array.from({ length: n }, () => el("i", {}))));
   const dado = el("div", { class: "shot-dado", "aria-hidden": "true" },
     ...caras.filter((_, i) => i !== numero - 1), caras[numero - 1]);
   const panel = el("div", { class: "shot-resultado" + (animar ? " shot-tirada" : ""), role: "status" },
-    el("strong", { class: "shot-sello" }, "¡Turno salvado!"), dado,
+    el("strong", { class: "shot-sello" }, final ? "Dado de la derrota" : "¡Turno salvado!"), dado,
     el("div", { class: "shot-premio" },
       el("strong", {}, numero + (numero === 1 ? " SHOT" : " SHOTS")),
       el("div", { class: "shot-vasos" }, ...Array.from({ length: numero }, vaso)),
-      el("b", {}, "Para el grupo"),
-      el("p", {}, consignas[(turno + numero - 1) % consignas.length]),
-      el("small", {}, "Brindis opcional. También vale sin alcohol.")));
+      ...(final && !final.excusa ? [] : [
+        el("b", {}, final ? "La excusa del siglo" : "Para el grupo"),
+        el("p", {}, final ? final.excusa : consignas[(turno + numero - 1) % consignas.length])]),
+      el("small", {}, final?.aviso ?? "Brindis opcional. También vale sin alcohol.")));
   panel.querySelector(".shot-vaso:last-child").addEventListener("animationend", () => {
     panel.classList.remove("shot-tirada");
   }, { once: true });

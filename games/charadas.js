@@ -1,4 +1,4 @@
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=18.5.3";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=18.5.4";
 function vista(s) {
   if (s.phase==="inicio") return {title:"¿Cómo jugamos?",note:"Actúa sin hablar. Tu grupo adivina en voz alta.",
     buttons:s.names.length>=4 ? ["Individual","Sol y Luna"] : ["Individual"]};

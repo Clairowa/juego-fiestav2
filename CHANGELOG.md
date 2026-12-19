@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 18.5.4 — Final de Fiesta Cards
+- Se retira la misión personal y se conservan las reacciones.
+- Picante y Con alcohol (+18) añaden un dado voluntario para quienes pierden y una excusa sorpresa ocasional. Normal sigue sin dado.
+
 ## 18.5.3 — Mesas, resultados y eventos
 - Tarjetas de juego renovadas, con avatares en el reparto de roles y el pase de la bomba.
 - Resultados con coronas, recuentos y una barra compartida para A o B.
