@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 18.5.2 — Selección de juegos
+- El catálogo muestra directamente los juegos de la modalidad elegida, sin repetir el selector.
+- Hay nueve juegos para compartir el celular y siete para salas en línea. Cuatro funcionan en ambas modalidades.
+
 ## 18.5.1 — Juegos presenciales
 - El impostor y Bomba de palabras se juegan exclusivamente con un solo celular.
 - La guía y las salas muestran las modalidades disponibles para cada juego.

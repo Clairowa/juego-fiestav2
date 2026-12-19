@@ -307,8 +307,7 @@
       "color": "#3DDC97",
       "estado": "disponible",
       "modalidades": [
-        "online",
-        "local"
+        "online"
       ],
       "modulo": "games/cuanto-me-conoces.js",
       "estilo": "turnos",
@@ -333,7 +332,6 @@
           "En ¿De quién es?, cada acierto vale un punto. El autor suma uno si más de la mitad de los demás elige un nombre equivocado. Pasar no cuenta como error."
         ],
         "online": "En Preguntas, el protagonista revela su elección al cerrar las predicciones. En ¿De quién es?, el borrador queda en tu celular hasta que pulses Publicar sin nombre. Puedes retirarlo antes. Si recargas, se pierde. El anfitrión puede identificar al autor al publicarse.",
-        "local": "Pasen el teléfono con la pantalla tapada entre turnos. Solo quien juega toca Ver en privado.",
         "extra": {
           "titulo": "Ejemplo",
           "texto": "En un grupo de cuatro, si dos eligen un nombre equivocado y una persona acierta, el autor y quien acertó suman un punto cada uno."
@@ -351,7 +349,6 @@
       "color": "#FFB743",
       "estado": "disponible",
       "modalidades": [
-        "online",
         "local"
       ],
       "modulo": "games/palabra-prohibida.js",
@@ -380,7 +377,6 @@
           "Elijan Clásico, una palabra, preguntas o mímica si pueden verse.",
           "Los equipos se forman alternando la lista. Cada uno juega dos turnos. Quien explica registra aciertos e infracciones."
         ],
-        "online": "Quien explica puede escribir pistas. Digan sus respuestas en voz alta o por llamada.",
         "local": "Quien explica sostiene el teléfono sin mostrar la carta al resto.",
         "extra": {
           "titulo": "Ejemplo",
@@ -403,7 +399,6 @@
       "color": "#FF95BE",
       "estado": "disponible",
       "modalidades": [
-        "online",
         "local"
       ],
       "modulo": "games/charadas.js",
@@ -425,7 +420,6 @@
           "Cada persona actúa una vez. En equipos impares, alguien del equipo menor repite para igualar turnos.",
           "Gana quien acumule más puntos."
         ],
-        "online": "Usen videollamada o jueguen juntos. Adivinen en voz alta.",
         "local": "Desliza la carta a derecha para acertar o izquierda para pasar. También puedes inclinar el teléfono desde posición vertical."
       },
       "mesa": true,
@@ -444,8 +438,7 @@
       "color": "#27CBB5",
       "estado": "disponible",
       "modalidades": [
-        "online",
-        "local"
+        "online"
       ],
       "modulo": "games/dibuja-y-adivina.js",
       "estilo": "turnos",
@@ -465,8 +458,7 @@
           "Cada persona dibuja una vez. Quien dibuja suma 3, 2 o 1 punto según el tramo de 20 segundos.",
           "A los 20 y 40 segundos aparecen pistas. Pasar vale cero. Gana el mayor puntaje."
         ],
-        "online": "Los trazos se comparten al levantar el dedo. Adivinen en voz alta o por llamada.",
-        "local": "Muestra el lienzo al grupo tras elegir la palabra."
+        "online": "Los trazos se comparten al levantar el dedo. Adivinen en voz alta o por llamada."
       },
       "mesa": true,
       "min": 2,
@@ -484,7 +476,6 @@
       "color": "#FFCA36",
       "estado": "disponible",
       "modalidades": [
-        "online",
         "local"
       ],
       "modulo": "games/quien-soy.js",
@@ -505,7 +496,6 @@
           "Una identidad por persona. Cada acierto suma un punto. Gana el mayor puntaje.",
           "En Entre amigos puedes elegir una carta al azar en lugar de escribir."
         ],
-        "online": "El grupo ve tu identidad y responde por voz o llamada. Tú registras el resultado.",
         "local": "Al empezar coloca el celular en tu frente mirando hacia el grupo. Otra persona marca si acertaste."
       },
       "mesa": true,

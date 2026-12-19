@@ -1,4 +1,4 @@
-import { limpia } from "../js/mesa.js?v=18.5.1";
+import { limpia } from "../js/mesa.js?v=18.5.2";
 function turno(s) {
   return s.teams[s.round % 2][
     Math.floor(s.round / 2) % s.teams[s.round % 2].length
@@ -21,7 +21,7 @@ export function vista(s) {
   if (s.phase === "inicio")
     return {
       title: "Dos equipos",
-      note: "Los equipos se forman alternando la lista. Dos turnos por equipo, 45 s y dos pases por turno. Quien explica registra aciertos y anula derivados o términos prohibidos. Usen llamada para hablar en línea.",
+      note: "Los equipos se forman alternando la lista. Dos turnos por equipo, 45 s y dos pases por turno. Quien explica registra aciertos y anula derivados o términos prohibidos.",
       buttons: ["Clásico", "Una palabra", "Preguntas", "Mímica"],
     };
   const panel = {

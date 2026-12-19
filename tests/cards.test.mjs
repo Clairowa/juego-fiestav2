@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nueva, aplicar, retirar, jugable, mazo} from "../games/fiesta-cards.js?v=18.5.1";
-import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=18.5.1";
+import {nueva, aplicar, retirar, jugable, mazo} from "../games/fiesta-cards.js?v=18.5.2";
+import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=18.5.2";
 const datos=JSON.parse(readFileSync(new URL("../data/content/fiesta-cards/mazo.json",import.meta.url)));
 const gente=Array.from({length:9},(_,i)=>({uid:"u"+i,name:"J"+i,character:null}));
 const partida=(n=3)=>nueva(gente.slice(0,n),0,"test",datos);
@@ -106,7 +106,7 @@ test("La vista pública excluye manos y mazo. Solo cambia la mano activa y se re
   assert.deepEqual(manoActual(p,0,b.hands.u0),r.hands[0]);
 });
 test("Los tres mazos de preguntas +18 quedan separados en todas las categorías", async () => {
-  const {mazoPartida} = await import("../js/content-manager.js?v=18.5.1");
+  const {mazoPartida} = await import("../js/content-manager.js?v=18.5.2");
   const leer = ruta => JSON.parse(readFileSync(new URL("../data/"+ruta,import.meta.url)));
   for(const m of leer("games.json").modos.filter(m=>m.contenido?.includes("adultos.json"))){
     const items=m.contenido.flatMap(file=>leer("content/"+m.id+"/"+file).items);

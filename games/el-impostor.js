@@ -1,4 +1,4 @@
-import { limpia, azar } from "../js/mesa.js?v=18.5.1";
+import { limpia, azar } from "../js/mesa.js?v=18.5.2";
 function candidatos(s) {
   return s.pool.filter((i) => i !== s.i);
 }

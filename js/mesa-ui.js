@@ -1,18 +1,18 @@
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.5.1";
-import { podioVivo } from "./podio.js?v=18.5.1";
-import { compartir, podio } from "./resumen.js?v=18.5.1";
-import { cargarEventos } from "./dinamica.js?v=18.5.1";
-import { prepararEventos } from "./eventos-mesa.js?v=18.5.1";
-import { insignia } from "./insignias.js?v=18.5.1";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.5.1";
-import { cicloPartida, alarma } from "./ciclo.js?v=18.5.1";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.5.1";
-import { el, conSvg } from "./dom.js?v=18.5.1";
-import { svg } from "./characters.js?v=18.5.1";
-import { ir, regresar } from "./navigation.js?v=18.5.1";
-import { crear, mover, pantalla } from "./mesa.js?v=18.5.1";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.5.1";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.5.1";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.5.2";
+import { podioVivo } from "./podio.js?v=18.5.2";
+import { compartir, podio } from "./resumen.js?v=18.5.2";
+import { cargarEventos } from "./dinamica.js?v=18.5.2";
+import { prepararEventos } from "./eventos-mesa.js?v=18.5.2";
+import { insignia } from "./insignias.js?v=18.5.2";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.5.2";
+import { cicloPartida, alarma } from "./ciclo.js?v=18.5.2";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.5.2";
+import { el, conSvg } from "./dom.js?v=18.5.2";
+import { svg } from "./characters.js?v=18.5.2";
+import { ir, regresar } from "./navigation.js?v=18.5.2";
+import { crear, mover, pantalla } from "./mesa.js?v=18.5.2";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.5.2";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.5.2";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -378,7 +378,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=18.5.1")).default;
+  const j = (await import("../" + modo.modulo + "?v=18.5.2")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

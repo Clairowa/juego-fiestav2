@@ -1,4 +1,4 @@
-import { alarma } from "./ciclo.js?v=18.5.1";
+import { alarma } from "./ciclo.js?v=18.5.2";
 // Motor general de juegos (Etapa 6): rondas, reloj, quién respondió y ranking. No sabe de Firebase ni de ningún juego concreto:
 // cada modo aporta sus reglas (games/<modo>.js) y cada modalidad su transporte (transport-online.js / transport-local.js).
 export const RONDAS_POR_DEFECTO = 10, RONDAS_MAX = 30;

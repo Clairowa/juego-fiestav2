@@ -1,9 +1,9 @@
-import { arte, portada } from "./portada.js?v=18.5.1";
-import { el } from "./dom.js?v=18.5.1";
-import { cargarModos, seleccionar } from "./catalog.js?v=18.5.1";
-import { ir, regresar, sinMovimiento } from "./navigation.js?v=18.5.1";
-import { controlesRapidos } from "./menu.js?v=18.5.1";
-import { estado } from "./state.js?v=18.5.1";
+import { arte, portada } from "./portada.js?v=18.5.2";
+import { el } from "./dom.js?v=18.5.2";
+import { cargarModos, seleccionar } from "./catalog.js?v=18.5.2";
+import { ir, regresar, sinMovimiento } from "./navigation.js?v=18.5.2";
+import { controlesRapidos } from "./menu.js?v=18.5.2";
+import { estado } from "./state.js?v=18.5.2";
 
 const clave = "fiesta-favoritos";
 const favoritos = new Set();
@@ -140,7 +140,6 @@ export async function pintarCatalogo(app, datos, contexto) {
       favorito(ficha,true));
     return;
   }
-  const tabs = el("div",{class:"cat-tabs"});
   const filtros = el("div",{class:"cat-filtros"});
   const fila = el("div",{class:"cat-fila"});
   const grid = el("div",{class:"cat-grid"});
@@ -159,9 +158,9 @@ export async function pintarCatalogo(app, datos, contexto) {
   function pintar(){
     slider?.cerrar();
     slider=undefined;
-    for (const b of tabs.children) b.setAttribute("aria-pressed",String(b.value===vista.modalidad));
     const juegos=disponibles();
     const etiquetas=["Todos","Favoritos","Express",...new Set(juegos.flatMap(m=>m.etiquetas||[]))];
+    if (!etiquetas.includes(vista.filtro)) vista.filtro="Todos";
     filtros.replaceChildren(...etiquetas.map(t=>{
       const b=boton("",()=>{vista.filtro=t;vista.desplazamiento=filtros.scrollLeft;pintar();guardar();},t);
       b.setAttribute("aria-pressed",String(t===vista.filtro));
@@ -176,18 +175,7 @@ export async function pintarCatalogo(app, datos, contexto) {
     }
     rejilla();
   }
-  for (const [id,nombre] of [["local","Un celular"],["online","En línea"]]) {
-    const b=boton("",()=>{
-      if (vista.modalidad===id) return;
-      estado.modalidad=vista.modalidad=id;
-      vista.filtro="Todos";
-      vista.indice=vista.desplazamiento=0;
-      pintar();guardar();
-    },nombre);
-    b.value=id;
-    tabs.append(b);
-  }
-  raiz.append(tabs,filtros,fila,grid);
+  raiz.append(filtros,fila,grid);
   pintar();
   if (vista.y) requestAnimationFrame(()=>{if(contexto.vigente()) window.scrollTo(0,vista.y);});
 }

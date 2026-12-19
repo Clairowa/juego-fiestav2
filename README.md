@@ -14,7 +14,9 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 
 ## Los doce juegos
 
-**El impostor** y **Bomba de palabras** se juegan en persona con un solo celular. **Fiesta Cards** es exclusivo de las salas en línea. Los demás admiten ambas modalidades.
+- **Un solo celular** · El impostor, Bomba de palabras, Palabra prohibida, Charadas y ¿Quién soy?
+- **En línea** · Fiesta Cards, ¿Cuánto me conoces? y Dibuja y adivina.
+- **Ambas modalidades** · ¿Quién es más probable?, Yo nunca nunca, Verdad o reto y A o B.
 
 | Juego | Personas | Cómo se juega y cómo termina |
 |---|---:|---|
@@ -52,7 +54,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.5.1
+## Novedades de la versión 18.5.2
 
-- El impostor y Bomba de palabras se juegan exclusivamente con un solo celular.
-- La guía y las salas muestran las modalidades disponibles para cada juego.
+- El catálogo muestra directamente los juegos de la modalidad elegida, sin repetir el selector.
+- Hay nueve juegos para compartir el celular y siete para salas en línea. Cuatro funcionan en ambas modalidades.

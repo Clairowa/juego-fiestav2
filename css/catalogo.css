@@ -28,6 +28,7 @@
   width: 37px; height: 37px; display: grid; place-items: center; font-size: 30px;
 }
 .fiesta-catalogo .ico { width: 20px; height: 20px; display:block; stroke: currentColor; stroke-width:2; fill:none; }
+.fiesta-catalogo header + .cat-filtros { margin-top:14px; }
 .cat-tabs { margin: 19px 0 9px; }
 .cat-tabs button { flex:1; min-height:41px; }
 .cat-tabs button[aria-pressed=true] { background: var(--sun); color: var(--sobre-color); }
