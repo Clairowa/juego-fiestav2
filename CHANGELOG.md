@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 17.4.0 — Más estilos en el vestidor
+- Hombre y Mujer tienen siete peinados cada uno. Azar respeta la selección.
+- Prueba cinco peinados, cinco animales, cinco polos, cuatro accesorios y tres lentes nuevos.
+- El personaje reacciona a los cambios de aspecto y respeta la preferencia de movimiento reducido.
+
 ## 17.3.0 — Mi personaje
 - Personaliza tu personaje de cuerpo entero con paletas laterales y una fila deslizable de opciones.
 - Alterna entre persona y animal, prueba atuendos y mira cómo quedas con tu grupo antes de guardar.

@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cast, encode, decode, limits } from "../js/portrait.js?v=17.3.0";
+import { cast, encode, decode, limits, alAzar, estilosDisponibles, peinados } from "../js/portrait.js?v=17.4.0";
 import {
   normalizar,
   paraSala,
   desdeSala,
   svg,
-} from "../js/characters.js?v=17.3.0";
+} from "../js/characters.js?v=17.4.0";
 test("Piezas de retrato conservadas en el perfil y la sala", () => {
   for (const base of cast)
     for (const [k, n] of Object.entries(limits))
@@ -34,7 +34,7 @@ test("Rechaza índices fuera de rango y texto arbitrario", () => {
     assert.equal(decode({ cuerpo: "retrato1", color }), null);
 });
 
-import { personajeAlAzar } from "../js/local-game.js?v=17.3.0";
+import { personajeAlAzar } from "../js/local-game.js?v=17.4.0";
 test("Los perfiles antiguos y las salas usan el mismo retrato moderno", () => {
   const viejo = {cuerpo:"gato",color:"naranja",objeto:null};
   assert.equal(decode(normalizar(viejo)).pet,1);
@@ -66,4 +66,31 @@ test("Los retratos mantienen el dibujo tras recorrer muchas combinaciones", () =
     for (let bg = 0; bg < limits.bg; bg++)
       svg(encode({ ...cast[0], shirt, bg }));
   assert.equal(svg(base), antes);
+});
+
+test("Cada lista de peinados es independiente y Azar conserva la selección",()=>{
+  const todos=Object.values(peinados).flat();
+  assert.deepEqual(todos.sort((a,b)=>a-b),Array.from({length:limits.style},(_,i)=>i));
+  for(const lista of Object.values(peinados)) for(const style of lista){
+    const base={...cast[1],style};
+    assert.deepEqual(estilosDisponibles(base),lista);
+    for(let i=0;i<lista.length;i++){
+      const aleatorio=alAzar(base,()=>(i+.5)/lista.length);
+      assert.equal(aleatorio.style,lista[i]);
+      assert.equal(aleatorio.pet,0);
+    }
+  }
+  assert.deepEqual(estilosDisponibles(cast[0]),todos);
+});
+
+test("Los cosméticos conservan los códigos anteriores y caben en el perfil y la sala",()=>{
+  const anterior={cuerpo:"retrato1",color:"011111101351"};
+  assert.deepEqual(encode(decode(anterior)),anterior);
+  for(const pet of [0,1]){
+    const nuevo={...cast[1],pet,style:13,hat:12,lens:8,print:13};
+    const sala=paraSala(encode(nuevo));
+    assert.equal(sala.color.length,12);
+    assert.deepEqual(decode(desdeSala(sala)),nuevo);
+    assert.equal(decode({...sala,color:"0e"+sala.color.slice(2)}),null);
+  }
 });

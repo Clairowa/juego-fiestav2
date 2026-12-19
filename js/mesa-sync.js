@@ -1,4 +1,4 @@
-import { pantalla } from "./mesa.js?v=17.3.0";
+import { pantalla } from "./mesa.js?v=17.4.0";
 
 // El mazo y los participantes solo se publican al abrir la partida.
 // Son privados del anfitrión y se recuperan juntos cuando cambia el mando.

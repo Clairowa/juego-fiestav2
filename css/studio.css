@@ -289,7 +289,7 @@ small:empty {
 .centro {display:flex;align-items:center;justify-content:center;flex-direction:column;flex:1;min-height:268px;gap:6px}
 .modelo,.modelo:active {width:69%;height:clamp(205px,calc(100dvh - 385px),384px);padding:0;background:none;border:none;box-shadow:none;position:relative}
 .modelo span {display:block;height:100%}
-.modelo::after {content:"¡Holaaa!";position:absolute;top:4%;right:6%;padding:3px 8px;background:var(--panel);border:var(--edge);border-radius:11px 11px 11px 0;font:14px PartyTitle}
+.modelo.saluda::after {content:"¡Holaaa!";position:absolute;top:4%;right:6%;padding:3px 8px;background:var(--panel);border:var(--edge);border-radius:11px 11px 11px 0;font:14px PartyTitle}
 .nombre {background:var(--sun);color:var(--sobre-color);border:var(--edge);box-shadow:0 2px var(--linea);border-radius:30px;display:flex;align-items:center;max-width:62%;padding:0 10px}
 .nombre input {width:100%;min-width:0;height:36px;padding:0;border:none;background:none;text-align:center;font:18px PartyTitle;cursor:text}
 .nombre input::placeholder {color:inherit;opacity:.8}
@@ -353,4 +353,26 @@ small:empty {
  .modelo.saluda::after,.muestra svg,.colores .tono i {animation:hop .25s ease-out}
  @keyframes respirar {50%{transform:translateY(-2px)}}
  @keyframes saludar {25%,75%{transform:rotate(-127deg)}50%{transform:rotate(-91deg)}}
+}
+
+/* El efecto vive en la vista nueva y se descarta al cambiar de pieza. */
+.modelo i {display:none}
+@media(prefers-reduced-motion:no-preference){
+ .modelo .atuendo .actor,.modelo .cambio .actor {transform-origin:60px 144px;animation:probar .39s ease-out}
+ .modelo .atuendo .actor {animation:estreno .55s ease-in-out}
+ .modelo i {display:block;position:absolute;pointer-events:none;opacity:0;left:9%;top:57%;
+   color:var(--sun);font:clamp(24px,8vw,38px) sans-serif;-webkit-text-stroke:1.5px var(--sobre-color);
+   animation:destello-prenda .47s .06s ease-out}
+ .modelo i+i {left:auto;right:7%;top:40%;color:var(--pink);animation-delay:.14s}
+ @keyframes probar {25%{transform:translateY(-6px) rotate(-5deg)}65%{transform:rotate(3deg)}}
+ @keyframes estreno {
+   15%{transform:scale(1.06,.9)}
+   48%{transform:translateY(-10px) rotate(7deg) scale(.97,1.04)}
+   76%{transform:rotate(-3deg) scale(1.04,.96)}
+ }
+ @keyframes destello-prenda {
+   0%{opacity:0;transform:scale(.2) rotate(-35deg)}
+   35%{opacity:1;transform:translateY(-8px) scale(1.2)}
+   100%{opacity:0;transform:translateY(-30px) rotate(45deg) scale(.5)}
+ }
 }

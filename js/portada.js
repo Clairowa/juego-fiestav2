@@ -1,4 +1,4 @@
-import { el, conSvg } from "./dom.js?v=17.3.0";
+import { el, conSvg } from "./dom.js?v=17.4.0";
 
 export const arte = m => conSvg("span",{class:"cat-arte","aria-hidden":"true"},m.ilustracion);
 export function portada(m, abrir, extra, subtitulo=m.guia.jugadores+" jugadores") {

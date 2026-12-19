@@ -1,14 +1,14 @@
-import { avisoAdultos } from "./ajustes-partida.js?v=17.3.0";
-import { podioVivo } from "./podio.js?v=17.3.0";
-import { compartir } from "./resumen.js?v=17.3.0";
-import { barraSocial } from "./social.js?v=17.3.0";
-import { el, conSvg } from "./dom.js?v=17.3.0";
-import { svg, desdeSala } from "./characters.js?v=17.3.0";
-import { ir } from "./navigation.js?v=17.3.0";
-import { olvidarSala } from "./state.js?v=17.3.0";
-import * as S from "./rooms.js?v=17.3.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=17.3.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=17.3.0";
+import { avisoAdultos } from "./ajustes-partida.js?v=17.4.0";
+import { podioVivo } from "./podio.js?v=17.4.0";
+import { compartir } from "./resumen.js?v=17.4.0";
+import { barraSocial } from "./social.js?v=17.4.0";
+import { el, conSvg } from "./dom.js?v=17.4.0";
+import { svg, desdeSala } from "./characters.js?v=17.4.0";
+import { ir } from "./navigation.js?v=17.4.0";
+import { olvidarSala } from "./state.js?v=17.4.0";
+import * as S from "./rooms.js?v=17.4.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=17.4.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=17.4.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
 function avatar(p) {
   return conSvg(
@@ -17,7 +17,7 @@ function avatar(p) {
     svg(desdeSala(p.character), p.name),
   );
 }
-import { participantes, GAME } from "../games/fiesta-cards.js?v=17.3.0";
+import { participantes, GAME } from "../games/fiesta-cards.js?v=17.4.0";
 const tipos = {
   voto: [
     "☝️",

@@ -41,34 +41,47 @@ export const cast = [
 // Orden estable del formato retrato1. Solo índices de paleta y piezas, nunca SVG desde la sala.
 export const limits = {
   pet: 2,
-  style: 9,
+  style: 14,
   skin: 6,
   fur: 6,
   dye: 6,
   eye: 9,
   mouth: 9,
-  hat: 9,
-  lens: 6,
+  hat: 13,
+  lens: 9,
   shirt: 8,
   bg: 8,
-  print: 9,
+  print: 14,
 };
+// Cada índice conserva un carácter. Los perfiles anteriores mantienen sus 12 dígitos.
+export const peinados = {
+  Hombre: [0,2,5,6,8,9,10],
+  Mujer: [1,3,4,7,11,12,13],
+};
+export const estiloActual = estilo => peinados.Mujer.includes(estilo) ? "Mujer" : "Hombre";
+export const estilosDisponibles = o => o.pet
+  ? Array.from({length:limits.style},(_,i)=>i) : peinados[estiloActual(o.style)];
+export function alAzar(o,random=Math.random) {
+  const estilos=estilosDisponibles(o);
+  return Object.fromEntries(Object.entries(limits).map(([k,n])=>[k,
+    k==="pet" ? o.pet : k==="style" ? estilos[Math.floor(random()*estilos.length)] : Math.floor(random()*n)]));
+}
 export const encode = (o) => ({
   cuerpo: "retrato1",
   color: Object.keys(limits)
-    .map((k) => o[k])
+    .map((k) => o[k].toString(36))
     .join(""),
 });
 export function decode(sel) {
   if (
     sel?.cuerpo !== "retrato1" ||
     typeof sel.color !== "string" ||
-    !/^\d{12}$/.test(sel.color)
+    !/^[0-9a-z]{12}$/.test(sel.color)
   )
     return null;
   const o = {};
   for (const [i, k] of Object.keys(limits).entries()) {
-    const v = Number(sel.color[i]);
+    const v = parseInt(sel.color[i],36);
     if (v >= limits[k]) return null;
     o[k] = v;
   }
@@ -79,6 +92,7 @@ export function portrait(o, piezas = false) {
   const { pet, style: s, eye, mouth, hat, lens } = o,
     f = pet ? palettes.fur[o.fur] : palettes.skin[o.skin],
     h = palettes.dye[o.dye];
+  const oro = forma => '<g stroke="#ffdf55">'+forma+"</g>";
   const path = (d, c = "none", sw = 2.6) =>
       '<path d="' + d + '" fill="' + c + '" stroke-width="' + sw + '"/>',
     oval = (x, y, r, t, c, sw = 0) =>
@@ -112,10 +126,21 @@ export function portrait(o, piezas = false) {
         path("M25 52Q4 24 23 21Q39 20 43 48Z",f)+path("M19 26L33 26Q20 9 19 26",ink),
         oval(37,32,15,16,f,3),
         path("M19 57L9 19L43 41Z",f)+path("M18 41L14 26L31 38Z","#fff0d7",0),
+        // Venado, ajolote, león, vaquita y murciélago.
+        path("M40 37Q19 36 20 12M21 24L10 17M26 30L33 13","#0000",6)+path("M34 46Q9 49 10 31Q29 29 34 46Z",f),
+        path("M28 71Q-1 77 20 59Q-8 45 21 46Q2 14 31 37Z","#ff7fa6"),
+        path("M60 14Q43 1 35 18Q12 12 15 35Q-3 44 11 61Q1 78 22 86Q28 104 48 94L60 98","#cd6537"),
+        path("M40 37Q12 43 19 15Q23 27 43 23Z","#ffdb75")+path("M34 44Q17 25 6 43Q16 59 34 44Z",ink),
+        path("M26 72Q7 53 10 7Q43 18 42 39Z",f)+path("M25 49L16 19L36 37Z","#fc99ba",0),
       ][s],
     );
     front =
       pair(oval(46, 80, 26, 13, "#fff0d7")) + oval(60, 84, 28, 11, "#fff0d7");
+    if (s === 9) front+=pair(oval(35,48,3,3,"white")+oval(42,43,2,2,"white"));
+    if (s === 10) front=pair(oval(34,71,8,4,"#fc86a1"));
+    if (s === 11) front+=pair(path("M42 75L25 72M42 79L24 80","none",1.6));
+    if (s === 12) front=path("M24 49Q27 30 48 29Q55 53 24 49",ink,0)+oval(60,80,25,14,"#ffb2bc");
+    if (s === 13) front+=pair(path("M38 74L45 74L42 82Z","white",1.4));
     if (s === 6) front += pair(oval(30,69,8,7,"#ff7456"));
     if (s === 7) front = oval(60,78,28,14,"#d6ef94") + pair(oval(55,69,1.6,2,ink));
     if (s === 8) front += pair(path("M29 53Q45 42 56 60L54 68Q35 80 26 63Z","#665570",0));
@@ -128,6 +153,9 @@ export function portrait(o, piezas = false) {
       behind =
         path("M18 91Q8 21 57 19Q111 15 102 91Q89 107 18 91Z", h) + behind;
     if (s === 4) behind += pair(oval(28, 28, 15, 15, h, 3));
+    if(s===11) behind+=pair(oval(21,66,14,30,h,3)+oval(21,44,9,5,"#ff84b1",2));
+    if(s===12) behind+=pair(path("M43 23Q10 25 14 81L9 92Q32 102 41 87Z",h));
+    if(s===13) behind+=oval(60,19,20,15,h,3)+oval(60,27,23,5,"#31d3ca",2);
     front =
       path(
         [
@@ -140,6 +168,11 @@ export function portrait(o, piezas = false) {
           "M19 58Q10 29 28 25L22 12L47 21L61 7L70 20L92 13L91 29Q108 33 99 59L84 43L73 48L60 37L39 48L32 42Z",
           "M18 65Q8 19 60 14Q111 21 102 66Q78 48 61 30Q45 49 18 65Z",
           "M18 57Q8 35 22 25Q17 13 37 18Q43 3 60 16Q75 3 84 17Q103 11 99 33Q110 45 99 58L87 46Q78 52 68 43Q57 53 49 43Q34 54 30 46Z",
+          "M19 56Q9 28 34 22Q69 24 88 6Q111 28 91 41L96 58L81 40Q47 55 34 38Z",
+          "M19 57Q11 21 45 24L55 7L64 18L77 6L76 23Q108 26 100 59L87 40H33Z",
+          "M20 63Q5 14 60 18Q114 13 100 63L88 41Q65 50 60 30Q52 49 32 41Z",
+          "M21 71Q5 13 61 15Q114 20 98 74L87 43Q75 41 65 30Q49 52 28 50Z",
+          "M22 56Q12 20 59 18Q107 18 99 55Q73 47 53 29Q42 49 22 56Z",
         ][s],
         h,
       ) + path("M32 30Q37 25 46 25", "none", 0);
@@ -187,6 +220,9 @@ export function portrait(o, piezas = false) {
     : "";
   if (lens === 4) glasses = pair(path("M23 50L54 56Q55 81 33 71Z","#b99af6bb"))+path("M54 58H66");
   if (lens === 5) glasses = path("M23 54H97L91 70H70L60 62L50 70H29Z","#234569")+pair(path("M32 65L41 56M42 65L51 56","#65fff2",0));
+  if(lens===6) glasses=pair(path("M42 73C7 54 36 44 42 56C51 42 72 57 42 73Z","#ff6592bb"))+path("M56 60H64");
+  if(lens===7) glasses=pair(path("M24 54L55 51L53 68L31 69Z","#47e3d977")+path("M32 62L37 56","white",2))+path("M55 57H65");
+  if(lens===8) glasses=oval(77,62,14,14,"#ffe46755",3)+path("M90 66Q98 82 85 90","none",2);
   let cap = [
     "",
     path("M35 34L60 7L85 34Z", "#ffca36") +
@@ -205,6 +241,10 @@ export function portrait(o, piezas = false) {
     path("M23 37Q28 11 60 12Q93 11 97 37Z","#24caba")+path("M20 34H100L106 45H14Z","#62edd9")+oval(60,11,8,8,"#ffda55",2),
     pair(path("M28 38L20 17Q41 20 39 34Z","#fe6964")+oval(25,35,6,6,"#ffcd33",2)),
     path("M18 40Q16 13 60 16Q90 11 99 35L72 42Z","#c392ff")+path("M58 16L62 9","none",5)+oval(78,29,5,5,"white"),
+    path("M34 34L30 9H90L86 34Z",ink)+path("M32 25H88V33H32Z","#fe6060",0)+path("M21 34H99","none",7),
+    path("M21 39Q58 25 99 39L99 48Q60 36 21 48Z","#fd5856")+oval(60,38,7,7,"white",2),
+    oval(60,13,33,8,"none",7)+oro(oval(60,13,33,8,"none",3.5)),
+    path("M17 42L14 29L24 26L21 12L39 15L45 30H75L81 15L99 12L96 26L106 29L103 42Z","#65c7ff")+path("M26 31L31 22L36 32M84 32L89 22L94 31","#ffadd0",2),
   ][hat];
   const design = [
     "",
@@ -221,6 +261,11 @@ export function portrait(o, piezas = false) {
     path("M60 118Q37 100 52 100Q58 99 60 105Q67 94 73 104Q74 109 60 118Z","#ff5269",2),
     path("M33 103H87L91 109H29Z",ink,0)+path("M39 111H81L74 116H46Z","#fff",0),
     oval(60,109,9,9,"#ffca37",2)+pair(oval(57,107,1,2,ink))+path("M55 111Q60 116 65 111","none",1.8),
+    path("M30 105L44 96L79 119L65 122Z","#ff4058",1.5)+path("M42 98L74 119","white",2),
+    oval(60,110,8,8,"#a88cff",2)+oro(path("M51 108Q37 121 61 113Q84 105 69 106","none",3)),
+    path("M47 100H73V117H66V112H54V117H47Z","#51e0b7",2)+pair(oval(55,106,2,2,ink)),
+    path("M60 98L72 109L60 121L48 109Z","#5de0ff",2)+path("M52 109L60 102L63 109Z","white",0),
+    oval(60,110,10,10,"white",2)+path("M60 104L66 108L64 115H56L54 108Z",ink,0)+path("M60 100V105M51 107L55 109M65 109L69 107M56 114L54 119M64 114L66 119","none",1.5),
   ][o.print];
   const head =
     path("M20 62C20 14 100 14 100 62C100 109 20 109 20 62Z", f, 3.3) +

@@ -1,18 +1,18 @@
-import { expresion, ganadores } from "./figuras.js?v=17.3.0";
-import { podioVivo } from "./podio.js?v=17.3.0";
-import { compartir, podio } from "./resumen.js?v=17.3.0";
-import { cargarEventos } from "./dinamica.js?v=17.3.0";
-import { prepararEventos } from "./eventos-mesa.js?v=17.3.0";
-import { insignia } from "./insignias.js?v=17.3.0";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=17.3.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=17.3.0";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=17.3.0";
-import { el, conSvg } from "./dom.js?v=17.3.0";
-import { svg } from "./characters.js?v=17.3.0";
-import { ir, regresar } from "./navigation.js?v=17.3.0";
-import { crear, mover, pantalla } from "./mesa.js?v=17.3.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=17.3.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=17.3.0";
+import { expresion, ganadores } from "./figuras.js?v=17.4.0";
+import { podioVivo } from "./podio.js?v=17.4.0";
+import { compartir, podio } from "./resumen.js?v=17.4.0";
+import { cargarEventos } from "./dinamica.js?v=17.4.0";
+import { prepararEventos } from "./eventos-mesa.js?v=17.4.0";
+import { insignia } from "./insignias.js?v=17.4.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=17.4.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=17.4.0";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=17.4.0";
+import { el, conSvg } from "./dom.js?v=17.4.0";
+import { svg } from "./characters.js?v=17.4.0";
+import { ir, regresar } from "./navigation.js?v=17.4.0";
+import { crear, mover, pantalla } from "./mesa.js?v=17.4.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=17.4.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=17.4.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -274,7 +274,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=17.3.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=17.4.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

@@ -1,15 +1,15 @@
-import { figure } from "./figuras.js?v=17.3.0";
-import { el, conSvg } from "./dom.js?v=17.3.0";
+import { figure } from "./figuras.js?v=17.4.0";
+import { el, conSvg } from "./dom.js?v=17.4.0";
 import {
   estado,
   guardarPerfil,
   guardarListaLocal,
   cargarListaLocal,
-} from "./state.js?v=17.3.0";
-import { ir, regresar } from "./navigation.js?v=17.3.0";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=17.3.0";
-import { svg, normalizar, igual } from "./characters.js?v=17.3.0";
-import { limits, cast, palettes, encode, decode } from "./portrait.js?v=17.3.0";
+} from "./state.js?v=17.4.0";
+import { ir, regresar } from "./navigation.js?v=17.4.0";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=17.4.0";
+import { svg, normalizar, igual } from "./characters.js?v=17.4.0";
+import { alAzar, estiloActual, estilosDisponibles, limits, cast, palettes, encode, decode } from "./portrait.js?v=17.4.0";
 export function frame(app, ctx) {
   app.classList.add("paper");
   ctx.alSalir(() => app.classList.remove("paper"));
@@ -17,7 +17,7 @@ export function frame(app, ctx) {
     root = host.attachShadow({ mode: "open" }),
     panel = el("section");
   root.append(
-    el("link", { rel: "stylesheet", href: "css/studio.css?v=17.3.0" }),
+    el("link", { rel: "stylesheet", href: "css/studio.css?v=17.4.0" }),
     panel,
   );
   app.append(host);
@@ -30,7 +30,7 @@ export function button(label, fn, cls = "") {
 }
 export const face = (sel, size) =>
   conSvg("span", { class: "face", style: "--size:" + size + "px" }, svg(sel));
-const designs = ["Liso", "Rayas", "Estrella", "Rayo", "Deportivo", "Capucha", "Corazón", "Banda", "Sonrisa"];
+const designs = ["Liso", "Rayas", "Estrella", "Rayo", "Deportivo", "Capucha", "Corazón", "Banda", "Sonrisa", "Blanquirroja", "Saturno", "Arcade", "Diamante", "Fútbol"];
 export function studio(app, datos, ctx) {
   const panel = frame(app, ctx),
     old = estado.perfil,
@@ -80,8 +80,7 @@ export function studio(app, datos, ctx) {
   panel.getRootNode().host.classList.add("editor-personaje");
   panel.ariaLabel=old?"Mi personaje":"Crea tu personaje";
   let grupo=false, abierto="", humano=d.pet?1:d.style, animal=d.pet?d.style:0;
-  const largos=[1,3,4,7];
-  const mujer=()=>largos.includes(d.style);
+  let cortes={Mujer:1,Hombre:0,[estiloActual(humano)]:humano};
   const guardar=button("GUARDAR",save,"y guardar");
   const volver=button("‹",()=>grupo?mostrarEditor():regresar("menu"),"regresar");
   volver.ariaLabel="Volver";
@@ -90,13 +89,12 @@ export function studio(app, datos, ctx) {
   },"tipo");
   const undo=button("↶",()=>{
     if(!history.length)return;
-    ({d,humano,animal}=history.pop());
+    ({d,humano,animal,cortes}=history.pop());
     abierto="";
-    render();
+    render("cambio");
   });
   undo.ariaLabel="Deshacer";
-  const azar=button("Azar",()=>change(Object.fromEntries(Object.entries(limits)
-    .map(([k,n])=>[k,k==="pet"?d.pet:Math.floor(Math.random()*n)]))),"azar");
+  const azar=button("Azar",()=>change(alAzar(d)),"azar");
   const barra=el("header",{},...(datos.volver?[volver]:[]),cambiarTipo,undo,azar);
   const izquierda=el("div",{class:"lateral izq"}), derecha=el("div",{class:"lateral der"});
   const modelo=button("",()=>modelo.classList.toggle("saluda"),"modelo");
@@ -133,12 +131,18 @@ export function studio(app, datos, ctx) {
       muestra,guardar,button("Seguir editando",mostrarEditor));
   }
   function change(p){
-    history.push({d,humano,animal});
+    const cambios=Object.keys(p).filter(k=>p[k]!==d[k]);
+    if(!cambios.length) {laterales();return;}
+    history.push({d,humano,animal,cortes});
     if(history.length>60) history.shift();
     d={...d,...p};
-    if(d.pet) animal=d.style; else humano=d.style;
+    if(d.pet) animal=d.style;
+    else {
+      humano=d.style;
+      cortes={...cortes,[estiloActual(humano)]:humano};
+    }
     if("pet" in p || Object.keys(p).length>1) abierto="";
-    render();
+    render(cambios.some(k=>["print","shirt","pet"].includes(k))?"atuendo":"cambio");
   }
   function paleta(k,label){
     const menu=el("div",{class:"colores"});
@@ -162,8 +166,9 @@ export function studio(app, datos, ctx) {
     izquierda.replaceChildren();
     derecha.replaceChildren();
     if(!d.pet){
-      const estilo=button("",()=>change({style:mujer()?0:1}),"estilo");
-      estilo.append(el("b",{"aria-hidden":"true"},mujer()?"♀":"♂"),mujer()?"Mujer":"Hombre"," ⇄");
+      const mujer=estiloActual(d.style)==="Mujer";
+      const estilo=button("",()=>change({style:mujer?cortes.Hombre:cortes.Mujer}),"estilo");
+      estilo.append(el("b",{"aria-hidden":"true"},mujer?"♀":"♂"),mujer?"Mujer":"Hombre"," ⇄");
       izquierda.append(estilo);
     }
     if(key==="style"){
@@ -172,11 +177,16 @@ export function studio(app, datos, ctx) {
     }
     if(key==="print") derecha.append(paleta("shirt","Color"));
   }
-  function render(){
+  function render(efecto=""){
     undo.disabled=!history.length;
     if(grupo) return mostrarGrupo();
     cambiarTipo.textContent=d.pet?"Animal ⇄":"Persona ⇄";
-    modelo.replaceChildren(conSvg("span",{},figure(encode(d))));
+    if(efecto || !modelo.firstChild){
+      modelo.classList.remove("saluda");
+      const vista=conSvg("span",{class:efecto},figure(encode(d)));
+      if(efecto) vista.append(el("i",{"aria-hidden":"true"},"✦"),el("i",{"aria-hidden":"true"},"✦"));
+      modelo.replaceChildren(vista);
+    }
     area.style.setProperty("--fondo-avatar",palettes.bg[d.bg]);
     laterales();
     const labels={style:d.pet?"Tipo":"Pelo",eye:"Ojos",mouth:"Boca",lens:"Lentes",hat:"Extras",print:"Polo",bg:"Fondo"};
@@ -189,14 +199,27 @@ export function studio(app, datos, ctx) {
     const anterior=tira.scrollLeft;
     tira.replaceChildren();
     tira.ariaLabel=labels[key];
-    for(let i=0;i<limits[key];i++){
+    const opciones=key==="style"?estilosDisponibles(d):Array.from({length:limits[key]},(_,i)=>i);
+    const nombres={
+        print:designs,
+        lens:["Sin lentes","Redondos","De sol","Rosa","Mariposa","Visor","Corazones","Retro","Monóculo"],
+        hat:["Sin accesorio","Cumpleaños","Corona","Gorra","Lazo","Audífonos","Gorro","Cuernitos","Boina","Chistera","Cinta","Halo","Casco"],
+        style:d.pet?["Gato","Conejo","Oso","Perro","Panda","Koala","Ratón","Rana","Mapache","Venado","Ajolote","León","Vaquita","Murciélago"]:
+          ["Mechón","Lacio","Rizos","Flequillo","Moñitos","Corto","Puntas","Raya al medio","Ondas","Tupé","Cresta","Coletas","Melena","Moño alto"]
+      };
+    for(const i of opciones){
       const o={...d,...(key==="style"?{hat:0,lens:0}:key==="eye"?{lens:0}:{}),[key]:i};
       const b=button(face(encode(o),58),()=>change({[key]:i}),d[key]===i?"y pick":"");
-      b.ariaLabel=key==="print"?designs[i]:labels[key]+" "+(i+1);
+      if(key==="print"){
+        const mini=b.querySelector("svg");
+        mini.setAttribute("viewBox","27 76 66 66");
+        mini.style.background=palettes.bg[d.bg];
+      }
+      b.title=b.ariaLabel=nombres[key]?.[i] || labels[key]+" "+(i+1);
       b.setAttribute("aria-pressed",d[key]===i);
       tira.append(b);
     }
-    const elegido=tira.children[d[key]];
+    const elegido=tira.children[opciones.indexOf(d[key])];
     tira.scrollLeft=Math.min(elegido.offsetLeft-4,Math.max(anterior,elegido.offsetLeft+elegido.offsetWidth-tira.clientWidth+6));
   }
   mostrarEditor();
