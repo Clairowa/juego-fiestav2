@@ -54,7 +54,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.5.2
+## Novedades de la versión 18.5.3
 
-- El catálogo muestra directamente los juegos de la modalidad elegida, sin repetir el selector.
-- Hay nueve juegos para compartir el celular y siete para salas en línea. Cuatro funcionan en ambas modalidades.
+- Tarjetas de juego renovadas, con avatares en el reparto de roles y el pase de la bomba.
+- Resultados con coronas, recuentos y una barra compartida para A o B.
+- Encuestas con cuenta atrás y participación visible, sin mostrar el voto de cada persona.

@@ -1,18 +1,18 @@
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.5.2";
-import { podioVivo } from "./podio.js?v=18.5.2";
-import { compartir, podio } from "./resumen.js?v=18.5.2";
-import { cargarEventos } from "./dinamica.js?v=18.5.2";
-import { prepararEventos } from "./eventos-mesa.js?v=18.5.2";
-import { insignia } from "./insignias.js?v=18.5.2";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.5.2";
-import { cicloPartida, alarma } from "./ciclo.js?v=18.5.2";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.5.2";
-import { el, conSvg } from "./dom.js?v=18.5.2";
-import { svg } from "./characters.js?v=18.5.2";
-import { ir, regresar } from "./navigation.js?v=18.5.2";
-import { crear, mover, pantalla } from "./mesa.js?v=18.5.2";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.5.2";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.5.2";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.5.3";
+import { podioVivo } from "./podio.js?v=18.5.3";
+import { compartir, podio } from "./resumen.js?v=18.5.3";
+import { cargarEventos } from "./dinamica.js?v=18.5.3";
+import { prepararEventos } from "./eventos-mesa.js?v=18.5.3";
+import { insignia } from "./insignias.js?v=18.5.3";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.5.3";
+import { cicloPartida, alarma } from "./ciclo.js?v=18.5.3";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.5.3";
+import { el, conSvg } from "./dom.js?v=18.5.3";
+import { svg } from "./characters.js?v=18.5.3";
+import { ir, regresar } from "./navigation.js?v=18.5.3";
+import { crear, mover, pantalla } from "./mesa.js?v=18.5.3";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.5.3";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.5.3";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -65,6 +65,7 @@ export function interfaz(
   personajes,
   ahora = Date.now,
   juego,
+  nombres = [],
 ) {
   const box = el("section", {
     class: "tarjeta ancho mesa",
@@ -193,7 +194,11 @@ export function interfaz(
       window.addEventListener("blur", rol.ocultar);
       quitarGesto = () => window.removeEventListener("blur", rol.ocultar);
       box.append(el("h1", {}, local ? "Pásale el celular a " + v.name : "Solo para ti"),
-        rol.tarjeta, el("p", {}, "Al soltar, tu rol se oculta."), rol.continuar, aviso);
+        rol.tarjeta, el("p", {}, "Al soltar, tu rol se oculta."),
+        el("div", {class:"fila-grupo"}, ...nombres.map((nombre,i) =>
+          el("span", {"aria-current":i===v.turn?"step":null, class:i<v.turn?"listo":""},
+            conSvg("span", {}, svg(personajes[i], nombre)), nombre))),
+        rol.continuar, aviso);
       return;
     }
     if (v.privado && v.actor && !abierto) {
@@ -263,9 +268,13 @@ export function interfaz(
         const texto = tarjeta.querySelector(".mecha text");
         if (texto) texto.textContent = v.letra;
       }
-      tarjeta.querySelector("h1").before(el("small",{class:"etiqueta-ronda"},"RONDA "+v.ronda+" · CATEGORÍA"));
-      tarjeta.append(el("strong",{class:"pase-actual"},"Le toca a "+v.name),
-        el("small",{},v.sigue+(local?" · Pasa el celular al responder":"")));
+
+      const pase = el("div",{class:"pase-actual"},
+        el("div",{}, el("small",{},"LE TOCA A"), el("strong",{},v.name)),
+        el("span",{},v.sigue));
+      pase.prepend(top.querySelector(".turn-avatar"));
+      top.lastChild.textContent = "Ronda " + v.ronda;
+      tarjeta.append(pase);
     }
     if (v.prohibidas)
       tarjeta.append(
@@ -290,8 +299,8 @@ export function interfaz(
         if (v.fase === "rescate") tarjeta.append(el("p",{}, "Di tres colores en cinco segundos."));
         return;
       }
-      tarjeta.append(el("aside",{class:"sorpresa",role:"status"},insignia(e.titulo),
-        el("small",{},"EVENTO"),el("strong",{},e.titulo),el("span",{},e.frases[(v.nivelEvento || 1)-1])));
+      tarjeta.append(el("aside",{class:"sorpresa",role:"status","data-evento":v.evento},insignia(e.titulo),
+        el("small",{},"SORPRESA DE RONDA"),el("strong",{},e.titulo),el("span",{},e.frases[(v.nivelEvento || 1)-1])));
     });
     if (v.dinamica) {
       const { titulo, grupo, indice } = v.dinamica;
@@ -304,7 +313,10 @@ export function interfaz(
           el("strong", {}, titulo), el("p", {}, lista[indice % lista.length])));
       }).catch(() => {}); // Un extra opcional nunca bloquea el turno.
     }
-    if (v.clock) mostrarTiempo(tarjeta, v, reloj, ahora);
+    if (v.clock) {
+      mostrarTiempo(tarjeta, v, reloj, ahora);
+      top.querySelector("strong").replaceWith(tarjeta.querySelector(".tiempo-turno"));
+    }
     box.append(tarjeta);
     if (v.trazos || v.galeria) dibujo=juego.lienzo(tarjeta,v,enviar);
     const tablero = v.panel && (previo ? actualizarTablero(previo,v) : marcador(v, personajes, local));
@@ -348,12 +360,13 @@ export function interfaz(
     if(v.actor && v.fase==="actuar") quitarGesto=juego.gestos(tarjeta,pulsar);
     box.append(acciones, aviso);
     if (tablero && (v.fase === "bomba" || v.clock)) {
-      if((v.panel.nombres.length>5 || v.fase==="actuar") && !v.panel.equipos) {
+      if((v.panel.nombres.length>5 || ["actuar","bomba"].includes(v.fase)) && !v.panel.equipos) {
         const sencillo=v.panel.tipo==="vidas"?v.name+" · "+v.panel.valores[v.turn]+" vidas":
           "Lidera "+v.panel.nombres[v.panel.valores.indexOf(Math.max(...v.panel.valores))];
         const resumen=v.panel.tipo!=="vidas" && v.panel.valores.filter(x=>x===Math.max(...v.panel.valores)).length>1?"Empate":sencillo;
         box.append(el("details",{class:"tabla-compacta"},el("summary",{},resumen+" · Ver marcador"),tablero));
-      } else box.append(tablero);
+      } else if (v.prohibidas) top.after(tablero);
+      else box.append(tablero);
     }
     if(v.fin) {
       if(v.momentos?.length) box.append(el("section",{class:"momento"},el("strong",{},"Momentos de la partida"),
@@ -378,7 +391,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=18.5.2")).default;
+  const j = (await import("../" + modo.modulo + "?v=18.5.3")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};
@@ -447,7 +460,7 @@ export async function localMesa(
         if (fin) preparar();
         else ir("menu");
       },
-      grupo.map((j) => j.personaje), Date.now, j,
+      grupo.map((j) => j.personaje), Date.now, j, s.names,
     );
     function paso(rev, a, t) {
       if (!ciclo.vigente()) return;

@@ -1,5 +1,5 @@
-import { el } from "./dom.js?v=18.5.2";
-import { insignia } from "./insignias.js?v=18.5.2";
+import { el } from "./dom.js?v=18.5.3";
+import { insignia } from "./insignias.js?v=18.5.3";
 
 export const avisoConsulta = "Puede salir una encuesta de 5 s. Solo se muestran nombres si todos aceptan. Si no votas, se conserva el secreto.";
 
@@ -29,6 +29,7 @@ export function consultar(f, evento, canal, avatar) {
   function terminar(revelar = false) {
     if (cerrado) return;
     cerrado = true;
+    zona.classList.remove("votando");
     if (siguiente) siguiente.disabled = false;
     detener();
     cuerpo.replaceChildren(el("strong",{role:"status"},revelar ? "¡Se supo!" : "El secreto queda a salvo"));
@@ -39,7 +40,10 @@ export function consultar(f, evento, canal, avatar) {
   }
   const salvar = () => terminar(false);
   function votar(fin, enviar) {
+    zona.classList.add("votando");
     const tiempo = el("b", {});
+    const barra = el("progress",{max:5,value:5,"aria-label":"Segundos para votar"});
+    const personas = grupo.map(j=>el("span",{},avatar(j),j.name));
     const aceptar = boton("Que se sepa",() => elegir(true),"play");
     const negar = boton("Que se salve",() => elegir(false));
     function elegir(si) {
@@ -50,12 +54,16 @@ export function consultar(f, evento, canal, avatar) {
     }
     const pregunta = {traidor:"¿Revelamos quién dijo que sí?",santo:"¿Revelamos quién dijo que nunca?",
       complices:"¿Revelamos a las dos personas?",pasado:"¿Revelamos quién lleva tres síes?",rarito:"¿Revelamos quién votó distinto?"};
-    cuerpo.replaceChildren(el("strong",{},pregunta[evento.id]),tiempo,aceptar,negar);
+    cuerpo.replaceChildren(el("strong",{},pregunta[evento.id]),barra,tiempo,el("div",{class:"fila-grupo"},...personas),aceptar,negar);
     let previo;
     const tick = () => {
       const s = Math.max(0,Math.ceil((fin-f.ahora())/1000));
       const estado = s+" s · "+Object.keys(marcas).length+" de "+ids.length+" votos";
-      if (estado !== previo) tiempo.textContent = previo = estado;
+      barra.value = Math.max(0,(fin-f.ahora())/1000);
+      if (estado !== previo) {
+        tiempo.textContent = previo = estado;
+        personas.forEach((n,i)=>n.classList.toggle("listo",!!marcas[ids[i]]));
+      }
       if (!s) {
         clearInterval(reloj);
         if (!canal) elegir(false);
@@ -67,6 +75,7 @@ export function consultar(f, evento, canal, avatar) {
     return () => { aceptar.disabled = negar.disabled = true; };
   }
   function pasar() {
+    zona.classList.remove("votando");
     if (indice === grupo.length) return terminar(unanimidad(ids,marcas,veto));
     const j = grupo[indice];
     cuerpo.replaceChildren(el("strong",{},"Pásale el celular a "+j.name),

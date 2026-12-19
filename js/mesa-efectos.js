@@ -1,7 +1,7 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=18.5.2";
-import { celebrar } from "./marcador.js?v=18.5.2";
+import { el } from "./dom.js?v=18.5.3";
+import { celebrar } from "./marcador.js?v=18.5.3";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";
@@ -27,7 +27,7 @@ export function mostrarTiempo(tarjeta, v, reloj, ahora) {
   const fin = v.clock;
   const inicio = fin - (v.duracion || 45)*1000;
   const barra = el("div", { class: "tiempo-mesa", "aria-hidden": "true" }, el("i", {}));
-  const contador = el("strong", { class: "chip suave" });
+  const contador = el("span", { class: "chip suave tiempo-turno" });
   const pista = v.pistas && el("div", {class:"pista-dibujo", role:"status"});
   if (pista) tarjeta.append(pista);
   tarjeta.prepend(contador, barra);

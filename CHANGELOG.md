@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.5.3 — Mesas, resultados y eventos
+- Tarjetas de juego renovadas, con avatares en el reparto de roles y el pase de la bomba.
+- Resultados con coronas, recuentos y una barra compartida para A o B.
+- Encuestas con cuenta atrás y participación visible, sin mostrar el voto de cada persona.
+
 ## 18.5.2 — Selección de juegos
 - El catálogo muestra directamente los juegos de la modalidad elegida, sin repetir el selector.
 - Hay nueve juegos para compartir el celular y siete para salas en línea. Cuatro funcionan en ambas modalidades.

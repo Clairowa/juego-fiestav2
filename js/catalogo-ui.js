@@ -1,9 +1,9 @@
-import { arte, portada } from "./portada.js?v=18.5.2";
-import { el } from "./dom.js?v=18.5.2";
-import { cargarModos, seleccionar } from "./catalog.js?v=18.5.2";
-import { ir, regresar, sinMovimiento } from "./navigation.js?v=18.5.2";
-import { controlesRapidos } from "./menu.js?v=18.5.2";
-import { estado } from "./state.js?v=18.5.2";
+import { arte, portada } from "./portada.js?v=18.5.3";
+import { el } from "./dom.js?v=18.5.3";
+import { cargarModos, seleccionar } from "./catalog.js?v=18.5.3";
+import { ir, regresar, sinMovimiento } from "./navigation.js?v=18.5.3";
+import { controlesRapidos } from "./menu.js?v=18.5.3";
+import { estado } from "./state.js?v=18.5.3";
 
 const clave = "fiesta-favoritos";
 const favoritos = new Set();

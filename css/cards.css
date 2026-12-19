@@ -102,3 +102,14 @@
   .fiesta .fc-avatar svg {width:34px}
   .fc-tapete .fc-card,.fiesta .mazofp {width:75px}
 }
+
+/* Tapete ovalado y mano en abanico */
+.fiesta .asientos > div:not(.activo) { border-color:transparent; box-shadow:none; background:none }
+.fiesta .asientos .activo { border-radius:24px }
+.fiesta .fc-tapete { border-radius:90px; padding-inline:24px }
+.fiesta .fc-tapete > small { max-width:230px; margin:auto }
+.fiesta .fc-mano { padding-block:20px; justify-content:safe center }
+.fc-mano:not(:has(:nth-child(6))) > .fc-card:first-child:not(:only-child) { rotate:-9deg }
+.fc-mano:not(:has(:nth-child(6))) > .fc-card:last-child:not(:only-child) { rotate:9deg }
+.fc-mano:has(:nth-child(5):last-child) > .fc-card:nth-child(2) { rotate:-4deg }
+.fc-mano:has(:nth-child(5):last-child) > .fc-card:nth-child(4) { rotate:4deg }

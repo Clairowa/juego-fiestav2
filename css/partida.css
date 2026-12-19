@@ -135,35 +135,6 @@
   right: 0;
   top: 0;
 }
-.winner {
-  margin-top: 15px;
-  font: 30px var(--title);
-}
-.winner > div {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-.winner .mini-av {
-  width: 110px;
-}
-.winner .mini-av:not(:only-child) {
-  width: 65px;
-}
-.winner > div:has(> :only-child) {
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-.winner > div:has(> :only-child):before {
-  content: "♛";
-  font: 44px/0.9 serif;
-  color: var(--sun);
-  -webkit-text-stroke: 1px var(--linea);
-  transform: rotate(-9deg);
-}
 .partida .titular {
   font-size: 24px;
 }
@@ -1687,21 +1658,6 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   font:21px var(--title);
   pointer-events:none;
 }
-#app .ab-partida[data-juego] .ab-carta {
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-  padding:10px 39px;
-  min-height:124px;
-  margin-right:-12px;
-  clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);
-}
-#app .ab-partida[data-juego] .ab-b.ab-carta {
-  margin:0 0 0 -12px;
-  clip-path:polygon(24px 0,100% 0,100% 100%,2px 100%);
-}
-#app .ab-partida[data-juego] .ab-carta:first-child { padding-left:6px }
-#app .ab-partida[data-juego] .ab-carta:last-child { padding-right:6px }
 .ab-cartas .ab-letra { width:32px; height:32px; font-size:21px; border-radius:50% }
 .ab-cartas:has([aria-pressed="true"]) [aria-pressed="false"] { opacity:.85 }
 .ab-cartas button[aria-pressed="true"]::after { right:27px; color:var(--sobre-color) }
@@ -1945,4 +1901,180 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   #app .mesa-fiesta .barra-turno .chip { max-width:none; flex:1 }
   #app .mesa-fiesta .paleta { gap:4px }
   #app .mesa-fiesta .paleta button { width:clamp(34px,13dvh,44px) }
+}
+
+/* Cabecera flotante y reparto de la mesa */
+#app :is(.partida,.mesa-fiesta)[data-juego] .barra-turno {
+  background:none; border:0; box-shadow:none; padding:0; justify-content:space-between;
+}
+.mesa-fiesta .barra-turno > strong, .mesa-fiesta .barra-turno .chip,
+.partida .barra-turno .chip {
+  border:var(--edge); border-radius:24px; box-shadow:0 2px var(--linea);
+  padding:5px 10px; background:var(--panel); color:var(--texto);
+}
+.mesa-fiesta[data-juego] .barra-turno > strong { flex:0 1 auto; font-size:15px }
+.partida .barra-turno .pronto { background:var(--mint); color:var(--sobre-color) }
+.mesa-fiesta .barra-turno .tiempo-turno { order:1; font:18px var(--title); font-variant-numeric:tabular-nums }
+.mesa-fiesta:has(.urgente) .tiempo-turno { background:var(--red); color:var(--sobre-color) }
+.fila-grupo { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; font-weight:900 }
+.fila-grupo > span { position:relative; width:clamp(48px,16vw,68px); font-size:13px; overflow-wrap:anywhere }
+.fila-grupo :is(svg,.mini-av) { display:block; width:100%; height:auto }
+.fila-grupo .listo::after {
+  content:"✓"; position:absolute; top:0; right:-2px; background:var(--mint); color:var(--sobre-color);
+  border:var(--edge); border-radius:50%; width:19px; line-height:19px;
+}
+.fila-grupo [aria-current] { background:var(--sun); color:var(--sobre-color); border-radius:18px; outline:var(--edge) }
+.mesa-fiesta .rol-secreto:not(.visible) strong::after {
+  content:"Tu rol es secreto"; display:block; color:var(--cream); font:26px var(--title);
+}
+.mesa-fiesta .rol-secreto:not(.visible) span { font:800 15px PartyBody,sans-serif }
+.mesa-fiesta[data-fase="rol"] > h1 { font-size:22px }
+.mesa-fiesta .mesa-carta .pase-actual {
+  display:flex; align-items:center; gap:9px; text-align:left; padding:9px; margin:18px auto;
+  border-radius:18px; overflow-wrap:anywhere;
+}
+.pase-actual .turn-avatar, .pase-actual svg { width:54px; height:auto; flex:none; display:block }
+.pase-actual small { font:900 11px PartyBody,sans-serif; letter-spacing:.1em }
+.pase-actual strong { display:block; font:25px var(--title) }
+.pase-actual > span:last-child { font-size:15px; border:var(--edge); border-radius:18px; padding:5px 9px; margin-left:auto }
+.mesa-fiesta .protagonista + .mesa-carta {
+  background:var(--mint); color:var(--sobre-color); border:var(--edge); border-radius:18px;
+}
+.mesa-fiesta .protagonista + .mesa-carta :is(h1,p,small) { color:inherit }
+.mesa-fiesta .predicciones button:nth-child(4n+2):not(:last-child) { background:var(--blue); color:var(--cream) }
+.mesa-fiesta .predicciones button:nth-child(4n+3):not(:last-child) { background:var(--mint) }
+.mesa-fiesta .predicciones button:not(:last-child) { min-height:76px }
+.mesa-fiesta .mesa-carta:has(.vetos) h1 { font:clamp(30px,9vw,43px)/1 var(--title); text-transform:uppercase }
+.mesa-fiesta .vetos span { font:21px/1.2 var(--title); padding-block:6px }
+.mesa-fiesta[data-fase="actuar"] .mesa-carta h1 {
+  border:var(--edge); border-radius:23px; box-shadow:var(--lift); padding:12px;
+  background:var(--pink); color:var(--sobre-color); overflow-wrap:anywhere;
+}
+.mesa-fiesta[data-fase="preguntar"] .mesa-carta p::before {
+  content:"PREGÚNTALE AL GRUPO"; display:block; letter-spacing:.1em; font:900 12px PartyBody,sans-serif;
+}
+.mesa-fiesta .papel {
+  background-color:var(--panel);
+  background-image:radial-gradient(color-mix(in srgb,var(--suave) 22%,transparent) 1px,transparent 1px);
+  background-size:14px 14px; box-shadow:var(--lift);
+}
+.mesa-fiesta .paleta { margin-top:16px }
+@media (orientation:portrait) {
+  .mesa-fiesta:is([data-fase="bomba"],[data-fase="rol"],[data-fase="preguntar"],[data-fase="actuar"],[data-fase="describe"]) {
+    min-height:88dvh; align-content:space-between;
+  }
+  .mesa-fiesta .personaje-incognito { width:clamp(145px,29dvh,228px) }
+  .mesa-fiesta .mecha > svg { width:clamp(170px,59vw,272px) }
+  .mesa-fiesta[data-fase="actuar"] .mesa-carta h1 { margin:5dvh 0 }
+}
+@media (orientation:landscape) and (max-height:530px) {
+  #app .mesa-fiesta .barra-turno:has(.tiempo-turno) { flex-wrap:wrap }
+  #app .mesa-fiesta .barra-turno:has(.tiempo-turno) .chip:not(.tiempo-turno) { order:2; max-width:100% }
+}
+
+/* Cartas, duelo y resultado de ronda */
+#app .partida[data-juego="quien-es-mas-probable"][data-fase="pregunta"] .pregunta-texto {
+  background:var(--pink); color:var(--sobre-color); text-align:left; padding:20px;
+}
+#app .partida[data-fase="pregunta"] .pregunta-texto::before { color:inherit }
+#app .partida[data-fase="pregunta"] > button.play { background:var(--sun); color:var(--sobre-color) }
+#app .desafio.verdad { background:var(--comun) }
+#app .desafio span { background:var(--cream) }
+#app .ab-partida[data-juego] .ab-cartas {
+  display:grid; grid-template-columns:100%; grid-auto-rows:1fr; background:var(--pink);
+}
+#app .ab-partida[data-juego] .ab-cartas .ab-carta {
+  width:100%; margin:0 0 -19px; padding:14px 12px 43px; gap:4px;
+  min-height:clamp(120px,22dvh,210px); background:var(--mesa); color:var(--sobre-color);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 38px),0 100%);
+}
+#app .ab-partida[data-juego] .ab-cartas .ab-b {
+  margin:-19px 0 0; padding:43px 12px 14px; background:var(--pink);
+  clip-path:polygon(0 38px,100% 0,100% 100%,0 100%);
+}
+#app .ab-partida[data-juego]:has(.ab-registro) .ab-cartas .ab-carta { min-height:106px }
+#app .ab-partida .ab-cartas .ab-carta strong { font:clamp(19px,5.5vw,27px)/1.1 var(--title); overflow-wrap:anywhere }
+#app .ab-cartas .ab-carta[aria-pressed=true] strong { text-decoration:underline }
+#app .ab-cartas .ab-carta:focus-visible strong { outline:3px solid currentColor }
+#app .ab-cartas::after { z-index:2 }
+#app .ab-partida .ab-cartas .ab-letra {
+  position:absolute; left:7px; top:7px; font-size:16px; width:24px; height:24px;
+}
+#app .ab-partida .ab-cartas .ab-b .ab-letra { top:auto; bottom:7px }
+#app .ab-partida .ab-cartas .ab-carta strong { padding-inline:22px }
+#app .ab-partida .ab-cartas .ab-b[aria-pressed=true]::after { top:auto; bottom:7px }
+.reparto-ab { display:flex; border:var(--edge); border-radius:17px; overflow:hidden; box-shadow:var(--lift); margin:12px auto }
+.reparto-ab span { background:var(--mesa); min-width:0; color:var(--sobre-color); font:15px/31px var(--title); text-align:center }
+.reparto-ab span + span { background:var(--pink) }
+.partida .ab-resultados:has(+ .ab-conteo) .ab-barra { display:none }
+.partida .confesion-total { font:24px var(--title); margin:14px 0 }
+.partida:has(.consulta-evento.votando) > :not(.consulta-evento) { pointer-events:none }
+.partida .winner {
+  display:flex; flex-direction:column-reverse; gap:5px; padding:9px; margin:14px auto;
+  border:var(--edge); border-radius:22px; box-shadow:var(--lift); background:var(--pink);
+  color:var(--sobre-color); font:25px var(--title);
+}
+.coronados { display:flex; flex-wrap:wrap; justify-content:center; gap:6px }
+.coronados .win { width:92px; overflow-wrap:anywhere; font:17px var(--title) }
+.coronados .win:not(:only-child) { width:70px }
+.coronados .win span { display:block; border:var(--edge); border-radius:16px; background:var(--cream); padding:1px 6px }
+#app .partida:has(.winner) .pregunta-texto { border:2px dashed var(--linea); rotate:none; padding:10px; font-size:19px }
+#app .partida .fila-voto { background:var(--panel); border:var(--edge); padding:4px 8px; color:var(--texto); box-shadow:0 2px var(--linea) }
+#app .partida .fila-voto.ganador, #app .partida .defensa { background:var(--sun); color:var(--sobre-color); outline:none }
+#app .partida .fila-voto .barra-voto { border:none; background:none; box-shadow:none }
+#app .partida .fila-voto .barra-voto i { background:var(--red); border-radius:12px }
+#app .partida .fila-voto .nombre { width:30%; color:inherit }
+
+/* Eventos públicos y decisiones privadas */
+.sorpresa[data-evento] {
+  background:var(--celeste-local); color:var(--sobre-color); border:var(--edge);
+  border-radius:18px; box-shadow:var(--lift); margin:8px 2px 14px; padding:13px;
+}
+.sorpresa:is([data-evento="funado"],[data-evento="guerra"],[data-evento="cero"],[data-evento="divorcio"],[data-evento="judas"],[data-evento="reincidente"]) { background:var(--red) }
+.sorpresa:is([data-evento="milagro"],[data-evento="exito"],[data-evento="sobrevive"],[data-evento="remonta"],[data-evento="limpio"],[data-evento="pacto"]) { background:var(--mint) }
+.sorpresa[data-evento] > span:last-child { grid-column:2; margin-top:0; font-weight:800 }
+.sorpresa[data-evento] .insignia { grid-row:1/4 }
+.sorpresa[data-evento] > small { font:900 11px PartyBody,sans-serif; letter-spacing:.09em }
+.partida .consulta-evento {
+  border:var(--edge); background:var(--red); color:var(--sobre-color);
+  margin:12px 4px 20px; rotate:-1deg; padding:14px;
+}
+.partida .consulta-evento[data-evento="santo"] { background:var(--mint) }
+.consulta-evento header { flex-wrap:wrap }
+.consulta-evento header::before {
+  content:"SORPRESA DE RONDA"; padding:4px 12px; background:var(--sun);
+  border:var(--edge); border-radius:22px; font:14px var(--title);
+}
+.consulta-evento header h2 {
+  flex:1 0 100%; font:clamp(30px,9vw,44px)/1 var(--title); color:var(--cream);
+  text-transform:uppercase; text-shadow:0 3px var(--ink); -webkit-text-stroke:1px var(--ink);
+}
+.partida .consulta-evento > p { color:inherit; font-weight:900 }
+.consulta-evento > div {
+  background:var(--panel); color:var(--texto); border:var(--edge); border-radius:19px; padding:12px;
+}
+.partida .consulta-evento.votando {
+  rotate:none; position:fixed; z-index:100; bottom:0; left:50%; translate:-50% 0;
+  width:min(100%,480px); max-height:96dvh; overflow:auto; background:var(--bg); color:var(--texto);
+  border-radius:24px 24px 0 0; box-shadow:0 0 0 150vmax var(--velo);
+  margin:0; padding-bottom:max(15px,env(safe-area-inset-bottom));
+}
+.consulta-evento.votando header { display:none }
+.consulta-evento.votando > div { grid-template-columns:repeat(2,minmax(0,1fr)); border:none; background:none }
+.consulta-evento.votando > div > :not(button) { grid-column:1/-1 }
+.consulta-evento.votando strong { font:23px var(--title) }
+.consulta-evento.votando progress { accent-color:var(--sun); width:100% }
+.consulta-evento.votando .play { background:var(--mint); color:var(--sobre-color) }
+.consulta-evento.votando .fila-grupo { max-height:24dvh; overflow:auto; padding:4px }
+.secreto:has(.consigna-privada)::before {
+  content:"SOLO TÚ LO VES"; display:block; margin:-20px -20px 12px; padding:10px;
+  background:var(--ink); color:var(--cream); font:17px var(--title); letter-spacing:.07em;
+}
+.secreto .consigna-privada { font:24px/1.12 var(--title); text-wrap:balance }
+.secreto .beneficio[data-tipo], .logro[data-tipo] .premio-publico {
+  background:var(--nivel); color:var(--sobre-color); border:var(--edge); border-radius:16px; padding:12px;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .consulta-evento.votando { animation:abrir-voto .2s ease-out }
+  @keyframes abrir-voto { from { transform:translateY(35px); opacity:0 } }
 }

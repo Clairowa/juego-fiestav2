@@ -1,6 +1,6 @@
-import { el, conSvg } from "./dom.js?v=18.5.2";
-import { figure, modes, icon, banderas } from "./figuras.js?v=18.5.2";
-import { gestosSala, expulsar } from "./rooms.js?v=18.5.2";
+import { el, conSvg } from "./dom.js?v=18.5.3";
+import { figure, modes, icon, banderas } from "./figuras.js?v=18.5.3";
+import { gestosSala, expulsar } from "./rooms.js?v=18.5.3";
 
 export function salaViva(codigo,uid,contexto,invitar,anunciar) {
   const gente=new Map(), lista=el("div",{class:"reparto"});
