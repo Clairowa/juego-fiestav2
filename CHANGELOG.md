@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 17.3.0 — Mi personaje
+- Personaliza tu personaje de cuerpo entero con paletas laterales y una fila deslizable de opciones.
+- Alterna entre persona y animal, prueba atuendos y mira cómo quedas con tu grupo antes de guardar.
+
 ## 17.2.0 — Ajustes ilustrados
 - Elige categoría e intensidad con botones ilustrados y revisa el nivel +18 con un interruptor.
 - La tarjeta de contenido adulto y la confirmación del grupo se adaptan a Día y Carbón.

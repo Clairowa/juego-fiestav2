@@ -259,3 +259,6 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 #app.paper{padding:0;background:var(--bg);align-items:flex-start}
 .studio-host{width:min(100%,450px);margin:auto}
 body:has(.paper) #deco{display:none}
+@media(orientation:landscape) and (max-height:520px) {
+  .studio-host.editor-personaje {width:min(100%,900px)}
+}

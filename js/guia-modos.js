@@ -1,9 +1,9 @@
-import { arte, portada, filtrarGuia } from "./portada.js?v=17.2.0";
-import { controlesRapidos } from "./menu.js?v=17.2.0";
+import { arte, portada, filtrarGuia } from "./portada.js?v=17.3.0";
+import { controlesRapidos } from "./menu.js?v=17.3.0";
 // Guía de consulta del menú. No interviene en la selección ni en las partidas.
-import { el } from "./dom.js?v=17.2.0";
-import { ir, regresar } from "./navigation.js?v=17.2.0";
-import { cargarModos } from "./catalog.js?v=17.2.0";
+import { el } from "./dom.js?v=17.3.0";
+import { ir, regresar } from "./navigation.js?v=17.3.0";
+import { cargarModos } from "./catalog.js?v=17.3.0";
 
 const modalidad = { online: "En línea", local: "Un solo celular" };
 const volver = (texto, fn) => {
@@ -78,7 +78,7 @@ export async function pintarGuiaModos(app, datos = {}, contexto) {
     const zona=el("div",{class:"guia-eventos"});
     contenedor.querySelector(".guia-detalle").after(zona);
     try {
-      const guia=await import("./guia-eventos.js?v=17.2.0");
+      const guia=await import("./guia-eventos.js?v=17.3.0");
       await guia.mostrarEventos(zona,[m]);
     } catch { zona.remove(); }
     return;
@@ -95,7 +95,7 @@ export async function pintarGuiaModos(app, datos = {}, contexto) {
     if(tab!=="Juegos") {
       const area=el("div",{class:"guia-eventos"},"Cargando…");
       zona.replaceChildren(area);
-      import("./guia-eventos.js?v=17.2.0").then(g=>g.mostrarEventos(area,modos,tab))
+      import("./guia-eventos.js?v=17.3.0").then(g=>g.mostrarEventos(area,modos,tab))
         .catch(()=>{area.textContent="No se pudo cargar la sección.";});
       return;
     }

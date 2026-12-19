@@ -1,4 +1,4 @@
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=17.2.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=17.3.0";
 function vista(s) {
   const nombre=s.names[s.i];
   if (s.phase==="inicio") return {title:"¿Quién pone las identidades?",buttons:["Al azar","Entre amigos"]};
