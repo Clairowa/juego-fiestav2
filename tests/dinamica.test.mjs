@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { premios, sorpresa } from "../js/dinamica.js?v=18.7.0";
-import ab from "../games/a-o-b.js?v=18.7.0";
-import nunca from "../games/yo-nunca-nunca.js?v=18.7.0";
-import quien from "../games/quien-es-mas-probable.js?v=18.7.0";
-import reto from "../games/verdad-o-reto.js?v=18.7.0";
+import { premios, sorpresa } from "../js/dinamica.js?v=18.8.0";
+import ab from "../games/a-o-b.js?v=18.8.0";
+import nunca from "../games/yo-nunca-nunca.js?v=18.8.0";
+import quien from "../games/quien-es-mas-probable.js?v=18.8.0";
+import reto from "../games/verdad-o-reto.js?v=18.8.0";
 const jugadores = ["Ana", "Leo", "Sol"].map((name) => ({ id: name, name }));
 const resumen = (j, respuestas) =>
   premios(j, { jugadores, historial: [{ respuestas }] });
@@ -39,9 +39,9 @@ test("Verdad o reto cuenta elecciones de ambos formatos y excluye pases", () => 
 
 import { readFileSync } from "node:fs";
 const eventos = JSON.parse(readFileSync(new URL("../data/content/eventos.json", import.meta.url)));
-import { detectar } from "../js/dinamica.js?v=18.7.0";
-import { unanimidad } from "../js/consulta.js?v=18.7.0";
-import { eventoMesa } from "../js/eventos-mesa.js?v=18.7.0";
+import { detectar } from "../js/dinamica.js?v=18.8.0";
+import { unanimidad } from "../js/consulta.js?v=18.8.0";
+import { eventoMesa } from "../js/eventos-mesa.js?v=18.8.0";
 const cuatro = [...jugadores,{id:"Eva",name:"Eva"}];
 const si = {Ana:true, Leo:false, Sol:false, Eva:false};
 const ronda = (respuestas, q = 0) => ({q,respuestas});
@@ -92,7 +92,7 @@ test("Pares, votos mutuos y rachas solo cuando hay evidencia suficiente",()=>{
   assert.equal(detectar(reto,cuatro,[t,t,t],true).id,"texto");
 });
 test("Catálogo por intensidad y eventos de mesa sin repetir",()=>{
-  assert.equal(new Set(Object.values(eventos).map(e=>e.juego)).size,8);
+  assert.equal(new Set(Object.values(eventos).map(e=>e.juego)).size,12);
   for(const e of Object.values(eventos)){
     assert.ok(e.cuando && e.titulo && e.frases.every(Boolean));
     assert.equal(new Set(e.frases).size,3);
@@ -110,5 +110,62 @@ test("Catálogo por intensidad y eventos de mesa sin repetir",()=>{
     estado.eventos.ronda+=4;
     eventoMesa(antes,estado,10);
     assert.equal(estado.evento,undefined);
+  }
+});
+
+import { eventoCartas } from "../js/dinamica.js?v=18.8.0";
+import { ataques } from "../games/fiesta-cards.js?v=18.8.0";
+
+test("Las sorpresas de los clásicos no identifican votos privados",()=>{
+  const cinco=[...cuatro,{id:"Luz",name:"Luz"}];
+  for(const [j,grupo,respuestas,id] of [
+    [quien,cuatro,{grupo:["Leo","Eva"]},"gemelos"],
+    [nunca,cuatro,{Ana:true,Leo:false,Sol:true,Eva:false},"mitades"],
+    [ab,cinco,{Ana:"A",Leo:"B",Sol:"B",Eva:"A",Luz:"A"},"recuento"]
+  ]) assert.deepEqual(detectar(j,grupo,[ronda(respuestas)],!respuestas.grupo),{id,implicados:[]});
+  assert.equal(detectar(reto,cuatro,[ronda({Ana:"dare"}),ronda({Leo:"truth"}),ronda({Ana:"truth"})],true).id,"volteo");
+  assert.equal(detectar(nunca,cuatro,[ronda({Ana:true,Leo:false})],true),undefined);
+});
+
+test("Solo al cerrar el turno se reconoce la hazaña, nunca por el texto secreto",()=>{
+  const actor={i:0,points:[0,0],phase:"actuar"};
+  const pregunta={phase:"preguntar",points:[0,0],end:61000};
+  for(const [antes,estado,id,ahora=1000] of [
+    [{...actor,racha:3,points:[3,0]},{phase:"listo"},"oscar"],
+    [actor,{phase:"fin"},"doblaje"],
+    [{phase:"dibujar"},{phase:"cuadro",premio:3,trazos:["a"]},"museo"],
+    [{phase:"dibujar"},{phase:"cuadro",premio:0,trazos:["a","b","c"]},"peritaje"],
+    [pregunta,{i:0,phase:"identidad",points:[1,0]},"relampago",11000],
+    [pregunta,{i:0,phase:"identidad",points:[0,0]},"fantasma",61000],
+    [{phase:"voto"},{phase:"fin",tie:true,pool:[0,1],spies:[1],names:["A","B","C"]},"jurado"],
+    [{phase:"describe",round:0},{phase:"listo",points:[4,1]},"locutor"],
+    [{phase:"confirma"},{phase:"revela",hits:["B","C"],protagonista:0,names:["A","B","C"]},"manual"],
+    [{phase:"bomba"},{phase:"prepara",names:["A","B"],lives:[1,2],afectado:0},"estatua"]
+  ]){
+    const motor={vistos:[],semilla:.2,ronda:0,ultima:-3,tasas:{[id]:100},inicial:0,anuladas:0,inicioPases:0};
+    estado.eventos=motor;
+    eventoMesa(antes,estado,ahora);
+    assert.equal(estado.evento,id);
+    assert.ok(eventos[id]);
+    eventoMesa(antes,estado,ahora);
+    assert.equal(estado.evento,undefined);
+  }
+  const e={vistos:[],semilla:1,ronda:0,ultima:-3,tasas:{fantasma:100,relampago:100}};
+  for(const puntos of [0,1]){
+    const s={phase:"identidad",points:[puntos,0],i:0,eventos:e};
+    eventoMesa(pregunta,s,11001);
+    assert.equal(s.evento,undefined);
+  }
+});
+
+test("El cierre de cartas es reproducible y prioriza el ataque sin cambiar el resultado",()=>{
+  const p={phase:"over",match:"prueba",counts:[0,1],top:{valor:"3"}};
+  assert.equal(eventoCartas(p,ataques,eventos,()=>0),"fotofinal");
+  assert.equal(eventoCartas({...p,phase:"play"},ataques,eventos,()=>0),undefined);
+  assert.equal(eventoCartas(p,ataques,eventos,()=>.30),undefined);
+  for(const valor of ataques){
+    const cierre={...p,top:{valor}};
+    assert.equal(eventoCartas(cierre,ataques,eventos,()=>0),"factura");
+    assert.equal(eventoCartas(cierre,ataques,eventos),eventoCartas(structuredClone(cierre),ataques,eventos));
   }
 });

@@ -1,19 +1,21 @@
-import { podioVivo } from "./podio.js?v=18.7.0";
-import { compartir } from "./resumen.js?v=18.7.0";
-import { barraSocial } from "./social.js?v=18.7.0";
-import { gestoCartas } from "./figuras.js?v=18.7.0";
-import { retrato } from "./marcador.js?v=18.7.0";
-import { el } from "./dom.js?v=18.7.0";
-import { desdeSala } from "./characters.js?v=18.7.0";
-import { ir } from "./navigation.js?v=18.7.0";
-import { olvidarSala } from "./state.js?v=18.7.0";
-import * as S from "./rooms.js?v=18.7.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.7.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=18.7.0";
+import { podioVivo } from "./podio.js?v=18.8.0";
+import { compartir } from "./resumen.js?v=18.8.0";
+import { barraSocial } from "./social.js?v=18.8.0";
+import { gestoCartas } from "./figuras.js?v=18.8.0";
+import { retrato } from "./marcador.js?v=18.8.0";
+import { el } from "./dom.js?v=18.8.0";
+import { desdeSala } from "./characters.js?v=18.8.0";
+import { ir } from "./navigation.js?v=18.8.0";
+import { olvidarSala } from "./state.js?v=18.8.0";
+import * as S from "./rooms.js?v=18.8.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.8.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=18.8.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
-import { sonidoCartas } from "./cards-protocol.js?v=18.7.0";
-import { resultadoShot } from "./shot.js?v=18.7.0";
-import { colores, jugable, GAME, finalCards } from "../games/fiesta-cards.js?v=18.7.0";
+import { sonidoCartas } from "./cards-protocol.js?v=18.8.0";
+import { resultadoShot } from "./shot.js?v=18.8.0";
+import { cargarEventos, eventoCartas } from "./dinamica.js?v=18.8.0";
+import { cartelEvento } from "./insignias.js?v=18.8.0";
+import { colores, jugable, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=18.8.0";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -104,6 +106,12 @@ export function pintarCards(app, { codigo }, ctx) {
         podioVivo([{name:j.name,personaje:desdeSala(j.character)}]),
         node("p","","Última carta"),carta(p.top),compartir("Fiesta Cards",titulo),
         room.esAnfitrion ? btn("Volver a la sala",volver,"principal") : node("p","","Esperando al anfitrión…"));
+      const ultima = stage.querySelector(".fc-card");
+      cargarEventos().then(catalogo=>{
+        if (!ctx.vigente() || !ultima.isConnected) return;
+        const id = eventoCartas(p,ataques,catalogo);
+        if (id) ultima.after(cartelEvento(id,catalogo[id],room.meta.intensity));
+      });
       const evento = finalCards(p,me,room.meta.intensity);
       if (evento) {
         const panel = node("section","fc-final",

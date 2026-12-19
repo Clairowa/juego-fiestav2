@@ -1,9 +1,9 @@
-import { insignia } from "./insignias.js?v=18.7.0";
+import { insignia } from "./insignias.js?v=18.8.0";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el, conSvg } from "./dom.js?v=18.7.0";
+import { el, conSvg } from "./dom.js?v=18.8.0";
 
-import { cargarEventos } from "./dinamica.js?v=18.7.0";
-import { rarezas } from "./sorteo.js?v=18.7.0";
+import { cargarEventos } from "./dinamica.js?v=18.8.0";
+import { rarezas } from "./sorteo.js?v=18.8.0";
 
 const ficha = (titulo, texto, tipo = titulo) => el("div", { class: "guia-modalidad" }, insignia(tipo),
   el("strong", {}, titulo), el("p", {}, texto));
@@ -33,24 +33,25 @@ async function leer(url) {
 
 export async function mostrarEventos(zona, modos, seccion="Eventos") {
   const [catalogo, ruleta] = await Promise.all([
-    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=18.7.0") : null,
+    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=18.8.0") : null,
   ]);
   if (!zona.isConnected) return;
   if (!Object.keys(catalogo).length) throw Error("Falta el catálogo de eventos");
   const grupos = {};
   for (const e of Object.values(catalogo)) (grupos[e.juego] ??= []).push(e);
-  const comunes = modos.filter(m => grupos[m.id] && !m.mesa)
+  const comunes = modos.filter(m => grupos[m.id] && !m.mesa && m.id !== "fiesta-cards")
     .map(m => m.nombre).join(" · ");
   zona.replaceChildren();
   if(seccion!=="Beneficios") {
     zona.append(
       el("h2", {}, "Sorpresas de ronda"),
-      el("p", {}, "Dependen de lo que ocurra al jugar. Pueden pasar partidas sin eventos. Nunca se repiten y hay al menos tres rondas entre ellos."),
+      el("p", {}, "Son opcionales y no se repiten. Pueden pasar partidas sin eventos. Entre dos sorpresas deben avanzar tres rondas. En Fiesta Cards solo aparecen al final."),
     );
     for (const m of modos) {
       const categorias = grupos[m.id];
       if (!categorias) continue;
-      const lista = bloque(m, "En línea y un solo celular");
+      const lista = bloque(m, m.modalidades.length>1 ? "En línea y un solo celular" :
+        m.modalidades.includes("online") ? "Solo en línea" : "Un solo celular");
       if (extras[m.id]) lista.append(actividad(extras[m.id]));
       if (categorias.some(e => e.consulta))
         lista.append(el("p",{}, "Con 4 o más, la encuesta dura 5 s en línea o 5 s por persona al pasar el celular. Solo se revela con unanimidad. Quien anota en local ya conoce las respuestas."));
@@ -58,8 +59,6 @@ export async function mostrarEventos(zona, modos, seccion="Eventos") {
         lista.append(ficha(e.titulo, e.cuando + (e.consulta ? " Votación para revelar." : " «"+e.frases[0]+"»")));
       zona.append(lista);
     }
-    if(!zona.querySelector("details")) zona.replaceChildren();
-    for(const m of modos) if(!grupos[m.id] && extras[m.id]) zona.append(bloque(m,extras[m.id][0],actividad(extras[m.id])));
     return;
   }
   zona.append(el("h2", {}, "Misiones y reacciones"), el("p", {}, comunes),

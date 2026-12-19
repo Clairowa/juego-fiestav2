@@ -41,7 +41,7 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 
 - En los cuatro juegos de preguntas, una misión secreta puede llegar desde la segunda ronda. La ruleta revela su recompensa antes de aceptar. Al confirmar el logro, todo el grupo ve la misión y el premio.
 - Si más de la mitad del grupo coincide en una reacción en ocho segundos, aparece una animación colectiva. Al terminar se entregan premios.
-- Los eventos dependen de los resultados, las rachas y las coincidencias en ocho juegos. No se repiten y pueden no aparecer. En Fiesta Cards, Picante y Con alcohol (+18) ofrecen un dado opcional al perder y, a veces, una excusa improvisada.
+- Los eventos dependen de los resultados, las rachas y las coincidencias en los doce juegos. No se repiten y pueden no aparecer. En Fiesta Cards, Picante y Con alcohol (+18) ofrecen un dado opcional al perder y, a veces, una excusa improvisada.
 - En Yo nunca nunca y A o B, con cuatro o más personas, puede aparecer una encuesta para revelar nombres. Solo se muestran si todos aceptan, incluida la persona implicada. Hay cinco segundos en línea y cinco por persona en un solo celular. Dejar pasar el tiempo protege el secreto.
 - En ¿Quién es más probable?, **¡Defiéndete!** ofrece 20 segundos para explicar el resultado cuando hay una sola persona ganadora en una ronda habilitada.
 
@@ -54,8 +54,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.7.0
+## Novedades de la versión 18.8.0
 
-- Los personajes reaccionan a bloqueos, robos acumulados y últimas cartas en Fiesta Cards.
-- Los indicadores de voto distinguen quién está pensando y quién respondió. Los marcadores celebran aciertos y victorias.
-- Las reacciones colectivas reúnen al grupo en pantalla. Con movimiento reducido se mantienen las expresiones sin animación.
+- Hay 16 eventos nuevos y 54 en total. La guía indica en qué modalidad y situación aparece cada uno.
+- Charadas, Dibuja y adivina y ¿Quién soy? estrenan sorpresas al cerrar el turno.
+- En Fiesta Cards, el último descarte puede activar La última factura o Foto finish para toda la sala.

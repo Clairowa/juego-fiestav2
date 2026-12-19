@@ -2078,3 +2078,7 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   .consulta-evento.votando { animation:abrir-voto .2s ease-out }
   @keyframes abrir-voto { from { transform:translateY(35px); opacity:0 } }
 }
+
+.sorpresa:is([data-evento="oscar"],[data-evento="fotofinal"],[data-evento="museo"],[data-evento="relampago"]) { background:var(--sun) }
+.sorpresa:is([data-evento="fantasma"],[data-evento="jurado"],[data-evento="factura"],[data-evento="peritaje"]) { background:var(--pink) }
+.sorpresa:is([data-evento="locutor"],[data-evento="manual"],[data-evento="recuento"],[data-evento="gemelos"]) { background:var(--mint) }

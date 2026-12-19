@@ -1,5 +1,5 @@
-import { el } from "./dom.js?v=18.7.0";
-import { insignia } from "./insignias.js?v=18.7.0";
+import { el } from "./dom.js?v=18.8.0";
+import { insignia } from "./insignias.js?v=18.8.0";
 
 export const avisoConsulta = "Puede salir una encuesta de 5 s. Solo se muestran nombres si todos aceptan. Si no votas, se conserva el secreto.";
 

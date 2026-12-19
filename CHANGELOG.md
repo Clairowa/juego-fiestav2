@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.8.0 — Sorpresas por juego
+- Hay 16 eventos nuevos y 54 en total. La guía indica en qué modalidad y situación aparece cada uno.
+- Charadas, Dibuja y adivina y ¿Quién soy? estrenan sorpresas al cerrar el turno.
+- En Fiesta Cards, el último descarte puede activar La última factura o Foto finish para toda la sala.
+
 ## 18.7.0 — Personajes vivos
 - Los personajes reaccionan a bloqueos, robos acumulados y últimas cartas en Fiesta Cards.
 - Los indicadores de voto distinguen quién está pensando y quién respondió. Los marcadores celebran aciertos y victorias.

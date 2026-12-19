@@ -4,7 +4,7 @@ export function cargarEventos() {
   if (!carga) {
     const controlador = new AbortController();
     const limite = setTimeout(() => controlador.abort(), 2500);
-    carga = fetch("data/content/eventos.json?v=18.7.0", { signal: controlador.signal })
+    carga = fetch("data/content/eventos.json?v=18.8.0", { signal: controlador.signal })
       .then(r => {
         if (!r.ok) throw Error("No se pudo leer el catálogo de eventos");
         return r.json();
@@ -42,6 +42,8 @@ export function detectar(juego, jugadores, rondas, online) {
       if (tipo === "truth") return evento("texto");
       if (tipo === "dare") return evento("exito");
     }
+    const previo = propias.at(-2)?.respuestas;
+    if (tipo === "truth" && (previo?.[turno] ?? previo?.grupo) === "dare") return evento("volteo");
     if (tipo === "dare") return evento("pacto");
     return;
   }
@@ -56,6 +58,7 @@ export function detectar(juego, jugadores, rondas, online) {
     if (r.no === 1) return evento("santo", ids.filter(id => !si(actual,id)));
     const racha = ids.filter(id => ultimas(3,h => si(h,id)));
     if (racha.length === 1) return evento("pasado",racha);
+    if (r.si === r.no) return evento("mitades");
     if (r.si === 2 && n >= 5) return evento("complices",ids.filter(id => si(actual,id)));
   } else if (juego.tipoRespuesta === "eleccion") {
     const voto = (h,id) => (h.respuestas.grupo ?? h.respuestas)[id];
@@ -66,6 +69,7 @@ export function detectar(juego, jugadores, rondas, online) {
         voto(h,a) && voto(h,b) && (voto(h,a) === voto(h,b)) === igual))))
         return evento(igual ? "almas" : "divorcio");
     }
+    if (n >= 5 && Math.abs(r.a-r.b) === 1) return evento("recuento");
     if (r.a === r.b) return evento("pais");
     if (!r.a || !r.b) return evento("mente");
   } else {
@@ -76,6 +80,9 @@ export function detectar(juego, jugadores, rondas, online) {
       const g = juego.resumir(h.respuestas,jugadores).ganadores;
       return g.length === 1 && g[0] === r.ganadores[0];
     })) return evento("reincidente");
+    if (n >= 3 && r.ganadores.length === 2 &&
+        (online ? ids.every(id=>votos[id] != null) : Array.isArray(votos.grupo)))
+      return evento("gemelos");
     if (!online) return;
     if (ids.some(a => ids.some(b => a !== b && ultimas(3,h => marco(h,a,b))))) return evento("obsesion");
     if (ids.some(a => ids.some(b => a !== b && marco(actual,a,b) && marco(actual,b,a)))) return evento("duda");
@@ -199,4 +206,11 @@ export function premios(juego, { historial, jugadores }) {
     }
   }
   return premios;
+}
+
+// El identificador del reparto es común a todos los clientes, incluso tras reconectar.
+export function eventoCartas(p,ataques,catalogo,azar=muestra) {
+  if (p.phase !== "over") return;
+  const id = ataques.includes(p.top.valor) ? "factura" : p.counts.includes(1) ? "fotofinal" : null;
+  if (id && azar(p.match+"/"+id) < catalogo[id]?.probabilidad/100) return id;
 }

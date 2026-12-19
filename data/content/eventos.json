@@ -421,5 +421,181 @@
       "Inventa tres excusas para no pagar la cuenta en cinco segundos.",
       "Di tres frases pésimas para un velorio en cinco segundos."
     ]
+  },
+  "gemelos": {
+    "juego": "quien-es-mas-probable",
+    "titulo": "Coartada doble",
+    "cuando": "Dos personas empatan en primer lugar en un grupo de tres o más.",
+    "probabilidad": 30,
+    "frases": [
+      "Cada finalista dice una palabra por turnos. Armen juntos una excusa de seis palabras.",
+      "Cada finalista tiene cinco segundos para vender al otro como la peor influencia del grupo.",
+      "Den una rueda de prensa sobre su escándalo inventado. Una persona habla y la otra traduce todo al revés."
+    ]
+  },
+  "mitades": {
+    "juego": "yo-nunca-nunca",
+    "titulo": "Mitad y mitad",
+    "cuando": "Empatan los sí y los nunca con al menos cuatro respuestas y nadie se abstiene.",
+    "probabilidad": 30,
+    "frases": [
+      "Sin decir quién votó qué, inventen el titular que saldría mañana en el periódico.",
+      "Todos pongan cara de inocentes. Quien se ría primero dobla la voz de la conciencia del grupo.",
+      "Inventen una excusa colectiva en cinco palabras. El chat ya fue borrado, ahora toca coordinar versiones."
+    ]
+  },
+  "volteo": {
+    "juego": "verdad-o-reto",
+    "titulo": "Cambio de guion",
+    "cuando": "Después de elegir reto en su turno anterior, alguien elige verdad.",
+    "probabilidad": 30,
+    "frases": [
+      "Cuenta tu cambio de estrategia como si fueras comentarista de la selección.",
+      "Tu valentía salió a comprar pan. Déjale un mensaje de voz imaginario.",
+      "Declara ante la prensa por qué tu dignidad pidió un abogado. El grupo hace de paparazzi."
+    ]
+  },
+  "recuento": {
+    "juego": "a-o-b",
+    "titulo": "Por un pelito",
+    "cuando": "Una opción gana por un voto y cada lado reúne al menos dos votos.",
+    "probabilidad": 30,
+    "frases": [
+      "Dos voluntarios tienen cinco segundos para vender la opción perdedora como si fuera un ofertón.",
+      "Defiendan la opción perdedora como si les pagaran por Yape por cada argumento.",
+      "Hagan un anuncio de la opción perdedora. Cierren con los efectos secundarios más absurdos."
+    ]
+  },
+  "fotofinal": {
+    "juego": "fiesta-cards",
+    "titulo": "Foto finish",
+    "cuando": "Al terminar, alguien más se queda con una sola carta y el cierre no fue un robo acumulable.",
+    "probabilidad": 30,
+    "frases": [
+      "Quienes quedaron a una carta posan para la foto del subcampeonato. El ganador pone el sonido de la cámara.",
+      "Quien quedó a una carta narra la victoria rival con toda la alegría que pueda fingir.",
+      "Un minuto de silencio de tres segundos por esa victoria que ya estabas celebrando. Luego, aplausos falsos."
+    ]
+  },
+  "factura": {
+    "juego": "fiesta-cards",
+    "titulo": "La última factura",
+    "cuando": "La última carta es un +2, +4 o +5. La partida ya terminó.",
+    "probabilidad": 30,
+    "frases": [
+      "El ganador lee el recibo imaginario del último robo. El grupo reclama en coro.",
+      "El ganador ofrece pagar por Yape con una moneda inventada. El grupo decide si la acepta.",
+      "El ganador dicta el epitafio de esa amistad en cinco palabras. No se roba ninguna carta extra."
+    ]
+  },
+  "jurado": {
+    "juego": "el-impostor",
+    "titulo": "Jurado en huelga",
+    "cuando": "El segundo empate salva al bando impostor.",
+    "probabilidad": 30,
+    "frases": [
+      "El grupo elige la pista más confusa y la convierte en un eslogan de campaña.",
+      "Quienes se salvaron dan las gracias al jurado por su pésima puntería.",
+      "Los impostores entregan un premio imaginario a la investigación más inútil de la noche."
+    ]
+  },
+  "estatua": {
+    "juego": "bomba-de-palabras",
+    "titulo": "Estatua de sal",
+    "cuando": "La bomba explota sin pases en esa ronda, con consignas activas y sin otra sorpresa prioritaria.",
+    "probabilidad": 30,
+    "frases": [
+      "Congélense con la cara que pusieron al escuchar la explosión. El primero que se mueva hace de sirena.",
+      "Quien tenía la bomba improvisa una llamada al seguro. El grupo contesta «eso no cubre».",
+      "Pronuncien unas palabras en memoria del pase que nunca llegó a nacer."
+    ]
+  },
+  "manual": {
+    "juego": "cuanto-me-conoces",
+    "titulo": "Manual de instrucciones",
+    "cuando": "Con tres o más personas, todos aciertan la respuesta del protagonista.",
+    "probabilidad": 30,
+    "frases": [
+      "El grupo imita en coro una frase típica del protagonista. Él decide si suena igual.",
+      "El protagonista inventa una nueva frase para que dejen de leerle la mente. Todos la repiten.",
+      "El protagonista anuncia qué sección de su biografía va a censurar. Vale inventar el capítulo."
+    ]
+  },
+  "locutor": {
+    "juego": "palabra-prohibida",
+    "titulo": "Locutor de combi",
+    "cuando": "Un equipo suma cuatro o más aciertos sin anulaciones en su turno, salvo remontada o acierto al límite.",
+    "probabilidad": 30,
+    "frases": [
+      "Quien dio las pistas anuncia el marcador como si estuviera llenando la última combi.",
+      "Vende al equipo rival un pasaje directo a la revancha. El grupo grita «¡al fondo hay sitio!».",
+      "Narra el marcador como una noticia de última hora. El otro equipo niega todo ante cámaras."
+    ]
+  },
+  "oscar": {
+    "juego": "charadas",
+    "titulo": "Óscar de barrio",
+    "cuando": "El turno termina con una racha de al menos tres aciertos.",
+    "probabilidad": 30,
+    "frases": [
+      "Agradece el premio sin hablar. El grupo dobla tu discurso.",
+      "Acepta el premio en cámara lenta mientras el grupo intenta quitarte el micrófono imaginario.",
+      "Dedica el premio a tu peor decisión. Solo gestos, que la prensa está grabando."
+    ]
+  },
+  "doblaje": {
+    "juego": "charadas",
+    "titulo": "Doblaje de emergencia",
+    "cuando": "Termina el turno sin aciertos.",
+    "probabilidad": 30,
+    "frases": [
+      "Repite tu último gesto. Alguien del grupo le pone voz de documental.",
+      "El grupo copia tu mejor gesto y tú inventas el título de la telenovela.",
+      "Recrea tu actuación como una disculpa pública. Otra persona hace de abogado."
+    ]
+  },
+  "museo": {
+    "juego": "dibuja-y-adivina",
+    "titulo": "Museo del garabato",
+    "cuando": "El grupo acierta con uno o dos trazos visibles.",
+    "probabilidad": 30,
+    "frases": [
+      "Pongan título de museo al dibujo y hagan una subasta en soles imaginarios.",
+      "Defiende el precio de tu obra ante alguien que dice «eso lo hago yo».",
+      "Explica por qué tu obra cuesta más que el alquiler. El grupo hace de críticos indignados."
+    ]
+  },
+  "peritaje": {
+    "juego": "dibuja-y-adivina",
+    "titulo": "Peritaje artístico",
+    "cuando": "Se cierra un dibujo con al menos tres trazos y sin puntos.",
+    "probabilidad": 30,
+    "frases": [
+      "Cada quien dice qué vio en el dibujo. El artista elige la interpretación más disparatada.",
+      "El artista vende el dibujo como tatuaje. ¿Quién finge que ya pagó el adelanto?",
+      "El grupo acusa al dibujo de un delito absurdo. El artista tiene cinco segundos para defenderlo."
+    ]
+  },
+  "relampago": {
+    "juego": "quien-soy",
+    "titulo": "Identidad exprés",
+    "cuando": "La persona adivina en los primeros diez segundos.",
+    "probabilidad": 30,
+    "frases": [
+      "Saluda al grupo como tu personaje, aunque te haya tocado una tostadora.",
+      "Presenta a tu personaje como la nueva estrella de un reality de bajo presupuesto.",
+      "Improvisa la peor frase de conquista que usaría tu personaje. El grupo puntúa el desastre."
+    ]
+  },
+  "fantasma": {
+    "juego": "quien-soy",
+    "titulo": "Identidad fantasma",
+    "cuando": "Se agota el minuto sin adivinar. Pasar antes no lo activa.",
+    "probabilidad": 30,
+    "frases": [
+      "El grupo da a coro la pista más obvia que faltó.",
+      "Inventa una excusa para justificar por qué ni tu propia identidad te reconoce.",
+      "Despídete de tu identidad con un discurso de funeral de cinco segundos."
+    ]
   }
 }
