@@ -1,14 +1,11 @@
+import { arte, portada, filtrarGuia } from "./portada.js?v=17.0.0";
+import { controlesRapidos } from "./menu.js?v=17.0.0";
 // Guía de consulta del menú. No interviene en la selección ni en las partidas.
-import { el, conSvg } from "./dom.js?v=16.2.0";
-import { ir, regresar } from "./navigation.js?v=16.2.0";
-import { cargarModos } from "./catalog.js?v=16.2.0";
+import { el } from "./dom.js?v=17.0.0";
+import { ir, regresar } from "./navigation.js?v=17.0.0";
+import { cargarModos } from "./catalog.js?v=17.0.0";
 
 const modalidad = { online: "En línea", local: "Un solo celular" };
-const estadoTexto = m => m.estado === "disponible" ? "Disponible" : "Próximamente";
-const estadoClase = m => m.estado === "disponible" ? "guia-disponible" : "guia-pendiente";
-const chip = (texto, clase = "") => el("span", { class: "guia-chip " + clase }, texto);
-const arte = m => conSvg("div", { class: "guia-arte", "aria-hidden": "true" }, m.ilustracion);
-const irGuia = id => ir("catalogo", id ? { consulta: true, reglas: id } : { consulta: true });
 const volver = (texto, fn) => {
   const b = el("button", { type: "button", class: "guia-volver" }, "←", el("span", {}, texto));
   b.addEventListener("click", fn);
@@ -17,17 +14,6 @@ const volver = (texto, fn) => {
 function cabecera(eyebrow, titulo, texto) {
   return el("header", { class: "guia-cabecera" },
     el("span", { class: "guia-kicker" }, eyebrow), el("h1", {}, titulo), el("p", {}, texto));
-}
-function tarjeta(m) {
-  const b = el("button", { type: "button", class: "guia-modo", style: "--modo:" + m.color, "aria-label": "Cómo se juega: " + m.nombre },
-    arte(m),
-    el("div", { class: "guia-cuerpo" },
-      el("div", { class: "guia-etiquetas" }, chip(estadoTexto(m), estadoClase(m))),
-      el("h2", {}, m.nombre), el("p", {}, m.descripcion),
-      el("div", { class: "guia-etiquetas" }, ...m.modalidades.map(x => chip(modalidad[x]))),
-      el("span", { class: "guia-cta" }, "Cómo se juega", el("span", {"aria-hidden":"true"}, "→"))));
-  b.addEventListener("click", () => irGuia(m.id));
-  return b;
 }
 function seccion(titulo, ...contenido) {
   return el("section", { class: "guia-seccion" }, el("h2", {}, titulo), ...contenido);
@@ -38,12 +24,10 @@ function pasos(items = []) {
 }
 function detalle(contenedor, m) {
   const g = m.guia;
+  contenedor.classList.add("fiesta-catalogo","ficha-guia");
   contenedor.append(volver("Todos los juegos", () => regresar("catalogo", { consulta: true })),
-    el("section", { class:"guia-hero", style:"--modo:"+m.color },
-      arte(m), el("div", {class:"guia-hero-copy"},
-        el("div", {class:"guia-etiquetas"}, chip(estadoTexto(m), estadoClase(m))),
-        el("h1", {}, m.nombre), el("p", {}, m.descripcion),
-        el("div",{class:"guia-etiquetas"}, ...m.modalidades.map(x => chip(modalidad[x]))))));
+    el("div",{class:"cat-hero",style:"--juego:"+m.color},arte(m)),
+    el("h1",{class:"cat-nombre"},m.nombre));
   if (!g) {
     contenedor.append(seccion("Cómo se juega", el("p", {}, "La guía de este juego todavía se está preparando.")));
     return;
@@ -88,27 +72,62 @@ export async function pintarGuiaModos(app, datos = {}, contexto) {
   }
   if (contexto && !contexto.vigente()) return;
   contenedor.replaceChildren();
-  if (datos.eventos) {
-    contenedor.append(volver("Modos de juego", () => regresar("catalogo", { consulta: true })),
-      cabecera("FIESTA PARTY", "Eventos", "Descubre qué puede pasar y qué puedes ganar. Participar siempre es opcional."));
-    const zona = el("div", {class:"guia-eventos"}, "Cargando eventos…");
-    contenedor.append(zona);
+  const m=modos.find(x=>x.id===datos.reglas);
+  if(m) {
+    detalle(contenedor,m);
+    const zona=el("div",{class:"guia-eventos"});
+    contenedor.querySelector(".guia-detalle").after(zona);
     try {
-      const guia = await import("./guia-eventos.js?v=16.2.0");
-      if (zona.isConnected) await guia.mostrarEventos(zona, modos);
-    } catch {
-      zona.textContent = "No se pudieron cargar los eventos. Vuelve a abrir la guía.";
-    }
+      const guia=await import("./guia-eventos.js?v=17.0.0");
+      await guia.mostrarEventos(zona,[m]);
+    } catch { zona.remove(); }
     return;
   }
-  const eventos = el("button", {class:"btn play enlace-eventos", type:"button"}, "⚡ Eventos y beneficios →");
-  eventos.onclick = () => ir("catalogo", {consulta:true, eventos:true});
-  const m = datos.reglas && modos.find(x => x.id === datos.reglas);
-  if (m) return detalle(contenedor, m);
-  contenedor.append(volver("Volver al menú", () => regresar("menu")),
-    cabecera("GUÍA DE LA FIESTA", "Modos de juego", "Conoce las reglas antes de empezar. Toca cualquier juego para descubrir cómo se juega."),
-    eventos,
-    el("div", {class:"guia-resumen"}, chip(modos.filter(x=>x.estado==="disponible").length + " disponibles", "guia-disponible"),
-      chip(modos.filter(x=>x.estado!=="disponible").length + " próximamente", "guia-pendiente")),
-    el("div", {class:"guia-grid"}, ...modos.map(tarjeta)));
+  contenedor.classList.add("fiesta-catalogo","consulta-juegos");
+  const atras=el("button",{type:"button",class:"cat-atras","aria-label":"Volver al menú"},"‹");
+  atras.onclick=()=>regresar("menu");
+  const tabs=el("div",{class:"cat-tabs"});
+  const zona=el("div",{});
+  contenedor.append(el("header",{},atras,el("h1",{},"Modos de juego"),...controlesRapidos(contexto)),tabs,zona);
+  let filtro=datos.filtro || "Todos", texto=datos.texto || "";
+  function mostrar(tab) {
+    for(const b of tabs.children) b.setAttribute("aria-pressed",String(b.textContent===tab));
+    if(tab!=="Juegos") {
+      const area=el("div",{class:"guia-eventos"},"Cargando…");
+      zona.replaceChildren(area);
+      import("./guia-eventos.js?v=17.0.0").then(g=>g.mostrarEventos(area,modos,tab))
+        .catch(()=>{area.textContent="No se pudo cargar la sección.";});
+      return;
+    }
+    const buscar=el("input",{type:"search",placeholder:"Buscar un juego","aria-label":"Buscar un juego",value:texto});
+    const filtros=el("div",{class:"cat-filtros"});
+    const grid=el("div",{class:"cat-grid"});
+    function abrir(m) {
+      try { history.replaceState({...history.state,d:{consulta:true,filtro,texto,y:scrollY,x:filtros.scrollLeft}},""); } catch {}
+      ir("catalogo",{consulta:true,reglas:m.id});
+    }
+    function actualizar() {
+      for(const b of filtros.children) b.setAttribute("aria-pressed",String(b.textContent===filtro));
+      const lista=filtrarGuia(modos,filtro,texto);
+      grid.replaceChildren(...lista.map(m=>portada(m,()=>abrir(m),null,
+        m.guia.jugadores+" · "+(m.modalidades.includes("local")?"Ambos modos":"En línea"))));
+      if(!lista.length) grid.append(el("p",{class:"cat-vacio",role:"status"},"Sin resultados. Prueba otro nombre o filtro."));
+    }
+    for(const grupo of ["Todos","Express",...new Set(modos.flatMap(m=>m.etiquetas||[]))]) {
+      const b=el("button",{type:"button"},grupo);
+      b.onclick=()=>{filtro=grupo;actualizar();};
+      filtros.append(b);
+    }
+    buscar.oninput=()=>{texto=buscar.value;actualizar();};
+    zona.replaceChildren(buscar,filtros,grid);
+    actualizar();
+    filtros.scrollLeft=datos.x || 0;
+  }
+  for(const tab of ["Juegos","Eventos","Beneficios"]) {
+    const b=el("button",{type:"button"},tab);
+    b.onclick=()=>mostrar(tab);
+    tabs.append(b);
+  }
+  mostrar(datos.eventos?"Eventos":"Juegos");
+  if(datos.y) requestAnimationFrame(()=>{if(contexto.vigente()) window.scrollTo(0,datos.y);});
 }

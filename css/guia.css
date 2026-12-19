@@ -8,53 +8,13 @@
 .guia-cabecera h1 {
   margin: 15px 0 6px;
 }
-.guia-resumen,
-.guia-etiquetas,
 .guia-datos {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
 }
-.guia-resumen,
 .guia-datos {
   margin: 14px 0;
-}
-.guia-modo p,
-.guia-cta {
-  display: none;
-}
-.guia-modo:after {
-  content: "›";
-  font: 32px var(--title);
-}
-.guia-modo .guia-etiquetas:first-child {
-  position: absolute;
-  top: -10px;
-  right: 11px;
-}
-.guia-modo .guia-chip {
-  font-size: 11px;
-  border-width: 1px;
-  padding: 1px 7px;
-}
-.guia-modo {
-  cursor: pointer;
-  padding-top: 15px;
-}
-.guia-hero {
-  background: var(--modo);
-  margin-top: 12px;
-}
-.guia-hero h1 {
-  font-size: 25px;
-  margin: 8px 0;
-}
-.guia-hero p {
-  font-size: 14px;
-  color: inherit;
-}
-.guia-hero .guia-arte {
-  background: var(--panel);
 }
 .guia-datos > div {
   flex: 1;
@@ -163,3 +123,10 @@
 .guia-eventos details details .guia-modalidad { background: var(--panel); }
 .guia-eventos details details summary { gap: 6px; --tam: 34px; }
 .guia-eventos .juego-evento { --tam: clamp(45px, 14vw, 58px); }
+
+.ficha-guia .guia-volver { display:inline-flex; align-items:center; gap:7px; padding:8px 12px; }
+.ficha-guia .guia-num { color:var(--sobre-color); }
+.ficha-guia .guia-seccion { border-top:2px solid var(--marco); padding-top:10px; }
+.ficha-guia .guia-seccion ul { padding-left:20px; }
+.ficha-guia li { margin-bottom:8px; }
+.ficha-guia .guia-eventos:not(:empty) { margin:15px 0; }

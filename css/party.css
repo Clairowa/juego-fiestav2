@@ -2186,3 +2186,26 @@ button.ab-carta[aria-pressed="true"] {
     to { opacity:1; transform:none; }
   }
 }
+
+.ajustes-partida .ajuste-titulo { font:20px var(--title); text-align:left; margin:8px 0 2px; }
+.ajustes-partida .ajuste-resumen { display:block; padding:9px; background:var(--mint); color:var(--sobre-color); border:var(--edge); border-radius:12px; font-weight:900; text-align:center; }
+.ajustes-opciones.atajos { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
+.atajos .btn.sec { flex:1; font-size:16px; padding:7px 4px; min-width:44px; }
+.atajos .btn.sec[aria-pressed=true] { background:var(--sun); color:var(--sobre-color); }
+dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var(--texto); border:var(--edge); border-radius:20px; padding:14px; text-align:center; margin:auto; }
+.vista-resumen::backdrop { background:color-mix(in srgb,var(--linea) 65%,transparent); }
+.vista-resumen canvas { width:100%; max-height:52dvh; object-fit:contain; }
+.vista-resumen .btn { display:block; text-decoration:none; margin-top:10px; width:100%; }
+.mesa .momento { background:var(--panel); border:var(--edge); border-radius:16px; padding:12px; display:grid; gap:7px; }
+.mesa .momento strong { font:21px var(--title); }
+.mesa .momento span { font-size:15px; font-weight:800; overflow-wrap:anywhere; }
+.mesa .etiqueta-ronda { display:block; font-weight:900; letter-spacing:1px; color:var(--suave); }
+.mesa .pase-actual { display:block; margin:12px auto 6px; border:var(--edge); border-radius:12px; background:var(--sun); color:var(--sobre-color); padding:7px; font:20px var(--title); }
+.mesa .compartir-final,.compartir-final.btn { width:100%; }
+:is(.partida,.mesa[data-juego]) .barra-turno {
+  border:var(--edge); border-radius:15px; background:var(--panel);
+  padding:8px; gap:6px; box-shadow:0 3px var(--linea);
+  border-inline-start:10px solid var(--mesa);
+}
+:is(.partida,.mesa[data-juego]) .barra-turno > * { min-width:0; overflow-wrap:anywhere; }
+.mesa[data-juego] .barra-turno > strong { font:19px/1.05 var(--title); }

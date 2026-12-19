@@ -1,15 +1,16 @@
-import { cargarEventos } from "./dinamica.js?v=16.2.0";
-import { prepararEventos } from "./eventos-mesa.js?v=16.2.0";
-import { insignia } from "./insignias.js?v=16.2.0";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=16.2.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=16.2.0";
-import { marcador, celebrar } from "./marcador.js?v=16.2.0";
-import { el, conSvg } from "./dom.js?v=16.2.0";
-import { svg } from "./characters.js?v=16.2.0";
-import { ir, regresar } from "./navigation.js?v=16.2.0";
-import { crear, mover, pantalla } from "./mesa.js?v=16.2.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=16.2.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=16.2.0";
+import { compartir, podio } from "./resumen.js?v=17.0.0";
+import { cargarEventos } from "./dinamica.js?v=17.0.0";
+import { prepararEventos } from "./eventos-mesa.js?v=17.0.0";
+import { insignia } from "./insignias.js?v=17.0.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=17.0.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=17.0.0";
+import { marcador, celebrar } from "./marcador.js?v=17.0.0";
+import { el, conSvg } from "./dom.js?v=17.0.0";
+import { svg } from "./characters.js?v=17.0.0";
+import { ir, regresar } from "./navigation.js?v=17.0.0";
+import { crear, mover, pantalla } from "./mesa.js?v=17.0.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=17.0.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=17.0.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -73,7 +74,7 @@ export function interfaz(
     const estreno = v.fin && !actual?.fin;
     actual = v;
     const volver = boton(
-      v.fin ? (local ? "Jugar otra vez" : "Volver") : "Salir de la partida",
+      v.fin ? (local ? "Jugar otra vez" : v.anfitrion ? "Volver a la sala" : "Volver al menú") : "Salir de la partida",
       () => {
         if (
           v.fin ||
@@ -144,6 +145,11 @@ export function interfaz(
       tarjeta.classList.add("gran-final");
       tarjeta.prepend(el("small", {}, "FIN DE PARTIDA"));
       if (estreno && antes?.fase !== "bomba") box.append(celebrar());
+    }
+    if(v.fase==="bomba") {
+      tarjeta.querySelector("h1").before(el("small",{class:"etiqueta-ronda"},"RONDA "+v.ronda+" · CATEGORÍA"));
+      tarjeta.append(el("strong",{class:"pase-actual"},"Le toca a "+v.name),
+        el("small",{},v.sigue+(local?" · Pasa el celular al responder":"")));
     }
     if (v.prohibidas)
       tarjeta.append(
@@ -225,6 +231,13 @@ export function interfaz(
     if(v.actor && v.fase==="actuar") quitarGesto=juego.gestos(tarjeta,pulsar);
     box.append(acciones, aviso);
     if (tablero && (v.fase === "bomba" || v.clock)) box.append(tablero);
+    if(v.fin) {
+      if(v.momentos?.length) box.append(el("section",{class:"momento"},el("strong",{},"Momentos de la partida"),
+        ...v.momentos.map(t=>el("span",{},t))));
+      const filas=v.momentos || podio(v.panel);
+      box.append(compartir(modo.nombre,v.title,filas.length?filas:[v.panel?.nombres.length+" participantes"]));
+    }
+    if (v.fin && local) box.append(boton("Cambiar juego",()=>ir("catalogo",{modalidad:"local",origen:"menu"}),"sec"));
     if (v.fin && local)
       box.append(boton("Volver al menú", () => ir("menu"), "sec"));
     box.append(volver);
@@ -241,7 +254,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=16.2.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=17.0.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   let config = opciones();

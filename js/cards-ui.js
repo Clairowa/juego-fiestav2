@@ -1,11 +1,12 @@
-import { barraSocial } from "./social.js?v=16.2.0";
-import { el, conSvg } from "./dom.js?v=16.2.0";
-import { svg, desdeSala } from "./characters.js?v=16.2.0";
-import { ir } from "./navigation.js?v=16.2.0";
-import { olvidarSala } from "./state.js?v=16.2.0";
-import * as S from "./rooms.js?v=16.2.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=16.2.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=16.2.0";
+import { compartir } from "./resumen.js?v=17.0.0";
+import { barraSocial } from "./social.js?v=17.0.0";
+import { el, conSvg } from "./dom.js?v=17.0.0";
+import { svg, desdeSala } from "./characters.js?v=17.0.0";
+import { ir } from "./navigation.js?v=17.0.0";
+import { olvidarSala } from "./state.js?v=17.0.0";
+import * as S from "./rooms.js?v=17.0.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=17.0.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=17.0.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
 function avatar(p) {
   return conSvg(
@@ -14,7 +15,7 @@ function avatar(p) {
     svg(desdeSala(p.character), p.name),
   );
 }
-import { participantes, GAME } from "../games/fiesta-cards.js?v=16.2.0";
+import { participantes, GAME } from "../games/fiesta-cards.js?v=17.0.0";
 const tipos = {
   voto: [
     "☝️",
@@ -194,6 +195,8 @@ export function pintarCards(app, { codigo }, ctx) {
           h("Partida cancelada"),
           line("Para jugar +18 todos deben aceptar."),
         );
+      if (p.phase==="over") add(compartir("Fiesta Cards","¡Ganó "+nombre(p.winner)+"!",
+        p.finalists.map(i=>nombre(i)+" · "+p.wins[i]+(p.wins[i]===1?" victoria":" victorias"))));
       if (room.esAnfitrion) add(btn("Volver a la sala", volver, "sol"));
       else add(line("Esperando al anfitrión…"));
       return;

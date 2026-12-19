@@ -52,8 +52,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 16.2.0
+## Novedades de la versión 17.0.0
 
-- Charadas incorpora mímica individual o en equipos, rachas y controles por gesto.
-- Dibuja y adivina incluye pistas, lienzo compartido y galería final.
-- ¿Quién soy? permite sortear identidades o escribirlas entre amigos.
+- Busca juegos por nombre, filtra la guía y consulta Eventos y Beneficios por separado.
+- Cambia de juego desde la sala y revisa los ajustes y los jugadores que faltan.
+- Bomba de palabras muestra el siguiente turno y los momentos destacados sin revelar el reloj.
+- Revisa el resumen final y guarda o comparte una imagen sin el código de sala.

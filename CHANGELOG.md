@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 17.0.0 — Guía, sala y resultados
+- Busca juegos por nombre, filtra la guía y consulta Eventos y Beneficios por separado.
+- Cambia de juego desde la sala y revisa los ajustes y los jugadores que faltan.
+- Bomba de palabras muestra el siguiente turno y los momentos destacados sin revelar el reloj.
+- Revisa el resumen final y guarda o comparte una imagen sin el código de sala.
+
 ## 16.2.0 — Tres juegos Express
 - Charadas incorpora mímica individual o en equipos, rachas y controles por gesto.
 - Dibuja y adivina incluye pistas, lienzo compartido y galería final.

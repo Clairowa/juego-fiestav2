@@ -134,3 +134,25 @@
   .fiesta-catalogo header { gap:5px; }
   .cat-fila .cat-azar { font-size:14px; padding:7px; }
 }
+
+.consulta-juegos .cat-tabs button { padding:4px; font-size:clamp(14px,4vw,17px); }
+.consulta-juegos input { width:100%; border:var(--edge); border-radius:14px; padding:11px; background:var(--panel); color:var(--texto); font:800 16px PartyBody,sans-serif; }
+.consulta-juegos .cat-filtros { margin:9px 0; }
+.consulta-juegos .cat-arte svg,.sala-grid .cat-arte svg { margin-right:0; }
+.consulta-juegos .cat-portada small { font-size:12px; }
+.lobby .juego-sala { display:flex; align-items:center; border:var(--edge); background:var(--panel); border-radius:16px; overflow:hidden; margin:10px 0; }
+.juego-sala .cat-arte { flex:0 0 28%; background:var(--juego); align-self:stretch; padding:6px; }
+.juego-sala .cat-arte svg { height:72px; }
+.juego-sala div { padding:9px; text-align:left; }
+.juego-sala strong { display:block; font:21px var(--title); }
+.juego-sala small { color:var(--suave); }
+.lobby .sala-grid { margin:14px 0; }
+.sala-grid .cat-portada { padding:0; background:var(--panel); border:var(--edge); color:var(--texto); cursor:pointer; }
+.sala-grid .cat-portada[aria-pressed=true] { background:var(--sun); color:var(--sobre-color); }
+.sala-grid [aria-pressed=true] small { color:inherit; }
+.lobby .jugadores { display:flex; gap:9px; overflow-x:auto; padding:5px 2px 10px; }
+.lobby .jugadores .jugador { display:flex; flex:0 0 115px; flex-direction:column; text-align:center; padding:7px; gap:3px; }
+.lobby .jugador .info { width:100%; overflow-wrap:anywhere; }
+.lobby .jugador .insignias { display:flex; justify-content:center; flex-wrap:wrap; }
+.lobby .jugador .av { width:60px; height:60px; }
+.lobby .jugador .expulsar { font-size:12px; min-height:30px; }

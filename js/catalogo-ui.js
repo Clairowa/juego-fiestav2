@@ -1,8 +1,9 @@
-import { el, conSvg } from "./dom.js?v=16.2.0";
-import { cargarModos, seleccionar } from "./catalog.js?v=16.2.0";
-import { ir, regresar, sinMovimiento } from "./navigation.js?v=16.2.0";
-import { controlesRapidos } from "./menu.js?v=16.2.0";
-import { estado } from "./state.js?v=16.2.0";
+import { arte, portada } from "./portada.js?v=17.0.0";
+import { el } from "./dom.js?v=17.0.0";
+import { cargarModos, seleccionar } from "./catalog.js?v=17.0.0";
+import { ir, regresar, sinMovimiento } from "./navigation.js?v=17.0.0";
+import { controlesRapidos } from "./menu.js?v=17.0.0";
+import { estado } from "./state.js?v=17.0.0";
 
 const clave = "fiesta-favoritos";
 const favoritos = new Set();
@@ -10,7 +11,6 @@ try {
   const lista = JSON.parse(localStorage.getItem(clave));
   if (Array.isArray(lista)) lista.forEach(id => favoritos.add(id));
 } catch {}
-const arte = m => conSvg("span", {class:"cat-arte","aria-hidden":"true"},m.ilustracion);
 function boton(clase, accion, ...contenido) {
   const b = el("button",{type:"button",class:clase},...contenido);
   b.onclick = accion;
@@ -153,8 +153,7 @@ export async function pintarCatalogo(app, datos, contexto) {
     const azar = boton("cat-azar",()=>detalle(lista[Math.floor(Math.random()*lista.length)]),"⚄ Sorpréndeme");
     azar.disabled = !lista.length;
     fila.replaceChildren(el("h2",{},vista.filtro==="Todos"?"Todos los juegos":vista.filtro),azar);
-    grid.replaceChildren(...lista.map(m=>el("article",{class:"cat-juego",style:"--juego:"+m.color},
-      boton("cat-portada",()=>detalle(m),arte(m),el("strong",{},m.nombre),el("small",{},m.guia.jugadores+" jugadores")),favorito(m))));
+    grid.replaceChildren(...lista.map(m=>portada(m,()=>detalle(m),favorito(m))));
     if (!lista.length) grid.append(el("p",{class:"cat-vacio"},"Toca el corazón de un juego para guardarlo aquí."));
   }
   function pintar(){

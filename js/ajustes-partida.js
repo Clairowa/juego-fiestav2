@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=16.2.0";
+import { el } from "./dom.js?v=17.0.0";
 
 let carga;
 export function cargarAjustes() {
@@ -35,6 +35,7 @@ const temasTabu = {
 export function selectorAjustes(config, actual, editable, cambiar, juego) {
   const caja = el("div", { class: "ajustes-partida" });
   if (["palabra-prohibida", "bomba-de-palabras"].includes(juego)) caja.classList.add("ajustes-mazo");
+  caja.append(el("h3",{class:"ajuste-titulo"},"Ajustes generales"));
   const valores = { region: "mezcla", consignas: true };
   const grupos = [
     ["categoria", "Categoría", config.categorias],
@@ -52,6 +53,7 @@ export function selectorAjustes(config, actual, editable, cambiar, juego) {
     ]]);
   }
   for (const [campo, titulo, lista] of grupos) {
+    if (campo==="region" || campo==="consignas") caja.append(el("h3",{class:"ajuste-titulo"},campo==="region"?"Palabra prohibida":"Bomba de palabras"));
     const grupo = el("div", { class: "ajustes-grupo", role: "group", "aria-label": titulo }, el("strong", {}, titulo));
     const botones = el("div", { class: "ajustes-opciones" });
     for (const item of lista) {
@@ -89,5 +91,23 @@ export function selectorAjustes(config, actual, editable, cambiar, juego) {
     if (activo) caja.append(el("small", {role: "status"},
       reto ? "Solo adultos. Retos con temas sexuales y verdades de Picante. Todos deben estar de acuerdo. Puedes pasar siempre." : "Solo adultos. Incluye temas sexuales. Todos deben estar de acuerdo."));
   }
+  const resumen=[config.categorias.find(x=>x.id===actual.categoria)?.nombre,
+    actual.intensidad===3?"+18":config.intensidades.find(x=>x.id===actual.intensidad)?.nombre];
+  for(const [campo,,lista] of grupos.slice(2)) {
+    const nombre=lista.find(x=>x.id===(actual[campo]??valores[campo]))?.nombre;
+    resumen.push(campo==="consignas"?"Consignas "+nombre.toLowerCase():nombre);
+  }
+  caja.append(el("small",{class:"ajuste-resumen"},resumen.filter(Boolean).join(" · ")));
   return caja;
+}
+
+export function atajosRondas(max,n,elegir) {
+  const fila=el("div",{class:"ajustes-opciones atajos","aria-label":"Elegir rondas"});
+  for(const valor of new Set([5,10,15,max])) {
+    if(valor>max || valor<1) continue;
+    const b=el("button",{type:"button",class:"btn sec","aria-pressed":String(valor===n)},(valor===max?"Máx. ":"")+valor);
+    b.onclick=()=>elegir(valor);
+    fila.append(b);
+  }
+  return fila;
 }

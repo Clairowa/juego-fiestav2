@@ -1,8 +1,7 @@
-import { azar, limpia } from "../js/mesa.js?v=16.2.0";
-function siguiente(s) {
+import { azar, limpia } from "../js/mesa.js?v=17.0.0";
+function proximo(s) {
   const otros = s.names.map((_, i) => i).filter((i) => s.lives[i] && i !== s.i);
-  s.i =
-    s.tipo === 2
+  return s.tipo === 2
       ? otros[azar(otros.length)]
       : (otros.find((i) => i > s.i) ?? otros[0]);
 }
@@ -42,6 +41,8 @@ export function vista(s) {
         title: s.deck[s.pos % s.deck.length].text.replace(
           "[nombre]", () => s.names[s.protagonista ?? 0],
         ),
+        ronda:s.pos+1,
+        sigue:s.tipo===2 ? "Pase al azar" : "Sigue "+s.names[proximo(s)],
         note: [s.letra ? "Debe contener la letra " + s.letra : "", s.last]
           .filter(Boolean)
           .join("\n"),
@@ -53,6 +54,12 @@ export function vista(s) {
       return {
         title: "¡Ganó " + s.names[s.i] + "!",
         note: s.explosion,
+        momentos:[
+          s.pos+" rondas · "+(s.pases || 0)+(s.pases===1?" pase":" pases"),
+          s.rapido && "Pase más rápido · "+s.names[s.rapido.i]+" ("+(s.rapido.ms/1000).toFixed(1)+" s)",
+          s.primero!=null && "Primera explosión · "+s.names[s.primero],
+          s.rescatado!=null && "Recuperó una vida · "+s.names[s.rescatado],
+        ].filter(Boolean),
         dinamica: consigna(s),
         panel: { tipo: "vidas", valores: s.lives },
       };
@@ -61,6 +68,7 @@ export function vista(s) {
 export function actuar(s, a, t, now) {
   if (s.phase === "rescate") {
     if (!a) {
+      s.rescatado=s.i;
       s.lives[s.i] = 1;
       s.explosion = s.names[s.i] + " vuelve con una vida";
     }
@@ -83,6 +91,7 @@ export function actuar(s, a, t, now) {
       s.protagonista = ((s.protagonista ?? s.semilla ?? 0) + 1) % s.names.length;
     }
     s.end = now + 20000 + azar(25001);
+    s.inicioPase=now;
     s.used = [];
     s.last = "";
     s.letra = s.tipo === 1 ? "AEIORSLN"[azar(8)] : "";
@@ -96,16 +105,21 @@ export function actuar(s, a, t, now) {
     s.used.push(word);
     s.last = s.names[s.i] + " · " + t;
   }
-  siguiente(s);
+  const ms=now-s.inicioPase;
+  if(ms>0 && (!s.rapido || ms<s.rapido.ms)) s.rapido={i:s.i,ms};
+  s.inicioPase=now;
+  s.pases=(s.pases||0)+1;
+  s.i=proximo(s);
 }
 export function tiempo(s) {
   s.end = 0;
+  s.primero ??= s.i;
   s.afectado = s.i;
   s.explosion =
     "¡Boom! " +
     s.names[s.i] +
     (--s.lives[s.i] ? " pierde una vida" : " queda fuera");
-  siguiente(s);
+  s.i=proximo(s);
   s.pos++;
   s.phase = s.lives.filter(Boolean).length === 1 ? "fin" : "prepara";
 }
