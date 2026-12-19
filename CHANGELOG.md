@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.0.0 — Nuevo inicio
+- Tu personaje ocupa el centro del menú. Toca a cualquiera del grupo para ver su reacción.
+- Desliza las portadas de los doce juegos para abrir sus reglas y elegir cómo jugar.
+- El inicio conserva los accesos rápidos y se adapta a Día, Carbón y movimiento reducido.
+
 ## 17.4.1 — Inicio más ligero
 - Los estilos de las partidas se descargan al preparar o abrir un juego.
 - Se retiran estilos antiguos, las copias TTF sin uso y la decoración de fondo desactivada.

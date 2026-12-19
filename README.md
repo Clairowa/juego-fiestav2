@@ -8,7 +8,7 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 
 ## Cómo empezar
 
-1. Elige un nombre y personaliza tu personaje en el vestidor. Puedes cambiar el peinado, la expresión, los accesorios y el diseño del polo, o elegir un animal. El sonido se activa desde el inicio.
+1. Elige un nombre y personaliza tu personaje en el vestidor. Puedes cambiar el peinado, la expresión, los accesorios y el diseño del polo, o elegir un animal. En el inicio, toca tu nombre para editarlo o un personaje para que reaccione. Desliza las portadas para consultar las reglas y elegir cómo jugar.
 2. En **Un solo celular**, elige un juego y agrega a los demás. Pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en sus dispositivos.
 3. En el catálogo, desliza Fiesta Express, guarda favoritos con el corazón o toca **Sorpréndeme** para elegir entre los juegos filtrados. Configuren la partida. Consulten **Modos de juego** para ver las reglas antes de empezar.
 
@@ -52,7 +52,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 17.4.1
+## Novedades de la versión 18.0.0
 
-- Los estilos de las partidas se descargan al preparar o abrir un juego.
-- Se retiran estilos antiguos, las copias TTF sin uso y la decoración de fondo desactivada.
+- Tu personaje ocupa el centro del menú. Toca a cualquiera del grupo para ver su reacción.
+- Desliza las portadas de los doce juegos para abrir sus reglas y elegir cómo jugar.
+- El inicio conserva los accesos rápidos y se adapta a Día, Carbón y movimiento reducido.

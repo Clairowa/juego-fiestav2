@@ -1,9 +1,10 @@
-import {frame,button,face} from "./studio.js?v=17.4.1";
-import {cast,encode} from "./portrait.js?v=17.4.1";
+import {frame,button,face} from "./studio.js?v=18.0.0";
+import {figure,modes} from "./figuras.js?v=18.0.0";
+import {cast,encode} from "./portrait.js?v=18.0.0";
 // Menú principal y pantallas de paso (Etapa 3): menú, modalidad, ajustes y avisos de "próximamente".
-import { el, conSvg } from "./dom.js?v=17.4.1";
-import { ir, regresar } from "./navigation.js?v=17.4.1";
-import { estado, salaGuardada } from "./state.js?v=17.4.1";
+import { el, conSvg } from "./dom.js?v=18.0.0";
+import { ir, regresar } from "./navigation.js?v=18.0.0";
+import { estado, salaGuardada } from "./state.js?v=18.0.0";
 
 const ICONS = {
   sol:'<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
@@ -46,29 +47,98 @@ export function controlesRapidos(contexto) {
   return [tema, sonido];
 }
 
+// La vista previa comparte los retratos con la sala. Cada gesto sustituye al anterior.
+function escenario(perfil, contexto) {
+  const otros=cast.map(encode).filter(p=>p.color!==perfil.personaje.color);
+  const elenco=[otros[0],otros[1],perfil.personaje,otros[2],otros[3]];
+  const tiempos=new Map();
+  const fila=el("div",{class:"group"});
+  const actores=elenco.map((p,i)=>{
+    const propio=i===2;
+    const b=button("",()=>reaccion(i,Math.floor(Math.random()*3)),propio?"principal":"invitado");
+    b.ariaLabel=propio?"Hacer reaccionar a mi personaje":"Animar personaje "+(i+1);
+    b.style.setProperty("--pausa",(-i*.81)+"s");
+    b.replaceChildren(conSvg("span",{},figure(p)));
+    if(propio)b.append(el("strong",{"aria-hidden":"true"},"Tú"));
+    fila.append(b);
+    return b;
+  });
+  function reaccion(i,k){
+    if(!contexto.vigente() || document.hidden)return;
+    clearTimeout(tiempos.get(i));
+    const b=actores[i];
+    b.firstElementChild.replaceWith(conSvg("span",{class:modes[k][0]},figure(elenco[i],k)));
+    tiempos.set(i,setTimeout(()=>{
+      b.firstElementChild.replaceWith(conSvg("span",{},figure(elenco[i])));
+      tiempos.delete(i);
+    },1300));
+  }
+  const inicio=setTimeout(()=>{
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)reaccion(2,0);
+  },850);
+  contexto.alSalir(()=>{
+    clearTimeout(inicio);
+    tiempos.forEach(t=>clearTimeout(t));
+  });
+  return fila;
+}
+
+let desplazamiento=0;
+async function mostrarPortadas(fila,contexto){
+  try{
+    const [{cargarModos},{arte}]=await Promise.all([
+      import("./catalog.js?v=18.0.0"),import("./portada.js?v=18.0.0")
+    ]);
+    const modos=await cargarModos();
+    if(!contexto.vigente())return;
+    fila.replaceChildren(...modos.map(m=>{
+      const b=button("",()=>ir("catalogo",{consulta:true,reglas:m.id,desdeInicio:true}),"miniatura");
+      b.style.setProperty("--juego",m.color);
+      b.append(arte(m),el("strong",{},m.nombre));
+      return b;
+    }));
+    fila.scrollLeft=desplazamiento;
+    contexto.alSalir(()=>{desplazamiento=fila.scrollLeft;});
+  }catch{
+    if(contexto.vigente())fila.replaceChildren(button("Reintentar cargar juegos",()=>mostrarPortadas(fila,contexto)));
+  }
+}
+
 export function pintarMenu(app, datos = {}, contexto) {
   const perfil = estado.perfil;
   if (!perfil) { ir("perfil"); return; }
   const shell=frame(app,contexto);
-  const editar=()=>ir("perfil",{volver:true});
+  shell.className="inicio";
+  shell.getRootNode().host.classList.add("menu-inicio");
   const guia=()=>ir("catalogo",{consulta:true});
-  const jugador=button(perfil.nombre,editar,"chip");
-  jugador.prepend(face(perfil.personaje,36));
+  const jugador=button("",()=>ir("perfil",{volver:true}),"chip");
+  jugador.append(face(perfil.personaje,32),el("strong",{},perfil.nombre),el("span",{"aria-hidden":"true"},"✎"));
   jugador.ariaLabel="Editar mi personaje";
   const [tema, sonido] = controlesRapidos(contexto);
   const settings=button("",()=>ir("ajustes"),"icon-btn");
   settings.ariaLabel="Ajustes";settings.append(icon("settings"));
-  shell.append(el("header",{},jugador,tema,sonido,settings),
-   el("h1",{class:"logo"},"FIESTA",el("span",{},"PARTY")),
-   el("div",{class:"group"},...[1,2,0,3,4].map(i=>face(i?encode(cast[i]):perfil.personaje,64))));
-  if (!estado.guardadoOk) shell.append(el("small",{role:"alert"},"El navegador no pudo guardar tu perfil."));
+  const logo=el("h1",{class:"logo","aria-label":"Fiesta Party"},
+    ...Array.from("FIESTA",(letra,i)=>el("b",{style:"--i:"+i},letra)),el("span",{},"PARTY"));
+  const hero=el("div",{class:"escena-inicio"},el("header",{},jugador,tema,sonido,settings),logo,escenario(perfil,contexto));
+  const acciones=el("div",{class:"acciones-inicio"});
+  if (!estado.guardadoOk) acciones.append(el("small",{role:"alert"},"El navegador no pudo guardar tu perfil."));
   const sala=salaGuardada();
-  if(sala)shell.append(button("Volver a tu sala · "+sala,()=>ir("unirse",{codigo:sala,auto:true},{sinHistorial:true}),"t"));
-  shell.append(button("JUGAR",()=>ir("modalidad"),"y playNow"),
+  if(sala)acciones.append(button("Volver a tu sala · "+sala,()=>ir("unirse",{codigo:sala,auto:true},{sinHistorial:true}),"t"));
+  const fila=el("div",{class:"portadas",role:"group","aria-label":"Reglas por juego"});
+  acciones.append(button("JUGAR",()=>ir("modalidad"),"y playNow"),
     button("Un solo celular",()=>{estado.modalidad="local";ir("catalogo",{modalidad:"local",origen:"menu"})},"single"),
     el("div",{class:"row"},button("Crear sala",()=>ir("sala-nueva"),"t"),button("Unirme",()=>ir("unirse"),"b")),
-    button("Modos de juego",guia,"guide"),
-    el("nav",{},button("Inicio",()=>window.scrollTo(0,0),"y"),button("Modos",guia),button("Personaje",editar)));
+    el("div",{class:"ver-modos"},button("Modos de juego",guia),button("Ver todos ›",guia)),fila);
+  shell.append(hero,acciones);
+  // No cargar la guía hasta que el carrusel se acerque a la pantalla.
+  if(!("IntersectionObserver" in window)) return mostrarPortadas(fila,contexto);
+  const observador=new IntersectionObserver(([entrada])=>{
+    if(!entrada.isIntersecting || !contexto.vigente())return;
+    observador.disconnect();
+    mostrarPortadas(fila,contexto);
+  },{rootMargin:"80px"});
+  observador.observe(fila);
+  contexto.alSalir(()=>observador.disconnect());
 }
 export function pintarModalidad(app) {
   const opcion = (id, titulo, texto, color) => {
@@ -116,7 +186,7 @@ export function pintarAjustes(app) {
   const sonido = el("button", {type:"button", class:"btn sec"}, window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado");
   sonido.addEventListener("click", () => { window.fiestaSound?.toggle(); sonido.textContent = window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado"; });
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
-  probar.addEventListener("click", () => import("./connection-status.js?v=17.4.1").then(m => m.probarConexion(zona)));
+  probar.addEventListener("click", () => import("./connection-status.js?v=18.0.0").then(m => m.probarConexion(zona)));
   app.append(el("section", { class: "tarjeta" },
     botonVolver("menu"),
     el("h1", {}, "Ajustes"),

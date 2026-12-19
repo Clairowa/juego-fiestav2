@@ -1,9 +1,13 @@
 const ESTADOS = { disponible: "Disponible", proximamente: "Próximamente" };
 const MODALIDADES = { online: "En línea", local: "Un solo celular" };
-let modos = null;
+let carga;
 
-export async function cargarModos() {
-  if (modos) return modos;
+export function cargarModos() {
+  // El menú y la guía pueden solicitar los mismos datos casi al mismo tiempo.
+  return carga ??= leerModos().catch(error=>{carga=null;throw error;});
+}
+
+async function leerModos() {
   let json;
   try {
     const r = await fetch("data/games.json", { cache: "no-cache" });
@@ -14,8 +18,7 @@ export async function cargarModos() {
   }
   const fallos = validar(json);
   if (fallos.length) throw new Error(`data/games.json tiene errores: ${fallos.slice(0, 4).join(" · ")}${fallos.length > 4 ? ` · (y ${fallos.length - 4} más)` : ""}`);
-  modos = json.modos;
-  return modos;
+  return json.modos;
 }
 
 export function validar(json) {

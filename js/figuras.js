@@ -1,5 +1,5 @@
-import { cast, colors, decode, encode, palettes, portrait } from "./portrait.js?v=17.4.1";
-import { desdeSala } from "./characters.js?v=17.4.1";
+import { cast, colors, decode, encode, palettes, portrait } from "./portrait.js?v=18.0.0";
+import { desdeSala } from "./characters.js?v=18.0.0";
 
 export const modes=[
  ['wave','Saludo',1,0,'¡Holaaa!'],['laugh','Risa',2,6,'JAJA'],['shock','Sorpresa',4,4,'¡¿Qué?!'],

@@ -33,6 +33,8 @@
   --icono-local: #100d1820;
   --ink: #111933;
   --cream: #fff3d6;
+  --sol-inicio: var(--sun);
+  --rayo-inicio: #ffe37b;
   --sun: #ffca36;
   --mint: #1ecbb9;
   --red: #ff6652;
@@ -121,6 +123,8 @@
   --sol-local: var(--sun);
   --anillo-local: var(--sun);
   --rayos: transparent;
+  --sol-inicio: var(--bg);
+  --rayo-inicio: var(--panel);
   --pagina: #0c0c10;
   --bg: #17181d;
   --panel: #262830;
