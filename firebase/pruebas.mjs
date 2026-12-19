@@ -62,9 +62,17 @@ test("Presencia, límites de tiempo y permisos de lectura y voto", async () => {
   const jugador = { name:"Ana", character:{cuerpo:"retrato1",color:"000000000000"}, joinedAt:fecha, online:true };
   assert.equal(await solicitar("ana","players/ana","PUT",jugador),200);
   assert.equal(await solicitar("leo","players/leo","PUT",{...jugador,name:"Leo"}),200);
+  const gesto = {icon: 2, at: fecha};
+  assert.equal(await solicitar("otro","gestosSala"),401);
+  assert.equal(await solicitar("ana","gestosSala/leo","PUT",gesto),401);
+  assert.equal(await solicitar("leo","gestosSala/leo","PUT",{...gesto,icon:9}),401);
+  assert.equal(await solicitar("leo","gestosSala/leo","PUT",gesto),200);
+  assert.equal(await solicitar("leo","gestosSala/leo","PUT",gesto),401);
+  assert.equal(await solicitar("ana","gestosSala"),200);
   assert.equal(await solicitar("leo","players/leo/joinedAt","PUT",hace),401);
   assert.equal(await solicitar("leo","players/leo/offlineSince","PUT",hace),401);
   assert.equal(await solicitar("ana","meta","PATCH",{state:"question",q:0,game:"yo-nunca-nunca",endsAt:Date.now()+20000}),200);
+  assert.equal(await solicitar("ana","gestosSala/ana","PUT",gesto),401);
   assert.equal(await solicitar("otro","players"),401);
   assert.equal(await solicitar("leo","players"),200);
   assert.equal(await solicitar("leo","votes/0/ana","PUT",true),401);

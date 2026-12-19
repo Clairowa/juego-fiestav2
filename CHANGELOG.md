@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 17.1.0 — Personajes en la sala
+- Tu personaje saluda, reacciona y conserva el atuendo del vestidor. El anfitrión lleva corona.
+- Las votaciones y los marcadores reutilizan los retratos. Los ganadores celebran en el podio.
+- Charadas, Dibuja y adivina y ¿Quién soy? aprovechan mejor la pantalla horizontal.
+
 ## 17.0.0 — Guía, sala y resultados
 - Busca juegos por nombre, filtra la guía y consulta Eventos y Beneficios por separado.
 - Cambia de juego desde la sala y revisa los ajustes y los jugadores que faltan.

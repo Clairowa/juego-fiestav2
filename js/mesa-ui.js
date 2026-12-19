@@ -1,16 +1,18 @@
-import { compartir, podio } from "./resumen.js?v=17.0.0";
-import { cargarEventos } from "./dinamica.js?v=17.0.0";
-import { prepararEventos } from "./eventos-mesa.js?v=17.0.0";
-import { insignia } from "./insignias.js?v=17.0.0";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=17.0.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=17.0.0";
-import { marcador, celebrar } from "./marcador.js?v=17.0.0";
-import { el, conSvg } from "./dom.js?v=17.0.0";
-import { svg } from "./characters.js?v=17.0.0";
-import { ir, regresar } from "./navigation.js?v=17.0.0";
-import { crear, mover, pantalla } from "./mesa.js?v=17.0.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=17.0.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=17.0.0";
+import { expresion, ganadores } from "./figuras.js?v=17.1.0";
+import { podioVivo } from "./podio.js?v=17.1.0";
+import { compartir, podio } from "./resumen.js?v=17.1.0";
+import { cargarEventos } from "./dinamica.js?v=17.1.0";
+import { prepararEventos } from "./eventos-mesa.js?v=17.1.0";
+import { insignia } from "./insignias.js?v=17.1.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=17.1.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=17.1.0";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=17.1.0";
+import { el, conSvg } from "./dom.js?v=17.1.0";
+import { svg } from "./characters.js?v=17.1.0";
+import { ir, regresar } from "./navigation.js?v=17.1.0";
+import { crear, mover, pantalla } from "./mesa.js?v=17.1.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=17.1.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=17.1.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -99,12 +101,17 @@ export function interfaz(
         v.fin ? "Final" : v.actor && !local ? "Tu turno" : v.name,
       ),
     );
+    const gesto=v.fase==="bomba" ? 3 : modo.id==="el-impostor" ? 4 :
+      v.efecto?.racha>=2 ? 7 : v.efecto?.accion==="acierto" ? 5 :
+      v.fase==="revela" ? 2 : v.fase==="listo" ? 0 : -1;
     if ((face || v.fase === "bomba") && !v.fin)
       top.lastChild.prepend(
-        conSvg("span", { class: "turn-avatar" }, svg(face, v.name)),
+        conSvg("span", { class: "turn-avatar" }, svg(expresion(face,gesto), v.name)),
       );
     box.dataset.fase = v.fase;
     box.dataset.juego = modo.id;
+    const previo=antes?.fase===v.fase && ["bomba","actuar","describe"].includes(v.fase)
+      ? box.querySelector(".marcador") : null;
     box.replaceChildren(top);
     if (v.privado && v.actor && !abierto) {
       box.append(
@@ -112,7 +119,7 @@ export function interfaz(
       );
       if (face)
         box.append(
-          conSvg("div", { class: "retrato-turno" }, svg(face, v.name)),
+          conSvg("div", { class: "retrato-turno" }, svg(expresion(face,gesto), v.name)),
         );
       box.append(
         el("p", {}, "Que nadie más mire la pantalla."),
@@ -129,7 +136,12 @@ export function interfaz(
       { class: "mesa-carta" },
       el("h1", {}, v.title),
     );
-    if (modo.ilustracion && (!v.privado || !v.actor) && !v.clock)
+    const mejores=v.fin?ganadores(v.panel,v.turn):[];
+    if(mejores.length) tarjeta.prepend(podioVivo(mejores.map(i=>{
+      const name=v.panel.nombres[i];
+      return {name,personaje:personajes?.[local?i:name]};
+    })));
+    if (!mejores.length && modo.ilustracion && (!v.privado || !v.actor) && !v.clock)
       tarjeta.prepend(
         conSvg(
           "div",
@@ -186,7 +198,7 @@ export function interfaz(
     if (v.clock) mostrarTiempo(tarjeta, v, reloj, ahora);
     box.append(tarjeta);
     if (v.trazos || v.galeria) dibujo=juego.lienzo(tarjeta,v,enviar);
-    const tablero = v.panel && marcador(v, personajes, local);
+    const tablero = v.panel && (previo ? actualizarTablero(previo,v) : marcador(v, personajes, local));
     if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
     const aviso = el("small", { role: "status" });
     const campo =
@@ -230,7 +242,14 @@ export function interfaz(
     });
     if(v.actor && v.fase==="actuar") quitarGesto=juego.gestos(tarjeta,pulsar);
     box.append(acciones, aviso);
-    if (tablero && (v.fase === "bomba" || v.clock)) box.append(tablero);
+    if (tablero && (v.fase === "bomba" || v.clock)) {
+      if(v.panel.nombres.length>5 && !v.panel.equipos) {
+        const sencillo=v.panel.tipo==="vidas"?v.name+" · "+v.panel.valores[v.turn]+" vidas":
+          "Lidera "+v.panel.nombres[v.panel.valores.indexOf(Math.max(...v.panel.valores))];
+        const resumen=v.panel.tipo!=="vidas" && v.panel.valores.filter(x=>x===Math.max(...v.panel.valores)).length>1?"Empate":sencillo;
+        box.append(el("details",{class:"tabla-compacta"},el("summary",{},resumen+" · Ver marcador"),tablero));
+      } else box.append(tablero);
+    }
     if(v.fin) {
       if(v.momentos?.length) box.append(el("section",{class:"momento"},el("strong",{},"Momentos de la partida"),
         ...v.momentos.map(t=>el("span",{},t))));
@@ -240,6 +259,7 @@ export function interfaz(
     if (v.fin && local) box.append(boton("Cambiar juego",()=>ir("catalogo",{modalidad:"local",origen:"menu"}),"sec"));
     if (v.fin && local)
       box.append(boton("Volver al menú", () => ir("menu"), "sec"));
+    volver.classList.add("fin-mesa");
     box.append(volver);
     efectosMesa(box, tarjeta, antes, v);
   }
@@ -254,7 +274,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=17.0.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=17.1.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   let config = opciones();

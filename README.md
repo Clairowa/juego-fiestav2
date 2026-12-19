@@ -52,9 +52,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 17.0.0
+## Novedades de la versión 17.1.0
 
-- Busca juegos por nombre, filtra la guía y consulta Eventos y Beneficios por separado.
-- Cambia de juego desde la sala y revisa los ajustes y los jugadores que faltan.
-- Bomba de palabras muestra el siguiente turno y los momentos destacados sin revelar el reloj.
-- Revisa el resumen final y guarda o comparte una imagen sin el código de sala.
+- Tu personaje saluda, reacciona y conserva el atuendo del vestidor. El anfitrión lleva corona.
+- Las votaciones y los marcadores reutilizan los retratos. Los ganadores celebran en el podio.
+- Charadas, Dibuja y adivina y ¿Quién soy? aprovechan mejor la pantalla horizontal.

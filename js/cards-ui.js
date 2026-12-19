@@ -1,12 +1,13 @@
-import { compartir } from "./resumen.js?v=17.0.0";
-import { barraSocial } from "./social.js?v=17.0.0";
-import { el, conSvg } from "./dom.js?v=17.0.0";
-import { svg, desdeSala } from "./characters.js?v=17.0.0";
-import { ir } from "./navigation.js?v=17.0.0";
-import { olvidarSala } from "./state.js?v=17.0.0";
-import * as S from "./rooms.js?v=17.0.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=17.0.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=17.0.0";
+import { podioVivo } from "./podio.js?v=17.1.0";
+import { compartir } from "./resumen.js?v=17.1.0";
+import { barraSocial } from "./social.js?v=17.1.0";
+import { el, conSvg } from "./dom.js?v=17.1.0";
+import { svg, desdeSala } from "./characters.js?v=17.1.0";
+import { ir } from "./navigation.js?v=17.1.0";
+import { olvidarSala } from "./state.js?v=17.1.0";
+import * as S from "./rooms.js?v=17.1.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=17.1.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=17.1.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
 function avatar(p) {
   return conSvg(
@@ -15,7 +16,7 @@ function avatar(p) {
     svg(desdeSala(p.character), p.name),
   );
 }
-import { participantes, GAME } from "../games/fiesta-cards.js?v=17.0.0";
+import { participantes, GAME } from "../games/fiesta-cards.js?v=17.1.0";
 const tipos = {
   voto: [
     "☝️",
@@ -122,11 +123,12 @@ export function pintarCards(app, { codigo }, ctx) {
       now = transport.now(),
       left = Math.ceil((p.deadline - now) / 1000);
     const nombre = (i) => p.people[i].name;
-    clock.textContent = Math.max(0, left) + " s";
+
     const t = p.card?.tipo,
       playing = p.phase === "play",
       before = playing && now < p.start;
-    if (t === "pulso" && playing && !before) clock.textContent = "●";
+    const cifra=t==="pulso" && playing && !before ? "●" : Math.max(0,left)+" s";
+    if(clock.textContent!==cifra)clock.textContent=cifra;
     const key = [
       p.seq,
       before,
@@ -135,9 +137,9 @@ export function pintarCards(app, { codigo }, ctx) {
       room.esAnfitrion,
     ].join("/");
     const ready = stage.querySelector(".listos");
-    if (ready) ready.textContent = p.ready.length + " listos";
+    if (ready && ready.textContent!==p.ready.length+" listos") ready.textContent = p.ready.length + " listos";
     const rueda = stage.querySelector(".sorteo");
-    if (rueda)
+    if (rueda && !matchMedia("(prefers-reduced-motion: reduce)").matches)
       rueda.textContent = nombre(
         p.hp.map((_, i) => i).filter((i) => p.hp[i])[
           Math.floor(now / 160) % p.hp.filter(Boolean).length
@@ -162,7 +164,7 @@ export function pintarCards(app, { codigo }, ctx) {
     if (end) {
       if (p.phase === "over")
         add(
-          node("div", "campeon", "👑", avatar(p.people[p.winner])),
+          podioVivo([{name:nombre(p.winner),personaje:p.people[p.winner].character}]),
           h("¡Ganó " + nombre(p.winner) + "!"),
           line(
             "Duelo final · " + p.finalists.map((i) => p.wins[i]).join(" – "),

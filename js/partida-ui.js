@@ -1,33 +1,35 @@
-import { compartir } from "./resumen.js?v=17.0.0";
-import { rarezas } from "./sorteo.js?v=17.0.0";
-import { avisoConsulta, consultar } from "./consulta.js?v=17.0.0";
-import { insignia } from "./insignias.js?v=17.0.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=17.0.0";
-import { celebrar } from "./marcador.js?v=17.0.0";
-import {crearMisiones} from "./misiones.js?v=17.0.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=17.0.0";
+import { expresion } from "./figuras.js?v=17.1.0";
+import { podioVivo } from "./podio.js?v=17.1.0";
+import { compartir } from "./resumen.js?v=17.1.0";
+import { rarezas } from "./sorteo.js?v=17.1.0";
+import { avisoConsulta, consultar } from "./consulta.js?v=17.1.0";
+import { insignia } from "./insignias.js?v=17.1.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=17.1.0";
+import { celebrar } from "./marcador.js?v=17.1.0";
+import {crearMisiones} from "./misiones.js?v=17.1.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=17.1.0";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=17.0.0";
-import { el, conSvg } from "./dom.js?v=17.0.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=17.0.0";
-import { estado, olvidarSala } from "./state.js?v=17.0.0";
-import { svg } from "./characters.js?v=17.0.0";
-import { cargarModos } from "./catalog.js?v=17.0.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=17.0.0";
-import { crearTransporteLocal } from "./transport-local.js?v=17.0.0";
-import { explicarError } from "./connection-status.js?v=17.0.0";
-import { barraSocial } from "./social.js?v=17.0.0";
-import * as E from "./game-engine.js?v=17.0.0";
+import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=17.1.0";
+import { el, conSvg } from "./dom.js?v=17.1.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=17.1.0";
+import { estado, olvidarSala } from "./state.js?v=17.1.0";
+import { svg } from "./characters.js?v=17.1.0";
+import { cargarModos } from "./catalog.js?v=17.1.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=17.1.0";
+import { crearTransporteLocal } from "./transport-local.js?v=17.1.0";
+import { explicarError } from "./connection-status.js?v=17.1.0";
+import { barraSocial } from "./social.js?v=17.1.0";
+import * as E from "./game-engine.js?v=17.1.0";
 
 let catalogoEventos;
 async function cargarJuego(modo) {
   cargarEventos().then(datos => { catalogoEventos = datos; });
-  return (await import(`../${modo.modulo}?v=17.0.0`)).default;
+  return (await import(`../${modo.modulo}?v=17.1.0`)).default;
 }
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
-const avatar = j => conSvg("span", { class: "mini-av" }, svg(j.personaje, j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
+const avatar = (j,gesto=-1) => conSvg("span", { class: "mini-av" }, svg(expresion(j.personaje,gesto), j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
 const tarjetaError = (app, titulo, texto, boton, alClic) => {
   const b = el("button", { type: "button", class: "btn play" }, boton); b.addEventListener("click", alClic);
   app.append(el("section", { class: "tarjeta", role: "alert" }, el("h1", {}, titulo), el("p", {}, texto), b));
@@ -43,7 +45,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}
   try {
     modo = (await cargarModos()).find(m => m.id === modoId);
     [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=17.0.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
+    if(modo.mesa)return await (await import("./mesa-ui.js?v=17.1.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
     utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
 
@@ -109,14 +111,14 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=17.0.0"), import("./rooms.js?v=17.0.0")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=17.1.0"), import("./rooms.js?v=17.1.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
     if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
     const modo = (await cargarModos()).find(m => m.id === meta.game);
     if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=17.0.0")).jugarMesa(app,codigo,modo,contexto);
+    if(modo.mesa)return await (await import("./mesa-online.js?v=17.1.0")).jugarMesa(app,codigo,modo,contexto);
     const [items, juego] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
     if (!contexto.vigente()) return;
     const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);
@@ -221,12 +223,15 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     } else {
       partes.push(el("p", {}, "Entre todos, marca a quienes SÍ lo hicieron. Si nadie lo hizo, no marques a nadie."));
       const rejilla = el("div", { class: "objetivos", role: "group", "aria-label": "Personas que sí lo hicieron" });
+      const cuentaSi=el("p",{"aria-live":"polite"},seleccion.length+" de "+f.jugadores.length+" personas");
       for (const j of f.jugadores) {
         const b = el("button", { type: "button", class: "objetivo", "aria-pressed": String(seleccion.includes(j.id)) }, avatar(j), el("strong", {}, j.name));
-        b.addEventListener("click", () => { seleccion = seleccion.includes(j.id) ? seleccion.filter(id => id !== j.id) : [...seleccion,j.id]; pintar(); });
+        b.addEventListener("click", () => { seleccion = seleccion.includes(j.id) ? seleccion.filter(id => id !== j.id) : [...seleccion,j.id];
+          b.setAttribute("aria-pressed",String(seleccion.includes(j.id)));
+          cuentaSi.textContent=seleccion.length+" de "+f.jugadores.length+" personas"; });
         rejilla.append(b);
       }
-      partes.push(rejilla, el("p", {}, seleccion.length + " de " + f.jugadores.length + " personas"), botonAccion("Confirmar resultado", "play", () => {
+      partes.push(rejilla, cuentaSi, botonAccion("Confirmar resultado", "play", () => {
         if (juego.validar(seleccion, f)) return transporte.responder([...seleccion], f.q);
       }));
     }
@@ -278,7 +283,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const banner = el("header", {class:"cierre"},
       el("small", {}, modo.nombre),
       el("h1", {}, titulo),
-      el("div", {class:"equipo"}, ...grupo.map(avatar)),
+      grupo.length<=5 ? podioVivo(grupo) : el("div",{class:"equipo"},...grupo.map(j=>avatar(j,1))),
       el("div", {class:"cifras"}, ...cifras.map(([n, label]) =>
         el("div", {}, el("strong",{},String(n)), el("span",{},label)))));
     if (!faseCelebrada && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -440,6 +445,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const n = juego.votosPor(f.item), objetivos = online ? juego.objetivos(f.yo, f.jugadores) : f.jugadores;
     const yaVote = online && f.respuestas[f.yo] !== undefined;
     const rejilla = el("div", { class: "objetivos", role: "group", "aria-label": "Jugadores" });
+    let confirmar;
     objetivos.forEach(j => {
       const b = el("button", { type: "button", class: "objetivo", "aria-pressed": String(seleccion.includes(j.id)), disabled: yaVote }, avatar(j), el("strong", {}, j.name));
       b.addEventListener("click", () => {
@@ -447,7 +453,8 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
         else if (n === 1) seleccion = [j.id];
         else if (seleccion.length < n) seleccion = [...seleccion, j.id];
         else return decir(`Solo puedes elegir ${n}.`);
-        pintar();
+        objetivos.forEach((x,i)=>rejilla.children[i].setAttribute("aria-pressed",String(seleccion.includes(x.id))));
+        confirmar.setAttribute("aria-disabled",String(!seleccion.length));
       });
       rejilla.append(b);
     });
@@ -464,13 +471,14 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       const enLinea = f.jugadores.filter(j => j.online), votaron = enLinea.filter(j => f.respuestas[j.id] !== undefined).length;
       partes.push(el("p", { class: "estado ok", role: "status" }, `Tu voto está enviado. Han votado ${votaron} de ${enLinea.length}.`));
     } else {
-      const ok = seleccion.length >= 1;
+
       partes.push(botonAccion(online ? "Confirmar voto" : "Ver resultado", "play", async () => {
-        if (!ok) { decir("Elige a alguien primero."); throw new Error("sin selección"); }
+        if (!seleccion.length) return;
         if (!juego.validar(seleccion, { item: f.item, yo: f.yo, jugadores: f.jugadores })) { decir("Esa elección no es válida."); throw new Error("elección inválida"); }
         await transporte.responder([...seleccion], f.q);
       }));
-      if (!ok) { const b = partes[partes.length - 1]; b.setAttribute("aria-disabled", "true"); b.addEventListener("click", () => decir("Elige a alguien primero.")); }
+      confirmar=partes.at(-1);
+      confirmar.setAttribute("aria-disabled",String(!seleccion.length));
     }
     return partes;
   }
@@ -481,7 +489,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     r.filas.forEach(fila => {
       const j = f.jugadores.find(x => x.id === fila.id);
       const i = el("i"); i.style.width = `${fila.votos / max * 100}%`;
-      filas.append(el("li", { class: "fila-voto" + (r.ganadores.includes(fila.id) ? " ganador" : "") }, avatar(j), el("strong", { class: "nombre" }, j.name), el("div", { class: "barra-voto" }, i), el("span", { class: "cuenta-votos" }, String(fila.votos))));
+      filas.append(el("li", { class: "fila-voto" + (r.ganadores.includes(fila.id) ? " ganador" : "") }, avatar(j,r.ganadores.includes(fila.id)?5:-1), el("strong", { class: "nombre" }, j.name), el("div", { class: "barra-voto" }, i), el("span", { class: "cuenta-votos" }, String(fila.votos))));
     });
     const ultima = f.q + 1 >= f.total;
     const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), el("p", { class: "titular", role: "status" }, juego.textos.titular(r, nombres)), filas];
@@ -506,7 +514,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     }
     if(r.ganadores.length){
       const winners=f.jugadores.filter(j=>r.ganadores.includes(j.id));
-      partes.splice(1,0,el("div",{class:"winner"},el("strong",{},winners.length>1?"¡EMPATE!":"¡EL MÁS PROBABLE!"),el("div",{},...winners.map(avatar))));
+      partes.splice(1,0,el("div",{class:"winner"},el("strong",{},winners.length>1?"¡EMPATE!":"¡EL MÁS PROBABLE!"),el("div",{},...winners.map(j=>avatar(j)))));
     }
     if (f.esAnfitrion) {
       partes.push(botonAccion(ultima ? "Ver resultados finales" : "Siguiente pregunta", "play", () => transporte.siguiente(f.q)));
@@ -552,7 +560,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     shot.setAttribute("aria-label", "Salvavidas Shot: " + f.salvavidas + " disponibles");
     encabezado.append(shot);
     const partes = [encabezado, el("h1", {}, "Turno de " + (j?.name || "jugador"))];
-    if (j) partes.push(el("div", {class:"shot-avatar"}, avatar(j)));
+    if (j) partes.push(el("div", {class:"shot-avatar"}, avatar(j,f.dado?2:Object.keys(f.respuestas).length?3:1)));
     const escogio = Object.values(f.respuestas).some(v => v !== undefined);
     if (f.dado) {
       const clave = f.q + ":" + f.turno + ":" + f.dado;
@@ -619,7 +627,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       partes.unshift(tarjeta);
       if (["texto","exito","pacto"].includes(evento.id)) {
         const tipo = evento.id === "pacto" ? 2 : evento.id === "texto" ? 0 : evento.suerte < .6 ? 0 : evento.suerte < .9 ? 1 : 2;
-        poderes ??= fetch("data/content/ruleta.json?v=17.0.0").then(r=>r.json()).catch(()=>null);
+        poderes ??= fetch("data/content/ruleta.json?v=17.1.0").then(r=>r.json()).catch(()=>null);
         poderes.then(datos => {
           const lista = datos?.niveles[nivel-1]?.[tipo]?.poderes;
           if (!lista || !tarjeta.isConnected) return;

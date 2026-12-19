@@ -1,0 +1,53 @@
+import { cast, colors, decode, encode, palettes, portrait } from "./portrait.js?v=17.1.0";
+import { desdeSala } from "./characters.js?v=17.1.0";
+
+export const modes=[
+ ['wave','Saludo',1,0,'¡Holaaa!'],['laugh','Risa',2,6,'JAJA'],['shock','Sorpresa',4,4,'¡¿Qué?!'],
+ ['fear','Nervios',7,8,'¡Auxilio!'],['sus','Sospecha',3,5,'Mmm…'],['win','Victoria',6,1,'¡Gané!'],
+ ['sad','Derrota',8,8,'Nooo…'],['cool','Racha',1,3,'¡Otra más!'],['sleep','Bostezo',2,4,'Zzz…']
+]
+const stroke='#121933'
+function face(o,i){
+ const m=modes[i]
+ return portrait({...o,...(m?{eye:m[2],mouth:m[3],lens:i===7?2:o.lens}:{})},true)
+}
+export function figure(sel,k=-1,host=false){
+ const o=decode(desdeSala(sel)), piezas=face(o,k), fill=(o.pet?palettes.fur:palettes.skin)[o.pet?o.fur:o.skin],shirt=colors[o.shirt]
+ const hand='<path d="M78 97Q93 101 92 119L80 120Q78 111 73 105Z" fill="'+shirt+'"/><circle cx="86" cy="120" r="7.5" fill="'+fill+'"/>'
+ return `<svg class="fp-figura" aria-hidden="true" viewBox="-8 -13 136 179" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+ <ellipse cx="60" cy="151" rx="53" ry="13" fill="${stroke}"/>
+ <ellipse cx="60" cy="147" rx="53" ry="13" fill="${shirt}"/>
+ <ellipse cx="60" cy="146" rx="39" ry="8" fill="#11193340" stroke="none"/>
+ <g class="actor"><g fill="#3e4263"><path d="M39 116h42l-4 25H64l-4-14-4 14H43Z"/></g>
+ <path d="M56 139q-19-7-22 6q8 6 22 2Z M64 139q19-7 22 6q-8 6-22 2Z" fill="white"/>
+ <g class="body"><g transform="translate(120 0) scale(-1 1)"><g class="arm left">${hand}</g></g><g class="arm right">${hand}</g>
+ <path d="M41 90Q34 99 34 122Q60 131 86 122Q86 99 79 90Z" fill="${shirt}"/>
+ <g transform="translate(12 19) scale(.8 .84)">${piezas.design}</g>
+ <g class="head">${piezas.head.replace("M18 91Q8 21 57 19Q111 15 102 91Q89 107 18 91Z","M19 89Q8 21 57 19Q111 15 101 89Q90 95 80 88H40Q26 95 19 89Z")}
+ ${k===3?'<path fill="#6acafa" d="M92 43q-14 18 0 18q12 0 0-18Z"/>':k===6?'<path fill="#8de3ff" d="M38 70q-8 16 0 16q8 0 0-16Z"/>':k===8?'<path d="M35 63h14m22 0h14" stroke-width="6"/>':''}</g>
+ </g></g>
+ ${host?'<g class="crown"><path fill="#ffcd35" d="M38 10L34-7 50 0 60-11 70 0 86-7 82 10Z"/><path d="M41 6H79" stroke="#f4972e"/><circle fill="#ff6950" r="3" cx="60" cy="2"/></g>':''}</svg>`
+}
+export function icon(k){
+ const col=['#ffcb42','#ff9cc0','#68dbea','#bdabfd','#a4dc67','#ffcf43','#8bc8ff','#ff9775','#cca6e8'][k]
+ const x=face({...cast[1],pet:0,style:0,hat:0},k).head
+ const feature=x.slice(x.indexOf('<g class="ojitos">'))
+ return `<svg aria-hidden="true" viewBox="16 24 88 86" stroke="${stroke}" stroke-width="4" stroke-linecap="round"><circle fill="${col}" cx="60" cy="67" r="40"/>${feature}</svg>`
+}
+
+export function expresion(sel, k) {
+ const o = decode(desdeSala(sel)), m = modes[k];
+ return m ? encode({...o,eye:m[2],mouth:m[3]}) : sel;
+}
+export const banderas = '<svg viewBox="0 0 600 72" aria-hidden="true">'+'<g stroke="#121933" stroke-width="2.5" stroke-linejoin="round">'+[0,300].map((x,j)=>'<g transform="translate('+x+' -8)"><path d="M0 0 Q150 65 300 0" fill="none"/>'+Array.from({length:7},(_,i)=>{
+ const a=(i+.5)/7;return '<path transform="translate('+a*300+' '+130*a*(1-a)+') rotate('+(1-2*a)*23+')" d="M-15 0H15L0 26Z" fill="'+colors[[0,5,3,2,4,6,7][(i+j*2)%7]]+'"/>'
+}).join('')+'</g>').join('')+'</g>'+'</svg>';
+
+// Solo usamos posiciones públicas del marcador final.
+export function ganadores(panel,turno) {
+  if(!panel?.valores)return [];
+  if(panel.tipo==="vidas")return [turno];
+  const max=Math.max(...panel.valores);
+  if(!max || panel.valores.every(x=>x===max))return [];
+  return panel.valores.flatMap((v,i)=>v!==max?[]:panel.equipos?.[i] || [i]);
+}

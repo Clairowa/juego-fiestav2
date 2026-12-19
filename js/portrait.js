@@ -75,7 +75,7 @@ export function decode(sel) {
   return o;
 }
 const ink = "#281c36";
-export function portrait(o) {
+export function portrait(o, piezas = false) {
   const { pet, style: s, eye, mouth, hat, lens } = o,
     f = pet ? palettes.fur[o.fur] : palettes.skin[o.skin],
     h = palettes.dye[o.dye];
@@ -222,16 +222,7 @@ export function portrait(o) {
     path("M33 103H87L91 109H29Z",ink,0)+path("M39 111H81L74 116H46Z","#fff",0),
     oval(60,109,9,9,"#ffca37",2)+pair(oval(57,107,1,2,ink))+path("M55 111Q60 116 65 111","none",1.8),
   ][o.print];
-  return (
-    '<svg style="clip-path:circle(50%)" viewBox="0 0 120 120" stroke="' +
-    ink +
-    '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"> <circle cx="60" cy="60" r="59" fill="' +
-    colors[o.bg] +
-    '" stroke-width="2"/>' +
-    behind +
-    path("M26 108Q32 90 60 90Q88 90 94 108Q60 131 26 108Z", colors[o.shirt]) +
-    design +
-    path("M40 96Q60 110 80 96", "none", 2) +
+  const head =
     path("M20 62C20 14 100 14 100 62C100 109 20 109 20 62Z", f, 3.3) +
     front +
     pair(oval(33, 72, 6, 3, "#f968786e")) +
@@ -243,7 +234,19 @@ export function portrait(o) {
         : path("M59 68l-2 3h4", "none", 2)) +
     '<g class="gesto">' + lip + "</g>" +
     glasses +
-    cap +
+    cap ;
+  if (piezas) return {head:behind+head,design};
+  return (
+    '<svg style="clip-path:circle(50%)" viewBox="0 0 120 120" stroke="' +
+    ink +
+    '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"> <circle cx="60" cy="60" r="59" fill="' +
+    colors[o.bg] +
+    '" stroke-width="2"/>' +
+    behind +
+    path("M26 108Q32 90 60 90Q88 90 94 108Q60 131 26 108Z", colors[o.shirt]) +
+    design +
+    path("M40 96Q60 110 80 96", "none", 2) +
+    head +
     "</svg>"
   );
 }

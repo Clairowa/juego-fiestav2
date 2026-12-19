@@ -183,7 +183,7 @@
   .fiesta .dibujo {
     animation: stamp 0.35s ease-out;
   }
-  .fiesta .mazofp:enabled {
+  .fiesta .mazofp:enabled span {
     animation: latido 1.4s infinite;
   }
 }

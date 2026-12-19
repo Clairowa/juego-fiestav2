@@ -1,8 +1,8 @@
-import { el } from "./dom.js?v=17.0.0";
+import { el } from "./dom.js?v=17.1.0";
 
 // Una coordenada por carácter. Un gesto cabe en un pedido de mesa (80 caracteres).
 const escala="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
-const tintas=["--texto","--red","--blue","--sun",null];
+const tintas=["--texto","--lapiz-rojo","--lapiz-azul","--lapiz-oro",null];
 function hoja(padre) {
   const canvas=el("canvas",{width:504,height:378,class:"papel", "aria-label":"Dibujo"});
   padre.append(canvas);

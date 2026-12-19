@@ -1,0 +1,110 @@
+@media(prefers-reduced-motion:no-preference){
+.vivo .body, .vivo .head, .vivo .ojitos, .vivo .arm, .vivo .crown, .vivo .actor{transform-box:fill-box;transform-origin:center bottom}
+.vivo .body{animation:fp-breathe 3s ease-in-out var(--lag) infinite}
+.vivo .ojitos{transform-origin:center;animation:fp-blink 5s var(--lag) infinite}
+.vivo .head{animation:fp-look 7s var(--lag) infinite}
+.vivo .crown{animation:fp-float 2s ease-in-out infinite}
+.vivo .arm{transform-origin:50% 12%}
+.vivo .wave .right, .vivo .win .right{animation:fp-wave .54s 3}
+.vivo .wave .actor, .vivo .win .actor, .vivo .join .actor, .vivo .shock .actor{animation:fp-jump .46s 2}
+.vivo .laugh .actor{animation:fp-jump .26s 5}
+.vivo .win .left{animation:fp-wave .54s 3 reverse}
+.vivo .fear .actor{animation:fp-shake .13s 10}
+.vivo .sus .head{animation:fp-side .7s 2}
+.vivo .sleep .head, .vivo .sad .head{animation:fp-droop 1.8s both}
+.vivo .cool .actor{animation:fp-lean .6s 2}
+.vivo .bubble{animation:fp-pop .22s both}
+ .vivo .bit{animation:fp-fall 1.8s var(--delay) ease-in both}
+ @keyframes fp-breathe{50%{transform:scaleY(1.035) translateY(-1px)}}
+ @keyframes fp-blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.06)}}
+ @keyframes fp-look{0%,50%,80%,100%{transform:rotate(0)}59%{transform:rotate(-4deg)}70%{transform:rotate(3deg)}}
+ @keyframes fp-float{50%{transform:translateY(-5px)}}
+ @keyframes fp-wave{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-122deg)}50%{transform:rotate(-90deg)}}
+ @keyframes fp-jump{45%{transform:translateY(-9%) rotate(-3deg)}85%{transform:scaleY(.96)}}
+ @keyframes fp-shake{25%{transform:translateX(-2%)}75%{transform:translateX(2%)}}
+ @keyframes fp-side{30%{transform:rotate(9deg)}70%{transform:rotate(-9deg)}}
+ @keyframes fp-droop{25%,85%{transform:translateY(7%) rotate(8deg)}}
+ @keyframes fp-lean{50%{transform:rotate(-9deg)}}
+ @keyframes fp-pop{from{opacity:0;scale:.4}}
+ @keyframes fp-fall{to{transform:translateY(760px) rotate(580deg)}}
+}
+.sala-viva { min-width:0; width:100%; text-align:center; }
+.escena-sala { position:relative; isolation:isolate; padding:40px 6px 15px; overflow:hidden; background:radial-gradient(#24897824 1.5px,transparent 1.6px) 0 0/17px 17px,#aff1df; border:var(--edge); box-shadow:var(--lift); border-radius:20px; }
+:root[data-theme=dark] .escena-sala { background:radial-gradient(#ffffff14 1.5px,transparent 1.6px) 0 0/17px 17px,#333a40; }
+.banderas { position:absolute; inset:0; z-index:-1; }
+.reparto { display:grid; grid-template-columns:repeat(var(--cols),minmax(0,1fr)); gap:13px 2px; align-items:end; }
+.reparto .persona,.reparto .invitar-vivo { display:grid; justify-items:center; position:relative; color:inherit; background:none; border:0; box-shadow:none; padding:0; min-width:0; cursor:pointer; }
+.persona>span:first-child { display:block; width:100%; max-width:115px; }
+.fp-figura { display:block; overflow:visible; width:100%; }
+.vivo .placa { display:block; max-width:100%; background:var(--panel); color:var(--texto); padding:2px 7px; border:var(--edge); border-radius:16px; box-shadow:0 2px var(--linea); font:15px var(--title); overflow-wrap:anywhere; position:relative; }
+.vivo .propia { color:var(--sobre-color); background:var(--sun); }
+.densa .placa { font-size:12px; padding:3px; border-radius:9px; line-height:1.05; }
+.persona:has(small) .fp-figura { filter:grayscale(1); }
+.vivo .bubble { position:absolute; z-index:3; right:0; top:0; background:var(--panel); color:var(--texto); border:var(--edge); border-radius:15px 15px 15px 2px; padding:3px 6px; font:14px var(--title); transform:rotate(7deg); pointer-events:none; }
+.densa .bubble { font-size:11px; right:-3px; top:-9px; }
+.reparto .invitar-vivo { align-self:center; gap:6px; font:15px var(--title); }
+.invitar-vivo b { display:grid; place-items:center; width:62%; max-width:70px; aspect-ratio:1; border:2px dashed; border-radius:50%; font:30px var(--title); }
+.humores { display:flex; overflow-x:auto; gap:5px; padding:14px 0 6px; scrollbar-width:thin; }
+.humores button { flex:1 0 44px; border:var(--edge); box-shadow:0 2px var(--linea); background:var(--panel); padding:4px; border-radius:13px; cursor:pointer; }
+.humores svg { width:32px; height:32px; display:block; margin:auto; }
+.sala-viva small { color:var(--suave); }
+.vivo { --lag:0s; }
+.podio-vivo { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; align-items:flex-end; margin:8px 0; }
+.podio-vivo .win { flex:1 1 24%; max-width:120px; min-width:64px; text-align:center; }
+.podio-vivo .placa { font-size:14px; }
+.lobby .humores { scroll-snap-type:x proximity; }
+.humores button { scroll-snap-align:start; }
+.lobby .escena-sala { container-type:inline-size; }
+@container (max-width:342px){ .reparto.densa{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media(prefers-reduced-motion:no-preference){
+  .vivo .persona { animation:fp-pop .25s both; }
+  .vivo .win { animation:fp-pop .32s both; }
+  .partida .objetivo[aria-pressed=true] .mini-av { animation:fp-jump .25s; }
+  .mesa[data-fase] .marcador.continua .fila-mesa,.mesa[data-fase] .marcador.continua .bando {animation:none}
+  .mesa[data-fase] .continua .puntaje.cambia,.mesa[data-fase] .continua b.cambia { animation:tally .26s both; }
+}
+
+#app .partida[data-fase="pregunta"] :is(.objetivos,.ab-registro):has(> :nth-child(7)) {
+  max-height:clamp(152px,32dvh,320px);
+  overflow-y:auto;
+  padding:5px;
+}
+@media (orientation:landscape) and (max-height:530px) {
+  #app:has(.mesa:is([data-fase="actuar"],[data-fase="preguntar"],[data-fase="dibujar"]) .mesa-acciones button) {
+    padding:4px; max-width:none; width:100%; min-height:0;
+  }
+  #app .mesa:is([data-fase="actuar"],[data-fase="preguntar"],[data-fase="dibujar"]):has(.mesa-acciones button) {
+    display:grid; width:min(100%,960px); max-width:none; padding:5px;
+    grid-template-columns:minmax(0,1fr) clamp(136px,25vw,210px);
+    gap:6px; align-items:center;
+    & .mesa-carta {grid-area:1/1/4/2; padding:5px; min-width:0; margin:0}
+    & .barra-turno {grid-area:1/2; font-size:.85rem}
+    & .mesa-acciones {grid-area:2/2; display:grid; grid-template-columns:1fr; gap:6px}
+    & .fin-mesa {grid-area:3/2}
+    & :is(.marcador,.tabla-compacta) {grid-column:1/-1}
+    & .mesa-carta h1 {font-size:clamp(20px,5vw,38px); margin:3px}
+    & .mesa-carta p {font-size:.85rem; margin:3px}
+    & .papel {width:min(100%,calc((100dvh - 158px)*1.33)); height:auto; margin:auto}
+  }
+}
+:root { --lapiz-rojo:#cc392e; --lapiz-azul:var(--blue); --lapiz-oro:#a46b00 }
+:root[data-theme="dark"] { --lapiz-rojo:var(--red); --lapiz-azul:#7aaaff; --lapiz-oro:var(--sun) }
+#app .ab-partida:has(.ab-registro) {
+  & .ab-cartas {margin:6px 0}
+  & .ab-carta {min-height:90px; padding:6px; gap:4px}
+  & .ab-jugador {padding:2px 6px}
+  & .ab-registro {gap:4px; margin:6px 0; max-height:clamp(155px,29dvh,310px); overflow-y:auto}
+  & .pregunta-texto {font-size:20px; padding:10px; margin:8px 0}
+  & > p {margin:5px 0; font-size:14px}
+}
+@media (orientation:landscape) and (max-height:530px) {
+  #app .mesa:is([data-fase="actuar"],[data-fase="preguntar"],[data-fase="dibujar"]):has(.mesa-acciones button) {
+    & .barra-turno {justify-content:center; padding:3px}
+    & .barra-turno strong {display:none}
+    & .mesa-acciones button, & .fin-mesa {margin:0; min-height:44px; padding:6px; font-size:16px}
+    & .mesa-carta:has(.papel) {position:relative; padding-right:60px}
+    & .paleta {position:absolute; top:50%; transform:translateY(-50%); right:9px; flex-direction:column; margin:0}
+    & .paleta button {width:clamp(36px,12dvh,46px)}
+    & .mesa-carta:has(.papel) h1 {font-size:20px}
+  }
+}

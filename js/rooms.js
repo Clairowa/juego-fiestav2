@@ -3,11 +3,11 @@
 //                         rooms/{CODIGO}/players/{uid} { name, character, online, joinedAt }
 // Este archivo solo habla con Firebase; la pantalla vive en lobby.js. Se carga cuando se necesita una sala.
 import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { connect, getDb, getUid } from "./firebase.js?v=17.0.0";
-import { guardarSala, olvidarSala } from "./state.js?v=17.0.0";
-import { paraSala } from "./characters.js?v=17.0.0";
+import { connect, getDb, getUid } from "./firebase.js?v=17.1.0";
+import { guardarSala, olvidarSala } from "./state.js?v=17.1.0";
+import { paraSala } from "./characters.js?v=17.1.0";
 
-import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=17.0.0";
+import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=17.1.0";
 export { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico };
 export const RELEVO_MS = 6000;
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ"; // sin I, L ni O para que no se confundan con 1 y 0
@@ -238,4 +238,18 @@ export function canalReacciones(codigo) {
 export async function admiteMesa(codigo){
   try { await get(R(codigo,"mesa/vistas/"+getUid())); return true; }
   catch { return false; }
+}
+
+// Los gestos de espera no pueden contar para los eventos de una partida.
+export function gestosSala(codigo, recibir, error) {
+  const uid=getUid(), vistos=new Map();
+  let inicial=true;
+  const cerrar=onValue(R(codigo,"gestosSala"),snap=>{
+    for(const [id,g] of Object.entries(snap.val() || {})){
+      if(!inicial && id!==uid && g.at>(vistos.get(id)||0)) recibir(id,g.icon);
+      vistos.set(id,g.at);
+    }
+    inicial=false;
+  },error);
+  return {cerrar,enviar:icon=>set(R(codigo,"gestosSala/"+uid),{icon,at:serverTimestamp()})};
 }

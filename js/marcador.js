@@ -1,5 +1,5 @@
-import { el, conSvg } from "./dom.js?v=17.0.0";
-import { svg } from "./characters.js?v=17.0.0";
+import { el, conSvg } from "./dom.js?v=17.1.0";
+import { svg } from "./characters.js?v=17.1.0";
 
 export function retrato(personaje, nombre) {
   return conSvg(
@@ -67,6 +67,7 @@ export function marcador(v, personajes, local) {
       if (!v.clock)
         for (const k of grupo)
           cuadro.append(el("div", {}, cara(k), el("span", {}, nombres[k])));
+      cuadro.dataset.indice=i;
       tablero.append(cuadro);
     });
     return tablero;
@@ -146,7 +147,37 @@ export function marcador(v, personajes, local) {
           el("small", {}, valor === 1 ? "pt" : "pts"),
         ),
       );
+    fila.dataset.indice=i;
     tablero.append(fila);
+  }
+  return tablero;
+}
+
+// En turnos sucesivos conservamos los SVG y actualizamos solo la posición y el valor.
+export function actualizarTablero(tablero,v) {
+  const {valores,tipo,equipos}=v.panel;
+  tablero.classList.add("continua");
+  const filas=Array.from(tablero.children);
+  if(tipo==="vidas"){
+    filas.forEach((fila,i)=>fila.classList.toggle("lider",v.turn===i));
+    return tablero;
+  }
+  const max=Math.max(...valores);
+  const orden=valores.map((_,i)=>i).sort((a,b)=>valores[b]-valores[a]);
+  for(const fila of filas){
+    const i=Number(fila.dataset.indice);
+    const p=fila.querySelector(equipos?"b":".puntaje");
+    const cambia=Number(p.firstChild.nodeValue)!==valores[i];
+    p.classList.toggle("cambia",cambia);
+    if(cambia) p.firstChild.nodeValue=String(valores[i]);
+    if(equipos)continue;
+    if(cambia)p.lastChild.textContent=valores[i]===1?"pt":"pts";
+    fila.classList.toggle("lider",max>0 && valores[i]===max);
+    fila.querySelector(".posicion").textContent=String(1+orden.findIndex(k=>valores[k]===valores[i]));
+  }
+  if(!equipos) {
+    const porId=new Map(filas.map(f=>[Number(f.dataset.indice),f]));
+    for(const i of orden) tablero.append(porId.get(i));
   }
   return tablero;
 }
