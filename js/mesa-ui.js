@@ -1,24 +1,60 @@
-import { expresion, ganadores } from "./figuras.js?v=18.1.0";
-import { podioVivo } from "./podio.js?v=18.1.0";
-import { compartir, podio } from "./resumen.js?v=18.1.0";
-import { cargarEventos } from "./dinamica.js?v=18.1.0";
-import { prepararEventos } from "./eventos-mesa.js?v=18.1.0";
-import { insignia } from "./insignias.js?v=18.1.0";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.1.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=18.1.0";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.1.0";
-import { el, conSvg } from "./dom.js?v=18.1.0";
-import { svg } from "./characters.js?v=18.1.0";
-import { ir, regresar } from "./navigation.js?v=18.1.0";
-import { crear, mover, pantalla } from "./mesa.js?v=18.1.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.1.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.1.0";
+import { expresion, ganadores } from "./figuras.js?v=18.2.0";
+import { podioVivo } from "./podio.js?v=18.2.0";
+import { compartir, podio } from "./resumen.js?v=18.2.0";
+import { cargarEventos } from "./dinamica.js?v=18.2.0";
+import { prepararEventos } from "./eventos-mesa.js?v=18.2.0";
+import { insignia } from "./insignias.js?v=18.2.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.2.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=18.2.0";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.2.0";
+import { el, conSvg } from "./dom.js?v=18.2.0";
+import { svg } from "./characters.js?v=18.2.0";
+import { ir, regresar } from "./navigation.js?v=18.2.0";
+import { crear, mover, pantalla } from "./mesa.js?v=18.2.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.2.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.2.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
   b.onclick = fn;
   return b;
 }
+// El texto secreto solo existe en pantalla durante la pulsación.
+function rolSecreto(v, avanzar) {
+  const tarjeta = el("button", { type:"button", class:"btn rol-secreto" });
+  const continuar = boton(v.buttons[0], avanzar);
+  continuar.disabled = true;
+  const titulo = el("strong"), detalle = el("span");
+  tarjeta.append(titulo, detalle);
+  function ocultar() {
+    titulo.textContent = "?";
+    detalle.textContent = "Mantén pulsado para ver tu rol";
+    tarjeta.classList.remove("visible");
+  }
+  function mostrar() {
+    titulo.textContent = v.title;
+    detalle.textContent = v.note;
+    tarjeta.classList.add("visible");
+    continuar.disabled = false;
+  }
+  tarjeta.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    tarjeta.setPointerCapture(e.pointerId);
+    mostrar();
+  };
+  tarjeta.oncontextmenu = e => e.preventDefault();
+  tarjeta.onkeydown = e => {
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      if (!e.repeat) mostrar();
+    }
+  };
+  tarjeta.onkeyup = tarjeta.onblur = tarjeta.onlostpointercapture =
+    tarjeta.onpointercancel = tarjeta.onpointerup = ocultar;
+  ocultar();
+  return { tarjeta, continuar, ocultar };
+}
+
 export function interfaz(
   app,
   modo,
@@ -34,6 +70,11 @@ export function interfaz(
     class: "tarjeta ancho mesa",
     style: "--mesa:" + modo.color,
   });
+  if (["el-impostor","bomba-de-palabras","cuanto-me-conoces","palabra-prohibida"].includes(modo.id)) {
+    box.classList.add("mesa-fiesta");
+    app.style.setProperty("--juego-base", modo.color);
+    contexto.alSalir(() => app.style.removeProperty("--juego-base"));
+  }
   app.replaceChildren(box);
   const reloj = alarma(ahora);
   let dibujo, quitarGesto;
@@ -112,94 +153,6 @@ export function interfaz(
     box.dataset.juego = modo.id;
     const previo=antes?.fase===v.fase && ["bomba","actuar","describe"].includes(v.fase)
       ? box.querySelector(".marcador") : null;
-    box.replaceChildren(top);
-    if (v.privado && v.actor && !abierto) {
-      box.append(
-        el("h1", {}, local ? "Pásale el celular a " + v.name : "Solo para ti"),
-      );
-      if (face)
-        box.append(
-          conSvg("div", { class: "retrato-turno" }, svg(expresion(face,gesto), v.name)),
-        );
-      box.append(
-        el("p", {}, "Que nadie más mire la pantalla."),
-        boton("Ver en privado", () => {
-          abierto = true;
-          render(v);
-        }),
-        volver,
-      );
-      return;
-    }
-    const tarjeta = el(
-      "section",
-      { class: "mesa-carta" },
-      el("h1", {}, v.title),
-    );
-    const mejores=v.fin?ganadores(v.panel,v.turn):[];
-    if(mejores.length) tarjeta.prepend(podioVivo(mejores.map(i=>{
-      const name=v.panel.nombres[i];
-      return {name,personaje:personajes?.[local?i:name]};
-    })));
-    if (!mejores.length && modo.ilustracion && (!v.privado || !v.actor) && !v.clock)
-      tarjeta.prepend(
-        conSvg(
-          "div",
-          {
-            class:
-              "mesa-arte" +
-              (v.fase === "bomba" ? " mecha" : ""),
-          },
-          modo.ilustracion,
-        ),
-      );
-    if (v.fin) {
-      tarjeta.classList.add("gran-final");
-      tarjeta.prepend(el("small", {}, "FIN DE PARTIDA"));
-      if (estreno && antes?.fase !== "bomba") box.append(celebrar());
-    }
-    if(v.fase==="bomba") {
-      tarjeta.querySelector("h1").before(el("small",{class:"etiqueta-ronda"},"RONDA "+v.ronda+" · CATEGORÍA"));
-      tarjeta.append(el("strong",{class:"pase-actual"},"Le toca a "+v.name),
-        el("small",{},v.sigue+(local?" · Pasa el celular al responder":"")));
-    }
-    if (v.prohibidas)
-      tarjeta.append(
-        el(
-          "div",
-          { class: "vetos" },
-          el("strong", {}, "NO DIGAS"),
-          ...v.prohibidas.map((t) => el("span", {}, t)),
-        ),
-      );
-    if (v.fase==="actuar" && v.efecto?.racha>=2) tarjeta.prepend(el("strong",{class:"racha-express"},"¡"+v.efecto.racha+" seguidas!"));
-    if (v.note) tarjeta.append(el("p", {}, v.note));
-    if (v.evento) cargarEventos().then(datos => {
-      const e = datos[v.evento];
-      if (!contexto.vigente() || !tarjeta.isConnected) return;
-      if (!e) {
-        if (v.fase === "rescate") tarjeta.append(el("p",{}, "Di tres colores en cinco segundos."));
-        return;
-      }
-      tarjeta.append(el("aside",{class:"sorpresa",role:"status"},insignia(e.titulo),
-        el("small",{},"EVENTO"),el("strong",{},e.titulo),el("span",{},e.frases[(v.nivelEvento || 1)-1])));
-    });
-    if (v.dinamica) {
-      const { titulo, grupo, indice } = v.dinamica;
-      cargarMisiones().then(datos => {
-        if (!contexto.vigente() || !tarjeta.isConnected) return;
-        const lista = grupo === "grupo" ? datos.grupo : datos[modo.id]?.[grupo];
-        if (!lista?.length) return;
-        tarjeta.append(el("aside", { class: "reto-equipo" },
-          insignia(grupo === "explosion" ? "¡Boom!" : "Reto de equipo"),
-          el("strong", {}, titulo), el("p", {}, lista[indice % lista.length])));
-      }).catch(() => {}); // Un extra opcional nunca bloquea el turno.
-    }
-    if (v.clock) mostrarTiempo(tarjeta, v, reloj, ahora);
-    box.append(tarjeta);
-    if (v.trazos || v.galeria) dibujo=juego.lienzo(tarjeta,v,enviar);
-    const tablero = v.panel && (previo ? actualizarTablero(previo,v) : marcador(v, personajes, local));
-    if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
     const aviso = el("small", { role: "status" });
     const campo =
       v.campo &&
@@ -227,6 +180,117 @@ export function interfaz(
         ocupado = false;
       }
     };
+    box.replaceChildren(top);
+    if (modo.id === "el-impostor" && v.fase === "rol" && v.actor) {
+      const rol = rolSecreto(v, () => pulsar(0));
+      window.addEventListener("blur", rol.ocultar);
+      quitarGesto = () => window.removeEventListener("blur", rol.ocultar);
+      box.append(el("h1", {}, local ? "Pásale el celular a " + v.name : "Solo para ti"),
+        rol.tarjeta, el("p", {}, "Al soltar, tu rol se oculta."), rol.continuar, aviso, volver);
+      return;
+    }
+    if (v.privado && v.actor && !abierto) {
+      box.append(
+        el("h1", {}, local ? "Pásale el celular a " + v.name : "Solo para ti"),
+      );
+      if (face)
+        box.append(
+          conSvg("div", { class: "retrato-turno" }, svg(expresion(face,gesto), v.name)),
+        );
+      box.append(
+        el("p", {}, "Que nadie más mire la pantalla."),
+        boton("Ver en privado", () => {
+          abierto = true;
+          render(v);
+        }),
+        volver,
+      );
+      return;
+    }
+    const tarjeta = el(
+      "section",
+      { class: "mesa-carta" },
+      el("h1", {}, v.title),
+    );
+    if (v.protagonista && v.actor) {
+      const personaje = personajes?.[local ? v.sobre : v.protagonista];
+      const quien = el("div", {class:"protagonista"}, el("strong", {}, "Sobre " + v.protagonista));
+      if (personaje) quien.prepend(conSvg("div", {}, svg(expresion(personaje,1),v.protagonista)));
+      box.append(quien);
+      acciones.classList.add("predicciones");
+    }
+    const mejores=v.fin?ganadores(v.panel,v.turn):[];
+    if(mejores.length) tarjeta.prepend(podioVivo(mejores.map(i=>{
+      const name=v.panel.nombres[i];
+      return {name,personaje:personajes?.[local?i:name]};
+    })));
+    if (!mejores.length && modo.ilustracion && (!v.privado || !v.actor) && !v.clock)
+      tarjeta.prepend(
+        conSvg(
+          "div",
+          {
+            class:
+              "mesa-arte" +
+              (v.fase === "bomba" ? " mecha" : ""),
+          },
+          modo.ilustracion,
+        ),
+      );
+    if (v.fin) {
+      tarjeta.classList.add("gran-final");
+      tarjeta.prepend(el("small", {}, "FIN DE PARTIDA"));
+      if (estreno && antes?.fase !== "bomba") box.append(celebrar());
+    }
+    if(v.fase==="bomba") {
+      if (v.letra) {
+        const texto = tarjeta.querySelector(".mecha text");
+        if (texto) texto.textContent = v.letra;
+      }
+      tarjeta.querySelector("h1").before(el("small",{class:"etiqueta-ronda"},"RONDA "+v.ronda+" · CATEGORÍA"));
+      tarjeta.append(el("strong",{class:"pase-actual"},"Le toca a "+v.name),
+        el("small",{},v.sigue+(local?" · Pasa el celular al responder":"")));
+    }
+    if (v.prohibidas)
+      tarjeta.append(
+        el(
+          "div",
+          { class: "vetos" },
+          el("strong", {}, "NO DIGAS"),
+          ...v.prohibidas.map((t) => el("span", {}, t)),
+        ),
+      );
+    if (v.fase==="actuar" && v.efecto?.racha>=2) tarjeta.prepend(el("strong",{class:"racha-express"},"¡"+v.efecto.racha+" seguidas!"));
+    if (v.protagonista && v.note) {
+      const [pregunta, ...ayuda] = v.note.split("\n");
+      tarjeta.append(el("p", {}, pregunta));
+      if (ayuda.length) tarjeta.append(el("small", {}, ayuda.join(" ")));
+    } else if (v.note) tarjeta.append(el("p", {}, v.note));
+    if (v.evento) cargarEventos().then(datos => {
+      const e = datos[v.evento];
+      if (!contexto.vigente() || !tarjeta.isConnected) return;
+      if (!e) {
+        if (v.fase === "rescate") tarjeta.append(el("p",{}, "Di tres colores en cinco segundos."));
+        return;
+      }
+      tarjeta.append(el("aside",{class:"sorpresa",role:"status"},insignia(e.titulo),
+        el("small",{},"EVENTO"),el("strong",{},e.titulo),el("span",{},e.frases[(v.nivelEvento || 1)-1])));
+    });
+    if (v.dinamica) {
+      const { titulo, grupo, indice } = v.dinamica;
+      cargarMisiones().then(datos => {
+        if (!contexto.vigente() || !tarjeta.isConnected) return;
+        const lista = grupo === "grupo" ? datos.grupo : datos[modo.id]?.[grupo];
+        if (!lista?.length) return;
+        tarjeta.append(el("aside", { class: "reto-equipo" },
+          insignia(grupo === "explosion" ? "¡Boom!" : "Reto de equipo"),
+          el("strong", {}, titulo), el("p", {}, lista[indice % lista.length])));
+      }).catch(() => {}); // Un extra opcional nunca bloquea el turno.
+    }
+    if (v.clock) mostrarTiempo(tarjeta, v, reloj, ahora);
+    box.append(tarjeta);
+    if (v.trazos || v.galeria) dibujo=juego.lienzo(tarjeta,v,enviar);
+    const tablero = v.panel && (previo ? actualizarTablero(previo,v) : marcador(v, personajes, local));
+    if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
     if (campo) {
       if (v.fase === "publica") campo.value = v.borrador || "";
       campo.onkeydown = (e) => {
@@ -238,7 +302,16 @@ export function interfaz(
       box.append(el("p", {}, "Esperando a " + v.name + "…"));
     v.buttons?.forEach((label,a)=>{
       if (v.fase==="dibujar" && a===3) return;
-      acciones.append(boton(label,()=>dibujo?.accion ? dibujo.accion(a) : pulsar(a),a ? "sec" : "play"));
+      const b = boton(label,()=>dibujo?.accion ? dibujo.accion(a) : pulsar(a),a ? "sec" : "play");
+      if (v.protagonista && a < v.buttons.length - 1) {
+        b.prepend(el("strong", {"aria-hidden":"true"}, String.fromCharCode(65+a)));
+      }
+      if (v.prohibidas) {
+        const accion = a - (v.campo ? 1 : 0);
+        if (accion === 0) b.classList.add("acertar");
+        if (accion === 1) b.classList.add("anular");
+      }
+      acciones.append(b);
     });
     if(v.actor && v.fase==="actuar") quitarGesto=juego.gestos(tarjeta,pulsar);
     box.append(acciones, aviso);
@@ -274,7 +347,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=18.1.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=18.2.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

@@ -1,4 +1,4 @@
-import * as anonimo from "./de-quien-es.js?v=18.1.0";
+import * as anonimo from "./de-quien-es.js?v=18.2.0";
 
 function opciones(s) {
   return s.deck[s.pos].personas ? s.names : s.deck[s.pos].opciones;
@@ -23,6 +23,7 @@ export function vista(s) {
     case "secreto":
     case "predice":
       return {
+        sobre: s.protagonista ?? s.pos,
         privado: true,
         title:
           s.phase === "secreto"

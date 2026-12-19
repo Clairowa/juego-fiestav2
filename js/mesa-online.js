@@ -1,4 +1,4 @@
-import { prepararEventos } from "./eventos-mesa.js?v=18.1.0";
+import { prepararEventos } from "./eventos-mesa.js?v=18.2.0";
 import {
   ref,
   set,
@@ -6,21 +6,21 @@ import {
   update,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=18.1.0";
-import { alarma } from "./ciclo.js?v=18.1.0";
-import { paquete, lectorMesa } from "./mesa-sync.js?v=18.1.0";
-import { observarDesfase } from "./reloj-sala.js?v=18.1.0";
-import { crear, mover } from "./mesa.js?v=18.1.0";
-import { interfaz } from "./mesa-ui.js?v=18.1.0";
-import { registrarOrden } from "./content-manager.js?v=18.1.0";
-import { ir } from "./navigation.js?v=18.1.0";
-import { observarSala, vigilarRelevo } from "./rooms.js?v=18.1.0";
-import { desdeSala } from "./characters.js?v=18.1.0";
-import { el } from "./dom.js?v=18.1.0";
+import { getDb, getUid } from "./firebase.js?v=18.2.0";
+import { alarma } from "./ciclo.js?v=18.2.0";
+import { paquete, lectorMesa } from "./mesa-sync.js?v=18.2.0";
+import { observarDesfase } from "./reloj-sala.js?v=18.2.0";
+import { crear, mover } from "./mesa.js?v=18.2.0";
+import { interfaz } from "./mesa-ui.js?v=18.2.0";
+import { registrarOrden } from "./content-manager.js?v=18.2.0";
+import { ir } from "./navigation.js?v=18.2.0";
+import { observarSala, vigilarRelevo } from "./rooms.js?v=18.2.0";
+import { desdeSala } from "./characters.js?v=18.2.0";
+import { el } from "./dom.js?v=18.2.0";
 
 const ruta = (c, p) => ref(getDb(), "rooms/" + c + "/" + p);
 const cargar = async (m) =>
-  (await import("../" + m.modulo + "?v=18.1.0")).default;
+  (await import("../" + m.modulo + "?v=18.2.0")).default;
 export async function iniciarMesa(codigo, modo, est, items, opciones) {
   const j = await cargar(modo);
   const grupo = est.jugadores

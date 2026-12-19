@@ -52,7 +52,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.1.0
+## Novedades de la versión 18.2.0
 
-- Nuevas tarjetas, personajes y fondos de ronda para los cuatro juegos originales en ambos modos.
-- Verdad y Reto llevan sellos propios. A o B enfrenta las opciones en diagonal.
+- Mantén pulsada la tarjeta para consultar tu rol en El impostor. Letra sorpresa muestra la letra en la bomba.
+- ¿Cuánto me conoces? destaca al protagonista. Palabra prohibida reúne los cinco vetos en una tarjeta.

@@ -1,13 +1,13 @@
-import { progreso, transicion } from "../js/mesa-efectos.js?v=18.1.0";
+import { progreso, transicion } from "../js/mesa-efectos.js?v=18.2.0";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=18.1.0";
-import { filtrar, validar } from "../js/content-manager.js?v=18.1.0";
-import imp from "../games/el-impostor.js?v=18.1.0";
-import bomba from "../games/bomba-de-palabras.js?v=18.1.0";
-import conoce from "../games/cuanto-me-conoces.js?v=18.1.0";
-import tabu from "../games/palabra-prohibida.js?v=18.1.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=18.2.0";
+import { filtrar, validar } from "../js/content-manager.js?v=18.2.0";
+import imp from "../games/el-impostor.js?v=18.2.0";
+import bomba from "../games/bomba-de-palabras.js?v=18.2.0";
+import conoce from "../games/cuanto-me-conoces.js?v=18.2.0";
+import tabu from "../games/palabra-prohibida.js?v=18.2.0";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));
@@ -358,5 +358,32 @@ test("Resurrección se ofrece una sola vez, respeta el pase y la opción de cons
     assert.deepEqual(vuelve.lives,[1,2]);
     assert.equal(explotar({...s,consignas:false}).phase,"fin");
     assert.equal(explotar({...s,eventos:{...s.eventos,vistos:["rescate"]}}).phase,"fin");
+  }
+});
+
+test("Letra sorpresa comparte la letra de la bomba y oculta el plazo", () => {
+  const s = paso(bomba, paso(bomba, nuevo(bomba, 3), 1));
+  for (const i of [0, 1, 2]) {
+    const vista = pantalla(bomba, s, i);
+    assert.match(vista.letra, /^[AEIORSLN]$/);
+    assert.equal(vista.letra, s.letra);
+    assert.equal(vista.clock, undefined);
+    assert.equal(vista.end, undefined);
+  }
+});
+
+test("El avatar de la predicción corresponde al protagonista y solo llega al actor", () => {
+  for (const online of [false, true]) {
+    const secreto = paso(conoce, nuevo(conoce, 3, online));
+    const predice = paso(conoce, secreto);
+    assert.notEqual(predice.i, secreto.i);
+    for (const s of [secreto, predice]) {
+      assert.equal(pantalla(conoce, s).sobre, secreto.i);
+      assert.equal(pantalla(conoce, s).protagonista, secreto.names[secreto.i]);
+      const espera = pantalla(conoce, s, (s.i + 1) % 3);
+      assert.equal(espera.protagonista, undefined);
+      assert.equal(espera.note, undefined);
+      assert.deepEqual(espera.buttons, []);
+    }
   }
 });

@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 18.2.0 — Cuatro mesas renovadas
+- Mantén pulsada la tarjeta para consultar tu rol en El impostor. Letra sorpresa muestra la letra en la bomba.
+- ¿Cuánto me conoces? destaca al protagonista. Palabra prohibida reúne los cinco vetos en una tarjeta.
+
 ## 18.1.0 — Los cuatro clásicos
 - Nuevas tarjetas, personajes y fondos de ronda para los cuatro juegos originales en ambos modos.
 - Verdad y Reto llevan sellos propios. A o B enfrenta las opciones en diagonal.

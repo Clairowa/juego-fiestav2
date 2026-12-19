@@ -1,4 +1,4 @@
-import { azar, limpia } from "../js/mesa.js?v=18.1.0";
+import { azar, limpia } from "../js/mesa.js?v=18.2.0";
 function proximo(s) {
   const otros = s.names.map((_, i) => i).filter((i) => s.lives[i] && i !== s.i);
   return s.tipo === 2
@@ -42,6 +42,7 @@ export function vista(s) {
           "[nombre]", () => s.names[s.protagonista ?? 0],
         ),
         ronda:s.pos+1,
+        letra:s.letra,
         sigue:s.tipo===2 ? "Pase al azar" : "Sigue "+s.names[proximo(s)],
         note: [s.letra ? "Debe contener la letra " + s.letra : "", s.last]
           .filter(Boolean)

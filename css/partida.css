@@ -1599,7 +1599,7 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 .mesa[data-juego] .barra-turno > strong { font:19px/1.05 var(--title); }
 
 /* Cuatro clásicos. El color viene del catálogo y se atenúa sobre Carbón. */
-#app:has(> .partida[data-juego][data-fase="pregunta"]) {
+#app:has(> .partida[data-juego][data-fase="pregunta"], > .mesa-fiesta:not([data-fase="fin"])) {
   --color-ronda: var(--juego-base);
   --fondo-ronda: var(--bg);
   --haz: 42%;
@@ -1607,7 +1607,7 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
     color-mix(in srgb, var(--color-ronda) var(--haz), var(--fondo-ronda)) 0 10deg,
     color-mix(in srgb, var(--color-ronda) calc(var(--haz) * .35), var(--fondo-ronda)) 10deg 20deg);
 }
-:root[data-theme="dark"] #app:has(> .partida[data-juego][data-fase="pregunta"]) { --haz: 15% }
+:root[data-theme="dark"] #app:has(> .partida[data-juego][data-fase="pregunta"], > .mesa-fiesta:not([data-fase="fin"])) { --haz: 15% }
 #app:has(> .partida[data-juego] .desafio.reto) { --color-ronda: var(--red) }
 .partida[data-juego][data-fase="pregunta"] > p:not([class]) { color:var(--texto); font-weight:800 }
 .partida[data-juego="quien-es-mas-probable"] .pregunta-texto { rotate:-1.3deg }
@@ -1721,4 +1721,92 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 @media (prefers-reduced-motion:no-preference) {
   .entrada-ronda > :is(.pregunta-texto,.desafio,.ab-cartas) { animation:repartir .32s ease-out }
   @keyframes repartir { from { transform:translateY(14px) rotate(-4deg) scale(.93); opacity:0 } }
+}
+
+/* Mesas de deducción y palabras. */
+.mesa-fiesta { gap:12px; grid-template-columns:minmax(0,1fr) }
+.mesa-fiesta .mesa-carta { border-top:var(--edge) }
+.mesa-fiesta > p { margin:0; color:var(--texto); font-weight:800 }
+.mesa-fiesta .barra-turno { border-left:9px solid var(--mesa) }
+.mesa-fiesta .btn.rol-secreto {
+  display:grid;
+  align-content:center;
+  gap:14px;
+  min-height:clamp(190px,32dvh,300px);
+  background:var(--tinta-carta);
+  color:var(--cream);
+  border-radius:24px;
+  padding:20px;
+  font:21px var(--title);
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+.rol-secreto ~ button:disabled { opacity:.6 }
+.rol-secreto strong { font:80px/1 var(--title); color:var(--sun) }
+.rol-secreto.visible strong { font-size:32px }
+.mesa-fiesta[data-fase="bomba"] .mesa-carta {
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+}
+.mesa-fiesta .mecha > svg { width:clamp(150px,51vw,240px); height:auto }
+.mesa-fiesta .mecha svg circle:not(.falsa-alarma) { fill:var(--tinta-carta) }
+:root[data-theme="dark"] .mesa-fiesta .mecha svg circle { stroke:var(--suave) }
+.mesa-fiesta .mecha svg text { fill:var(--sun); stroke:var(--tinta-carta); stroke-width:1px }
+.mesa-fiesta .etiqueta-ronda { color:var(--texto); font-weight:900 }
+.mesa-fiesta[data-fase="bomba"] h1 { font-size:clamp(22px,6vw,29px); margin:6px 0 }
+.mesa-fiesta .pase-actual { background:var(--panel); color:var(--texto); box-shadow:var(--lift); margin-bottom:10px }
+.mesa-fiesta[data-fase="bomba"] .mesa-carta p { font-weight:900; margin:4px; color:var(--texto) }
+.protagonista { display:grid; justify-items:center }
+.protagonista svg { width:clamp(65px,20vw,100px); height:auto; display:block }
+.protagonista strong { padding:3px 12px; background:var(--panel); border:var(--edge); border-radius:18px }
+.protagonista + .mesa-carta { padding:12px }
+.protagonista + .mesa-carta h1 { font:900 15px PartyBody,sans-serif }
+.protagonista + .mesa-carta p { color:var(--texto); font:22px/1.15 var(--title); margin:6px 0 }
+.predicciones { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.predicciones .btn:not(:last-child) {
+  display:grid;
+  gap:3px;
+  align-content:center;
+  margin:0;
+  background:var(--red);
+  color:var(--sobre-color);
+  font:18px/1.15 var(--title);
+  overflow-wrap:anywhere;
+}
+.predicciones .btn:nth-child(4n+2):not(:last-child) { background:var(--opcion-a) }
+.predicciones .btn:nth-child(4n+3):not(:last-child) { background:var(--pink) }
+.predicciones .btn:nth-child(4n):not(:last-child) { background:var(--sun) }
+.predicciones .btn:last-child, .predicciones .btn:nth-last-child(2):nth-child(odd) { grid-column:1/-1 }
+.predicciones strong { font:22px var(--title) }
+.mesa-fiesta[data-fase="describe"] .mesa-carta:has(.vetos) { padding:0 0 7px; border-top:var(--edge) }
+.mesa-fiesta .mesa-carta:has(.vetos) h1 {
+  background:var(--mesa);
+  color:var(--sobre-color);
+  padding:12px 8px;
+  border-bottom:var(--edge);
+  margin:0;
+}
+.mesa-fiesta .vetos { display:grid; justify-content:stretch; text-align:left; gap:0; margin:10px 16px 4px }
+.mesa-fiesta .vetos span {
+  border:0;
+  border-radius:0;
+  border-bottom:2px dashed var(--suave);
+  color:var(--texto);
+  background:none;
+  font-size:18px;
+  padding:5px 0;
+}
+.mesa-fiesta .vetos span::before { content:"✕"; color:var(--error); margin-right:10px }
+.mesa-fiesta .vetos + p { margin:6px; font-size:14px; line-height:1.25 }
+.mesa-fiesta[data-fase="describe"] .mesa-acciones:not(:empty) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+.mesa-fiesta[data-fase="describe"] .mesa-acciones:has(> .acertar:first-child + .anular + .btn) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.mesa-fiesta[data-fase="describe"] .mesa-acciones .btn { font-size:17px; margin:0; padding:7px 3px }
+.mesa-fiesta .btn.acertar { background:var(--mint); color:var(--sobre-color) }
+.mesa-fiesta .btn.anular { background:var(--red); color:var(--sobre-color) }
+@media (prefers-reduced-motion:no-preference) {
+  .rol-secreto.visible strong, .protagonista svg { animation:repartir .23s ease-out }
 }
