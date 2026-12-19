@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 18.1.0 — Los cuatro clásicos
+- Nuevas tarjetas, personajes y fondos de ronda para los cuatro juegos originales en ambos modos.
+- Verdad y Reto llevan sellos propios. A o B enfrenta las opciones en diagonal.
+
 ## 18.0.0 — Nuevo inicio
 - Tu personaje ocupa el centro del menú. Toca a cualquiera del grupo para ver su reacción.
 - Desliza las portadas de los doce juegos para abrir sus reglas y elegir cómo jugar.

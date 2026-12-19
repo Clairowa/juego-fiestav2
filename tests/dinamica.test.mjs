@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { premios, sorpresa } from "../js/dinamica.js?v=18.0.0";
-import ab from "../games/a-o-b.js?v=18.0.0";
-import nunca from "../games/yo-nunca-nunca.js?v=18.0.0";
-import quien from "../games/quien-es-mas-probable.js?v=18.0.0";
-import reto from "../games/verdad-o-reto.js?v=18.0.0";
+import { premios, sorpresa } from "../js/dinamica.js?v=18.1.0";
+import ab from "../games/a-o-b.js?v=18.1.0";
+import nunca from "../games/yo-nunca-nunca.js?v=18.1.0";
+import quien from "../games/quien-es-mas-probable.js?v=18.1.0";
+import reto from "../games/verdad-o-reto.js?v=18.1.0";
 const jugadores = ["Ana", "Leo", "Sol"].map((name) => ({ id: name, name }));
 const resumen = (j, respuestas) =>
   premios(j, { jugadores, historial: [{ respuestas }] });
@@ -39,9 +39,9 @@ test("Verdad o reto cuenta elecciones de ambos formatos y excluye pases", () => 
 
 import { readFileSync } from "node:fs";
 const eventos = JSON.parse(readFileSync(new URL("../data/content/eventos.json", import.meta.url)));
-import { detectar } from "../js/dinamica.js?v=18.0.0";
-import { unanimidad } from "../js/consulta.js?v=18.0.0";
-import { eventoMesa } from "../js/eventos-mesa.js?v=18.0.0";
+import { detectar } from "../js/dinamica.js?v=18.1.0";
+import { unanimidad } from "../js/consulta.js?v=18.1.0";
+import { eventoMesa } from "../js/eventos-mesa.js?v=18.1.0";
 const cuatro = [...jugadores,{id:"Eva",name:"Eva"}];
 const si = {Ana:true, Leo:false, Sol:false, Eva:false};
 const ronda = (respuestas, q = 0) => ({q,respuestas});

@@ -52,8 +52,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.0.0
+## Novedades de la versión 18.1.0
 
-- Tu personaje ocupa el centro del menú. Toca a cualquiera del grupo para ver su reacción.
-- Desliza las portadas de los doce juegos para abrir sus reglas y elegir cómo jugar.
-- El inicio conserva los accesos rápidos y se adapta a Día, Carbón y movimiento reducido.
+- Nuevas tarjetas, personajes y fondos de ronda para los cuatro juegos originales en ambos modos.
+- Verdad y Reto llevan sellos propios. A o B enfrenta las opciones en diagonal.

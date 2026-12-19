@@ -1597,3 +1597,128 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 }
 :is(.partida,.mesa[data-juego]) .barra-turno > * { min-width:0; overflow-wrap:anywhere; }
 .mesa[data-juego] .barra-turno > strong { font:19px/1.05 var(--title); }
+
+/* Cuatro clásicos. El color viene del catálogo y se atenúa sobre Carbón. */
+#app:has(> .partida[data-juego][data-fase="pregunta"]) {
+  --color-ronda: var(--juego-base);
+  --fondo-ronda: var(--bg);
+  --haz: 42%;
+  background: repeating-conic-gradient(from -6deg at 50% 42%,
+    color-mix(in srgb, var(--color-ronda) var(--haz), var(--fondo-ronda)) 0 10deg,
+    color-mix(in srgb, var(--color-ronda) calc(var(--haz) * .35), var(--fondo-ronda)) 10deg 20deg);
+}
+:root[data-theme="dark"] #app:has(> .partida[data-juego][data-fase="pregunta"]) { --haz: 15% }
+#app:has(> .partida[data-juego] .desafio.reto) { --color-ronda: var(--red) }
+.partida[data-juego][data-fase="pregunta"] > p:not([class]) { color:var(--texto); font-weight:800 }
+.partida[data-juego="quien-es-mas-probable"] .pregunta-texto { rotate:-1.3deg }
+.partida[data-juego="quien-es-mas-probable"] .pregunta-texto::before {
+  content:"Pregunta";
+  display:block;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font:900 12px/1.8 PartyBody, sans-serif;
+  color:var(--suave);
+}
+.partida[data-juego="yo-nunca-nunca"] .pregunta-texto { text-align:center }
+.inicio-frase { display:block; font-size:.83em; color:var(--error); margin-bottom:6px }
+.partida[data-juego] .objetivo:not([aria-pressed="true"]) {
+  background:transparent;
+  box-shadow:none;
+  border-color:transparent;
+}
+.partida[data-juego] .objetivo strong, .desafio small {
+  background:var(--panel);
+  color:var(--texto);
+  border:var(--edge);
+  border-radius:16px;
+  padding:2px 9px;
+  font-weight:900;
+}
+.partida[data-juego] .objetivo { padding:4px 0 }
+.partida[data-juego] .objetivo .mini-av { width:clamp(60px,18vw,82px) }
+.partida[data-juego] > .ajustes-opciones { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0 }
+.partida[data-juego] > .ajustes-opciones .btn {
+  background:var(--red);
+  color:var(--sobre-color);
+  font:22px var(--title);
+  margin:0;
+  min-height:56px;
+}
+.partida[data-juego] > .ajustes-opciones .btn:last-child { background:var(--mint) }
+.partida[data-juego] > .ajustes-opciones [aria-pressed="true"]::before { content:"✓ " }
+.partida[data-juego] > .ajustes-opciones [aria-pressed="true"] { outline:3px solid var(--texto); outline-offset:2px }
+.desafio {
+  background:var(--mesa);
+  color:var(--sobre-color);
+  text-align:center;
+  margin:40px 3px 22px;
+  padding:0 14px 18px;
+  border:var(--edge);
+  box-shadow:var(--lift);
+  border-radius:22px;
+  rotate:-1.5deg;
+  overflow-wrap:anywhere;
+}
+.desafio.reto { background:var(--red); rotate:1.5deg }
+.desafio span {
+  display:grid;
+  place-items:center;
+  width:64px;
+  aspect-ratio:1;
+  margin:-32px auto 9px;
+  border:var(--edge);
+  border-radius:50%;
+  background:var(--sun);
+  font:40px var(--title);
+}
+.desafio strong { text-transform:uppercase; letter-spacing:.14em }
+.desafio h2 { color:inherit; margin:10px 0 18px; font:clamp(22px,6vw,30px)/1.15 var(--title) }
+.ab-partida[data-juego] { --ab-a:var(--mesa); --ab-b:var(--pink) }
+#app .ab-partida[data-juego] .ab-cartas {
+  position:relative;
+  border:var(--edge);
+  border-radius:18px;
+  box-shadow:var(--lift);
+  background:var(--linea);
+  overflow:hidden;
+  gap:0;
+}
+#app .ab-partida[data-juego] .ab-registro:not(:has(> :nth-child(5))) { max-height:none; overflow:visible }
+.ab-cartas::after {
+  content:"VS";
+  position:absolute;
+  inset:50% auto auto 50%;
+  translate:-50% -50%;
+  border:var(--edge);
+  background:var(--sun);
+  color:var(--sobre-color);
+  display:grid;
+  place-items:center;
+  width:40px;
+  aspect-ratio:1;
+  border-radius:50%;
+  font:21px var(--title);
+  pointer-events:none;
+}
+#app .ab-partida[data-juego] .ab-carta {
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:10px 39px;
+  min-height:124px;
+  margin-right:-12px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);
+}
+#app .ab-partida[data-juego] .ab-b.ab-carta {
+  margin:0 0 0 -12px;
+  clip-path:polygon(24px 0,100% 0,100% 100%,2px 100%);
+}
+#app .ab-partida[data-juego] .ab-carta:first-child { padding-left:6px }
+#app .ab-partida[data-juego] .ab-carta:last-child { padding-right:6px }
+.ab-cartas .ab-letra { width:32px; height:32px; font-size:21px; border-radius:50% }
+.ab-cartas:has([aria-pressed="true"]) [aria-pressed="false"] { opacity:.85 }
+.ab-cartas button[aria-pressed="true"]::after { right:27px; color:var(--sobre-color) }
+@media (prefers-reduced-motion:no-preference) {
+  .entrada-ronda > :is(.pregunta-texto,.desafio,.ab-cartas) { animation:repartir .32s ease-out }
+  @keyframes repartir { from { transform:translateY(14px) rotate(-4deg) scale(.93); opacity:0 } }
+}

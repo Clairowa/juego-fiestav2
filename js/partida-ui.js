@@ -1,31 +1,31 @@
-import { expresion } from "./figuras.js?v=18.0.0";
-import { podioVivo } from "./podio.js?v=18.0.0";
-import { compartir } from "./resumen.js?v=18.0.0";
-import { rarezas } from "./sorteo.js?v=18.0.0";
-import { avisoConsulta, consultar } from "./consulta.js?v=18.0.0";
-import { insignia } from "./insignias.js?v=18.0.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=18.0.0";
-import { celebrar } from "./marcador.js?v=18.0.0";
-import {crearMisiones} from "./misiones.js?v=18.0.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=18.0.0";
+import { expresion } from "./figuras.js?v=18.1.0";
+import { podioVivo } from "./podio.js?v=18.1.0";
+import { compartir } from "./resumen.js?v=18.1.0";
+import { rarezas } from "./sorteo.js?v=18.1.0";
+import { avisoConsulta, consultar } from "./consulta.js?v=18.1.0";
+import { insignia } from "./insignias.js?v=18.1.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=18.1.0";
+import { celebrar } from "./marcador.js?v=18.1.0";
+import {crearMisiones} from "./misiones.js?v=18.1.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=18.1.0";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=18.0.0";
-import { el, conSvg } from "./dom.js?v=18.0.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=18.0.0";
-import { estado, olvidarSala } from "./state.js?v=18.0.0";
-import { svg } from "./characters.js?v=18.0.0";
-import { cargarModos } from "./catalog.js?v=18.0.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=18.0.0";
-import { crearTransporteLocal } from "./transport-local.js?v=18.0.0";
-import { explicarError } from "./connection-status.js?v=18.0.0";
-import { barraSocial } from "./social.js?v=18.0.0";
-import * as E from "./game-engine.js?v=18.0.0";
+import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=18.1.0";
+import { el, conSvg } from "./dom.js?v=18.1.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=18.1.0";
+import { estado, olvidarSala } from "./state.js?v=18.1.0";
+import { svg } from "./characters.js?v=18.1.0";
+import { cargarModos } from "./catalog.js?v=18.1.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=18.1.0";
+import { crearTransporteLocal } from "./transport-local.js?v=18.1.0";
+import { explicarError } from "./connection-status.js?v=18.1.0";
+import { barraSocial } from "./social.js?v=18.1.0";
+import * as E from "./game-engine.js?v=18.1.0";
 
 let catalogoEventos;
 async function cargarJuego(modo) {
   cargarEventos().then(datos => { catalogoEventos = datos; });
-  return (await import(`../${modo.modulo}?v=18.0.0`)).default;
+  return (await import(`../${modo.modulo}?v=18.1.0`)).default;
 }
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
@@ -45,7 +45,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}
   try {
     modo = (await cargarModos()).find(m => m.id === modoId);
     [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=18.0.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
+    if(modo.mesa)return await (await import("./mesa-ui.js?v=18.1.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
     utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
 
@@ -113,14 +113,14 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=18.0.0"), import("./rooms.js?v=18.0.0")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=18.1.0"), import("./rooms.js?v=18.1.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
     if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
     const modo = (await cargarModos()).find(m => m.id === meta.game);
     if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=18.0.0")).jugarMesa(app,codigo,modo,contexto);
+    if(modo.mesa)return await (await import("./mesa-online.js?v=18.1.0")).jugarMesa(app,codigo,modo,contexto);
     const [items, juego] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
     if (!contexto.vigente()) return;
     const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);
@@ -150,6 +150,9 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   const turnos = juego.tipoRespuesta === "turno";
   const online = transporte.modalidad === "online", confesion = juego.tipoRespuesta === "confesion", eleccion = juego.tipoRespuesta === "eleccion";
   const caja = el("section", { style:"--mesa:"+modo.color, class: "tarjeta ancho partida" + (eleccion ? " ab-partida" : "") });
+  caja.dataset.juego = modo.id;
+  app.style.setProperty("--juego-base", modo.color);
+  contexto.alSalir(() => app.style.removeProperty("--juego-base"));
   const social = barraSocial({juego:modo.id, contexto, canal:acciones.canal});
   const misiones=crearMisiones({canal:acciones.misiones,contexto,turnos});
   app.append(misiones.zona,caja, social.barra);
@@ -199,10 +202,24 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       alTerminar: () => { if (eleccion) pintar(); revisarReveal(); } });
   }
 
+  function frase(texto) {
+    const inicio = texto.match(/^Yo nunca nunca\b/i);
+    const titulo = el("h1", { class: "pregunta-texto" });
+    if (inicio) titulo.append(el("span", {class:"inicio-frase"}, inicio[0] + "…"), texto.slice(inicio[0].length));
+    else titulo.textContent = texto;
+    return titulo;
+  }
+
+  function marcarOpcion(grupo, elegido, valor, confirmar) {
+    respuestaBinaria = valor;
+    for (const opcion of grupo.children) opcion.setAttribute("aria-pressed", String(opcion === elegido));
+    confirmar.disabled = false;
+  }
+
   function pintarConfesion(f) {
     const partes = [cabecera(f)];
     if (online) partes.push(relojPregunta(f, "Tiempo para responder"));
-    partes.push(el("h1", { class: "pregunta-texto" }, f.item.text));
+    partes.push(frase(f.item.text));
     if (online) {
       if (f.respuestas[f.yo] !== undefined) {
         const enLinea = f.jugadores.filter(j => j.online);
@@ -212,14 +229,14 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
         const opciones = el("div", { class: "ajustes-opciones", role: "group", "aria-label": "Tu respuesta" });
         for (const [valor, texto] of [[true, "🙋 Sí lo hice"], [false, "✋ Nunca lo hice"]]) {
           const b = el("button", { type: "button", class: "btn sec", "aria-pressed": String(respuestaBinaria === valor) }, texto);
-          b.addEventListener("click", () => { respuestaBinaria = valor; pintar(); });
+          b.addEventListener("click", () => marcarOpcion(opciones, b, valor, confirmar));
           opciones.append(b);
         }
         const confirmar = botonAccion("Confirmar respuesta", "play", () => {
           if (!juego.validar(respuestaBinaria, f)) return;
           return transporte.responder(respuestaBinaria, f.q);
         });
-        if (respuestaBinaria === null) confirmar.setAttribute("aria-disabled", "true");
+        confirmar.disabled = respuestaBinaria === null;
         partes.push(opciones, confirmar);
       }
     } else {
@@ -270,7 +287,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   }
   function pintarResultadoConfesion(f) {
     const r = juego.resumir(f.respuestas, f.jugadores);
-    const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), resumenConfesion(r)];
+    const partes = [cabecera(f), frase(f.item.text), resumenConfesion(r)];
     if (f.esAnfitrion) {
       partes.push(botonAccion(f.q+1 >= f.total ? "Ver resultados finales" : "Siguiente frase", "play", () => transporte.siguiente(f.q)));
       partes.push(botonTerminar());
@@ -329,10 +346,10 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       const disponible = !yaVoto && f.ahora() < f.finaliza;
       partes.push(el("p", {}, yaVoto ? "Elegiste " + f.respuestas[f.yo] + ". Espera los resultados." : disponible ? "Elige una opción y confirma tu voto." : "Se acabó el tiempo. Espera los resultados."));
       const cartas = el("div", {class:"ab-cartas", role:"group", "aria-label":"Opciones A y B"});
-      letrasAB.forEach(letra => cartas.append(tarjetaAB(f.item, letra, disponible, respuestaBinaria === letra, () => {
+      let confirmar;
+      letrasAB.forEach(letra => cartas.append(tarjetaAB(f.item, letra, disponible, respuestaBinaria === letra, evento => {
         if (ocupado || f.ahora() >= f.finaliza) return;
-        respuestaBinaria = letra;
-        pintar();
+        marcarOpcion(cartas, evento.currentTarget, letra, confirmar);
       })));
       partes.push(cartas);
       if (yaVoto) {
@@ -340,7 +357,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
         partes.push(el("p", { class:"estado ok", role:"status" },
           "Tu voto está enviado. Han votado " + enLinea.filter(j => f.respuestas[j.id] !== undefined).length + " de " + enLinea.length + "."));
       } else if (disponible) {
-        const confirmar = botonAccion("Confirmar voto", "play", async () => {
+        confirmar = botonAccion("Confirmar voto", "play", async () => {
           if (f.ahora() >= f.finaliza || !juego.validar(respuestaBinaria, f)) return;
           await transporte.responder(respuestaBinaria, f.q);
         });
@@ -600,7 +617,14 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       }
       if (online && f.esAnfitrion && !puede) partes.push(botonAccion("Saltar turno", "sec", () => transporte.revelar(f.q)));
     } else {
-      partes.push(el("h2", {class:"pregunta-texto"}, f.item?.text || "Turno pasado"));
+      if (f.item) {
+        const verdad = f.item.type === "truth";
+        partes.push(el("div", {class:"desafio " + (verdad ? "verdad" : "reto")},
+          el("span", {"aria-hidden":"true"}, verdad ? "V" : "R"),
+          el("strong", {}, verdad ? "Verdad" : "Reto"),
+          el("h2", {}, f.item.text),
+          el("small", {}, "Para " + (j?.name || "quien juega"))));
+      } else partes.push(el("h2", {}, "Turno pasado"));
       if (puede || f.esAnfitrion) partes.push(botonAccion(f.item ? "Terminar turno" : "Continuar", "play", () => transporte.revelar(f.q)));
     }
     return partes;
@@ -642,7 +666,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       partes.unshift(tarjeta);
       if (["texto","exito","pacto"].includes(evento.id)) {
         const tipo = evento.id === "pacto" ? 2 : evento.id === "texto" ? 0 : evento.suerte < .6 ? 0 : evento.suerte < .9 ? 1 : 2;
-        poderes ??= fetch("data/content/ruleta.json?v=18.0.0").then(r=>r.json()).catch(()=>null);
+        poderes ??= fetch("data/content/ruleta.json?v=18.1.0").then(r=>r.json()).catch(()=>null);
         poderes.then(datos => {
           const lista = datos?.niveles[nivel-1]?.[tipo]?.poderes;
           if (!lista || !tarjeta.isConnected) return;
@@ -686,6 +710,9 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       partes.splice(pos<0?partes.length:pos,0,presencia(f));
     }
     dinamica(f,partes);
+    caja.classList.toggle("entrada-ronda", caja.dataset.fase !== f.fase || caja.dataset.ronda !== String(f.q) ||
+      (partes.some(n => n?.classList?.contains("desafio")) && !caja.querySelector(".desafio")));
+    caja.dataset.ronda = f.q;
     caja.dataset.fase=f.fase;
     caja.replaceChildren(...partes);
   }
