@@ -397,6 +397,128 @@
       "mesa": true,
       "min": 4,
       "max": 14
+    },
+    {
+      "id": "charadas",
+      "nombre": "Charadas",
+      "etiquetas": [
+        "Equipos",
+        "Actuar"
+      ],
+      "express": "¡Actúa sin hablar!",
+      "descripcion": "¡Actúa sin hablar!",
+      "color": "#FF95BE",
+      "estado": "disponible",
+      "modalidades": [
+        "online",
+        "local"
+      ],
+      "modulo": "games/charadas.js",
+      "estilo": "turnos",
+      "contenido": [
+        "mazo.json"
+      ],
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "30, 60 o 90 s por turno",
+        "objetivo": "¡Actúa sin hablar!",
+        "pasos": [
+          "Elijan individual o dos equipos desde cuatro personas.",
+          "Elijan la duración. Solo quien actúa mira la carta.",
+          "Marca cada acierto o pasa a otra carta."
+        ],
+        "reglas": [
+          "Un punto por acierto. Pasar reinicia la racha.",
+          "Cada persona actúa una vez. En equipos impares, alguien del equipo menor repite para igualar turnos.",
+          "Gana quien acumule más puntos."
+        ],
+        "online": "Usen videollamada o jueguen juntos. Adivinen en voz alta.",
+        "local": "Desliza la carta a derecha para acertar o izquierda para pasar. También puedes inclinar el teléfono desde posición vertical."
+      },
+      "mesa": true,
+      "min": 2,
+      "max": 15,
+      "ilustracion": "<svg viewBox=\"0 0 80 68\" stroke=\"var(--sobre-color)\" fill=\"var(--cream)\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 14 Q40 22 66 14 V34 Q65 56 40 62 Q15 56 14 34Z\"/><path fill=\"none\" d=\"M24 32q5-9 10 0m12 0q5-9 10 0M29 42q11 16 22 0\"/></svg>"
+    },
+    {
+      "id": "dibuja-y-adivina",
+      "nombre": "Dibuja y adivina",
+      "etiquetas": [
+        "Dibujo"
+      ],
+      "express": "Dibuja y haz que acierten",
+      "descripcion": "Dibuja y haz que acierten",
+      "color": "#27CBB5",
+      "estado": "disponible",
+      "modalidades": [
+        "online",
+        "local"
+      ],
+      "modulo": "games/dibuja-y-adivina.js",
+      "estilo": "turnos",
+      "contenido": [
+        "mazo.json"
+      ],
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "60 s por turno",
+        "objetivo": "Dibuja y haz que acierten",
+        "pasos": [
+          "Elige en secreto una de tres palabras.",
+          "Dibuja sin usar letras ni números.",
+          "Marca el primer acierto o pasa. Al final verán la galería."
+        ],
+        "reglas": [
+          "Cada persona dibuja una vez. Quien dibuja suma 3, 2 o 1 punto según el tramo de 20 segundos.",
+          "A los 20 y 40 segundos aparecen pistas. Pasar vale cero. Gana el mayor puntaje."
+        ],
+        "online": "Los trazos se comparten al levantar el dedo. Adivinen en voz alta o por llamada.",
+        "local": "Muestra el lienzo al grupo tras elegir la palabra."
+      },
+      "mesa": true,
+      "min": 2,
+      "max": 15,
+      "ilustracion": "<svg viewBox=\"0 0 80 68\" stroke=\"var(--sobre-color)\" fill=\"var(--cream)\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 58L18 39 53 5Q58 1 69 17L34 52Z\"/><path fill=\"none\" d=\"M18 39L34 52M46 12L62 25M40 60q8-12 15-4t15-5\"/></svg>"
+    },
+    {
+      "id": "quien-soy",
+      "nombre": "¿Quién soy?",
+      "etiquetas": [
+        "Identidad"
+      ],
+      "express": "Adivina tu identidad",
+      "descripcion": "Adivina tu identidad",
+      "color": "#FFCA36",
+      "estado": "disponible",
+      "modalidades": [
+        "online",
+        "local"
+      ],
+      "modulo": "games/quien-soy.js",
+      "estilo": "turnos",
+      "contenido": [
+        "mazo.json"
+      ],
+      "guia": {
+        "jugadores": "2–15",
+        "tiempo": "60 s por turno",
+        "objetivo": "Adivina tu identidad",
+        "pasos": [
+          "Elijan identidades al azar o escritas por otra persona.",
+          "Pregunta cosas que se respondan con sí o no.",
+          "Di tu respuesta y registren el resultado."
+        ],
+        "reglas": [
+          "Una identidad por persona. Cada acierto suma un punto. Gana el mayor puntaje.",
+          "En Entre amigos puedes elegir una carta al azar en lugar de escribir."
+        ],
+        "online": "El grupo ve tu identidad y responde por voz o llamada. Tú registras el resultado.",
+        "local": "Al empezar coloca el celular en tu frente mirando hacia el grupo. Otra persona marca si acertaste."
+      },
+      "mesa": true,
+      "min": 2,
+      "max": 15,
+      "ilustracion": "<svg viewBox=\"0 0 80 68\" stroke=\"var(--sobre-color)\" fill=\"var(--cream)\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"6\" width=\"44\" height=\"56\" rx=\"9\"/><path fill=\"none\" d=\"M30 26a10 10 0 1 1 15 9q-5 3-5 7m0 8v1\"/></svg>"
     }
   ]
 }

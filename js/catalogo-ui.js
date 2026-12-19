@@ -1,20 +1,8 @@
-import { el, conSvg } from "./dom.js?v=16.1.1";
-import { cargarModos, seleccionar } from "./catalog.js?v=16.1.1";
-import { ir, regresar, sinMovimiento } from "./navigation.js?v=16.1.1";
-import { controlesRapidos } from "./menu.js?v=16.1.1";
-import { estado } from "./state.js?v=16.1.1";
-
-// Anuncios independientes de los modos que se pueden iniciar.
-const proximos = [
-  ["Charadas","--pink",'<path d="M14 14 Q40 22 66 14 V34 Q65 56 40 62 Q15 56 14 34Z"/><path fill="none" d="M24 32q5-9 10 0m12 0q5-9 10 0M29 42q11 16 22 0"/>'],
-  ["Dibuja y adivina","--mint",'<path d="M13 58L18 39 53 5Q58 1 69 17L34 52Z"/><path fill="none" d="M18 39L34 52M46 12L62 25M40 60q8-12 15-4t15-5"/>'],
-  ["¿Quién soy?","--sun",'<rect x="18" y="6" width="44" height="56" rx="9"/><path fill="none" d="M30 26a10 10 0 1 1 15 9q-5 3-5 7m0 8v1"/>']
-];
-function anuncio([nombre,color,dibujo]) {
-  const ilustracion = `<svg viewBox="0 0 80 68" stroke="var(--sobre-color)" fill="var(--cream)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${dibujo}</svg>`;
-  return el("article",{class:"cat-juego cat-anuncio",style:"--juego:var("+color+")"},
-    el("div",{class:"cat-portada"},arte({ilustracion}),el("strong",{},nombre),el("small",{},"Próximamente")));
-}
+import { el, conSvg } from "./dom.js?v=16.2.0";
+import { cargarModos, seleccionar } from "./catalog.js?v=16.2.0";
+import { ir, regresar, sinMovimiento } from "./navigation.js?v=16.2.0";
+import { controlesRapidos } from "./menu.js?v=16.2.0";
+import { estado } from "./state.js?v=16.2.0";
 
 const clave = "fiesta-favoritos";
 const favoritos = new Set();
@@ -167,7 +155,6 @@ export async function pintarCatalogo(app, datos, contexto) {
     fila.replaceChildren(el("h2",{},vista.filtro==="Todos"?"Todos los juegos":vista.filtro),azar);
     grid.replaceChildren(...lista.map(m=>el("article",{class:"cat-juego",style:"--juego:"+m.color},
       boton("cat-portada",()=>detalle(m),arte(m),el("strong",{},m.nombre),el("small",{},m.guia.jugadores+" jugadores")),favorito(m))));
-    if (vista.filtro==="Todos") grid.append(...proximos.map(anuncio));
     if (!lista.length) grid.append(el("p",{class:"cat-vacio"},"Toca el corazón de un juego para guardarlo aquí."));
   }
   function pintar(){

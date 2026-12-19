@@ -2,7 +2,7 @@
 
 # Fiesta Party
 
-Nueve juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la misma mesa o entrar a una sala desde distintos lugares.
+Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la misma mesa o entrar a una sala desde distintos lugares.
 
 **[Jugar en el navegador](https://clairowa.github.io/juego-fiestav2/)** · [Reglas detalladas](docs/juegos.md) · [Historial de cambios](CHANGELOG.md)
 
@@ -12,7 +12,7 @@ Nueve juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mis
 2. En **Un solo celular**, elige un juego y agrega a los demás. Pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en sus dispositivos.
 3. En el catálogo, desliza Fiesta Express, guarda favoritos con el corazón o toca **Sorpréndeme** para elegir entre los juegos filtrados. Configuren la partida. Consulten **Modos de juego** para ver las reglas antes de empezar.
 
-## Los nueve juegos
+## Los doce juegos
 
 Todos funcionan en ambas modalidades salvo **Fiesta Cards**, que solo se juega en línea.
 
@@ -27,6 +27,9 @@ Todos funcionan en ambas modalidades salvo **Fiesta Cards**, que solo se juega e
 | Bomba de palabras | 2–15 | Respondan sin repetir y pasen la bomba. El reloj oculto dura de 20 a 45 s. Quien la tenga al explotar pierde una de sus dos vidas. Gana la última persona con vidas. |
 | ¿Cuánto me conoces? | 2–15 | En Preguntas, predigan la elección de cada protagonista. En ¿De quién es? (3–15), adivinen la autoría de cada respuesta. Un punto por acierto y otro para el autor si despista a la mayoría de los demás. Pasar es opcional. |
 | Palabra prohibida | 4–14 | Dos equipos alternan dos turnos de 45 s cada uno. Expliquen sin decir la palabra, sus derivados ni los cinco términos prohibidos. Una infracción anula la carta. Hay dos pases por turno y un punto por acierto. Gana el equipo con más puntos. |
+| Charadas | 2–15 | Actúen por turnos sin hablar. Cada acierto suma un punto individual o para el equipo. |
+| Dibuja y adivina | 2–15 | Elijan una palabra y dibujen en 60 s. El dibujante gana de 1 a 3 puntos según la rapidez del grupo. |
+| ¿Quién soy? | 2–15 | Descubre tu identidad con preguntas de sí o no en 60 s. Cada acierto vale un punto. |
 
 ## Elijan el tono de la partida
 
@@ -49,6 +52,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 16.1.1
+## Novedades de la versión 16.2.0
 
-- El catálogo anuncia Charadas, Dibuja y adivina y ¿Quién soy? en ambas modalidades.
+- Charadas incorpora mímica individual o en equipos, rachas y controles por gesto.
+- Dibuja y adivina incluye pistas, lienzo compartido y galería final.
+- ¿Quién soy? permite sortear identidades o escribirlas entre amigos.

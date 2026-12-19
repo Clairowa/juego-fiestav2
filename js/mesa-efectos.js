@@ -1,7 +1,7 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=16.1.1";
-import { celebrar } from "./marcador.js?v=16.1.1";
+import { el } from "./dom.js?v=16.2.0";
+import { celebrar } from "./marcador.js?v=16.2.0";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";
@@ -25,7 +25,7 @@ export function progreso(inicio, fin, ahora) {
 // alarma actualiza las cifras o la versión sin movimiento, sin recrear nodos.
 export function mostrarTiempo(tarjeta, v, reloj, ahora) {
   const fin = v.clock;
-  const inicio = fin - 45000;
+  const inicio = fin - (v.duracion || 45)*1000;
   const barra = el("div", { class: "tiempo-mesa", "aria-hidden": "true" }, el("i", {}));
   const contador = el("strong", { class: "chip suave" });
   tarjeta.prepend(contador, barra);
@@ -35,6 +35,7 @@ export function mostrarTiempo(tarjeta, v, reloj, ahora) {
     const t = ahora();
     const segundos = Math.max(0, Math.ceil((fin - t) / 1000));
     contador.textContent = segundos + " s";
+    if (v.pistas && segundos <= 40) contador.textContent += " · " + v.pistas[segundos<=20 ? 1 : 0];
     tarjeta.classList.toggle("urgente", segundos <= 10);
     barra.style.setProperty("--restante", progreso(inicio, fin, t));
     if (segundos) reloj.hasta(fin - (segundos - 1) * 1000, tick);

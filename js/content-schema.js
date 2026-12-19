@@ -2,6 +2,7 @@
 export const CATEGORIAS = ["amigos", "pareja", "fiesta"];
 export const INTENSIDADES = [1, 2];
 export const TIPOS = {
+  "charadas":["mimica"],"dibuja-y-adivina":["dibujo"],"quien-soy":["identidad"],
   "el-impostor":["clave"],"bomba-de-palabras":["categoria"],
   "palabra-prohibida":["tabu"],"cuanto-me-conoces":["personal","consigna"],
   "quien-es-mas-probable": ["question"],

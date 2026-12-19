@@ -1,8 +1,8 @@
-import { insignia } from "./insignias.js?v=16.1.1";
-import { celebrar, retrato } from "./marcador.js?v=16.1.1";
-import { rarezas } from "./sorteo.js?v=16.1.1";
-import { el } from "./dom.js?v=16.1.1";
-import { leer, planDePartida } from "./sorteo.js?v=16.1.1";
+import { insignia } from "./insignias.js?v=16.2.0";
+import { celebrar, retrato } from "./marcador.js?v=16.2.0";
+import { rarezas } from "./sorteo.js?v=16.2.0";
+import { el } from "./dom.js?v=16.2.0";
+import { leer, planDePartida } from "./sorteo.js?v=16.2.0";
 export function crearMisiones({ canal, contexto, turnos }) {
   const zona = el("div", { class: "misiones" });
   const entrada = el("div", { class: "buzon" });

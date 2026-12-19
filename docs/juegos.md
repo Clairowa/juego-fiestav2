@@ -20,8 +20,11 @@
 | Bomba de palabras | 2–15 | Dos vidas, 20–45 segundos ocultos, categorías, letra sorpresa y orden caótico. |
 | ¿Cuánto me conoces? | 2–15 | Preguntas (2–15) o ¿De quién es? (3–15). Adivina una elección o la autoría de una respuesta. Pasar es voluntario. |
 | Palabra prohibida | 4–14 | Dos turnos de 45 segundos por equipo con cinco prohibidas y dos pases. Quien explica registra los aciertos y las infracciones. |
+| Charadas | 2–15 | Actúa sin hablar durante 30, 60 o 90 segundos. Un punto por acierto. Desde cuatro personas se puede jugar en dos equipos con el mismo número de turnos. |
+| Dibuja y adivina | 2–15 | Elige una de tres palabras. El grupo adivina por voz y quien dibuja marca el acierto. Cada 20 segundos aparece una pista y el premio baja de 3 a 2 y luego a 1. Máximo 80 trazos por dibujo. |
+| ¿Quién soy? | 2–15 | Una identidad por persona, al azar o escrita por otra. Tienes 60 segundos para adivinar con preguntas de sí o no. Un acierto vale un punto. |
 
-Los cuatro se pueden jugar en un celular. Para habilitarlos en línea incorpora el bloque `mesa` de `firebase/database.rules.json` dentro de `rooms/$code`. El lobby comprueba el permiso. El anfitrión coordina el estado completo y es de confianza. Cada invitado solo lee su pantalla. El relevo del anfitrión transfiere también esa responsabilidad. Si falta alguien en un turno privado, puede volver a la misma sala desde su navegador. Se conserva el turno. El reloj de los juegos cronometrados sigue corriendo.
+Los siete se pueden jugar en un celular. Para habilitarlos en línea incorpora el bloque `mesa` de `firebase/database.rules.json` dentro de `rooms/$code`. El lobby comprueba el permiso. El anfitrión coordina el estado completo y es de confianza. Cada invitado solo lee su pantalla. El relevo del anfitrión transfiere también esa responsabilidad. Si falta alguien en un turno privado, puede volver a la misma sala desde su navegador. Se conserva el turno. El reloj de los juegos cronometrados sigue corriendo.
 
 En **Preguntas**, todos protagonizan una vez. Cada acierto suma un punto. Si el protagonista pasa, nadie puntúa. En línea elige en su dispositivo y confirma la revelación tras las predicciones. Si recarga antes de revelar, pasa esa pregunta.
 

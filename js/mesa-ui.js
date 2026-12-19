@@ -1,15 +1,15 @@
-import { cargarEventos } from "./dinamica.js?v=16.1.1";
-import { prepararEventos } from "./eventos-mesa.js?v=16.1.1";
-import { insignia } from "./insignias.js?v=16.1.1";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=16.1.1";
-import { cicloPartida, alarma } from "./ciclo.js?v=16.1.1";
-import { marcador, celebrar } from "./marcador.js?v=16.1.1";
-import { el, conSvg } from "./dom.js?v=16.1.1";
-import { svg } from "./characters.js?v=16.1.1";
-import { ir, regresar } from "./navigation.js?v=16.1.1";
-import { crear, mover, pantalla } from "./mesa.js?v=16.1.1";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=16.1.1";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=16.1.1";
+import { cargarEventos } from "./dinamica.js?v=16.2.0";
+import { prepararEventos } from "./eventos-mesa.js?v=16.2.0";
+import { insignia } from "./insignias.js?v=16.2.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=16.2.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=16.2.0";
+import { marcador, celebrar } from "./marcador.js?v=16.2.0";
+import { el, conSvg } from "./dom.js?v=16.2.0";
+import { svg } from "./characters.js?v=16.2.0";
+import { ir, regresar } from "./navigation.js?v=16.2.0";
+import { crear, mover, pantalla } from "./mesa.js?v=16.2.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=16.2.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=16.2.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -25,6 +25,7 @@ export function interfaz(
   salir,
   personajes,
   ahora = Date.now,
+  juego,
 ) {
   const box = el("section", {
     class: "tarjeta ancho mesa",
@@ -32,6 +33,7 @@ export function interfaz(
   });
   app.replaceChildren(box);
   const reloj = alarma(ahora);
+  let dibujo, quitarGesto;
   let actual,
     abierto = false;
   const esconder = () => {
@@ -43,10 +45,18 @@ export function interfaz(
   document.addEventListener("visibilitychange", esconder);
   contexto.alSalir(() => {
     reloj.parar();
+    quitarGesto?.();
     document.removeEventListener("visibilitychange", esconder);
   });
   function render(v) {
     if (!contexto.vigente()) return;
+    if (dibujo && v.fase==="dibujar" && actual.clock===v.clock && !document.hidden) {
+      actual=v;
+      dibujo.actualizar(v);
+      return;
+    }
+    dibujo=null;
+    quitarGesto?.();
     reloj.parar();
     if (
       actual?.rev !== v.rev ||
@@ -144,6 +154,7 @@ export function interfaz(
           ...v.prohibidas.map((t) => el("span", {}, t)),
         ),
       );
+    if (v.fase==="actuar" && v.efecto?.racha>=2) tarjeta.prepend(el("strong",{class:"racha-express"},"¡"+v.efecto.racha+" seguidas!"));
     if (v.note) tarjeta.append(el("p", {}, v.note));
     if (v.evento) cargarEventos().then(datos => {
       const e = datos[v.evento];
@@ -168,6 +179,7 @@ export function interfaz(
     }
     if (v.clock) mostrarTiempo(tarjeta, v, reloj, ahora);
     box.append(tarjeta);
+    if (v.trazos || v.galeria) dibujo=juego.lienzo(tarjeta,v,enviar);
     const tablero = v.panel && marcador(v, personajes, local);
     if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
     const aviso = el("small", { role: "status" });
@@ -206,9 +218,11 @@ export function interfaz(
     }
     if (!v.actor && !v.fin && v.turn !== null)
       box.append(el("p", {}, "Esperando a " + v.name + "…"));
-    v.buttons?.forEach((label, a) =>
-      acciones.append(boton(label, () => pulsar(a), a ? "sec" : "play")),
-    );
+    v.buttons?.forEach((label,a)=>{
+      if (v.fase==="dibujar" && a===3) return;
+      acciones.append(boton(label,()=>dibujo?.accion ? dibujo.accion(a) : pulsar(a),a ? "sec" : "play"));
+    });
+    if(v.actor && v.fase==="actuar") quitarGesto=juego.gestos(tarjeta,pulsar);
     box.append(acciones, aviso);
     if (tablero && (v.fase === "bomba" || v.clock)) box.append(tablero);
     if (v.fin && local)
@@ -227,7 +241,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=16.1.1")).default;
+  const j = (await import("../" + modo.modulo + "?v=16.2.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   let config = opciones();
@@ -295,7 +309,7 @@ export async function localMesa(
         if (fin) preparar();
         else ir("menu");
       },
-      grupo.map((j) => j.personaje),
+      grupo.map((j) => j.personaje), Date.now, j,
     );
     function paso(rev, a, t) {
       if (!ciclo.vigente()) return;

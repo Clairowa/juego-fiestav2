@@ -1,5 +1,5 @@
-import { eventoMesa } from "./eventos-mesa.js?v=16.1.1";
-import { barajar, elegirOrden } from "./content-manager.js?v=16.1.1";
+import { eventoMesa } from "./eventos-mesa.js?v=16.2.0";
+import { barajar, elegirOrden } from "./content-manager.js?v=16.2.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -42,6 +42,7 @@ export function pantalla(j, s, yo = s.i) {
     campo: actor ? v.campo : null,
     privado: !!v.privado,
     clock: v.clock,
+    duracion: v.duracion, trazos: v.trazos, pistas: v.pistas, galeria: v.galeria,
     dinamica: v.dinamica,
     efecto: v.efecto,
     ...(s.evento ? { evento: s.evento, nivelEvento: s.deck[0].intensity } : {}),

@@ -134,10 +134,3 @@
   .fiesta-catalogo header { gap:5px; }
   .cat-fila .cat-azar { font-size:14px; padding:7px; }
 }
-.cat-anuncio .cat-portada { border:var(--edge); background:var(--panel); }
-.cat-anuncio .cat-arte svg { margin:0; padding:7px; }
-.cat-anuncio small {
-  align-self:flex-start; margin:auto 6px 7px; padding:2px 6px;
-  font-size:clamp(11px,3.4vw,13px); border:var(--edge); border-radius:18px;
-  color:var(--sobre-color); background:var(--sun);
-}

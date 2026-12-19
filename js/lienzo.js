@@ -1,0 +1,106 @@
+import { el } from "./dom.js?v=16.2.0";
+
+// Una coordenada por carácter. Un gesto cabe en un pedido de mesa (80 caracteres).
+const escala="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
+const tintas=["--texto","--red","--blue","--sun",null];
+function hoja(padre) {
+  const canvas=el("canvas",{width:504,height:378,class:"papel", "aria-label":"Dibujo"});
+  padre.append(canvas);
+  const ctx=canvas.getContext("2d");
+  ctx.lineCap=ctx.lineJoin="round";
+  return trazos=>{
+    ctx.clearRect(0,0,504,378);
+    const css=getComputedStyle(canvas);
+    for (const t of trazos) {
+      const tinta=tintas[t[0]];
+      ctx.globalCompositeOperation=tinta ? "source-over" : "destination-out";
+      ctx.strokeStyle=css.getPropertyValue(tinta || "--texto").trim();
+      ctx.lineWidth=tinta ? 7 : 28;
+      ctx.beginPath();
+      for(let i=1;i<t.length;i+=2) {
+        const x=escala.indexOf(t[i])*8, y=escala.indexOf(t[i+1])*6;
+        if(i===1) ctx.moveTo(x+.1,y);
+        ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    }
+  };
+}
+export function lienzo(padre,v,enviar) {
+  if (v.galeria) {
+    for(const cuadro of v.galeria) {
+      padre.append(el("strong",{},cuadro.nombre+" · "+cuadro.palabra));
+      hoja(padre)(cuadro.trazos);
+    }
+    return;
+  }
+  const pintar=hoja(padre);
+  const c=padre.lastChild;
+  pintar(v.trazos);
+  if(!v.actor || !v.clock) return {actualizar:w=>pintar(w.trazos)};
+  let color=0, puntos=[], id, ocupado=false;
+  const cola=[];
+  const aviso=el("small",{role:"status"});
+  const paleta=el("div",{class:"paleta"});
+  padre.append(paleta,aviso);
+  ["Tinta","Rojo","Azul","Amarillo","Borrar"].forEach((label,i)=>{
+    const b=el("button",{type:"button","aria-label":label,"aria-pressed":String(!i)},i===4?"⌫":"●");
+    if(i<4) b.style.color="var("+tintas[i]+")";
+    b.onclick=()=>{
+      paleta.children[color].setAttribute("aria-pressed","false");
+      color=i;
+      b.setAttribute("aria-pressed","true");
+    };
+    paleta.append(b);
+  });
+  function dibujar(){
+    const total=v.trazos.slice();
+    for(const [a,t] of cola) if(a===3) total.push(t); else if(a===2) total.pop();
+    if(puntos.length) total.push(color+puntos.join(""));
+    pintar(total);
+  }
+  function procesar(){
+    if(ocupado || !cola.length || !c.isConnected) return;
+    ocupado=true;
+    const [a,t]=cola[0];
+    Promise.resolve(enviar(v.rev,a,t)).catch(()=>{
+      aviso.textContent="No llegó el trazo. Intenta otra vez.";
+      cola.length=0; ocupado=false; dibujar();
+    });
+  }
+  function accion(a,t="") {
+    if(cola.some(([n])=>n<2)) return;
+    if(a===3 && v.trazos.length+cola.length>=80) {
+      aviso.textContent="Lienzo lleno. Deshaz un trazo."; dibujar(); return;
+    }
+    cola.push([a,t]); dibujar(); procesar();
+  }
+  function punto(e) {
+    if(e.pointerId!==id) return;
+    const r=c.getBoundingClientRect();
+    const letra=n=>escala[Math.max(0,Math.min(63,Math.round(n*63)))];
+    const p=letra((e.clientX-r.left)/r.width)+letra((e.clientY-r.top)/r.height);
+    if(p===puntos.at(-1)) return;
+    puntos.push(p);
+    dibujar();
+  }
+  c.style.touchAction="none";
+  c.onpointerdown=e=>{
+    if(id!==undefined) return;
+    id=e.pointerId; c.setPointerCapture(id); punto(e);
+  };
+  c.onpointermove=punto;
+  c.onpointercancel=()=>{ id=undefined; puntos=[]; dibujar(); };
+  c.onpointerup=e=>{
+    if(e.pointerId!==id) return;
+    punto(e);
+    const n=Math.min(39,puntos.length);
+    const t=Array.from({length:n},(_,i)=>puntos[Math.round(i*(puntos.length-1)/Math.max(1,n-1))]);
+    puntos=[]; id=undefined;
+    accion(3,color+t.join(""));
+  };
+  return {accion,actualizar(w){
+    if(w.rev!==v.rev && ocupado){ cola.shift(); ocupado=false; }
+    v=w; dibujar(); procesar();
+  }};
+}

@@ -1,0 +1,89 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { crear, mover, pantalla } from "../js/mesa.js?v=16.2.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=16.2.0";
+import mimos from "../games/charadas.js?v=16.2.0";
+import dibujo from "../games/dibuja-y-adivina.js?v=16.2.0";
+import quien from "../games/quien-soy.js?v=16.2.0";
+
+function partida(j,n=2,online=true) {
+  const nombres=Array.from({length:n},(_,i)=>"J"+i);
+  const items=Array.from({length:48},(_,i)=>({id:"x"+i,text:"Secreto"+i}));
+  let s=crear({min:2,max:15},nombres,items,online);
+  if(online) s.ids=nombres;
+  return (a,t="",now=0)=>{
+    if (a!==undefined) s=mover(j,s,s.i,s.rev,a,t,now);
+    return s;
+  };
+}
+
+test("Charadas con equipo impar equilibra turnos y descarta aciertos tardíos",()=>{
+  const jugar=partida(mimos,5);
+  jugar(1); jugar(2);
+  for(const i of [0,1,2,3,4,1]) {
+    const s=jugar(0);
+    assert.equal(s.i,i);
+    assert.equal(s.end,90000);
+    assert.equal(pantalla(mimos,s,(i+1)%5).title,"Turno privado");
+    assert.equal(jugar(0).racha,1);
+    assert.equal(jugar(1).racha,0);
+    jugar(0,"",90000);
+  }
+  assert.equal(jugar().phase,"fin");
+  assert.deepEqual(jugar().points,[3,3]);
+});
+
+test("Solo los demás reciben la identidad antes de revelar",()=>{
+  const jugar=partida(quien);
+  jugar(1);
+  jugar(0,"Mototaxi");
+  const s=jugar(0);
+  const p=paquete(quien,s);
+  assert.ok(!p.vistas.J0.includes("Mototaxi"));
+  assert.ok(p.vistas.J1.includes("Mototaxi"));
+  assert.equal(lectorMesa()(p).elegida,"Mototaxi");
+  assert.deepEqual(jugar(0,"",60000).points,[0,0]);
+  assert.equal(jugar(0).i,0);
+  jugar(1); jugar(0); jugar(0);
+  assert.equal(jugar(0).phase,"fin");
+  assert.deepEqual(jugar().points,[0,1]);
+});
+
+test("El teléfono compartido muestra la identidad al grupo solo al empezar",()=>{
+  const jugar=partida(quien,2,false);
+  assert.ok(!quien.vista(jugar(0)).title.includes("Secreto"));
+  assert.match(quien.vista(jugar(0)).title,/Secreto/);
+});
+
+test("Lienzo privado al elegir, trazos recuperables, deshacer y galería",()=>{
+  const jugar=partida(dibujo);
+  jugar(0);
+  assert.deepEqual(pantalla(dibujo,jugar(0),1).buttons,[]);
+  const s=jugar(2);
+  assert.ok(!JSON.stringify(pantalla(dibujo,s,1)).includes("Secreto"));
+  assert.equal(mover(dibujo,s,1,s.rev,3,"0AB"),undefined);
+  assert.equal(typeof mover(dibujo,s,0,s.rev,3,"!",1),"string");
+  const trazo="1"+"AB".repeat(39);
+  const p=paquete(dibujo,jugar(3,trazo));
+  assert.deepEqual(lectorMesa()(p).trazos,[trazo]);
+  assert.deepEqual(JSON.parse(p.vistas.J1).trazos,[trazo]);
+  assert.deepEqual(jugar(2).trazos,[]);
+  jugar(3,"0CD"); jugar(0); jugar(0);
+  jugar(0); jugar(1); jugar(1);
+  const fin=jugar(0);
+  assert.equal(fin.phase,"fin");
+  assert.deepEqual(fin.points,[3,0]);
+  assert.deepEqual(fin.galeria[0].trazos,["0CD"]);
+  assert.equal(fin.galeria.length,2);
+});
+
+test("Pistas y puntos respetan los límites de 20, 40 y 60 segundos",()=>{
+  for(const [ms,puntos] of [[19999,3],[20000,2],[40000,1],[60000,0]]) {
+    const jugar=partida(dibujo,2,false);
+    jugar(0); jugar(0);
+    const s=jugar(0);
+    assert.equal(pantalla(dibujo,s).title,"¡Adivinen!");
+    assert.equal(dibujo.vista(s).pistas.length,2);
+    assert.equal(jugar(0,"",ms).points[0],puntos);
+  }
+});

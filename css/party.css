@@ -2164,3 +2164,25 @@ button.ab-carta[aria-pressed="true"] {
     70% { transform: translateY(4px) scale(1.12); }
   }
 }
+
+.mesa .papel { display:block; width:100%; height:auto; border:var(--edge); background:var(--panel); border-radius:14px; }
+.mesa .paleta { display:flex; justify-content:center; gap:5px; margin-block:8px; }
+.mesa .paleta button { font-size:26px; background:var(--panel); color:var(--texto); border:var(--edge); border-radius:50%; width:clamp(36px,11vw,46px); aspect-ratio:1; padding:0; }
+.mesa .paleta [aria-pressed=true] { outline:3px solid var(--texto); }
+.mesa[data-fase="actuar"] .mesa-carta { touch-action:pan-y; }
+.mesa[data-fase="preguntar"] .mesa-carta h1 { font-size:clamp(32px,10vw,62px); overflow-wrap:anywhere; }
+.mesa[data-fase="dibujar"] .mesa-carta { padding:8px; }
+.mesa[data-fase="dibujar"] .mesa-acciones { grid-template-columns:1fr 1fr; }
+.mesa[data-fase="dibujar"] .mesa-acciones button:last-child { grid-column:1/-1; }
+.racha-express {
+  display:inline-block; background:var(--sun); color:var(--sobre-color);
+  border:var(--edge); border-radius:20px; font:19px var(--title); padding:4px 12px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .racha-express { animation:racha-express .32s ease-out; }
+  @keyframes racha-express {
+    from { opacity:0; transform:scale(.6) rotate(-10deg); }
+    65% { transform:scale(1.12) rotate(4deg); }
+    to { opacity:1; transform:none; }
+  }
+}

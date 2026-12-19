@@ -1,5 +1,5 @@
-import { el, conSvg } from "./dom.js?v=16.1.1";
-import { svg } from "./characters.js?v=16.1.1";
+import { el, conSvg } from "./dom.js?v=16.2.0";
+import { svg } from "./characters.js?v=16.2.0";
 
 export function retrato(personaje, nombre) {
   return conSvg(

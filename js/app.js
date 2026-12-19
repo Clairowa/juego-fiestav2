@@ -1,25 +1,25 @@
 // El perfil y el menú se abren sin descargar los juegos ni Firebase.
-import { el } from "./dom.js?v=16.1.1";
-import { normalizar } from "./characters.js?v=16.1.1";
-import { cargarPerfil, guardarPerfil, estado } from "./state.js?v=16.1.1";
-import { registrar, ir, regresar } from "./navigation.js?v=16.1.1";
-import { studio as pintarPerfil } from "./studio.js?v=16.1.1";
-import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js?v=16.1.1";
-import { explicarError } from "./connection-status.js?v=16.1.1";
+import { el } from "./dom.js?v=16.2.0";
+import { normalizar } from "./characters.js?v=16.2.0";
+import { cargarPerfil, guardarPerfil, estado } from "./state.js?v=16.2.0";
+import { registrar, ir, regresar } from "./navigation.js?v=16.2.0";
+import { studio as pintarPerfil } from "./studio.js?v=16.2.0";
+import { pintarMenu, pintarModalidad, pintarPronto, pintarAjustes } from "./menu.js?v=16.2.0";
+import { explicarError } from "./connection-status.js?v=16.2.0";
 
 registrar("perfil", pintarPerfil);
 registrar("menu", pintarMenu);
 registrar("modalidad", pintarModalidad);
-const pintarGuiaModos = perezosa("./guia-modos.js?v=16.1.1", "pintarGuiaModos", { css: "css/guia.css?v=16.1.1" });
-const pintarCatalogo = perezosa("./catalogo-ui.js?v=16.1.1", "pintarCatalogo", { css:"css/catalogo.css?v=16.1.1" });
+const pintarGuiaModos = perezosa("./guia-modos.js?v=16.2.0", "pintarGuiaModos", { css: "css/guia.css?v=16.2.0" });
+const pintarCatalogo = perezosa("./catalogo-ui.js?v=16.2.0", "pintarCatalogo", { css:"css/catalogo.css?v=16.2.0" });
 registrar("catalogo", (app, datos, contexto) => datos.consulta ? pintarGuiaModos(app, datos, contexto) : pintarCatalogo(app, datos, contexto));
 registrar("pronto", pintarPronto);
 registrar("ajustes", pintarAjustes);
-registrar("local-jugadores", perezosa("./local-ui.js?v=16.1.1", "pintarLocalJugadores"));
-registrar("local-partida", perezosa("./local-ui.js?v=16.1.1", "pintarLocalPartida"));
-registrar("partida-ajustes", perezosa("./partida-ui.js?v=16.1.1", "pintarPartidaAjustes"));
-registrar("partida-local", perezosa("./partida-ui.js?v=16.1.1", "pintarPartidaLocal"));
-registrar("partida", perezosa("./partida-ui.js?v=16.1.1", "pintarPartidaOnline"));
+registrar("local-jugadores", perezosa("./local-ui.js?v=16.2.0", "pintarLocalJugadores"));
+registrar("local-partida", perezosa("./local-ui.js?v=16.2.0", "pintarLocalPartida"));
+registrar("partida-ajustes", perezosa("./partida-ui.js?v=16.2.0", "pintarPartidaAjustes"));
+registrar("partida-local", perezosa("./partida-ui.js?v=16.2.0", "pintarPartidaLocal"));
+registrar("partida", perezosa("./partida-ui.js?v=16.2.0", "pintarPartidaOnline"));
 
 // El estilo de cada pantalla se inserta antes de las reglas generales de Party.
 const estilos = new Map();
@@ -66,10 +66,10 @@ function perezosa(ruta, funcion, { css, firebase = false } = {}) {
     return modulo[funcion](app, datos, contexto);
   };
 }
-registrar("fiesta-cards", perezosa("./cards-ui.js?v=16.1.1", "pintarCards", { firebase: true, css: "css/cards.css?v=16.1.1" }));
-registrar("lobby", perezosa("./lobby.js?v=16.1.1", "pintarLobby", { firebase: true }));
-registrar("unirse", perezosa("./lobby.js?v=16.1.1", "pintarUnirse", { firebase: true }));
-registrar("sala-nueva", perezosa("./lobby.js?v=16.1.1", "pintarSalaNueva", { firebase: true }));
+registrar("fiesta-cards", perezosa("./cards-ui.js?v=16.2.0", "pintarCards", { firebase: true, css: "css/cards.css?v=16.2.0" }));
+registrar("lobby", perezosa("./lobby.js?v=16.2.0", "pintarLobby", { firebase: true }));
+registrar("unirse", perezosa("./lobby.js?v=16.2.0", "pintarUnirse", { firebase: true }));
+registrar("sala-nueva", perezosa("./lobby.js?v=16.2.0", "pintarSalaNueva", { firebase: true }));
 
 // Enlace de invitación: ?sala=ABCD
 const enlaceSala = new URLSearchParams(location.search).get("sala");

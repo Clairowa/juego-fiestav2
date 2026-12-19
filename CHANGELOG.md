@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 16.2.0 — Tres juegos Express
+- Charadas incorpora mímica individual o en equipos, rachas y controles por gesto.
+- Dibuja y adivina incluye pistas, lienzo compartido y galería final.
+- ¿Quién soy? permite sortear identidades o escribirlas entre amigos.
+
 ## 16.1.1 — Próximamente
 - El catálogo anuncia Charadas, Dibuja y adivina y ¿Quién soy? en ambas modalidades.
 
