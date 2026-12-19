@@ -1,18 +1,18 @@
-import { expresion, figure, ganadores } from "./figuras.js?v=18.3.0";
-import { podioVivo } from "./podio.js?v=18.3.0";
-import { compartir, podio } from "./resumen.js?v=18.3.0";
-import { cargarEventos } from "./dinamica.js?v=18.3.0";
-import { prepararEventos } from "./eventos-mesa.js?v=18.3.0";
-import { insignia } from "./insignias.js?v=18.3.0";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.3.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=18.3.0";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.3.0";
-import { el, conSvg } from "./dom.js?v=18.3.0";
-import { svg } from "./characters.js?v=18.3.0";
-import { ir, regresar } from "./navigation.js?v=18.3.0";
-import { crear, mover, pantalla } from "./mesa.js?v=18.3.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.3.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.3.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.4.0";
+import { podioVivo } from "./podio.js?v=18.4.0";
+import { compartir, podio } from "./resumen.js?v=18.4.0";
+import { cargarEventos } from "./dinamica.js?v=18.4.0";
+import { prepararEventos } from "./eventos-mesa.js?v=18.4.0";
+import { insignia } from "./insignias.js?v=18.4.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.4.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=18.4.0";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.4.0";
+import { el, conSvg } from "./dom.js?v=18.4.0";
+import { svg } from "./characters.js?v=18.4.0";
+import { ir, regresar } from "./navigation.js?v=18.4.0";
+import { crear, mover, pantalla } from "./mesa.js?v=18.4.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.4.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.4.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -90,7 +90,7 @@ export function interfaz(
     quitarGesto?.();
     document.removeEventListener("visibilitychange", esconder);
   });
-  function render(v) {
+  function render(v, apertura = false) {
     if (!contexto.vigente()) return;
     if (dibujo && v.fase==="dibujar" && actual.clock===v.clock && !document.hidden) {
       actual=v;
@@ -140,9 +140,13 @@ export function interfaz(
         v.fin ? "Final" : v.actor && !local ? "Tu turno" : v.name,
       ),
     );
-    const gesto=v.fase==="bomba" ? 3 : modo.id==="el-impostor" ? 4 :
-      v.efecto?.racha>=2 ? 7 : v.efecto?.accion==="acierto" ? 5 :
-      v.fase==="revela" ? 2 : v.fase==="listo" ? 0 : -1;
+    const gesto = gestoMesa(modo.id, v);
+    const cambioTurno = antes?.fase !== v.fase || antes.turn !== v.turn;
+    const nuevaCarta = v.fase === "actuar" && antes?.rev !== v.rev;
+    const cambiaGesto = antes && gesto !== gestoMesa(modo.id, antes);
+    box.classList.toggle("entrada-mesa", cambioTurno || nuevaCarta);
+    if (cambioTurno || nuevaCarta || cambiaGesto) top.classList.add("relevo-avatar");
+    top.dataset.gesto = modes[gesto]?.[0] || "normal";
     if ((face || v.fase === "bomba") && !v.fin)
       top.lastChild.prepend(
         conSvg("span", { class: "turn-avatar" }, svg(expresion(face,gesto), v.name)),
@@ -193,13 +197,14 @@ export function interfaz(
       );
       if (face)
         box.append(
-          conSvg("div", { class: "retrato-turno" }, svg(expresion(face,gesto), v.name)),
+          el("div", {class:"retrato-turno vivo"},
+            conSvg("div", {class:cambioTurno ? "wave" : ""}, figure(face, gesto))),
         );
       box.append(
         el("p", {}, "Que nadie más mire la pantalla."),
         boton("Ver en privado", () => {
           abierto = true;
-          render(v);
+          render(v, true);
         }),
         volver,
       );
@@ -211,10 +216,14 @@ export function interfaz(
       el("h1", {}, v.title),
     );
     if (v.fase === "preguntar") {
-      const figura = conSvg("div", {class:"personaje-incognito"}, figure(face, 4));
+      const figura = el("div", {class:"personaje-incognito vivo"},
+        conSvg("div", {class:cambioTurno ? "sus" : ""}, figure(face, gesto)));
       const identidad = tarjeta.querySelector("h1");
       if (v.actor && !local) identidad.textContent = "???";
       identidad.after(figura);
+    }
+    if (apertura) {
+      tarjeta.classList.add("abrir-privada");
     }
     if (v.protagonista && v.actor) {
       const personaje = personajes?.[local ? v.sobre : v.protagonista];
@@ -353,7 +362,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=18.3.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=18.4.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

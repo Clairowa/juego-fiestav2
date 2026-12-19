@@ -1,5 +1,5 @@
-import { cast, colors, decode, encode, palettes, portrait } from "./portrait.js?v=18.3.0";
-import { desdeSala } from "./characters.js?v=18.3.0";
+import { cast, colors, decode, encode, palettes, portrait } from "./portrait.js?v=18.4.0";
+import { desdeSala } from "./characters.js?v=18.4.0";
 
 export const modes=[
  ['wave','Saludo',1,0,'¡Holaaa!'],['laugh','Risa',2,6,'JAJA'],['shock','Sorpresa',4,4,'¡¿Qué?!'],
@@ -50,4 +50,22 @@ export function ganadores(panel,turno) {
   const max=Math.max(...panel.valores);
   if(!max || panel.valores.every(x=>x===max))return [];
   return panel.valores.flatMap((v,i)=>v!==max?[]:panel.equipos?.[i] || [i]);
+}
+
+// Solo usamos señales públicas. Un rol o una respuesta privada nunca decide la cara.
+export function gestoMesa(juego, vista) {
+  const { fase, efecto } = vista;
+  if (juego === "el-impostor") return 4;
+  if (fase === "bomba") return 3;
+  if (fase === "describe") {
+    if (efecto?.accion === "acierto") return 5;
+    if (efecto?.accion === "anular") return 2;
+    if (efecto?.accion === "pasar") return 6;
+  }
+  if (fase === "actuar") return efecto?.racha >= 2 ? 7 : efecto?.racha ? 5 : 1;
+  if (fase === "preguntar" || fase === "predice") return 4;
+  if (fase === "dibujar") return 7;
+  if (fase === "revela" || fase === "identidad" || fase === "cuadro") return 2;
+  if (fase === "listo") return 0;
+  return -1;
 }

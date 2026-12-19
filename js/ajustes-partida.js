@@ -1,4 +1,4 @@
-import { el, conSvg } from "./dom.js?v=18.3.0";
+import { el, conSvg } from "./dom.js?v=18.4.0";
 
 let carga;
 export function cargarAjustes() {

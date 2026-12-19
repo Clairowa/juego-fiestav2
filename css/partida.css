@@ -868,12 +868,9 @@ button.ab-carta[aria-pressed="true"] {
   border: var(--edge);
   border-radius: 14px;
 }
-.mesa .retrato-turno svg {
-  width: 125px;
-  max-height: 135px;
-}
+.mesa .retrato-turno { width:clamp(100px,21dvh,145px); margin:auto }
 @media (prefers-reduced-motion: no-preference) {
-  .mesa-carta {
+  .entrada-mesa > .mesa-carta {
     animation: entradaFiesta 0.2s ease-out;
   }
 }
@@ -1808,7 +1805,7 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 .mesa-fiesta .btn.acertar { background:var(--mint); color:var(--sobre-color) }
 .mesa-fiesta .btn.anular { background:var(--red); color:var(--sobre-color) }
 @media (prefers-reduced-motion:no-preference) {
-  .rol-secreto.visible strong, .protagonista svg { animation:repartir .23s ease-out }
+  .rol-secreto.visible strong, .mesa:has(.abrir-privada) .protagonista svg { animation:repartir .23s ease-out }
 }
 
 /* Fiesta Express */
@@ -1894,5 +1891,23 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   #app .mesa-fiesta .mesa-carta:has(.pista-dibujo) .papel { width:min(100%,calc((100dvh - 205px)*1.33)) }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .personaje-incognito, .pista-dibujo span, .mesa-fiesta[data-fase="actuar"] h1 { animation:repartir .22s ease-out }
+  .entrada-mesa .personaje-incognito, .pista-dibujo span, .entrada-mesa[data-fase="actuar"] h1 { animation:repartir .22s ease-out }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .mesa .abrir-privada { animation:repartir .24s ease-out }
+  .relevo-avatar .turn-avatar, .presence .acaba-voto .mini-av,
+  .ab-jugador:has([aria-pressed="true"]) .mini-av,
+  .entrada-ronda .shot-avatar .mini-av { animation:fp-jump .3s ease-out }
+  .relevo-avatar[data-gesto="fear"] .turn-avatar { animation:fp-shake .12s 3 }
+  .relevo-avatar[data-gesto="sus"] .turn-avatar { animation:fp-side .46s }
+  .relevo-avatar[data-gesto="cool"] .turn-avatar { animation:fp-lean .42s }
+  .relevo-avatar[data-gesto="sad"] .turn-avatar { animation:fp-droop .45s }
+  .entrada-ronda .objetivo .mini-av { animation:entradaFiesta .22s ease-out backwards }
+  .entrada-ronda .objetivo:nth-child(3n+2) .mini-av { animation-delay:.04s }
+  .entrada-ronda .objetivo:nth-child(3n) .mini-av { animation-delay:.08s }
+  .entrada-ronda .objetivo[aria-pressed="true"] .mini-av { animation:fp-jump .25s }
+  .partida .ajustes-opciones button[aria-pressed="true"],
+  .ab-cartas button[aria-pressed="true"] .ab-letra { animation:pulso-eleccion .21s ease-out }
+  @keyframes pulso-eleccion { 45% { transform:scale(.95) } }
 }

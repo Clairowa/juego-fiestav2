@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {cast,decode,encode} from "../js/portrait.js";
-import {figure,expresion,modes,ganadores} from "../js/figuras.js";
+import {figure,expresion,modes,ganadores,gestoMesa} from "../js/figuras.js";
 
 test("Cada gesto conserva el vestidor sin modificar el perfil",()=>{
   for(const modelo of cast){
@@ -35,4 +35,19 @@ test("Charadas sigue el lado de la pantalla en ambas orientaciones",()=>{
   assert.equal(inclinacionLateral(evento,270),-52);
   assert.equal(inclinacionLateral({beta:null},90),null);
   assert.equal(inclinacionLateral({},0),null);
+});
+
+test("El gesto no delata roles ni respuestas privadas", () => {
+  const gesto = (juego, fase, title) => gestoMesa(juego, {fase, title});
+  assert.equal(gesto("el-impostor","rol","Eres impostor"), gesto("el-impostor","rol","Eres del grupo"));
+  assert.equal(gesto("cuanto-me-conoces","secreto","Sí"), gesto("cuanto-me-conoces","secreto","No"));
+  assert.equal(gesto("quien-soy","preguntar","¿Quién soy?"), gesto("quien-soy","preguntar","Gato"));
+});
+
+test("El retrato reacciona a aciertos, pases y rachas solo durante la fase indicada", () => {
+  const gesto = (fase, efecto) => modes[gestoMesa("palabra-prohibida",{fase,efecto})]?.[0];
+  assert.equal(gesto("describe",{accion:"acierto"}),"win");
+  assert.equal(gesto("describe",{accion:"pasar"}),"sad");
+  assert.equal(gesto("listo",{accion:"pasar"}),"wave");
+  assert.equal(modes[gestoMesa("charadas",{fase:"actuar",efecto:{racha:2}})][0],"cool");
 });

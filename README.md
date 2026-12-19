@@ -52,8 +52,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.3.0
+## Novedades de la versión 18.4.0
 
-- Charadas destaca la palabra y alinea los botones con los gestos laterales.
-- Dibuja y adivina estrena lienzo punteado y pistas progresivas en casillas.
-- En ¿Quién soy? el personaje lleva la tarjeta de identidad en la frente.
+- Los personajes reaccionan a tus selecciones, los cambios de turno y las rachas.
+- El personaje saluda al recibir el celular y lleva su tarjeta animada en ¿Quién soy?
+- Las transiciones distinguen una ronda nueva de una actualización de la misma mesa.

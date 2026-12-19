@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.4.0 — Personajes en movimiento
+- Los personajes reaccionan a tus selecciones, los cambios de turno y las rachas.
+- El personaje saluda al recibir el celular y lleva su tarjeta animada en ¿Quién soy?
+- Las transiciones distinguen una ronda nueva de una actualización de la misma mesa.
+
 ## 18.3.0 — Fiesta Express
 - Charadas destaca la palabra y alinea los botones con los gestos laterales.
 - Dibuja y adivina estrena lienzo punteado y pistas progresivas en casillas.

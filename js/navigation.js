@@ -1,6 +1,6 @@
 // Cambio de pantallas con transición e historial (Etapas 2-3). Cada pantalla es una función registrada por nombre.
 // Con el historial, el botón "atrás" del celular o del navegador vuelve a la pantalla anterior en vez de salir de la página.
-import { el, conSvg } from "./dom.js?v=18.3.0";
+import { el, conSvg } from "./dom.js?v=18.4.0";
 
 const pantallas = new Map();
 let actual = null, turno = 0, primera = true, limpiezas = [];
@@ -43,6 +43,7 @@ export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistor
   const pintar = pantallas.get(nombre);
   if (!pintar) throw new Error(`Pantalla desconocida: ${nombre}`);
   const mio = ++turno, app = document.getElementById("app");
+  app.classList.remove("entra");
   if (actual && !sinMovimiento()) { app.classList.add("sale"); await esperar(75); }
   if (mio !== turno) return; // otra navegación llegó después
   app.classList.remove("sale");
@@ -56,7 +57,11 @@ export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistor
   if (!desdeHistorial && !sinHistorial && !DE_PASO.has(nombre)) anotarHistorial(nombre, datos, reemplazar);
   await pintar(app, datos, contexto);
   if (!contexto.vigente()) return;
-  if (!sinMovimiento()) { app.classList.add("entra"); setTimeout(() => app.classList.remove("entra"), 400); }
+  if (!sinMovimiento()) {
+    app.classList.add("entra");
+    const finEntrada = setTimeout(() => app.classList.remove("entra"), 200);
+    contexto.alSalir(() => clearTimeout(finEntrada));
+  }
   if (typeof window.scrollTo === "function") window.scrollTo(0, 0);
 }
 
