@@ -1,9 +1,9 @@
-import { insignia } from "./insignias.js?v=17.1.1";
+import { insignia } from "./insignias.js?v=17.1.2";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el, conSvg } from "./dom.js?v=17.1.1";
+import { el, conSvg } from "./dom.js?v=17.1.2";
 
-import { cargarEventos } from "./dinamica.js?v=17.1.1";
-import { rarezas } from "./sorteo.js?v=17.1.1";
+import { cargarEventos } from "./dinamica.js?v=17.1.2";
+import { rarezas } from "./sorteo.js?v=17.1.2";
 
 const ficha = (titulo, texto, tipo = titulo) => el("div", { class: "guia-modalidad" }, insignia(tipo),
   el("strong", {}, titulo), el("p", {}, texto));
@@ -33,7 +33,7 @@ async function leer(url) {
 
 export async function mostrarEventos(zona, modos, seccion="Eventos") {
   const [catalogo, ruleta] = await Promise.all([
-    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=17.1.1") : null,
+    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=17.1.2") : null,
   ]);
   if (!zona.isConnected) return;
   if (!Object.keys(catalogo).length) throw Error("Falta el catálogo de eventos");

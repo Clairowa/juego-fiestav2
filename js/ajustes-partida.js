@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=17.1.1";
+import { el } from "./dom.js?v=17.1.2";
 
 let carga;
 export function cargarAjustes() {
@@ -32,10 +32,21 @@ const temasTabu = {
   fiesta: "Fiesta y música", estudio: "Estudio y trabajo", lugares: "Lugares y costumbres"
 };
 
-export function selectorAjustes(config, actual, editable, cambiar, juego) {
+// El estado pertenece a la pantalla, nunca a la sala ni a la configuración de juego.
+export function panelAjustes(estado, resumen, ...contenido) {
+  const panel=el("details",{class:"panel-ajustes"});
+  panel.open=!!estado.abierto;
+  const cabecera=el("summary",{},el("span",{},el("strong",{},"Ajustes generales"),
+    el("small",{},resumen)));
+  cabecera.onclick=()=>{estado.abierto=!panel.open;};
+  panel.append(cabecera,...contenido);
+  return panel;
+}
+
+export function selectorAjustes(config, actual, editable, cambiar, juego, estado={}) {
   const caja = el("div", { class: "ajustes-partida" });
   if (["palabra-prohibida", "bomba-de-palabras"].includes(juego)) caja.classList.add("ajustes-mazo");
-  caja.append(el("h3",{class:"ajuste-titulo"},"Ajustes generales"));
+
   const valores = { region: "mezcla", consignas: true };
   const grupos = [
     ["categoria", "Categoría", config.categorias],
@@ -53,7 +64,6 @@ export function selectorAjustes(config, actual, editable, cambiar, juego) {
     ]]);
   }
   for (const [campo, titulo, lista] of grupos) {
-    if (campo==="region" || campo==="consignas") caja.append(el("h3",{class:"ajuste-titulo"},campo==="region"?"Palabra prohibida":"Bomba de palabras"));
     const grupo = el("div", { class: "ajustes-grupo", role: "group", "aria-label": titulo }, el("strong", {}, titulo));
     const botones = el("div", { class: "ajustes-opciones" });
     for (const item of lista) {
@@ -97,8 +107,10 @@ export function selectorAjustes(config, actual, editable, cambiar, juego) {
     const nombre=lista.find(x=>x.id===(actual[campo]??valores[campo]))?.nombre;
     resumen.push(campo==="consignas"?"Consignas "+nombre.toLowerCase():nombre);
   }
-  caja.append(el("small",{class:"ajuste-resumen"},resumen.filter(Boolean).join(" · ")));
-  return caja;
+  if(juego==="palabra-prohibida") resumen.push(actual.temas?.length ? actual.temas.map(id=>temasTabu[id]).join(", ") : "Todos los mazos");
+  const panel=panelAjustes(estado,resumen.filter(Boolean).join(" · "),caja);
+  const aviso=caja.querySelector('[role="status"]');
+  return aviso ? el("div",{},panel,aviso) : panel;
 }
 
 export function atajosRondas(max,n,elegir) {

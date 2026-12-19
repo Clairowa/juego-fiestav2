@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 17.1.2 — Ajustes compactos
+- Revisa la configuración de un vistazo y despliega los controles solo cuando quieras cambiar algo.
+- Salta desde la cabecera de la sala al juego elegido. En un solo celular, consulta los nombres al tocar el número de jugadores.
+
 ## 17.1.1 — Gestos y fluidez
 - Charadas adapta la inclinación al giro de pantalla y distingue los deslizamientos del desplazamiento vertical.
 - La cuenta regresiva de ¿Quién es más probable? conserva los votos y la posición de la pantalla.

@@ -118,3 +118,43 @@
 @media (prefers-reduced-motion:no-preference) {
   .pulso-cuenta b { animation:stamp .24s ease-out }
 }
+
+/* Preparación común para mesa, votaciones y sala. */
+#app .preparacion {padding:14px}
+#app .preparacion h1 {font-size:clamp(24px,6vw,32px);margin:10px 0}
+#app .preparacion p {margin:6px 0;font-size:15px}
+.grupo-local summary {cursor:pointer;font-weight:900;padding:6px}
+.grupo-local p {overflow-wrap:anywhere}
+.panel-ajustes {
+  margin:10px 0; border:var(--edge); border-radius:15px;
+  background:var(--panel); box-shadow:var(--lift); text-align:left;
+}
+.panel-ajustes summary {
+  cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+  gap:8px; padding:10px 12px; border-radius:13px;
+  background:var(--mint); color:var(--sobre-color); list-style:none;
+}
+.panel-ajustes summary::-webkit-details-marker {display:none}
+.panel-ajustes summary strong {font:20px/1.1 var(--title)}
+#app .panel-ajustes summary small {display:block;color:inherit;font-size:14px;font-weight:800;margin:3px 0 0;line-height:1.25}
+.panel-ajustes summary::after {content:"";width:10px;height:10px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);flex:none;margin-right:5px}
+.panel-ajustes[open] {padding:0 10px 10px}
+.panel-ajustes[open] summary {margin:0 -10px 8px;border-radius:12px 12px 0 0;border-bottom:var(--edge)}
+.panel-ajustes[open] summary::after {transform:rotate(225deg)}
+#app .panel-ajustes .ajustes-partida {margin:0;gap:8px}
+#app .panel-ajustes .ajustes-opciones {display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+#app .panel-ajustes .ajustes-opciones button {flex:1 1 28%;font-size:15px;padding:6px 3px;min-height:44px;min-width:0;margin:0;overflow-wrap:anywhere}
+#app .panel-ajustes .temas-mazo button {flex-basis:44%}
+#app .preparacion .rondas {margin:9px 0;gap:6px}
+#app .preparacion .atajos {margin:6px 0}
+#app .preparacion .atajos button {padding:5px;font-size:16px;min-height:44px}
+#app .pie-inicio {position:sticky;bottom:0;padding:5px 0 max(8px,env(safe-area-inset-bottom));z-index:2}
+#app .pie-inicio button {width:100%;margin:0}
+#app .lobby .salto-ajustes {margin:0 auto 6px;min-height:44px;font-size:17px;padding:6px 14px}
+#app .panel-ajustes .ajustes-grupo {padding:4px 0;gap:0;border:none;box-shadow:none}
+#app .panel-ajustes .ajustes-grupo strong {font-size:18px}
+#app .panel-ajustes [aria-label="Sabor local"] button {font-size:14px;overflow-wrap:normal}
+#app .panel-ajustes button {scroll-margin-bottom:85px}
+#app .modo-sala .juego-sala {scroll-margin-top:8px}
+#app .modo-sala .rondas {padding:6px;gap:6px;margin:8px 0}
+#app .modo-sala .atajos button {padding:5px;min-height:44px}

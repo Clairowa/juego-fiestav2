@@ -1,4 +1,4 @@
-import { limpia } from "../js/mesa.js?v=17.1.1";
+import { limpia } from "../js/mesa.js?v=17.1.2";
 function turno(s) {
   return s.teams[s.round % 2][
     Math.floor(s.round / 2) % s.teams[s.round % 2].length

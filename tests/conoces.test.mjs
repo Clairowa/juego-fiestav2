@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import juego, { reservaPrivada } from "../games/cuanto-me-conoces.js?v=17.1.1";
-import { crear, mover, pantalla } from "../js/mesa.js?v=17.1.1";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=17.1.1";
-import { filtrar, validar } from "../js/content-manager.js?v=17.1.1";
+import juego, { reservaPrivada } from "../games/cuanto-me-conoces.js?v=17.1.2";
+import { crear, mover, pantalla } from "../js/mesa.js?v=17.1.2";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=17.1.2";
+import { filtrar, validar } from "../js/content-manager.js?v=17.1.2";
 
 const leer = path => JSON.parse(readFileSync(new URL("../data/" + path, import.meta.url)));
 const modo = leer("games.json").modos.find(m => m.id === "cuanto-me-conoces");

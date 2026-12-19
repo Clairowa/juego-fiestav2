@@ -52,8 +52,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 17.1.1
+## Novedades de la versión 17.1.2
 
-- Charadas adapta la inclinación al giro de pantalla y distingue los deslizamientos del desplazamiento vertical.
-- La cuenta regresiva de ¿Quién es más probable? conserva los votos y la posición de la pantalla.
-- Dibuja y adivina reutiliza los trazos anteriores mientras dibujas.
+- Revisa la configuración de un vistazo y despliega los controles solo cuando quieras cambiar algo.
+- Salta desde la cabecera de la sala al juego elegido. En un solo celular, consulta los nombres al tocar el número de jugadores.

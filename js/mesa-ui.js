@@ -1,18 +1,18 @@
-import { expresion, ganadores } from "./figuras.js?v=17.1.1";
-import { podioVivo } from "./podio.js?v=17.1.1";
-import { compartir, podio } from "./resumen.js?v=17.1.1";
-import { cargarEventos } from "./dinamica.js?v=17.1.1";
-import { prepararEventos } from "./eventos-mesa.js?v=17.1.1";
-import { insignia } from "./insignias.js?v=17.1.1";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=17.1.1";
-import { cicloPartida, alarma } from "./ciclo.js?v=17.1.1";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=17.1.1";
-import { el, conSvg } from "./dom.js?v=17.1.1";
-import { svg } from "./characters.js?v=17.1.1";
-import { ir, regresar } from "./navigation.js?v=17.1.1";
-import { crear, mover, pantalla } from "./mesa.js?v=17.1.1";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=17.1.1";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=17.1.1";
+import { expresion, ganadores } from "./figuras.js?v=17.1.2";
+import { podioVivo } from "./podio.js?v=17.1.2";
+import { compartir, podio } from "./resumen.js?v=17.1.2";
+import { cargarEventos } from "./dinamica.js?v=17.1.2";
+import { prepararEventos } from "./eventos-mesa.js?v=17.1.2";
+import { insignia } from "./insignias.js?v=17.1.2";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=17.1.2";
+import { cicloPartida, alarma } from "./ciclo.js?v=17.1.2";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=17.1.2";
+import { el, conSvg } from "./dom.js?v=17.1.2";
+import { svg } from "./characters.js?v=17.1.2";
+import { ir, regresar } from "./navigation.js?v=17.1.2";
+import { crear, mover, pantalla } from "./mesa.js?v=17.1.2";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=17.1.2";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=17.1.2";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -274,9 +274,10 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=17.1.1")).default;
+  const j = (await import("../" + modo.modulo + "?v=17.1.2")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
+  const panel={};
   let config = opciones();
   const salir = () =>
     regresar(
@@ -288,7 +289,7 @@ export async function localMesa(
     partidas.cerrar();
     const caja = el(
       "section",
-      { class: "tarjeta mesa" },
+      { class: "tarjeta mesa preparacion" },
       boton("← Volver", salir, "sec"),
       el("h1", {}, modo.nombre),
       el("p", {}, modo.guia.objetivo),
@@ -313,10 +314,10 @@ export async function localMesa(
       selectorAjustes(ajustes, config, true, (o) => {
         config = o;
         preparar();
-      }, ["palabra-prohibida", "bomba-de-palabras"].includes(modo.id) ? modo.id : null),
+      }, ["palabra-prohibida", "bomba-de-palabras"].includes(modo.id) ? modo.id : null,panel),
     );
     if (modo.id === "palabra-prohibida") caja.append(resumenMazo(mazo.length));
-    if (mazo.length) caja.append(boton("Empezar", () => iniciar(mazo)));
+    if (mazo.length) caja.append(el("div",{class:"pie-inicio"},boton("Empezar", () => iniciar(mazo))));
   }
   async function iniciar(mazo) {
     const ciclo = partidas.iniciar();
