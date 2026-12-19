@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {seleccionar,validar} from "../js/catalog.js?v=18.4.0";
+import {seleccionar,validar} from "../js/catalog.js?v=18.4.1";
 const datos=JSON.parse(readFileSync("data/games.json","utf8"));
 const lista=(filtro,modalidad="local")=>seleccionar(datos.modos,modalidad,filtro,new Set(["fiesta-cards","a-o-b"])).map(m=>m.id);
 

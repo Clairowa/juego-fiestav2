@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.4.1 — Vestidor y controles de partida
+- El personaje aparece al abrir el perfil y refleja los cambios al volver de la vista de grupo.
+- Salida en la cabecera, controles compactos y Deshacer junto a los lápices.
+- Los rayos se mueven suavemente y quedan fijos con movimiento reducido.
+
 ## 18.4.0 — Personajes en movimiento
 - Los personajes reaccionan a tus selecciones, los cambios de turno y las rachas.
 - El personaje saluda al recibir el celular y lleva su tarjeta animada en ¿Quién soy?

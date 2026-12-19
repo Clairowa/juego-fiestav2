@@ -1,18 +1,18 @@
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.4.0";
-import { podioVivo } from "./podio.js?v=18.4.0";
-import { compartir, podio } from "./resumen.js?v=18.4.0";
-import { cargarEventos } from "./dinamica.js?v=18.4.0";
-import { prepararEventos } from "./eventos-mesa.js?v=18.4.0";
-import { insignia } from "./insignias.js?v=18.4.0";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.4.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=18.4.0";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.4.0";
-import { el, conSvg } from "./dom.js?v=18.4.0";
-import { svg } from "./characters.js?v=18.4.0";
-import { ir, regresar } from "./navigation.js?v=18.4.0";
-import { crear, mover, pantalla } from "./mesa.js?v=18.4.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.4.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.4.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.4.1";
+import { podioVivo } from "./podio.js?v=18.4.1";
+import { compartir, podio } from "./resumen.js?v=18.4.1";
+import { cargarEventos } from "./dinamica.js?v=18.4.1";
+import { prepararEventos } from "./eventos-mesa.js?v=18.4.1";
+import { insignia } from "./insignias.js?v=18.4.1";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.4.1";
+import { cicloPartida, alarma } from "./ciclo.js?v=18.4.1";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.4.1";
+import { el, conSvg } from "./dom.js?v=18.4.1";
+import { svg } from "./characters.js?v=18.4.1";
+import { ir, regresar } from "./navigation.js?v=18.4.1";
+import { crear, mover, pantalla } from "./mesa.js?v=18.4.1";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.4.1";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.4.1";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -151,6 +151,13 @@ export function interfaz(
       top.lastChild.prepend(
         conSvg("span", { class: "turn-avatar" }, svg(expresion(face,gesto), v.name)),
       );
+    if (!v.fin) {
+      volver.setAttribute("aria-label", volver.textContent);
+      volver.title = volver.textContent;
+      volver.textContent = "←";
+      volver.className = "salir-mesa";
+      top.prepend(volver);
+    }
     box.dataset.fase = v.fase;
     box.dataset.juego = modo.id;
     const previo=antes?.fase===v.fase && ["bomba","actuar","describe"].includes(v.fase)
@@ -188,7 +195,7 @@ export function interfaz(
       window.addEventListener("blur", rol.ocultar);
       quitarGesto = () => window.removeEventListener("blur", rol.ocultar);
       box.append(el("h1", {}, local ? "Pásale el celular a " + v.name : "Solo para ti"),
-        rol.tarjeta, el("p", {}, "Al soltar, tu rol se oculta."), rol.continuar, aviso, volver);
+        rol.tarjeta, el("p", {}, "Al soltar, tu rol se oculta."), rol.continuar, aviso);
       return;
     }
     if (v.privado && v.actor && !abierto) {
@@ -206,7 +213,6 @@ export function interfaz(
           abierto = true;
           render(v, true);
         }),
-        volver,
       );
       return;
     }
@@ -272,7 +278,8 @@ export function interfaz(
           ...v.prohibidas.map((t) => el("span", {}, t)),
         ),
       );
-    if (v.fase==="actuar" && v.efecto?.racha>=2) tarjeta.prepend(el("strong",{class:"racha-express"},"¡"+v.efecto.racha+" seguidas!"));
+    if (v.fase==="actuar" && v.actor && v.efecto?.racha>=2)
+      tarjeta.append(el("strong",{class:"racha-express"},"¡"+v.efecto.racha+" seguidas!"));
     if (v.protagonista && v.note) {
       const [pregunta, ...ayuda] = v.note.split("\n");
       tarjeta.append(el("p", {}, pregunta));
@@ -314,7 +321,15 @@ export function interfaz(
     if (!v.actor && !v.fin && v.turn !== null)
       box.append(el("p", {}, "Esperando a " + v.name + "…"));
     v.buttons?.forEach((label,a)=>{
-      if (v.fase==="dibujar" && a===3) return;
+      if (v.fase === "dibujar") {
+        if (a === 3) return;
+        if (a === 2) {
+          const deshacer = el("button", {type:"button", "aria-label":label, title:label}, "↶");
+          deshacer.onclick = () => dibujo.accion(a);
+          tarjeta.querySelector(".paleta").append(deshacer);
+          return;
+        }
+      }
       const b = boton(label,()=>dibujo?.accion ? dibujo.accion(a) : pulsar(a),a ? "sec" : "play");
       if (v.protagonista && a < v.buttons.length - 1) {
         b.prepend(el("strong", {"aria-hidden":"true"}, String.fromCharCode(65+a)));
@@ -324,6 +339,10 @@ export function interfaz(
         if (accion === 0) b.classList.add("acertar");
         if (accion === 1) b.classList.add("anular");
       }
+      if (v.fase === "actuar") {
+        if (a === 1) b.prepend(el("span", {"aria-hidden":"true"}, "← "));
+        else b.append(el("span", {"aria-hidden":"true"}, " →"));
+      }
       // El orden visual y de teclado sigue el sentido del gesto.
       if (v.fase === "actuar" && a === 1) acciones.prepend(b);
       else acciones.append(b);
@@ -331,7 +350,7 @@ export function interfaz(
     if(v.actor && v.fase==="actuar") quitarGesto=juego.gestos(tarjeta,pulsar);
     box.append(acciones, aviso);
     if (tablero && (v.fase === "bomba" || v.clock)) {
-      if(v.panel.nombres.length>5 && !v.panel.equipos) {
+      if((v.panel.nombres.length>5 || v.fase==="actuar") && !v.panel.equipos) {
         const sencillo=v.panel.tipo==="vidas"?v.name+" · "+v.panel.valores[v.turn]+" vidas":
           "Lidera "+v.panel.nombres[v.panel.valores.indexOf(Math.max(...v.panel.valores))];
         const resumen=v.panel.tipo!=="vidas" && v.panel.valores.filter(x=>x===Math.max(...v.panel.valores)).length>1?"Empate":sencillo;
@@ -347,8 +366,7 @@ export function interfaz(
     if (v.fin && local) box.append(boton("Cambiar juego",()=>ir("catalogo",{modalidad:"local",origen:"menu"}),"sec"));
     if (v.fin && local)
       box.append(boton("Volver al menú", () => ir("menu"), "sec"));
-    volver.classList.add("fin-mesa");
-    box.append(volver);
+    if (v.fin) box.append(volver);
     efectosMesa(box, tarjeta, antes, v);
   }
   return render;
@@ -362,7 +380,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=18.4.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=18.4.1")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

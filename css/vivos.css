@@ -80,7 +80,7 @@
     & .mesa-carta {grid-area:1/1/4/2; padding:5px; min-width:0; margin:0}
     & .barra-turno {grid-area:1/2; font-size:.85rem}
     & .mesa-acciones {grid-area:2/2; display:grid; grid-template-columns:1fr; gap:6px}
-    & .fin-mesa {grid-area:3/2}
+
     & :is(.marcador,.tabla-compacta) {grid-column:1/-1}
     & .mesa-carta h1 {font-size:clamp(20px,5vw,38px); margin:3px}
     & .mesa-carta p {font-size:.85rem; margin:3px}
@@ -101,7 +101,7 @@
   #app .mesa:is([data-fase="actuar"],[data-fase="preguntar"],[data-fase="dibujar"]):has(.mesa-acciones button) {
     & .barra-turno {justify-content:center; padding:3px}
     & .barra-turno strong {display:none}
-    & .mesa-acciones button, & .fin-mesa {margin:0; min-height:44px; padding:6px; font-size:16px}
+    & .mesa-acciones button {margin:0; min-height:44px; padding:6px; font-size:16px}
     & .mesa-carta:has(.papel) {position:relative; padding-right:60px}
     & .paleta {position:absolute; top:50%; transform:translateY(-50%); right:9px; flex-direction:column; margin:0}
     & .paleta button {width:clamp(36px,12dvh,46px)}

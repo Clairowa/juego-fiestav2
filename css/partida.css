@@ -1563,7 +1563,7 @@ button.ab-carta[aria-pressed="true"] {
 .mesa[data-fase="preguntar"] .mesa-carta h1 { font-size:clamp(32px,10vw,62px); overflow-wrap:anywhere; }
 .mesa[data-fase="dibujar"] .mesa-carta { padding:8px; }
 .mesa[data-fase="dibujar"] .mesa-acciones { grid-template-columns:1fr 1fr; }
-.mesa[data-fase="dibujar"] .mesa-acciones button:last-child { grid-column:1/-1; }
+
 .racha-express {
   display:inline-block; background:var(--sun); color:var(--sobre-color);
   border:var(--edge); border-radius:20px; font:19px var(--title); padding:4px 12px;
@@ -1600,7 +1600,16 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   --color-ronda: var(--juego-base);
   --fondo-ronda: var(--bg);
   --haz: 42%;
-  background: repeating-conic-gradient(from -6deg at 50% 42%,
+  background:var(--fondo-ronda);
+}
+#app:has(> .partida[data-juego][data-fase="pregunta"], > .mesa-fiesta:not([data-fase="fin"]))::before {
+  content:"";
+  position:fixed;
+  inset:-16vmax;
+  z-index:-1;
+  pointer-events:none;
+  transform-origin:50% 46%;
+  background: repeating-conic-gradient(from -6deg at 50% 46%,
     color-mix(in srgb, var(--color-ronda) var(--haz), var(--fondo-ronda)) 0 10deg,
     color-mix(in srgb, var(--color-ronda) calc(var(--haz) * .35), var(--fondo-ronda)) 10deg 20deg);
 }
@@ -1910,4 +1919,59 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   .partida .ajustes-opciones button[aria-pressed="true"],
   .ab-cartas button[aria-pressed="true"] .ab-letra { animation:pulso-eleccion .21s ease-out }
   @keyframes pulso-eleccion { 45% { transform:scale(.95) } }
+}
+
+/* Un fondo por pantalla, independiente de los cambios de carta. */
+@media (prefers-reduced-motion:no-preference) {
+  #app:has(> .partida[data-juego][data-fase="pregunta"], > .mesa-fiesta:not([data-fase="fin"]))::before {
+    animation:vaiven-rayos 12s ease-in-out infinite alternate;
+  }
+  @keyframes vaiven-rayos {
+    from { transform:rotate(-9deg) }
+    to { transform:rotate(9deg) }
+  }
+}
+.mesa-fiesta .salir-mesa {
+  flex:0 0 44px;
+  height:44px;
+  border:var(--edge);
+  border-radius:50%;
+  background:var(--panel);
+  color:var(--texto);
+  font:24px var(--title);
+  cursor:pointer;
+}
+.mesa-fiesta[data-juego] .barra-turno { padding:4px 7px; gap:6px; flex-wrap:nowrap }
+.mesa-fiesta[data-juego] .barra-turno > strong { flex:1; font-size:17px }
+.mesa-fiesta .barra-turno .chip { max-width:44%; flex:none }
+.mesa-fiesta .mesa-acciones { gap:9px }
+.mesa-fiesta .btn { margin:0; padding:7px 10px; font-size:18px; min-height:46px }
+.mesa-fiesta:is([data-fase="inicio"],[data-fase="duracion"],[data-fase="elegir"]) .mesa-acciones {
+  grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));
+}
+.mesa-fiesta .mesa-acciones > :only-child { grid-column:1/-1 }
+.mesa-fiesta[data-fase="actuar"] .mesa-carta button {
+  width:auto;
+  display:block;
+  margin:8px auto 0;
+  padding:5px 14px;
+  border-radius:24px;
+  font-size:15px;
+}
+.mesa-fiesta .paleta { gap:clamp(4px,1.6vw,9px) }
+.mesa-fiesta .paleta button { width:clamp(40px,12.9vw,48px); flex-shrink:1 }
+.mesa-fiesta .paleta button:last-child { font:24px var(--title); border-radius:13px }
+.mesa-fiesta .tabla-compacta summary {
+  width:fit-content;
+  margin:auto;
+  border:var(--edge);
+  background:var(--panel);
+  padding:9px 15px;
+  border-radius:22px;
+  cursor:pointer;
+}
+@media (orientation:landscape) and (max-height:530px) {
+  #app .mesa-fiesta .barra-turno .chip { max-width:none; flex:1 }
+  #app .mesa-fiesta .paleta { gap:4px }
+  #app .mesa-fiesta .paleta button { width:clamp(34px,13dvh,44px) }
 }

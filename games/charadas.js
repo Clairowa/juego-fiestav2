@@ -1,4 +1,4 @@
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=18.4.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=18.4.1";
 function vista(s) {
   if (s.phase==="inicio") return {title:"¿Cómo jugamos?",note:"Actúa sin hablar. Tu grupo adivina en voz alta. A distancia usen videollamada.",
     buttons:s.names.length>=4 ? ["Individual","Sol y Luna"] : ["Individual"]};
@@ -8,7 +8,7 @@ function vista(s) {
     note:"Solo quien actúa mira la carta. Desliza a la derecha para acertar o a la izquierda para pasar.",
     buttons:["Empezar "+s.segundos+" s"]};
   return {title:carta(s),privado:true,clock:s.end,duracion:s.segundos,efecto:{racha:s.racha},panel:panel(s),
-    note:"← Pasar · Racha "+s.racha+" · Acierto →",publico:"¡Adivinen la mímica! · Racha "+s.racha,
+    note:s.racha===1 ? "¡Acierto!" : "",publico:"¡Adivinen la mímica! · Racha "+s.racha,
     buttons:["Acierto","Pasar"]};
 }
 function actuar(s,a,t,now) {

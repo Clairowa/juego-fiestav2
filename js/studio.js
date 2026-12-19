@@ -1,15 +1,15 @@
-import { figure } from "./figuras.js?v=18.4.0";
-import { el, conSvg } from "./dom.js?v=18.4.0";
+import { figure } from "./figuras.js?v=18.4.1";
+import { el, conSvg } from "./dom.js?v=18.4.1";
 import {
   estado,
   guardarPerfil,
   guardarListaLocal,
   cargarListaLocal,
-} from "./state.js?v=18.4.0";
-import { ir, regresar } from "./navigation.js?v=18.4.0";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=18.4.0";
-import { svg, normalizar, igual } from "./characters.js?v=18.4.0";
-import { alAzar, estiloActual, estilosDisponibles, limits, cast, palettes, encode, decode } from "./portrait.js?v=18.4.0";
+} from "./state.js?v=18.4.1";
+import { ir, regresar } from "./navigation.js?v=18.4.1";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=18.4.1";
+import { svg, normalizar, igual } from "./characters.js?v=18.4.1";
+import { alAzar, estiloActual, estilosDisponibles, limits, cast, palettes, encode, decode } from "./portrait.js?v=18.4.1";
 export function frame(app, ctx) {
   app.classList.add("paper");
   ctx.alSalir(() => app.classList.remove("paper"));
@@ -17,7 +17,7 @@ export function frame(app, ctx) {
     root = host.attachShadow({ mode: "open" }),
     panel = el("section");
   root.append(
-    el("link", { rel: "stylesheet", href: "css/studio.css?v=18.4.0" }),
+    el("link", { rel: "stylesheet", href: "css/studio.css?v=18.4.1" }),
     panel,
   );
   app.append(host);
@@ -181,11 +181,13 @@ export function studio(app, datos, ctx) {
     undo.disabled=!history.length;
     if(grupo) return mostrarGrupo();
     cambiarTipo.textContent=d.pet?"Animal ⇄":"Persona ⇄";
-    if(efecto || !modelo.firstChild){
+    const codigo = encode(d);
+    if(modelo.dataset.codigo !== codigo.color){
       modelo.classList.remove("saluda");
-      const vista=conSvg("span",{class:efecto},figure(encode(d)));
+      const vista=conSvg("span",{class:efecto},figure(codigo));
       if(efecto) vista.append(el("i",{"aria-hidden":"true"},"✦"),el("i",{"aria-hidden":"true"},"✦"));
       modelo.replaceChildren(vista);
+      modelo.dataset.codigo = codigo.color;
     }
     area.style.setProperty("--fondo-avatar",palettes.bg[d.bg]);
     laterales();
