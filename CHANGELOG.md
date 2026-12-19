@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 17.1.1 — Gestos y fluidez
+- Charadas adapta la inclinación al giro de pantalla y distingue los deslizamientos del desplazamiento vertical.
+- La cuenta regresiva de ¿Quién es más probable? conserva los votos y la posición de la pantalla.
+- Dibuja y adivina reutiliza los trazos anteriores mientras dibujas.
+
 ## 17.1.0 — Personajes en la sala
 - Tu personaje saluda, reacciona y conserva el atuendo del vestidor. El anfitrión lleva corona.
 - Las votaciones y los marcadores reutilizan los retratos. Los ganadores celebran en el podio.

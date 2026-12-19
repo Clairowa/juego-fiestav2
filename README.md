@@ -52,8 +52,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 17.1.0
+## Novedades de la versión 17.1.1
 
-- Tu personaje saluda, reacciona y conserva el atuendo del vestidor. El anfitrión lleva corona.
-- Las votaciones y los marcadores reutilizan los retratos. Los ganadores celebran en el podio.
-- Charadas, Dibuja y adivina y ¿Quién soy? aprovechan mejor la pantalla horizontal.
+- Charadas adapta la inclinación al giro de pantalla y distingue los deslizamientos del desplazamiento vertical.
+- La cuenta regresiva de ¿Quién es más probable? conserva los votos y la posición de la pantalla.
+- Dibuja y adivina reutiliza los trazos anteriores mientras dibujas.

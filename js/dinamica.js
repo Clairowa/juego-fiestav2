@@ -4,7 +4,7 @@ export function cargarEventos() {
   if (!carga) {
     const controlador = new AbortController();
     const limite = setTimeout(() => controlador.abort(), 2500);
-    carga = fetch("data/content/eventos.json?v=17.1.0", { signal: controlador.signal })
+    carga = fetch("data/content/eventos.json?v=17.1.1", { signal: controlador.signal })
       .then(r => {
         if (!r.ok) throw Error("No se pudo leer el catálogo de eventos");
         return r.json();

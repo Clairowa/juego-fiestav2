@@ -108,3 +108,13 @@
     & .mesa-carta:has(.papel) h1 {font-size:20px}
   }
 }
+.mesa[data-fase="actuar"] .mesa-carta { touch-action:pan-y pinch-zoom }
+#app .partida button:has(.pulso-cuenta) { position:relative }
+.pulso-cuenta:not(:empty) {
+  position:absolute; inset:0; display:grid; place-items:center;
+  background:var(--acento); color:var(--acento-texto); border-radius:inherit;
+  font:26px/1 var(--title); pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pulso-cuenta b { animation:stamp .24s ease-out }
+}

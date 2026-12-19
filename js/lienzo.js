@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=17.1.0";
+import { el } from "./dom.js?v=17.1.1";
 
 // Una coordenada por carácter. Un gesto cabe en un pedido de mesa (80 caracteres).
 const escala="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
@@ -8,8 +8,25 @@ function hoja(padre) {
   padre.append(canvas);
   const ctx=canvas.getContext("2d");
   ctx.lineCap=ctx.lineJoin="round";
-  return trazos=>{
+  // Mientras se arrastra el dedo solo cambia el último trazo.
+  let fondo;
+  return (trazos,actual="",reusar=false)=>{
     ctx.clearRect(0,0,504,378);
+    if(actual && reusar && fondo) {
+      ctx.globalCompositeOperation="source-over";
+      ctx.drawImage(fondo,0,0);
+    } else {
+      trazar(trazos);
+      if(actual) {
+        fondo ??= canvas.cloneNode(false);
+        const copia=fondo.getContext("2d");
+        copia.clearRect(0,0,504,378);
+        copia.drawImage(canvas,0,0);
+      }
+    }
+    if(actual) trazar([actual]);
+  };
+  function trazar(trazos){
     const css=getComputedStyle(canvas);
     for (const t of trazos) {
       const tinta=tintas[t[0]];
@@ -56,8 +73,7 @@ export function lienzo(padre,v,enviar) {
   function dibujar(){
     const total=v.trazos.slice();
     for(const [a,t] of cola) if(a===3) total.push(t); else if(a===2) total.pop();
-    if(puntos.length) total.push(color+puntos.join(""));
-    pintar(total);
+    pintar(total,puntos.length ? color+puntos.join("") : "");
   }
   function procesar(){
     if(ocupado || !cola.length || !c.isConnected) return;
@@ -82,7 +98,8 @@ export function lienzo(padre,v,enviar) {
     const p=letra((e.clientX-r.left)/r.width)+letra((e.clientY-r.top)/r.height);
     if(p===puntos.at(-1)) return;
     puntos.push(p);
-    dibujar();
+    if(puntos.length===1) dibujar();
+    else pintar([],color+puntos.join(""),true);
   }
   c.style.touchAction="none";
   c.onpointerdown=e=>{

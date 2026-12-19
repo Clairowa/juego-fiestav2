@@ -23,3 +23,16 @@ test("El podio respeta empates, equipos y supervivencia",()=>{
   assert.deepEqual(ganadores({tipo:"vidas",valores:[0,1]},1),[1]);
   assert.deepEqual(ganadores(null),[]);
 });
+
+import {inclinacionLateral} from "../games/charadas.js";
+
+test("Charadas sigue el lado de la pantalla en ambas orientaciones",()=>{
+  const evento={beta:52,gamma:-48};
+  assert.equal(inclinacionLateral(evento,0),-48);
+  assert.equal(inclinacionLateral(evento,180),48);
+  assert.equal(inclinacionLateral(evento,90),52);
+  assert.equal(inclinacionLateral(evento,-90),-52);
+  assert.equal(inclinacionLateral(evento,270),-52);
+  assert.equal(inclinacionLateral({beta:null},90),null);
+  assert.equal(inclinacionLateral({},0),null);
+});

@@ -1,4 +1,4 @@
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=17.1.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=17.1.1";
 function vista(s) {
   if (s.phase==="inicio") return {title:"¿Cómo jugamos?",note:"Actúa sin hablar. Tu grupo adivina en voz alta. A distancia usen videollamada.",
     buttons:s.names.length>=4 ? ["Individual","Sol y Luna"] : ["Individual"]};
@@ -23,11 +23,25 @@ function tiempo(s) { s.pos++; avanzar(s); }
 
 // La inclinación solo se activa durante el turno y con consentimiento.
 const inclinacion=new WeakMap();
+export function inclinacionLateral({gamma,beta},angulo) {
+  const giro=(angulo+360)%360;
+  const eje=giro===90 || giro===270 ? beta : gamma;
+  if(!Number.isFinite(eje)) return null;
+  return giro===270 || giro===180 ? -eje : eje;
+}
 function gestos(tarjeta,pulsar) {
-  let x,activo=true;
-  tarjeta.onpointerdown=e=>{ if(e.target.closest("button")) return; x=e.clientX; tarjeta.setPointerCapture(e.pointerId); };
+  let inicio,activo=true;
+  tarjeta.onpointerdown=e=>{
+    if(!e.isPrimary || e.target.closest("button")) return;
+    inicio={id:e.pointerId,x:e.clientX,y:e.clientY};
+    tarjeta.setPointerCapture(e.pointerId);
+  };
+  tarjeta.onpointercancel=e=>{if(inicio?.id===e.pointerId) inicio=null;};
   tarjeta.onpointerup=e=>{
-    if(!e.target.closest("button") && Math.abs(e.clientX-x)>65) pulsar(e.clientX>x ? 0 : 1);
+    if(inicio?.id!==e.pointerId) return;
+    const dx=e.clientX-inicio.x, dy=e.clientY-inicio.y;
+    inicio=null;
+    if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)) pulsar(dx>0 ? 0 : 1);
   };
   const D=window.DeviceOrientationEvent;
   if (!D) return;
@@ -38,11 +52,14 @@ function gestos(tarjeta,pulsar) {
   const estado=inclinacion.get(caja) || {usar:false};
   inclinacion.set(caja,estado);
   function girar(e) {
-    if(e.gamma==null || document.hidden || !tarjeta.isConnected) return;
-    if(Math.abs(e.gamma)<15) estado.listo=true;
-    if(estado.listo && Math.abs(e.gamma)>42) {
+    const angulo=window.screen.orientation?.angle ?? window.orientation ?? 0;
+    if(angulo!==estado.angulo) {estado.listo=false; estado.angulo=angulo;}
+    const lado=inclinacionLateral(e,angulo);
+    if(lado===null || document.hidden || !tarjeta.isConnected) return;
+    if(Math.abs(lado)<15) estado.listo=true;
+    if(estado.listo && Math.abs(lado)>42) {
       estado.listo=false;
-      pulsar(e.gamma>0 ? 0 : 1);
+      pulsar(lado>0 ? 0 : 1);
     }
   }
   function aplicar() {
@@ -53,7 +70,7 @@ function gestos(tarjeta,pulsar) {
   boton.onclick=async()=>{
     try {
       if(!estado.usar && D.requestPermission && await D.requestPermission()!=="granted") throw Error();
-      if(activo) { estado.usar=!estado.usar; aplicar(); }
+      if(activo) { estado.listo=false; estado.usar=!estado.usar; aplicar(); }
     } catch { boton.textContent="Sin sensor · usa los botones"; }
   };
   aplicar();
