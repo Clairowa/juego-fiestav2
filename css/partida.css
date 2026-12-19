@@ -1595,26 +1595,7 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 :is(.partida,.mesa[data-juego]) .barra-turno > * { min-width:0; overflow-wrap:anywhere; }
 .mesa[data-juego] .barra-turno > strong { font:19px/1.05 var(--title); }
 
-/* Cuatro clásicos. El color viene del catálogo y se atenúa sobre Carbón. */
-#app:has(> .partida[data-juego][data-fase="pregunta"], > .mesa-fiesta:not([data-fase="fin"])) {
-  --color-ronda: var(--juego-base);
-  --fondo-ronda: var(--bg);
-  --haz: 42%;
-  background:var(--fondo-ronda);
-}
-#app:has(> .partida[data-juego][data-fase="pregunta"], > .mesa-fiesta:not([data-fase="fin"]))::before {
-  content:"";
-  position:fixed;
-  inset:-16vmax;
-  z-index:-1;
-  pointer-events:none;
-  transform-origin:50% 46%;
-  background: repeating-conic-gradient(from -6deg at 50% 46%,
-    color-mix(in srgb, var(--color-ronda) var(--haz), var(--fondo-ronda)) 0 10deg,
-    color-mix(in srgb, var(--color-ronda) calc(var(--haz) * .35), var(--fondo-ronda)) 10deg 20deg);
-}
-:root[data-theme="dark"] #app:has(> .partida[data-juego][data-fase="pregunta"], > .mesa-fiesta:not([data-fase="fin"])) { --haz: 15% }
-#app:has(> .partida[data-juego] .desafio.reto) { --color-ronda: var(--red) }
+/* Cuatro clásicos. */
 .partida[data-juego][data-fase="pregunta"] > p:not([class]) { color:var(--texto); font-weight:800 }
 .partida[data-juego="quien-es-mas-probable"] .pregunta-texto { rotate:-1.3deg }
 .partida[data-juego="quien-es-mas-probable"] .pregunta-texto::before {
@@ -1921,16 +1902,6 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   @keyframes pulso-eleccion { 45% { transform:scale(.95) } }
 }
 
-/* Un fondo por pantalla, independiente de los cambios de carta. */
-@media (prefers-reduced-motion:no-preference) {
-  #app:has(> .partida[data-juego][data-fase="pregunta"], > .mesa-fiesta:not([data-fase="fin"]))::before {
-    animation:vaiven-rayos 12s ease-in-out infinite alternate;
-  }
-  @keyframes vaiven-rayos {
-    from { transform:rotate(-9deg) }
-    to { transform:rotate(9deg) }
-  }
-}
 .mesa-fiesta .salir-mesa {
   flex:0 0 44px;
   height:44px;

@@ -5,7 +5,7 @@ import {
   aplicar,
   participantes,
   vivos,
-} from "../games/fiesta-cards.js?v=18.4.1";
+} from "../games/fiesta-cards.js?v=18.4.2";
 const datos = JSON.parse(
   readFileSync(
     new URL("../data/content/fiesta-cards/mazo.json", import.meta.url),

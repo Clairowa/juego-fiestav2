@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 18.4.2 — Fondo liso en las partidas
+- Se retiran los rayos y su animación en Día y Carbón.
+- Las cartas, los personajes y los controles conservan sus colores.
+
 ## 18.4.1 — Vestidor y controles de partida
 - El personaje aparece al abrir el perfil y refleja los cambios al volver de la vista de grupo.
 - Salida en la cabecera, controles compactos y Deshacer junto a los lápices.
