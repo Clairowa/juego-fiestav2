@@ -1,12 +1,12 @@
 // Pantallas de un solo celular (Etapa 5): quiénes juegan y a quién le toca. No usa Firebase.
 // La lógica está en local-game.js; la tarjeta de contenido de la partida la llenará el motor de juegos (Etapa 6).
-import { el, conSvg } from "./dom.js?v=17.1.2";
-import { ir, alSalir, regresar } from "./navigation.js?v=17.1.2";
-import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=17.1.2";
-import { svg, normalizar } from "./characters.js?v=17.1.2";
-import { cargarModos } from "./catalog.js?v=17.1.2";
-import * as L from "./local-game.js?v=17.1.2";
-import { MAX_NOMBRE } from "./players.js?v=17.1.2";
+import { el, conSvg } from "./dom.js?v=17.2.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=17.2.0";
+import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=17.2.0";
+import { svg, normalizar } from "./characters.js?v=17.2.0";
+import { cargarModos } from "./catalog.js?v=17.2.0";
+import * as L from "./local-game.js?v=17.2.0";
+import { MAX_NOMBRE } from "./players.js?v=17.2.0";
 
 const botonVolver = (destino, datos, texto = "← Volver") => {
   const b = el("button", { type: "button", class: "volver" }, texto);

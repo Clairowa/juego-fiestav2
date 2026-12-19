@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 17.2.0 — Ajustes ilustrados
+- Elige categoría e intensidad con botones ilustrados y revisa el nivel +18 con un interruptor.
+- La tarjeta de contenido adulto y la confirmación del grupo se adaptan a Día y Carbón.
+
 ## 17.1.2 — Ajustes compactos
 - Revisa la configuración de un vistazo y despliega los controles solo cuando quieras cambiar algo.
 - Salta desde la cabecera de la sala al juego elegido. En un solo celular, consulta los nombres al tocar el número de jugadores.

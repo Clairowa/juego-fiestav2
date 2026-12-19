@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=17.1.2";
+import { el, conSvg } from "./dom.js?v=17.2.0";
 
 let carga;
 export function cargarAjustes() {
@@ -15,10 +15,57 @@ export function opciones(meta = {}) {
   return { categoria: meta.category ?? "amigos", intensidad: meta.intensity ?? 1 };
 }
 
-export function confirmarGrupo(actual) {
-  return actual.intensidad !== 3 || window.confirm(
-    "Contenido +18 con temas sexuales. ¿Todos tienen 18 años o más y aceptan jugar? Si alguien duda, cancela y elige otro nivel."
-  );
+// Dibujos fijos. Los nombres editables del catálogo se insertan como texto.
+const dibujos = {
+  amigos:'<circle cx="12" cy="19" r="10" fill="var(--sun)"/><circle cx="27" cy="19" r="10" fill="var(--mint)"/><path d="M8 16v2m6-2v2m9-2v2m6-2v2M8 22q3 4 6 0m9 0q3 4 6 0"/>',
+  pareja:'<path fill="var(--pink)" d="M20 34 5 19C-4 6 13 0 20 11 27 0 44 6 35 19Z"/><path d="M14 16v2m12-2v2m-9 4q3 4 6 0"/>',
+  fiesta:'<path d="M4 35 12 10 30 28Z" fill="var(--sun)"/><path d="M10 18 22 30 15 32 8 25Z" fill="var(--pink)"/><path d="M19 11q7-1 3-7M26 15l7-7m-4 12q5-5 8 1"/><circle cx="32" cy="5" r="3" fill="var(--mint)"/>',
+  1:'<circle cx="20" cy="20" r="16" fill="var(--sun)"/><path fill="currentColor" d="M5 14h30q-3 14-12 5l-3-3-3 3Q8 28 5 14Z"/><path d="M14 25q6 6 12 0"/>',
+  2:'<path fill="var(--red)" d="M4 32Q19 28 18 15C20 4 37 7 33 19Q28 36 4 32Z"/><path fill="var(--mint)" d="M17 14Q19 6 27 8L31 2l4 2-4 6q5 2 3 8l-5-4-3 4-2-6Z"/><path d="M22 20q-1 4-5 6"/>',
+  ajustes:'<path d="M4 10h32M4 20h32M4 30h32"/><g fill="var(--sun)"><circle cx="13" cy="10" r="4"/><circle cx="27" cy="20" r="4"/><circle cx="17" cy="30" r="4"/></g>'
+};
+function dibujo(clave) {
+  return conSvg("span",{class:"dibujo-ajuste","aria-hidden":"true"},
+    '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+dibujos[clave]+'</svg>');
+}
+
+function sello() {
+  return el("b",{class:"sello-edad","aria-hidden":"true"},"+18");
+}
+
+export function avisoAdultos(juego) {
+  const texto = juego==="verdad-o-reto" ? "Retos con temas sexuales y verdades de Picante. Puedes pasar cualquier reto." :
+    juego==="fiesta-cards" ? "Hay temas sexuales. Los shots son opcionales y pueden ser sin alcohol." :
+    "Las preguntas incluyen temas sexuales.";
+  return el("aside",{class:"aviso-edad",role:"status"},sello(),
+    el("div",{},el("strong",{},"Solo para adultos"),el("p",{},texto+" Todos deben aceptar.")));
+}
+
+// Una sola confirmación pendiente por pantalla, también al repetir la partida.
+const confirmaciones=new WeakMap();
+export function confirmarGrupo(actual,contexto) {
+  if(actual.intensidad!==3) return true;
+  if(!contexto.vigente() || confirmaciones.get(contexto)) return false;
+  if(!confirmaciones.has(contexto)) contexto.alSalir?.(()=>confirmaciones.get(contexto)?.close());
+  const aceptar=el("button",{type:"button",class:"btn play"},"Sí, todos aceptamos");
+  const volver=el("button",{type:"button",class:"btn sec",autofocus:true},"Cancelar");
+  const dialogo=el("dialog",{class:"pase-edad","aria-labelledby":"edad-titulo","aria-describedby":"edad-info"},
+    el("div",{class:"entrada-edad"},sello(),el("strong",{},"Solo para adultos")),
+    el("h2",{id:"edad-titulo"},"¿Todos tienen 18 años o más y quieren jugar?"),
+    el("p",{id:"edad-info"},"Hay temas sexuales. Si alguien duda, cancela y elige otro nivel."),
+    aceptar,volver);
+  confirmaciones.set(contexto,dialogo);
+  document.body.append(dialogo);
+  return new Promise(resolve=>{
+    aceptar.onclick=()=>dialogo.close("si");
+    volver.onclick=()=>dialogo.close();
+    dialogo.onclose=()=>{
+      confirmaciones.set(contexto,null);
+      dialogo.remove();
+      resolve(dialogo.returnValue==="si" && contexto.vigente());
+    };
+    dialogo.showModal();
+  });
 }
 
 export function resumenMazo(n) {
@@ -36,7 +83,7 @@ const temasTabu = {
 export function panelAjustes(estado, resumen, ...contenido) {
   const panel=el("details",{class:"panel-ajustes"});
   panel.open=!!estado.abierto;
-  const cabecera=el("summary",{},el("span",{},el("strong",{},"Ajustes generales"),
+  const cabecera=el("summary",{},dibujo("ajustes"),el("span",{},el("strong",{},"Ajustes generales"),
     el("small",{},resumen)));
   cabecera.onclick=()=>{estado.abierto=!panel.open;};
   panel.append(cabecera,...contenido);
@@ -69,6 +116,13 @@ export function selectorAjustes(config, actual, editable, cambiar, juego, estado
     for (const item of lista) {
       const elegido = (actual[campo] ?? valores[campo]) === item.id;
       const b = el("button", { type: "button", class: "btn sec", "aria-pressed": String(elegido), disabled: !editable }, item.nombre);
+      if(campo==="categoria" || campo==="intensidad") {
+        const clave=campo==="categoria"?item.id:Number(item.id);
+        if(Object.hasOwn(dibujos,clave)){
+          b.classList.add("opcion-ilustrada");
+          b.replaceChildren(dibujo(clave),el("span",{},item.nombre.replace(/^[^\p{L}]+/u,"")));
+        }
+      }
       if (editable && !elegido) b.addEventListener("click", () => cambiar({ ...actual, [campo]: item.id }));
       botones.append(b);
     }
@@ -94,12 +148,11 @@ export function selectorAjustes(config, actual, editable, cambiar, juego, estado
   } else if (juego && juego !== "bomba-de-palabras") {
     const reto = juego === "verdad-o-reto";
     const activo = actual.intensidad === 3;
-    const b = el("button", { type: "button", class: "btn sec", disabled: !editable,
-      "aria-pressed": String(activo) }, (activo ? "✓ " : "") + (reto ? "Retos +18" : "Preguntas +18"));
-    b.onclick = () => cambiar({ ...actual, intensidad: activo ? 1 : 3 });
+    const b = el("button", { type:"button", class:"btn sec nivel-adulto",disabled:!editable,
+      "aria-pressed":String(activo)},sello(),reto?"Retos +18":"Preguntas +18",el("span",{"aria-hidden":"true"}));
+    b.onclick=()=>cambiar({...actual,intensidad:activo ? 1 : 3});
     caja.append(b);
-    if (activo) caja.append(el("small", {role: "status"},
-      reto ? "Solo adultos. Retos con temas sexuales y verdades de Picante. Todos deben estar de acuerdo. Puedes pasar siempre." : "Solo adultos. Incluye temas sexuales. Todos deben estar de acuerdo."));
+    if(activo) caja.append(avisoAdultos(juego));
   }
   const resumen=[config.categorias.find(x=>x.id===actual.categoria)?.nombre,
     actual.intensidad===3?"+18":config.intensidades.find(x=>x.id===actual.intensidad)?.nombre];

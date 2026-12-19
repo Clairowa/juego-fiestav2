@@ -1,5 +1,5 @@
-import { lienzo } from "../js/lienzo.js?v=17.1.2";
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=17.1.2";
+import { lienzo } from "../js/lienzo.js?v=17.2.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=17.2.0";
 
 function vista(s) {
   switch(s.phase) {

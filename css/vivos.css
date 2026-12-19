@@ -158,3 +158,76 @@
 #app .modo-sala .juego-sala {scroll-margin-top:8px}
 #app .modo-sala .rondas {padding:6px;gap:6px;margin:8px 0}
 #app .modo-sala .atajos button {padding:5px;min-height:44px}
+
+/* Botones de selección y pase de adultos */
+.dibujo-ajuste {display:inline-flex;width:32px;flex:none;color:var(--sobre-color)}
+.dibujo-ajuste svg {width:100%;aspect-ratio:1}
+.panel-ajustes summary>span:nth-child(2) {flex:1}
+.panel-ajustes summary .dibujo-ajuste {width:29px}
+#app :is(.panel-ajustes,.atajos) .btn[aria-pressed] {
+  position:relative; border:var(--edge);border-radius:13px;
+  box-shadow:0 3px var(--linea);background:var(--panel);color:var(--texto);
+  line-height:1.1; opacity:1;
+}
+#app .panel-ajustes .opcion-ilustrada {display:flex;align-items:center;justify-content:center;gap:4px}
+#app .panel-ajustes [aria-label="Categoría"] .opcion-ilustrada {flex-direction:column;gap:0}
+#app .panel-ajustes .opcion-ilustrada:nth-child(2) {--elegida:var(--pink)}
+#app .panel-ajustes .opcion-ilustrada:nth-child(3),
+#app .panel-ajustes .temas-mazo {--elegida:var(--mint)}
+#app :is(.panel-ajustes,.atajos) .btn[aria-pressed="true"] {
+  color:var(--sobre-color);background:var(--elegida,var(--sun));box-shadow:0 1px var(--linea);
+}
+#app .panel-ajustes .opcion-ilustrada[aria-pressed=true]::after,
+#app .panel-ajustes .temas-mazo button[aria-pressed=true]::after {
+  content:"";position:absolute;top:3px;right:3px;width:13px;height:13px;
+  background:var(--sobre-color);clip-path:polygon(0 48%,18% 31%,40% 55%,83% 7%,100% 24%,40% 90%);
+}
+#app .panel-ajustes .btn.nivel-adulto {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  width:100%;padding:6px 10px;margin:4px 0;--elegida:var(--pink);font-size:18px;
+}
+.nivel-adulto span {display:flex;width:42px;padding:2px;background:var(--panel);border:var(--edge);border-radius:20px}
+.nivel-adulto span::before {content:"";width:17px;height:17px;box-sizing:border-box;border:var(--edge);background:var(--pink);border-radius:50%}
+.nivel-adulto[aria-pressed=true] span::before {transform:translateX(17px);background:var(--mint)}
+.sello-edad {
+  display:inline-grid;place-items:center;flex:none;width:46px;height:46px;
+  font:22px var(--title);color:var(--sobre-color);background:var(--pink);
+  border:var(--edge);box-shadow:0 2px var(--linea);border-radius:50%;transform:rotate(-12deg);
+}
+.nivel-adulto .sello-edad {width:33px;height:33px;font-size:16px;background:var(--sun)}
+.aviso-edad {display:flex;align-items:center;gap:12px;text-align:left;padding:12px;
+  margin:12px 0;background:var(--panel);color:var(--texto);border:var(--edge);
+  border-radius:16px;box-shadow:inset 0 5px var(--pink),0 3px var(--linea)}
+.aviso-edad strong {font:19px var(--title)}
+#app .aviso-edad p {font:800 14px/1.3 var(--body,PartyBody);margin:3px 0 0;color:var(--suave)}
+dialog.pase-edad {
+  width:min(91vw,360px);max-height:92dvh;margin:auto;text-align:center;
+  border:var(--edge);border-radius:22px;padding:0 16px 16px;
+  color:var(--texto);background:var(--dialogo);box-shadow:var(--lift);overscroll-behavior:contain;
+}
+.pase-edad::backdrop {background:var(--velo)}
+.entrada-edad {display:flex;align-items:center;justify-content:center;gap:14px;
+  background:var(--pink);color:var(--sobre-color);font:22px var(--title);
+  margin:0 -16px 16px;padding:12px;border-bottom:2px dashed var(--linea)}
+.entrada-edad .sello-edad {background:var(--sun);width:54px;height:54px;font-size:25px}
+.pase-edad h2 {font:25px/1.08 var(--title);margin:0}
+.pase-edad p {font-size:16px;line-height:1.35;margin:10px 0;color:var(--suave)}
+.pase-edad .btn {display:block;width:100%;margin:10px 0 0;padding:10px;font-size:20px}
+@media (prefers-reduced-motion:no-preference) {
+  #app :is(.panel-ajustes,.atajos) button:enabled:active {transform:translateY(2px) scale(.96)}
+  .opcion-ilustrada[aria-pressed=true] .dibujo-ajuste {animation:elige-icono .32s ease-out}
+  .pase-edad[open] {animation:stamp .21s ease-out}
+  .panel-ajustes[open] summary .dibujo-ajuste {animation:elige-icono .28s ease-out}
+  @keyframes elige-icono {45% {transform:translateY(-3px) rotate(-12deg) scale(1.15)} 75% {transform:rotate(6deg)}}
+}
+#app :is(.preparacion,.modo-sala) .rondas .icono {
+  width:44px;height:44px;border-radius:50%;border:var(--edge);box-shadow:0 3px var(--linea);
+  font:26px/1 var(--title);background:var(--mint);color:var(--sobre-color);
+}
+#app :is(.preparacion,.modo-sala) .rondas .icono:first-of-type {background:var(--pink)}
+#app :is(.preparacion,.modo-sala) .num-rondas {font:30px/1 var(--title)}
+#app .atajos .btn {border-radius:22px}
+@media (prefers-reduced-motion:no-preference) {
+  .nivel-adulto[aria-pressed=true] span::before {animation:activar-nivel .18s ease-out}
+  @keyframes activar-nivel {from {transform:translateX(0)}}
+}

@@ -1,19 +1,19 @@
-import { portada, avisoGrupo, arte } from "./portada.js?v=17.1.2";
-import { avisoConsulta } from "./consulta.js?v=17.1.2";
+import { portada, avisoGrupo, arte } from "./portada.js?v=17.2.0";
+import { avisoConsulta } from "./consulta.js?v=17.2.0";
 // Pantallas de las salas (Etapa 4): crear sala, unirse con código y lobby. La parte de Firebase está en rooms.js.
-import { panelAjustes, atajosRondas, cargarAjustes, opciones, resumenMazo, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=17.1.2";
-import { el } from "./dom.js?v=17.1.2";
-import { ir, alSalir, regresar } from "./navigation.js?v=17.1.2";
-import { estado, olvidarSala } from "./state.js?v=17.1.2";
-import { salaViva } from "./sala-viva.js?v=17.1.2";
-import { cargarModos } from "./catalog.js?v=17.1.2";
-import { explicarError } from "./connection-status.js?v=17.1.2";
-import * as S from "./rooms.js?v=17.1.2";
-import * as T from "./transport-online.js?v=17.1.2";
-import * as E from "./game-engine.js?v=17.1.2";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=17.1.2";
+import { avisoAdultos, panelAjustes, atajosRondas, cargarAjustes, opciones, resumenMazo, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=17.2.0";
+import { el } from "./dom.js?v=17.2.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=17.2.0";
+import { estado, olvidarSala } from "./state.js?v=17.2.0";
+import { salaViva } from "./sala-viva.js?v=17.2.0";
+import { cargarModos } from "./catalog.js?v=17.2.0";
+import { explicarError } from "./connection-status.js?v=17.2.0";
+import * as S from "./rooms.js?v=17.2.0";
+import * as T from "./transport-online.js?v=17.2.0";
+import * as E from "./game-engine.js?v=17.2.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=17.2.0";
 
-import { iniciarCards, fijarModalidad } from "./cards-online.js?v=17.1.2";
+import { iniciarCards, fijarModalidad } from "./cards-online.js?v=17.2.0";
 const CARDS = "fiesta-cards";
 const MENSAJES_SALA = {
   "codigo-invalido": ["El código no es válido", "El código tiene 4 letras. Revísalo e inténtalo otra vez."],
@@ -213,7 +213,7 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
         el("p",{},modo==="normal"?"Vota, juega y llega al duelo final.":"Shot opcional, también sin alcohol."),
         ajuste("Dinamismo · "+(activo?"Sí":"No"),modo,!activo,activo),
         el("small",{},activo?"Incluye retos físicos opcionales.":"Solo dinámicas desde el celular.")));
-      if(modo==="adultos") modoCaja.append(el("small",{},"Solo adultos. Todos deben aceptar."));
+      if(modo==="adultos") modoCaja.append(avisoAdultos(CARDS));
       return;
     }
     if (elegido && ajustes) modoCaja.append(selectorAjustes(ajustes, { ...opciones(est.meta), ...filtrosMazo, consignas }, est.esAnfitrion && !guardando && !iniciando, async nuevo => {
@@ -310,17 +310,19 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
         if(modo?.mesa && (enLinea<modo.min||enLinea>modo.max))return anunciar("Se necesitan "+modo.guia.jugadores+" jugadores.");
         if (!listo) return anunciar(modo?.id===CARDS&&enLinea>8?"Fiesta Cards admite como máximo 8 jugadores conectados.":"Ese modo todavía no está listo.");
         if (guardando || iniciando) return;
-        if (modo.id !== CARDS && !confirmarGrupo(opciones(est.meta))) return;
+        if (modo.id !== CARDS && !(await confirmarGrupo(opciones(est.meta),contexto))) return;
+        if(!contexto.vigente()) return;
+        if(!iniciar.isConnected) return anunciar("La sala cambió. Revisa el grupo antes de empezar.");
         iniciando = true;
         iniciar.setAttribute("aria-disabled", "true"); pintarModo(est);
         try {
           if (modo.id === CARDS) { await iniciarCards(codigo,est); return; }
           const items = await cargarContenido(modo), utiles = mazoPartida(items, filtrosSala(est));
-          if(modo.mesa){await (await import("./mesa-online.js?v=17.1.2")).iniciarMesa(codigo,modo,est,utiles,{ consignas });return}
+          if(modo.mesa){await (await import("./mesa-online.js?v=17.2.0")).iniciarMesa(codigo,modo,est,utiles,{ consignas });return}
           const grupo = modo.id === "verdad-o-reto" ? enLinea : 1;
           const rondas = grupo > 1 ? E.limitarRondas(est.meta.rounds ?? 3, E.maxVueltas(grupo)) * grupo
             : E.limitarRondas(est.meta.rounds ?? E.rondasIniciales(capacidad(utiles)), capacidad(utiles));
-          const juego = (await import(`../${modo.modulo}?v=17.1.2`)).default;
+          const juego = (await import(`../${modo.modulo}?v=17.2.0`)).default;
           await iniciarConMazo(utiles, rondas, async orden => {
             const metaActual = await T.leerMeta(codigo);
             if (grupo > 1 && ultimo.jugadores.filter(j => j.online).length !== grupo) throw new Error("Cambió el grupo");

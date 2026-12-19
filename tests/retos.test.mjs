@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {capacidad, elegirParejas, mazoPartida, validar} from "../js/content-manager.js?v=17.1.2";
-import {opciones, confirmarGrupo} from "../js/ajustes-partida.js?v=17.1.2";
+import {capacidad, elegirParejas, mazoPartida, validar} from "../js/content-manager.js?v=17.2.0";
+import {opciones, confirmarGrupo} from "../js/ajustes-partida.js?v=17.2.0";
 
 const leer = ruta => JSON.parse(readFileSync(new URL("../data/" + ruta, import.meta.url), "utf8"));
 const modo = leer("games.json").modos.find(m => m.id === "verdad-o-reto");
@@ -33,13 +33,32 @@ test("Cada combinación ofrece 15 parejas sin repetir ni filtrar retos +18 a otr
   }
 });
 
-test("Normal es el valor inicial y cancelar la confirmación bloquea +18", () => {
+test("Normal es el valor inicial y cancelar la confirmación bloquea +18", async () => {
   assert.equal(opciones().intensidad, 1);
-  globalThis.window = {confirm: () => false};
+  let salir,dialogo;
+  const contexto={vigente:()=>true,alSalir:fn=>{salir=fn;}};
+  const nivel={intensidad:3};
+  globalThis.document={
+    createElement:()=>({
+      append(){},setAttribute(){},remove(){},showModal(){},
+      close(valor){this.returnValue=valor;this.onclose();}
+    }),
+    body:{append:nodo=>{dialogo=nodo;}}
+  };
   try {
-    assert.equal(confirmarGrupo({intensidad: 3}), false);
-    assert.equal(confirmarGrupo({intensidad: 2}), true);
-  } finally { delete globalThis.window; }
+    assert.equal(confirmarGrupo({intensidad:2},contexto),true);
+    assert.equal(dialogo,undefined);
+    const primera=confirmarGrupo(nivel,contexto);
+    assert.equal(confirmarGrupo(nivel,contexto),false);
+    dialogo.close();
+    assert.equal(await primera,false);
+    const segunda=confirmarGrupo(nivel,contexto);
+    dialogo.close("si");
+    assert.equal(await segunda,true);
+    const tercera=confirmarGrupo(nivel,contexto);
+    salir();
+    assert.equal(await tercera,false);
+  } finally { delete globalThis.document; }
   const adulto = items.find(i => i.intensity === 3);
   assert.ok(validar({version:1,items:[adulto]},modo.id,"data/retos.json").length);
 });
