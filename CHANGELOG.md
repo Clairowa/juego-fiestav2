@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 17.4.1 — Inicio más ligero
+- Los estilos de las partidas se descargan al preparar o abrir un juego.
+- Se retiran estilos antiguos, las copias TTF sin uso y la decoración de fondo desactivada.
+
 ## 17.4.0 — Más estilos en el vestidor
 - Hombre y Mujer tienen siete peinados cada uno. Azar respeta la selección.
 - Prueba cinco peinados, cinco animales, cinco polos, cuatro accesorios y tres lentes nuevos.

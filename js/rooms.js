@@ -3,11 +3,11 @@
 //                         rooms/{CODIGO}/players/{uid} { name, character, online, joinedAt }
 // Este archivo solo habla con Firebase; la pantalla vive en lobby.js. Se carga cuando se necesita una sala.
 import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { connect, getDb, getUid } from "./firebase.js?v=17.4.0";
-import { guardarSala, olvidarSala } from "./state.js?v=17.4.0";
-import { paraSala } from "./characters.js?v=17.4.0";
+import { connect, getDb, getUid } from "./firebase.js?v=17.4.1";
+import { guardarSala, olvidarSala } from "./state.js?v=17.4.1";
+import { paraSala } from "./characters.js?v=17.4.1";
 
-import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=17.4.0";
+import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=17.4.1";
 export { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico };
 export const RELEVO_MS = 6000;
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ"; // sin I, L ni O para que no se confundan con 1 y 0
@@ -152,12 +152,6 @@ export function rangoRelevo(meta, jugadores, uid) {
   const host = jugadores.find(j => j.uid === meta.host);
   if (host && host.online) return -1;
   return jugadores.filter(j => j.online && j.uid !== meta.host).findIndex(j => j.uid === uid);
-}
-export function candidatoRelevo(meta, jugadores) {
-  const host = jugadores.find(j => j.uid === meta.host);
-  if (host && host.online) return null;
-  const c = jugadores.find(j => j.online && j.uid !== meta.host);
-  return c ? c.uid : null;
 }
 // Vigila si hace falta un relevo y, cuando me toca el turno, toma el mando. Lo usan el lobby y la partida.
 // Cada conectado espera un poco más que el anterior: si el primero no está mirando, lo hace el siguiente.

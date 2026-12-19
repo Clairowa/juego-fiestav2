@@ -7,7 +7,6 @@ body {
   background: var(--bg) fixed;
   overflow-x: hidden;
 }
-#deco { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 #app {
   position: relative; z-index: 2; min-height: 100%;
   display: grid; place-items: start center;
@@ -26,8 +25,8 @@ p { color: var(--suave); line-height: 1.45; margin: .5rem 0; }
 }
 .tarjeta, .perfil { min-width: 0; }
 .tarjeta.error h1 { color: var(--error); }
-.avatar-menu, .avatar-carga { width: 150px; height: 162px; margin: 0 auto; display: grid; place-items: center; background: var(--panel); border-radius: 50%; overflow: hidden; }
-.avatar-menu svg, .avatar-carga svg { width: 92%; height: 92%; }
+.avatar-carga { width: 150px; height: 162px; margin: 0 auto; display: grid; place-items: center; background: var(--panel); border-radius: 50%; overflow: hidden; }
+.avatar-carga svg { width: 92%; height: 92%; }
 .aviso { color: var(--error); font-size: .9rem; }
 
 /* Botones */
@@ -37,30 +36,15 @@ p { color: var(--suave); line-height: 1.45; margin: .5rem 0; }
 }
 .btn.sec { background: var(--btn2); color: var(--btn2-texto); display: flex; align-items: center; justify-content: center; gap: .5rem; }
 .btn.play { background: var(--acento); color: var(--acento-texto); font-size: 1.2rem; }
-.btn:focus-visible, .tab:focus-visible, .op:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+.btn:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
 
-/* Perfil */
-.escena { position: relative; width: 210px; height: 220px; margin: 0 auto; }
 .rayos {
   position: absolute; inset: -14px; border-radius: 50%;
   background: repeating-conic-gradient(var(--rayos) 0 9deg, transparent 9deg 18deg);
   -webkit-mask: radial-gradient(circle, var(--negro) 52%, transparent 71%); mask: radial-gradient(circle, var(--negro) 52%, transparent 71%);
 }
-.grande { position: absolute; inset: 0; margin: auto; width: 190px; height: 204px; display: grid; place-items: center; background: var(--panel); border-radius: 50%; overflow: hidden; }
-.grande svg { width: 92%; height: 92%; }
-.nombre-pj { font-weight: 800; font-size: 1.2rem; margin: .5rem 0 0; color: var(--texto); }
-.rasgo { font-size: .9rem; margin: .1rem 0 .3rem; }
 .resumen { font-size: .74rem; margin: .1rem 0 .6rem; }
 
-.tabs { display: flex; max-width: 100%; gap: .4rem; overflow-x: auto; padding: .7rem 0 .3rem; scrollbar-width: thin; }
-.tab { flex: none; border: 2px solid var(--borde); background: transparent; color: var(--texto); border-radius: 99px; padding: .4rem .85rem; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; }
-.tab[aria-selected="true"] { background: var(--activo); border-color: var(--activo); color: var(--acento-texto); }
-
-.opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: .5rem; margin-top: .4rem; min-height: 90px; }
-.op { border: 3px solid transparent; border-radius: 14px; background: var(--panel); padding: 3px 3px 5px; cursor: pointer; color: var(--texto); font: inherit; font-size: .68rem; font-weight: 700; line-height: 1.15; }
-.op svg { display: block; width: 100%; height: auto; }
-.op[aria-pressed="true"] { border-color: var(--activo); }
-.op .dot { display: block; width: 100%; aspect-ratio: 1; border-radius: 10px; margin-bottom: 3px; }
 .nota { grid-column: 1 / -1; margin: .6rem 0; }
 
 label { display: block; text-align: left; font-size: .85rem; font-weight: 700; margin-top: .9rem; }
@@ -82,20 +66,9 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 
 /* ---------- Menú, modalidad y catálogo (Etapa 3) ---------- */
 .volver { display: block; min-height: 44px; margin: 0 0 .3rem -.2rem; padding: .4rem .5rem; background: none; border: 0; color: var(--suave); font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
-.volver:focus-visible, .enlace:focus-visible, .tile:focus-visible, .modalidad:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
+.volver:focus-visible, .enlace:focus-visible, .modalidad:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
 .enlace { display: block; margin: 1rem auto 0; min-height: 44px; padding: .4rem 1rem; background: none; border: 0; color: var(--suave); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 
-.tiles { display: grid; gap: .6rem; margin-top: 1rem; }
-.tile { display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 64px; padding: .7rem .9rem; border: 2px solid transparent; border-radius: 16px; background: var(--panel); color: var(--texto); font: inherit; text-align: left; cursor: pointer; }
-.tile .ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
-.tile .ico svg { width: 22px; height: 22px; }
-.tile .txt { flex: 1; min-width: 0; }
-.tile strong { display: block; font-size: 1.05rem; }
-.tile small { display: block; margin-top: .1rem; color: var(--suave); font-size: .8rem; }
-.tile.principal { background: var(--acento); color: var(--acento-texto); min-height: 76px; }
-.tile.principal .ico { background: rgba(0, 0, 0, .12); }
-.tile.principal small { color: rgba(42, 31, 0, .75); }
-.tile.principal strong { font-size: 1.25rem; }
 
 .chip { display: inline-block; padding: .15rem .6rem; border-radius: 99px; font-size: .72rem; font-weight: 800; white-space: nowrap; }
 .chip.pronto { background: rgba(255, 200, 61, .18); color: var(--acento); }
@@ -107,14 +80,7 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .modalidad span { display: block; margin-top: .25rem; color: var(--suave); font-size: .88rem; line-height: 1.4; }
 
 .tarjeta.ancho { width: min(100%, 880px); }
-.catalogo { display: grid; grid-template-columns: 1fr; gap: .8rem; margin-top: 1rem; }
-.modo { display: flex; flex-direction: column; padding: .8rem; border-top: 6px solid var(--m); border-radius: 18px; background: var(--panel); text-align: left; }
-.modo .ilus { padding: .3rem; border-radius: 12px; background: rgba(0, 0, 0, .18); }
-.modo .ilus svg { display: block; width: 100%; height: auto; max-height: 150px; }
-.modo h2 { margin: .7rem 0 .2rem; font-size: 1.15rem; }
-.modo p { margin: .2rem 0 .6rem; font-size: .9rem; }
 .etiquetas { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; }
-.modo .btn { margin-top: .8rem; }
 .btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
 
 /* ---------- Salas y lobby (Etapa 4) ---------- */
@@ -126,30 +92,11 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .fila-botones .btn { margin-top: 0; font-size: .9rem; }
 .conteo { margin: .8rem 0 .4rem; font-size: .9rem; }
 
-.jugadores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: .5rem; text-align: left; }
-.jugador { display: flex; align-items: center; gap: .7rem; padding: .5rem .7rem; border: 2px solid transparent; border-radius: 16px; background: var(--panel); }
-.jugador.yo { border-color: var(--activo); }
-.jugador.offline { opacity: .55; }
-.jugador .av { flex: none; width: 58px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, .18); overflow: hidden; }
-.jugador .av svg { width: 94%; height: 94%; }
-.jugador .info { flex: 1; min-width: 0; }
-.jugador .info strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.insignias { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; }
-.chip.corona { background: rgba(255, 200, 61, .22); color: var(--acento); display: inline-flex; align-items: center; gap: .25rem; }
 .expulsar { flex: none; min-height: 40px; padding: .3rem .7rem; border: 2px solid var(--error); border-radius: 12px; background: transparent; color: var(--error); font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; }
 .expulsar:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
 
 .modo-sala { margin-top: 1.2rem; text-align: left; }
 .modo-sala h2 { margin: 0 0 .3rem; font-size: 1.1rem; }
-.modo-elegido { color: var(--texto); }
-.mini-modos { display: grid; gap: .5rem; margin-top: .5rem; }
-.mini-modo { display: flex; align-items: center; gap: .7rem; padding: .5rem .7rem; border-left: 6px solid var(--m); border-radius: 14px; background: var(--panel); }
-.mini-modo.elegido { outline: 2px solid var(--activo); }
-.mini-modo .ilus { flex: none; width: 76px; border-radius: 10px; background: rgba(0, 0, 0, .18); }
-.mini-modo .ilus svg { display: block; width: 100%; height: auto; }
-.mini-modo .info { flex: 1; min-width: 0; }
-.mini-modo .info strong { display: block; margin-bottom: .2rem; }
-.mini-modo .btn { flex: none; width: auto; min-width: 96px; margin: 0; }
 
 .acciones { margin-top: 1.2rem; }
 .espera { font-size: .95rem; }
@@ -170,8 +117,6 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .icono { flex: none; min-height: 44px; padding: .3rem .7rem; border: 2px solid var(--borde); border-radius: 12px; background: transparent; color: var(--texto); font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; }
 .icono.quitar { border-color: var(--error); color: var(--error); }
 .icono:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
-.resumen-jugadores { margin: .3rem 0 0; }
-.resumen-jugadores strong { color: var(--texto); }
 
 .turno { text-align: center; }
 .barra-turno { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
@@ -258,7 +203,6 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 @font-face{font-family:PartyBody;src:url(../assets/fonts/body.woff2) format("woff2");font-display:swap}
 #app.paper{padding:0;background:var(--bg);align-items:flex-start}
 .studio-host{width:min(100%,450px);margin:auto}
-body:has(.paper) #deco{display:none}
 @media(orientation:landscape) and (max-height:520px) {
   .studio-host.editor-personaje {width:min(100%,900px)}
 }

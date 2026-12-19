@@ -82,7 +82,4 @@
     transform-origin: left;
     animation: tally 0.45s ease-out;
   }
-  .fc-dialog {
-    animation: liftIn 0.18s ease-out;
-  }
 }

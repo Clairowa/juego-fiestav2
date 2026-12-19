@@ -2,25 +2,9 @@
 @media (min-width: 720px) {
   #app { padding-top: 84px; }
   .tarjeta, .perfil { width: min(100%, 560px); padding: 1.6rem; }
-  .escena { width: 250px; height: 262px; }
-  .grande { width: 226px; height: 242px; }
-  .opciones { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
-  .op { font-size: .74rem; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   #app { padding-top: 56px; }
-}
-
-/* Catálogo en dos columnas en tablet y computadora */
-@media (min-width: 720px) {
-  .catalogo { grid-template-columns: 1fr 1fr; gap: 1rem; }
-}
-
-/* Lobby en dos columnas en pantallas anchas */
-@media (min-width: 720px) {
-  .jugadores { grid-template-columns: 1fr 1fr; }
-  .mini-modos { grid-template-columns: 1fr 1fr; }
-  .mini-modo { flex-wrap: wrap; }
 }
 
 /* Un solo celular en pantallas anchas: lista en dos columnas y turno más grande */

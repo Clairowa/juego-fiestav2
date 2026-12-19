@@ -7,6 +7,7 @@
 - Reutiliza las funciones comunes de `js/` y mantén las reglas de cada juego en `games/`. Conserva HTML, CSS y JavaScript modular sin frameworks.
 - Registra cada juego y su guía en `data/games.json`. Edita las cartas en `data/content/` con IDs estables. Respeta los filtros de grupo, categoría e intensidad y mantén +18 como opción explícita.
 - Carga los recursos de cada pantalla al abrirla. Al repetir o salir, cancela sus relojes, efectos y suscripciones. Evita reconstruir elementos que siguen iguales.
+- Usa `css/party.css` para el tema y los controles compartidos. Reserva `css/partida.css` para las partidas y su preparación. La sala y la guía deben funcionar antes de que se cargue esa hoja.
 - Antes de publicar, comprueba la carga inicial, varias partidas seguidas, la navegación atrás y la reconexión. Prueba también los otros modos que usen los módulos modificados.
 
 ## Ejecutar y publicar

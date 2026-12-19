@@ -150,9 +150,3 @@
 .sala-grid .cat-portada { padding:0; background:var(--panel); border:var(--edge); color:var(--texto); cursor:pointer; }
 .sala-grid .cat-portada[aria-pressed=true] { background:var(--sun); color:var(--sobre-color); }
 .sala-grid [aria-pressed=true] small { color:inherit; }
-.lobby .jugadores { display:flex; gap:9px; overflow-x:auto; padding:5px 2px 10px; }
-.lobby .jugadores .jugador { display:flex; flex:0 0 115px; flex-direction:column; text-align:center; padding:7px; gap:3px; }
-.lobby .jugador .info { width:100%; overflow-wrap:anywhere; }
-.lobby .jugador .insignias { display:flex; justify-content:center; flex-wrap:wrap; }
-.lobby .jugador .av { width:60px; height:60px; }
-.lobby .jugador .expulsar { font-size:12px; min-height:30px; }

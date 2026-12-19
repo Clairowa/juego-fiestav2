@@ -72,7 +72,6 @@
 
 :root[data-theme="dark"] .guia-num { color: var(--acento-texto); }
 
-.enlace-eventos { width: 100%; margin-top: 12px; }
 .guia-eventos { padding-bottom: 24px; }
 .guia-eventos h2 { margin: 22px 0 6px; font: 24px var(--title); }
 .guia-eventos h3 { margin: 15px 0 4px; font: 19px var(--title); }
