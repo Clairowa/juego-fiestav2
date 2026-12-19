@@ -1,4 +1,4 @@
-import { el, conSvg } from "./dom.js?v=18.4.2";
+import { el, conSvg } from "./dom.js?v=18.5.0";
 
 let carga;
 export function cargarAjustes() {
@@ -35,7 +35,6 @@ function sello() {
 
 export function avisoAdultos(juego) {
   const texto = juego==="verdad-o-reto" ? "Retos con temas sexuales y verdades de Picante. Puedes pasar cualquier reto." :
-    juego==="fiesta-cards" ? "Hay temas sexuales. Los shots son opcionales y pueden ser sin alcohol." :
     "Las preguntas incluyen temas sexuales.";
   return el("aside",{class:"aviso-edad",role:"status"},sello(),
     el("div",{},el("strong",{},"Solo para adultos"),el("p",{},texto+" Todos deben aceptar.")));

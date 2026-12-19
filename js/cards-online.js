@@ -5,16 +5,18 @@ import {
   update,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=18.4.2";
-import * as S from "./rooms.js?v=18.4.2";
+import { getDb, getUid } from "./firebase.js?v=18.5.0";
+import * as S from "./rooms.js?v=18.5.0";
 import {
   nueva,
   vistas,
+  manoActual,
+  retirar,
   aplicar,
   decode,
   encode,
   GAME,
-} from "./cards-protocol.js?v=18.4.2";
+} from "./cards-protocol.js?v=18.5.0";
 const path = (codigo, s = "") =>
   ref(getDb(), "rooms/" + codigo + (s ? "/" + s : ""));
 // .info es un nodo local del SDK; no se consulta con get() al servidor.
@@ -47,13 +49,7 @@ function leerDesfase() {
     }
   });
 }
-export const fijarModalidad = (codigo, modo, dinamismo) =>
-  update(path(codigo, "meta"), {
-    cardsMode: modo === "normal" ? "normal" : "fiesta",
-    intensity: modo === "adultos" ? 3 : modo === "fiesta" ? 2 : 1,
-    phase: dinamismo ? "fisica" : "digital",
-  });
-export async function iniciarCards(codigo, est) {
+export async function iniciarCards(codigo) {
   const meta = (await get(path(codigo, "meta"))).val();
   const players = S.ordenar((await get(path(codigo, "players"))).val()).filter(
     (j) => j.online,
@@ -66,14 +62,6 @@ export async function iniciarCards(codigo, est) {
     players.length > 8
   )
     throw Error("La sala cambió o no hay de 2 a 8 jugadores.");
-  const mode =
-    meta.cardsMode === "fiesta"
-      ? meta.intensity === 3
-        ? "adultos"
-        : "fiesta"
-      : "normal";
-  if (["intensity", "phase", "cardsMode"].some((k) => meta[k] !== est.meta[k]))
-    throw Error("Cambiaron los ajustes.");
   const datos = await (
     await fetch("data/content/fiesta-cards/mazo.json", { cache: "no-cache" })
   ).json();
@@ -81,20 +69,13 @@ export async function iniciarCards(codigo, est) {
     globalThis.crypto?.randomUUID?.() ||
     Date.now().toString(36) + Math.random().toString(36).slice(2);
   const offset = await leerDesfase();
-  const model = nueva(
-    mode,
-    players,
-    Date.now() + offset,
-    match,
-    datos,
-    meta.phase === "fisica",
-  );
+  const model = nueva(players, Date.now() + offset, match, datos);
   const v = vistas(model);
   await update(path(codigo), {
     "meta/state": "cards",
     "cards/private": v.private,
     "cards/public": v.public,
-    "cards/hands": null,
+    "cards/hands": v.hands,
     "cards/inbox": null,
   });
 }
@@ -111,6 +92,7 @@ export function conectarCards(codigo, { alCambiar, alSalir, alError }) {
   let active = true,
     room = null,
     pub = null,
+    hand = null,
     model = null,
     inbox = {},
     busy = false,
@@ -131,7 +113,9 @@ export function conectarCards(codigo, { alCambiar, alSalir, alError }) {
     if (!active || !room || !pub) return;
     const p = decode(pub),
       me = p?.people.findIndex((j) => j.uid === uid);
-    if (p) alCambiar({ p, room, me, now });
+    if (!p) return;
+    const cards = manoActual(p, me, hand);
+    if (cards || !p.top || me < 0) alCambiar({ p, room, me, now, cards });
   }
   function fail(e) {
     if (active) alError(e);
@@ -140,14 +124,18 @@ export function conectarCards(codigo, { alCambiar, alSalir, alError }) {
     if (
       !active ||
       !room?.esAnfitrion ||
-      !model ||
+      !model?.state.top ||
       ["over", "cancel"].includes(model.state.phase) ||
       busy ||
       room.meta.state !== "cards"
     )
       return;
-    let next = null;
+    // Una caída de conexión conserva el registro en players. Solo se retira
+    // una mano cuando la persona ha salido de la sala de forma explícita.
+    const baja = model.state.people.find(j => !room.jugadores.some(p => p.uid === j.uid));
+    let next = baja ? retirar(model, baja.uid, now()) : null;
     for (const [u, raw] of Object.entries(inbox || {})) {
+      if (next) break;
       if (
         !room.jugadores.some((j) => j.uid === u && j.online) ||
         !raw ||
@@ -174,6 +162,8 @@ export function conectarCards(codigo, { alCambiar, alSalir, alError }) {
     try {
       const v = vistas(next);
       const updates = { "cards/private": v.private, "cards/public": v.public };
+      for (const [id, mano] of Object.entries(v.hands)) updates["cards/hands/" + id] = mano;
+      if (baja) updates["cards/hands/" + baja.uid] = null;
       await update(path(codigo), updates);
       if (active && room?.esAnfitrion && (!model || model.rev < next.rev))
         model = next;
@@ -202,6 +192,10 @@ export function conectarCards(codigo, { alCambiar, alSalir, alError }) {
       },
       fail,
     ),
+    onValue(path(codigo, "cards/hands/" + uid), (snap) => {
+      hand = snap.val();
+      view();
+    }, fail),
     S.observarSala(codigo, {
       alCambiar: (est) => {
         const was = room?.esAnfitrion;

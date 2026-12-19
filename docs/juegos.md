@@ -57,13 +57,13 @@ En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picant
 
 ## Fiesta Cards
 
-Solo en línea para 2–8 personas. Todos empiezan con tres vidas. Al tocar el mazo se revela una prueba en todos los dispositivos. El anfitrión procesa los comandos, guarda el mazo privado y comparte los resultados. El reloj usa el desfase de Firebase. El tiempo de respuesta incluye latencia, así que las pruebas rápidas son para grupos de confianza.
+Solo en línea para 2–8 personas. Se reparten cinco cartas a cada una. Gana quien vacía su mano primero, incluso al cerrar con una especial.
 
-- Dinamismo está apagado inicialmente. Añade retos presenciales que se pueden pasar. Los textos se editan en `data/content/fiesta-cards/mazo.json`.
-- Normal no incluye shots. En Fiesta y +18 son opcionales y pueden ser sin alcohol. En +18 se cancelará la partida si alguien rechaza o no acepta en 30 segundos.
-- Con cero vidas puedes votar y revivir una vez al superar al resto en una prueba de habilidad antes de la final.
-- Si quedan dos personas se activa el duelo al mejor de tres. Si la partida comienza con dos, se activa cuando alguna llegue a una vida. Al alcanzar ocho minutos, 32 cartas o el fin del mazo, se seleccionan los dos con más vidas y se sortean empates. La duración depende del ritmo y tamaño del grupo.
-- Se reutilizan las rutas de Firebase de Fiesta Cards. Los campos de manos de versiones viejas ya no se utilizan. Recarga todos los dispositivos y crea una sala nueva. Se mantienen el relevo del anfitrión y la petición de pantalla activa donde esté disponible.
+- Combina color, número o símbolo. Bloqueo salta al siguiente y Giro invierte el sentido. Entre dos, ambas dejan el turno a quien las juega.
+- Sin jugada, roba hasta encontrar una opción y conserva el turno. Frente a un robo, acumula cualquier +2, +4 o +5 o acepta el total y pasa.
+- Al reciclar los descartes, los ataques gastados pasan a números de su color. La carta central permanece en la mesa. Si faltan cartas se roba lo disponible y se pasa.
+- Al vencer los 30 segundos se juega la primera carta válida o se roba. Una desconexión conserva la mano. Si alguien abandona la sala, sus cartas pasan a los descartes. Con una sola persona la partida termina sin ganador.
+- La distribución del mazo se edita en `data/content/fiesta-cards/mazo.json`. El anfitrión coordina el modelo completo. Los invitados leen la mesa y su propia mano en `cards/hands`. Se mantienen el relevo y la pantalla activa donde sea compatible.
 
 ## Reacciones colectivas
 En los cuatro juegos de preguntas la mayoría es más de la mitad de los jugadores conectados. En un solo celular elige una reacción y cada participante toca su nombre. Cada persona cuenta una vez y su elección dura ocho segundos. El progreso se reinicia al cambiar de fase o de participantes. Los mensajes se editan en `data/content/reacciones.json` en orden Normal, Picante y +18. Las animaciones respetan el movimiento reducido y los sonidos usan el control de audio del juego.

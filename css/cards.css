@@ -1,221 +1,104 @@
 .fiesta {
-  width: min(100%, 530px);
-  margin: auto;
-  padding: 12px;
-  text-align: center;
-  color: var(--texto);
-  overflow-wrap: anywhere;
+  --tapete: #158461;
+  width:min(100%,510px);
+  margin:auto;
+  text-align:center;
+  overflow-wrap:anywhere;
 }
-.fiesta .cab,
-.fiesta .franja {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: space-between;
+:root[data-theme="dark"] .fiesta { --tapete:#125543 }
+.fiesta .cab,.fc-stage,.fiesta .asientos,.fc-mano {display:flex;align-items:center;gap:9px}
+.fiesta .cab {font:23px var(--title);margin-bottom:12px}
+.fiesta .cab strong {flex:1}
+.fc-clock {font:18px var(--title);font-variant-numeric:tabular-nums}
+.fc-clock.urgente {color:var(--error)}
+.fiesta button {touch-action:manipulation;cursor:pointer}
+.fiesta .fpaccion,.fc-card,.fc-tapete,.fiesta .asientos>div {
+  background:var(--panel);color:var(--texto);border:var(--edge);border-radius:13px;box-shadow:var(--lift)
 }
-.fiesta .cab strong {
-  font: 26px var(--title);
-  margin-right: auto;
-}
-.fiesta .fpaccion,
-.fiesta input {
-  background: var(--panel);
-  border: var(--edge);
-  box-shadow: var(--lift);
-  border-radius: 14px;
-  padding: 10px;
-  color: var(--texto);
-  font: 19px var(--title);
-  min-height: 44px;
-  cursor: pointer;
-}
-.fiesta .fpaccion:active {
-  transform: translateY(3px);
-  box-shadow: none;
-}
-.fiesta .asientos {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  margin: 15px 0;
-}
-.fiesta .asientos > div {
-  background: var(--panel);
-  border: var(--edge);
-  border-radius: 12px;
-  padding: 3px;
-  display: grid;
-  justify-items: center;
-  font-size: 13px;
-}
-.fiesta .asientos > div.activo,
-.fiesta .sol,
-.fiesta .tiempo {
-  background: var(--sun);
-}
+.fiesta .fpaccion {padding:6px 10px;min-width:44px;min-height:44px;font:20px var(--title)}
+.fiesta .principal,.fiesta .asientos .activo {background:var(--sun);color:var(--sobre-color)}
+.fc-stage {flex-direction:column;gap:10px}
+.fiesta .asientos {justify-content:center;flex-wrap:wrap;gap:7px;width:100%}
+.fiesta .asientos>div {width:calc(25% - 6px);position:relative;display:grid;justify-items:center;padding:3px;font-weight:900;font-size:13px}
+.fiesta .asientos span {max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fiesta .fc-avatar svg {display:block;width:clamp(36px,11vw,54px);height:auto}
 .fiesta .asientos b {
-  max-width: 100%;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  position:absolute;right:-4px;top:-5px;background:var(--tinta-carta);color:var(--cream);
+  min-width:24px;border-radius:14px;padding:3px;font:15px var(--title)
 }
-.fiesta .asientos span:last-child {
-  color: var(--corazon);
-  font-size: 16px;
-  letter-spacing: 1px;
+.fc-tapete {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(2,auto);
+  align-items:center;
+  justify-content:center;
+  gap:10px 25px;
+  width:100%;
+  border-radius:38px;
+  margin:4px 0;
+  padding:13px 14px 19px;
+  background:var(--tapete);
+  color:var(--cream);
+  outline:2px dashed color-mix(in srgb,var(--cream) 44%,transparent);
+  outline-offset:-8px;
 }
-.fiesta .fc-avatar {
-  display: block;
-  width: 42px;
+.fc-tapete>small {grid-column:1/-1;font:17px var(--title);color:inherit}
+.fc-card,.fiesta .mazofp {
+  width:clamp(80px,23vw,105px);
+  aspect-ratio: .72;
+  padding:4px;
+  display:grid;
+  align-content:space-between;
+  font:18px var(--title);
+  color:var(--sobre-color);
+  background:var(--tono);
+  box-shadow:inset 0 0 0 3px var(--cream),0 3px var(--linea);
 }
-.fiesta .fc-avatar svg {
-  width: 100%;
-  display: block;
-}
-.fiesta .mesa {
-  display: grid;
-  gap: 13px;
-  align-content: center;
-  border: var(--edge);
-  border-radius: 22px;
-  background: var(--panel);
-  box-shadow: var(--lift);
-  padding: 14px;
-  min-height: 300px;
-}
-.fiesta .mesa h2,
-.fiesta .mesa p {
-  margin: 0;
-}
-.fiesta .mesa h2 {
-  font: clamp(24px, 6vw, 32px) / 1.12 var(--title);
-}
-.fiesta .franja {
-  font-weight: bold;
-  font-size: 14px;
-  text-align: left;
-}
-.fiesta .tiempo {
-  border: var(--edge);
-  border-radius: 20px;
-  padding: 4px 10px;
-  white-space: nowrap;
-}
+.fc-0 {--tono:var(--red)}
+.fc-1 {--tono:var(--mint)}
+.fc-2 {--tono:var(--sun)}
+.fc-3 {--tono:var(--celeste-local)}
+.fc-card b {font:clamp(30px,9vw,46px)/1 var(--title);rotate:-7deg}
+.fc-card small {font:14px/1 var(--title);padding:2px}
+.fc-card small:first-child {text-align:left}
+.fc-tapete .fc-card {rotate:6deg}
 .fiesta .mazofp {
-  justify-self: center;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  transform: rotate(-6deg);
-  margin: 12px;
-  background: repeating-linear-gradient(
-    135deg,
-    var(--mazo-a) 0 12px,
-    var(--mazo-b) 12px 24px
-  );
-  width: 143px;
-  height: 183px;
-  box-shadow:
-    3px 4px var(--panel),
-    5px 6px var(--linea),
-    8px 10px var(--mint),
-    10px 12px var(--linea);
-  font: 40px var(--title);
-  color: var(--blanco);
-  text-shadow: 2px 3px var(--linea);
-  opacity: 1;
+  rotate:-6deg;
+  background:var(--tinta-carta);
+  color:var(--cream);
+  align-content:center;
+  justify-items:center;
+  font-size:17px;
+  padding:2px;
+  box-shadow:inset 0 0 0 3px var(--cream),-3px 4px var(--linea),-5px 6px var(--cream),-7px 8px var(--linea);
 }
-.mazofp span {
-  background: var(--sun);
-  color: var(--texto);
-  font-size: 24px;
-  padding: 0 9px;
-  border-radius: 8px;
-  text-shadow: none;
-  border: var(--edge);
+.mazofp::before {content:"✦";font:38px/1.2 var(--title);color:var(--sun)}
+.fiesta button:disabled {cursor:default}
+.fiesta .mazofp:enabled {background:var(--sun);color:var(--sobre-color)}
+.mazofp:enabled::before {color:inherit}
+.fc-estado {font:22px var(--title)}
+.fc-info {margin-top:-6px;font-weight:800}
+.fc-titulo {align-self:flex-start;font:17px var(--title)}
+.fc-mano {
+  align-self:stretch;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  padding:10px 4px 9px;
+  gap:5px;
+  margin-top:-10px;
 }
-.fiesta .intrusos,
-.fiesta .elecciones {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+.fc-mano .fc-card {flex:0 0 clamp(51px,calc((100% - 20px) / 5),84px)}
+.fc-mano small {font-size:12px}
+.fc-mano .fc-card:enabled {transform:translateY(-5px);outline:2px solid var(--texto);outline-offset:1px}
+.fc-mano:has(:enabled) .fc-card:disabled {opacity:.66}
+.fiesta .aviso {display:block;min-height:1.4em}
+@media (prefers-reduced-motion:no-preference) {
+  .fc-tapete .fc-card {animation:fc-tirada .24s ease-out}
+  @keyframes fc-tirada {from {transform:translateY(32px) rotate(-18deg) scale(.85);opacity:.4}}
 }
-.fiesta .intrusos {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.fiesta .intrusos button {
-  font-size: 28px;
-  padding: 4px;
-}
-.fiesta .elecciones button:nth-child(odd) {
-  background: var(--pink);
-}
-.fiesta .elecciones button:nth-child(even) {
-  background: var(--mint);
-}
-.fiesta .grande {
-  height: 115px;
-  font-size: 35px;
-}
-.fiesta .dibujo,
-.fiesta .campeon {
-  font-size: 54px;
-}
-.fiesta .campeon .fc-avatar {
-  margin: auto;
-  width: 105px;
-}
-.fiesta .sorteo {
-  background: var(--mint);
-  font: 32px var(--title);
-  padding: 18px;
-  border-radius: 16px;
-}
-.fiesta input {
-  width: 100%;
-  text-align: center;
-  font-size: 30px;
-  letter-spacing: 10px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fiesta .mesa h2,
-  .fiesta .campeon,
-  .fiesta .dibujo {
-    animation: stamp 0.35s ease-out;
-  }
-  .fiesta .mazofp:enabled span {
-    animation: latido 1.4s infinite;
-  }
-}
-@keyframes latido {
-  50% {
-    transform: rotate(-3deg) scale(1.04);
-  }
-}
-.fiesta .mazofp {
-  white-space: nowrap;
-  font-size: 34px;
-  width: 150px;
-}
-.fiesta .asientos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.fiesta .asientos > div {
-  width: calc(25% - 5px);
-  min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
-}
-
-:root[data-theme="dark"] .fiesta .mazofp {
-  background: var(--marco);
-  border-color: var(--sun);
-}
-:root[data-theme="dark"] .fiesta :is(.asientos > div.activo, .sol, .tiempo, .mazofp span) {
-  color: var(--acento-texto);
-}
-:root[data-theme="dark"] .fiesta .asientos .activo span:last-child { color: var(--sobre-color); }
-:root[data-theme="dark"] .fiesta :is(.elecciones button, .sorteo) {
-  color: var(--sobre-color);
+@media (max-height:720px) {
+  .fc-stage {gap:7px}
+  .fc-tapete {padding-block:10px 15px;row-gap:7px}
+  .fiesta .fc-avatar svg {width:34px}
+  .fc-tapete .fc-card,.fiesta .mazofp {width:75px}
 }

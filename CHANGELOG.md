@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.5.0 — Fiesta Cards
+- Cinco cartas por persona, una pila central y manos privadas. Gana quien se quede sin cartas primero.
+- Combina color, número o símbolo. Bloquea, invierte el sentido y acumula +2, +4 y +5.
+- Si no puedes jugar, roba hasta encontrar una carta válida.
+
 ## 18.4.2 — Fondo liso en las partidas
 - Se retiran los rayos y su animación en Día y Carbón.
 - Las cartas, los personajes y los controles conservan sus colores.

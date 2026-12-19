@@ -22,7 +22,7 @@ Todos funcionan en ambas modalidades salvo **Fiesta Cards**, que solo se juega e
 | Yo nunca nunca | 2–15 | Elijan «Sí lo hice» o «Nunca lo hice». En línea hay 20 s y se puede dejar pasar la ronda. En local registren a quienes sí lo hicieron. No hay ganador ni obligación de contar detalles. |
 | Verdad o reto | 2–15 | Cada persona tiene un turno por ronda. Quien juega elige una carta y puede cumplirla o pasar sin penalización. El salvavidas Shot permite saltar el turno con una tirada de 1 a 3 shots y una dinámica grupal. El brindis es opcional y puede ser sin alcohol. No hay puntuación. |
 | A o B | 2–15 | Elijan una opción por persona. En línea hay 25 s. En local, tocar la misma opción quita el voto. Los porcentajes cuentan solo los votos emitidos. Puede haber empate y nadie suma puntos. |
-| Fiesta Cards | 2–8 | Empiecen con tres vidas. Cada carta propone una prueba o votación que puede costar una vida. Los dos finalistas juegan un duelo y gana quien consiga dos victorias. |
+| Fiesta Cards | 2–8 | Combina por color, número o símbolo. Acumula +2, +4 y +5, bloquea o cambia el sentido. Si no puedes jugar, roba hasta encontrar una opción. Gana quien vacíe su mano primero. |
 | El impostor | 3–12 | Den pistas sin decir la palabra. Una mayoría puede pedir otra vuelta. Debatan y voten sin autovoto. Repitan un empate entre los sospechosos empatados. Si vuelve a empatar o acusan a un inocente, gana el bando impostor. Si descubren a un impostor, el grupo gana solo si falla al adivinar la palabra. |
 | Bomba de palabras | 2–15 | Respondan sin repetir y pasen la bomba. El reloj oculto dura de 20 a 45 s. Quien la tenga al explotar pierde una de sus dos vidas. Gana la última persona con vidas. |
 | ¿Cuánto me conoces? | 2–15 | En Preguntas, predigan la elección de cada protagonista. En ¿De quién es? (3–15), adivinen la autoría de cada respuesta. Un punto por acierto y otro para el autor si despista a la mayoría de los demás. Pasar es opcional. |
@@ -52,7 +52,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.4.2
+## Novedades de la versión 18.5.0
 
-- Se retiran los rayos y su animación en Día y Carbón.
-- Las cartas, los personajes y los controles conservan sus colores.
+- Cinco cartas por persona, una pila central y manos privadas. Gana quien se quede sin cartas primero.
+- Combina color, número o símbolo. Bloquea, invierte el sentido y acumula +2, +4 y +5.
+- Si no puedes jugar, roba hasta encontrar una carta válida.

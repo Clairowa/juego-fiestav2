@@ -180,7 +180,7 @@
       "id": "fiesta-cards",
       "nombre": "Fiesta Cards",
       "etiquetas": ["Cartas"],
-      "descripcion": "Toca el mazo, supera pruebas con tus amigos y gana el duelo final.",
+      "descripcion": "Combina colores, cambia el sentido y acumula robos. ¡Quédate sin cartas antes que el resto!",
       "color": "#9D6BFF",
       "estado": "disponible",
       "modalidades": [
@@ -192,25 +192,22 @@
       "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"rotate(-14 36 48)\"><rect x=\"12\" y=\"10\" width=\"47\" height=\"67\" rx=\"8\" fill=\"#70e3f7\" stroke=\"#211831\" stroke-width=\"3\"/><text x=\"20\" y=\"27\" font-family=\"sans-serif\" font-weight=\"800\" font-size=\"14\" fill=\"#211831\">3</text><path d=\"M29 34a14 14 0 1 0 15 19 14 14 0 0 1-15-19Z\" fill=\"#211831\"/></g><g transform=\"rotate(12 81 47)\"><rect x=\"57\" y=\"10\" width=\"48\" height=\"67\" rx=\"8\" fill=\"#ff80ad\" stroke=\"#211831\" stroke-width=\"3\"/><path d=\"m81 25-14 23h12l-3 18 17-27H81z\" fill=\"#ffd24b\" stroke=\"#211831\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g><path d=\"M108 8v14M101 15h14M10 68v13M4 74h12\" stroke=\"#fff8ed\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>",
       "guia": {
         "jugadores": "2–8",
-        "tiempo": "Partida rápida · según el ritmo del grupo",
-        "objetivo": "Conserva tus vidas y gana dos puntos en el duelo final.",
+        "tiempo": "30 segundos por turno",
+        "objetivo": "Gana la primera persona en quedarse sin cartas, incluso con una especial.",
         "pasos": [
-          "Elige Normal, Fiesta o +18. Activa Dinamismo para incluir retos presenciales.",
-          "Cada persona empieza con tres vidas. Toca el mazo en tu turno o espera la revelación automática.",
-          "Sigue la instrucción en pantalla. Vota, busca al intruso, memoriza, calcula el tiempo o prueba suerte.",
-          "Cuando queden dos, gana quien se lleve dos pruebas de la final. Si empiezan dos, la final llega al quedar una vida a cualquiera."
+          "Recibes cinco cartas. Toca una que coincida con el color, el número o el símbolo de la pila central.",
+          "Si no puedes jugar, toca el mazo. Robas hasta encontrar una opción y sigues en tu turno.",
+          "El bloqueo salta a la siguiente persona. Giro invierte el sentido. Entre dos, ambos te devuelven el turno."
         ],
         "reglas": [
-          "En habilidad pierde una vida quien peor lo haga. Un fallo pesa más que tardar. Si empatan decide el azar.",
-          "En votaciones pierde quien reciba más votos. En A o B pierde alguien al azar de la minoría. Un empate no resta vidas.",
-          "Los escudos bloquean una pérdida. Con cero vidas eres fantasma. Puedes votar y revivir una vez si superas a todos en habilidad antes de la final.",
-          "Al agotar el mazo, alcanzar 32 cartas o cumplir ocho minutos, pasan los dos con más vidas. Los empates se sortean.",
-          "En Fiesta y +18 los shots son opcionales y pueden ser sin alcohol. El modo +18 requiere que todos sean adultos y acepten."
+          "Sobre un robo puedes sumar cualquier +2, +4 o +5, aunque sea de otro color. Si aceptas el total, robas y pierdes el turno.",
+          "Al agotarse el mazo, se mezclan los descartes salvo la carta central. Los robos usados vuelven como números del mismo color (+5 pasa a 5). Si faltan cartas robas lo disponible y pasas.",
+          "Si vence el reloj, se juega la primera carta válida de tu mano o se roba por ti."
         ],
-        "online": "Cada persona juega desde su celular. El anfitrión debe mantener la pestaña activa.",
+        "online": "Cada persona ve su mano en su celular. El anfitrión coordina el mazo y debe mantener la pestaña activa.",
         "extra": {
-          "titulo": "Dinamismo",
-          "texto": "Añade pruebas físicas voluntarias. Quien saca la carta marca el resultado o pulsa Pasar."
+          "titulo": "Robo acumulado",
+          "texto": "Si Ana lanza +4 y Leo suma +5, a la siguiente persona le toca sumar otro robo o llevarse nueve cartas."
         }
       }
     },

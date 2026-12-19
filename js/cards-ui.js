@@ -1,14 +1,13 @@
-import { avisoAdultos } from "./ajustes-partida.js?v=18.4.2";
-import { podioVivo } from "./podio.js?v=18.4.2";
-import { compartir } from "./resumen.js?v=18.4.2";
-import { barraSocial } from "./social.js?v=18.4.2";
-import { el, conSvg } from "./dom.js?v=18.4.2";
-import { svg, desdeSala } from "./characters.js?v=18.4.2";
-import { ir } from "./navigation.js?v=18.4.2";
-import { olvidarSala } from "./state.js?v=18.4.2";
-import * as S from "./rooms.js?v=18.4.2";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.4.2";
-import { crearPantallaActiva } from "./wake-lock.js?v=18.4.2";
+import { podioVivo } from "./podio.js?v=18.5.0";
+import { compartir } from "./resumen.js?v=18.5.0";
+import { barraSocial } from "./social.js?v=18.5.0";
+import { el, conSvg } from "./dom.js?v=18.5.0";
+import { svg, desdeSala } from "./characters.js?v=18.5.0";
+import { ir } from "./navigation.js?v=18.5.0";
+import { olvidarSala } from "./state.js?v=18.5.0";
+import * as S from "./rooms.js?v=18.5.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.5.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=18.5.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
 function avatar(p) {
   return conSvg(
@@ -17,351 +16,134 @@ function avatar(p) {
     svg(desdeSala(p.character), p.name),
   );
 }
-import { participantes, GAME } from "../games/fiesta-cards.js?v=18.4.2";
-const tipos = {
-  voto: [
-    "☝️",
-    "Señalen",
-    "La persona más votada pierde una vida. Sin autovoto.",
-  ],
-  ab: ["⚖️", "¿A o B?", "Una persona al azar de la minoría pierde una vida."],
-  quiz: [
-    "💡",
-    "Pregunta exprés",
-    "Elige la respuesta correcta. La rapidez desempata.",
-  ],
-  intruso: ["👀", "El intruso", "Toca el emoji diferente."],
-  memoria: [
-    "🧠",
-    "Memoria",
-    "Recuerda el número y escríbelo cuando desaparezca.",
-  ],
-  pulso: [
-    "⏱️",
-    "Buen pulso",
-    "Pulsa cuando creas que ha pasado el tiempo indicado.",
-  ],
-  ruleta: ["🎡", "Ruleta", "El azar elige quién pierde una vida."],
-  vida: [
-    "💖",
-    "Segunda oportunidad",
-    "Recuperas una vida. Si tienes tres, recibes un escudo.",
-  ],
-  escudo: ["🛡️", "Escudo", "Tu próxima pérdida queda bloqueada."],
-  fisica: [
-    "🕺",
-    "¡En movimiento!",
-    "Quien sacó la carta marca el resultado o pasa.",
-  ],
-};
+import { colores, jugable, GAME } from "../games/fiesta-cards.js?v=18.5.0";
+
+function carta(c, jugar) {
+  const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
+  const marca = ["♥","◆","✹","✦"][c.color];
+  const b = node(jugar ? "button" : "div", "fc-card fc-" + c.color,
+    node("small","",marca), node("b","",simbolo), node("small","",colores[c.color]));
+  b.ariaLabel = c.valor + " · " + colores[c.color];
+  if (jugar) b.onclick = () => jugar(c.id);
+  return b;
+}
+
 export function pintarCards(app, { codigo }, ctx) {
-  const root = node("section", "fiesta"),
-    stage = node("div", "mesa"),
-    seats = node("div", "asientos"),
-    clock = node("b", "tiempo"),
-    msg = node("small", "aviso");
+  const root = node("section","fiesta");
+  const stage = node("div","fc-stage"), msg = node("small","aviso");
+  msg.setAttribute("role","status");
   const wake = crearPantallaActiva();
-  let view,
-    seq = -1,
-    step = "",
-    sent = false,
-    confirm = false;
   const btn = (label, fn, cls = "") => {
-    const b = el("button", { class: "fpaccion " + cls, type: "button" }, label);
+    const b = el("button", {class:"fpaccion " + cls,type:"button"}, label);
     b.onclick = fn;
     return b;
   };
-  const salir = btn("Salir", async () => {
-    if (!confirm) {
-      confirm = true;
-      salir.textContent = "¿Seguro?";
-      setTimeout(() => {
-        confirm = false;
-        salir.textContent = "Salir";
-      }, 3500);
-      return;
-    }
-    await S.salirDeSala(codigo);
-    if (ctx.vigente()) ir("menu");
+  const salir = btn("←", async () => {
+    if (!confirm("¿Salir de la partida?")) return;
+    try {
+      await S.salirDeSala(codigo);
+      if (ctx.vigente()) ir("menu");
+    } catch { error(); }
   });
-  const audio = btn("", () => {
+  salir.ariaLabel = "Salir de la partida";
+  const icono = () => window.fiestaSound?.enabled() ? "🔊" : "🔇";
+  const audio = btn(icono(), () => {
     window.fiestaSound?.toggle();
     audio.textContent = icono();
   });
-  const icono = () => (window.fiestaSound?.enabled() ? "🔊" : "🔇");
-  audio.textContent = icono();
   audio.ariaLabel = "Alternar sonido";
-  const social = barraSocial({
-    juego: GAME,
-    contexto: ctx,
-    canal: S.canalReacciones(codigo),
-  });
-  root.append(
-    node("header", "cab", node("strong", "", "FIESTA CARDS"), audio, salir),
-    seats,
-    stage,
-    msg,
-    social.barra,
-  );
+  const social = barraSocial({juego:GAME, contexto:ctx, canal:S.canalReacciones(codigo)});
+  const clock = node("b","fc-clock");
+  root.append(node("header","cab",salir,node("strong","","Fiesta Cards"),clock,audio),
+    stage,msg,social.barra);
   app.append(root);
-  const error = () => {
-    msg.textContent = "Problema de conexión. Intenta otra vez.";
+  let view, sent = false;
+  function error() {
     sent = false;
-    step = "";
-  };
-  const volver = () => reiniciarCards(codigo).catch(error);
-  function send(type, data = null) {
-    if (sent) return;
-    sent = true;
-    step = "";
-    msg.textContent = "";
-    transport.send(view.p, type, data).catch(error);
-    tick();
+    msg.textContent = "No llegó la jugada. Comprueba tu conexión.";
   }
-  function tick() {
-    if (!view || !ctx.vigente()) return;
-    const { p, me, room } = view,
-      now = transport.now(),
-      left = Math.ceil((p.deadline - now) / 1000);
-    const nombre = (i) => p.people[i].name;
-
-    const t = p.card?.tipo,
-      playing = p.phase === "play",
-      before = playing && now < p.start;
-    const cifra=t==="pulso" && playing && !before ? "●" : Math.max(0,left)+" s";
-    if(clock.textContent!==cifra)clock.textContent=cifra;
-    const key = [
-      p.seq,
-      before,
-      sent,
-      p.ready.includes(me),
-      room.esAnfitrion,
-    ].join("/");
-    const ready = stage.querySelector(".listos");
-    if (ready && ready.textContent!==p.ready.length+" listos") ready.textContent = p.ready.length + " listos";
-    const rueda = stage.querySelector(".sorteo");
-    if (rueda && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      rueda.textContent = nombre(
-        p.hp.map((_, i) => i).filter((i) => p.hp[i])[
-          Math.floor(now / 160) % p.hp.filter(Boolean).length
-        ],
-      );
-    if (key === step) return;
-    step = key;
-    const end = ["over", "cancel"].includes(p.phase);
-    const title = p.duel
-      ? "DUELO FINAL · " +
-        p.finalists.map((i) => nombre(i) + " " + p.wins[i]).join(" / ")
-      : "Carta " +
-        (p.n + (p.phase === "draw" ? 1 : 0)) +
-        " · " +
-        { normal: "Normal", fiesta: "Fiesta", adultos: "+18" }[p.mode];
-    stage.replaceChildren(
-      node("div", "franja", node("b", "", title), ...(end ? [] : [clock])),
-    );
-    const add = (...a) => stage.append(...a);
-    const h = (txt) => node("h2", "", txt),
-      line = (txt) => node("p", "", txt);
-    if (end) {
-      if (p.phase === "over")
-        add(
-          podioVivo([{name:nombre(p.winner),personaje:p.people[p.winner].character}]),
-          h("¡Ganó " + nombre(p.winner) + "!"),
-          line(
-            "Duelo final · " + p.finalists.map((i) => p.wins[i]).join(" – "),
-          ),
-        );
-      if (p.phase === "over") {
-        if (p.fast)
-          add(
-            line(
-              "⚡ Reflejos de oro · " +
-                nombre(p.fast.id) +
-                " · " +
-                p.fast.ms +
-                " ms",
-            ),
-          );
-        if (p.firstGhost != null)
-          add(line("👻 Primer fantasma · " + nombre(p.firstGhost)));
-        if (p.revived.length)
-          add(line("✨ De vuelta · " + p.revived.map(nombre).join(", ")));
-        if (p.blocks.some(Boolean))
-          add(
-            line(
-              "🛡️ Más bloqueos · " +
-                nombre(p.blocks.indexOf(Math.max(...p.blocks))),
-            ),
-          );
-      } else
-        add(
-          h("Partida cancelada"),
-          line("Para jugar +18 todos deben aceptar."),
-        );
-      if (p.phase==="over") add(compartir("Fiesta Cards","¡Ganó "+nombre(p.winner)+"!",
-        p.finalists.map(i=>nombre(i)+" · "+p.wins[i]+(p.wins[i]===1?" victoria":" victorias"))));
-      if (room.esAnfitrion) add(btn("Volver a la sala", volver, "sol"));
-      else add(line("Esperando al anfitrión…"));
+  function enviar(p, type, data) {
+    if (sent || view.p !== p) return;
+    sent = true;
+    msg.textContent = "Enviando…";
+    transport.send(p,type,data).catch(() => { if (view?.p === p) error(); });
+  }
+  function tick(){
+    if (!view || clock.hidden) return;
+    const segundos = Math.max(0, Math.ceil((view.p.deadline - view.now())/1000));
+    const texto = segundos + " s";
+    if (clock.textContent !== texto) clock.textContent = texto;
+    clock.classList.toggle("urgente", segundos <= 5);
+  }
+  function pintar(v) {
+    if (!ctx.vigente()) return;
+    const {p,room,me,cards} = v;
+    const volver = () => reiniciarCards(codigo).catch(error);
+    if (!p.top || me < 0) {
+      stage.replaceChildren(node("p","","Esta partida es de otra versión o ya había empezado."),
+        room.esAnfitrion ? btn("Volver a la sala",volver) : node("p","","Espera al anfitrión."));
       return;
     }
-    if (p.phase === "consent") {
-      add(avisoAdultos("fiesta-cards"));
-      if (!sent && !p.ready.includes(me))
-        add(
-          btn("Tengo 18 años o más y acepto", () => send("accept"), "sol"),
-          btn("Cancelar", () => send("decline")),
-        );
-      add(node("small", "listos", p.ready.length + " listos"));
+    const fin = p.phase !== "play";
+    if (view?.p.match === p.match && view.p.seq === p.seq &&
+        view.room.esAnfitrion === room.esAnfitrion) return;
+    view = v;
+    sent = false;
+    msg.textContent = "";
+    clock.hidden = fin;
+    wake.actualizar(room.esAnfitrion && !fin);
+    social.actualizar(fin ? [] : [{id:String(me),name:p.people[me].name}],codigo+p.match+me);
+    if (p.phase === "cancel") {
+      stage.replaceChildren(node("h2","","Queda una sola persona"),btn("Volver a la sala",volver,"principal"));
       return;
     }
-    if (p.phase === "draw") {
-      const mio = me === p.turn;
-      add(h(mio ? "¡Es tu turno!" : "Le toca a " + nombre(p.turn)));
-      const b = btn("FIESTA", () => send("draw"), "mazofp");
-      b.disabled = !mio || sent;
-      b.append(node("span", "", "PARTY"));
-      add(
-        b,
-        line(
-          mio
-            ? "Toca el mazo para revelar la carta."
-            : "La carta se revela automáticamente.",
-        ),
-      );
-      if (p.duel) add(line("Gana dos pruebas para llevarte la corona."));
-      else if (!p.hp[me])
-        add(
-          line(
-            "👻 Sigues votando." +
-              (!p.revived.includes(me) && !p.duel
-                ? " Gana una prueba de habilidad para revivir."
-                : ""),
-          ),
-        );
+    if (fin) {
+      const j = p.people[p.winner];
+      const titulo = "¡Ganó " + j.name + "!";
+      stage.replaceChildren(node("h1","",titulo),
+        podioVivo([{name:j.name,personaje:desdeSala(j.character)}]),
+        node("p","","Última carta"),carta(p.top),compartir("Fiesta Cards",titulo),
+        room.esAnfitrion ? btn("Volver a la sala",volver,"principal") : node("p","","Esperando al anfitrión…"));
+      window.fiestaSound?.play("final");
       return;
     }
-    const [icon, label, hint] = tipos[t];
-    if (p.phase === "result") {
-      add(node("div", "dibujo", icon), h(p.note));
-      if (p.lost !== null && p.mode !== "normal")
-        add(line("Shot opcional · Con o sin alcohol. Puedes pasar."));
-      return;
+    tick();
+    const turno = p.turn === me;
+    const asientos = node("div","asientos");
+    p.people.forEach((j,i) => {
+      const puesto = node("div", i === p.turn ? "activo" : "",avatar(j),
+        node("span","",i === me ? "Tú" : j.name),node("b","",String(p.counts[i])));
+      puesto.ariaLabel = j.name + " · " + p.counts[i] + " cartas";
+      asientos.append(puesto);
+    });
+    const puede = cards.some(c => jugable(p,c));
+    const accion = p.debt ? "Robar " + p.debt : "Robar";
+    const robar = btn(accion, () => enviar(p,"draw"),"mazofp");
+    robar.disabled = !turno || (!p.debt && puede);
+    const indicacion = !turno ? "Juega " + p.people[p.turn].name :
+      p.debt ? "Suma otro + o roba " + p.debt :
+      puede ? "Tu turno · Toca una carta" : "Tu turno · Roba hasta poder jugar";
+    const estado = node("strong","fc-estado",indicacion);
+    estado.setAttribute("role","status");
+    const sentido = p.direction === 1 ? "↻" : "↺";
+    const mesa = node("div","fc-tapete",node("small","",sentido+"  "+(p.debt ? "Robo acumulado +" + p.debt : p.message)),
+      robar,carta(p.top));
+    const mano = node("div","fc-mano");
+    for (const c of cards) {
+      const b = carta(c, id => enviar(p,"play",id));
+      b.disabled = !turno || !jugable(p,c);
+      mano.append(b);
     }
-    add(h(icon + " " + label), line(p.card.text || hint));
-    if (p.card.text) add(node("small", "", hint));
-    if (t === "ruleta") {
-      add(node("strong", "sorteo", nombre(p.turn)));
-      return;
-    }
-    const grupo = participantes(p);
-    if (!grupo.length) return;
-    if (t === "pulso") add(h(p.card.goal + " segundos"));
-    if (before) {
-      add(h(t === "memoria" ? p.card.code : "Prepárate…"));
-      return;
-    }
-    const opciones = node("div", t === "intruso" ? "intrusos" : "elecciones");
-    if (!grupo.includes(me))
-      add(
-        line(
-          t === "fisica"
-            ? "Decide " + nombre(p.turn)
-            : "Mira el duelo y anima con reacciones.",
-        ),
-      );
-    else if (sent || p.ready.includes(me)) add(h("✓ Recibido"));
-    else if (t === "memoria") {
-      const input = el("input", {
-        inputmode: "numeric",
-        maxlength: 3,
-        placeholder: "···",
-        "aria-label": "Número de memoria",
-      });
-      add(
-        input,
-        btn(
-          "Confirmar",
-          () => {
-            if (/^\d{3}$/.test(input.value))
-              send("answer", Number(input.value));
-          },
-          "sol",
-        ),
-      );
-    } else if (t === "pulso")
-      add(btn("¡AHORA!", () => send("answer", 0), "sol grande"));
-    else if (["fisica", "voto"].includes(t)) {
-      p.people.forEach((j, i) => {
-        if (p.hp[i] && (t === "fisica" || i !== me))
-          opciones.append(btn(j.name, () => send("answer", i)));
-      });
-      if (t === "fisica")
-        opciones.append(btn("Pasar", () => send("answer", -1)));
-    } else
-      p.card.options.forEach((o, i) =>
-        opciones.append(
-          btn((t === "ab" ? (i ? "B · " : "A · ") : "") + o, () =>
-            send("answer", i),
-          ),
-        ),
-      );
-    add(opciones, node("small", "listos", p.ready.length + " listos"));
+    stage.replaceChildren(asientos, mesa, estado,
+      node("small","fc-info",p.debt ? p.message :
+        p.top.valor === "giro" ? "Giro · cambia el sentido" :
+        p.top.valor === "bloqueo" ? "Bloqueo · salta a una persona" : "Combina color, número o símbolo"),
+      node("strong","fc-titulo","Tu mano · "+cards.length),mano);
+    if (turno) mano.querySelector(":enabled")?.scrollIntoView({block:"nearest",inline:"nearest"});
+    window.fiestaSound?.play(turno ? "turno" : "carta");
   }
   const transport = conectarCards(codigo, {
-    alCambiar: (v) => {
-      if (!ctx.vigente()) return;
-      const { p, me, room } = v;
-      if (!p.hp || me < 0) {
-        stage.textContent = "Crea una sala nueva con la versión actual.";
-        return;
-      }
-      view = v;
-      wake.actualizar(
-        room.esAnfitrion && !["over", "cancel"].includes(p.phase),
-      );
-      if (seq !== p.seq) {
-        seq = p.seq;
-        sent = false;
-        step = "";
-        msg.textContent = "";
-        social.barra.querySelector("dialog")?.close();
-        social.actualizar(
-          p.phase === "consent"
-            ? []
-            : [{ id: String(me), name: p.people[me].name }],
-          codigo + p.match + me,
-        );
-        seats.replaceChildren(
-          ...p.people.map((j, i) =>
-            node(
-              "div",
-              i === p.turn ? "activo" : "",
-              avatar(j),
-              node("b", "", j.name),
-              node(
-                "span",
-                "",
-                p.hp[i]
-                  ? "♥".repeat(p.hp[i]) + (p.shield[i] ? "🛡️" : "")
-                  : "👻",
-              ),
-            ),
-          ),
-        );
-        window.fiestaSound?.play(
-          p.phase === "over"
-            ? "final"
-            : p.phase === "result"
-              ? "resultado"
-              : p.phase === "play" && p.card.tipo === "ruleta"
-                ? "ruleta"
-                : p.phase === "draw" && me === p.turn
-                  ? "turno"
-                  : "carta",
-        );
-      }
-      tick();
-    },
+    alCambiar:pintar,
     alSalir: (motivo) => {
       if (!ctx.vigente()) return;
       if (motivo === "lobby") ir("lobby", { codigo }, { reemplazar: true });
@@ -371,9 +153,9 @@ export function pintarCards(app, { codigo }, ctx) {
         ir("menu");
       }
     },
-    alError: error,
+    alError:error
   });
-  const timer = setInterval(tick, 80);
+  const timer = setInterval(tick, 500);
   ctx.alSalir(() => {
     clearInterval(timer);
     wake.cerrar();

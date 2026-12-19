@@ -1,9 +1,9 @@
-import { insignia } from "./insignias.js?v=18.4.2";
+import { insignia } from "./insignias.js?v=18.5.0";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el, conSvg } from "./dom.js?v=18.4.2";
+import { el, conSvg } from "./dom.js?v=18.5.0";
 
-import { cargarEventos } from "./dinamica.js?v=18.4.2";
-import { rarezas } from "./sorteo.js?v=18.4.2";
+import { cargarEventos } from "./dinamica.js?v=18.5.0";
+import { rarezas } from "./sorteo.js?v=18.5.0";
 
 const ficha = (titulo, texto, tipo = titulo) => el("div", { class: "guia-modalidad" }, insignia(tipo),
   el("strong", {}, titulo), el("p", {}, texto));
@@ -20,7 +20,7 @@ const actividad = ([titulo, texto]) => ficha(titulo, texto);
 const extras = {
   "quien-es-mas-probable": ["¡Defiéndete!", "Si gana una sola persona, puede defenderse durante 20 segundos en la primera ronda y cada tres después. El resultado se mantiene."],
   "verdad-o-reto": ["Salvavidas Shot", "Puedes saltarte la carta y tirar el dado. Tienes un uso por persona o dos si hay más de diez turnos. El brindis es opcional."],
-  "fiesta-cards": ["Misión personal", "En línea, abre Misión para recibir un reto privado. Con Dinamismo también pueden salir retos presenciales. Puedes pasar sin penalización."],
+  "fiesta-cards": ["Misión personal", "En línea, abre Misión para recibir un reto privado. Puedes pasar sin penalización."],
   "bomba-de-palabras": ["¡Boom!", "Al perder una vida puedes recibir una consigna, incluso en la última explosión. Cumplirla no recupera vidas. Puedes desactivarlas al crear la partida."],
   "palabra-prohibida": ["Reto de equipo", "Sol y Luna reciben un reto antes del reloj. Al final, el equipo que pierde recibe una misión de grupo. En empate se omite. Ninguna cambia los puntos."],
 };
@@ -33,7 +33,7 @@ async function leer(url) {
 
 export async function mostrarEventos(zona, modos, seccion="Eventos") {
   const [catalogo, ruleta] = await Promise.all([
-    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=18.4.2") : null,
+    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=18.5.0") : null,
   ]);
   if (!zona.isConnected) return;
   if (!Object.keys(catalogo).length) throw Error("Falta el catálogo de eventos");

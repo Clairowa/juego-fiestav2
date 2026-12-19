@@ -1,87 +1,112 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import {
-  nueva,
-  aplicar,
-  participantes,
-  mazo,
-} from "../games/fiesta-cards.js?v=18.4.2";
-import { vistas, decode } from "../js/cards-protocol.js?v=18.4.2";
-const datos = JSON.parse(
-  readFileSync(
-    new URL("../data/content/fiesta-cards/mazo.json", import.meta.url),
-  ),
-);
-const gente = ["Ana", "Leo", "Luz", "Sol"].map((uid) => ({ uid, name: uid }));
-const partida = (mode = "normal") => nueva(mode, gente, 0, "test", datos);
-const enviar = (m, i, type, data, now = m.state.start || 0) =>
-  aplicar(m, gente[i].uid, { type, data, seq: m.state.seq }, now);
-const abrir = (m, tipo) => {
-  m.deck.push([tipo]);
-  return enviar(m, 0, "draw");
-};
-const agotar = (m) => aplicar(m, null, { type: "timeout" }, m.deadline);
-test("Se exige unanimidad en +18 y se pueden rechazar o dejar caducar las invitaciones", () => {
-  let m = partida("adultos");
-  assert.equal(agotar(m).state.phase, "cancel");
-  assert.equal(enviar(m, 1, "decline").state.phase, "cancel");
-  for (let i = 0; i < 4; i++) {
-    assert.equal(enviar(m, 0, "draw"), null);
-    m = enviar(m, i, "accept");
+import {readFileSync} from "node:fs";
+import {nueva, aplicar, retirar, jugable, mazo} from "../games/fiesta-cards.js?v=18.5.0";
+import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=18.5.0";
+const datos=JSON.parse(readFileSync(new URL("../data/content/fiesta-cards/mazo.json",import.meta.url)));
+const gente=Array.from({length:9},(_,i)=>({uid:"u"+i,name:"J"+i,character:null}));
+const partida=(n=3)=>nueva(gente.slice(0,n),0,"test",datos);
+function enviar(m,valor,color=0) {
+  if (valor) Object.assign(m.hands[m.state.turn][0],{valor,color});
+  return aplicar(m,"u"+m.state.turn,{type:valor?"play":"draw",data:m.hands[m.state.turn][0]?.id,
+    seq:m.state.seq,match:m.match},1);
+}
+
+test("Reparte cinco por persona y abre con un número en grupos de dos a ocho",()=>{
+  assert.throws(()=>partida(1));
+  assert.throws(()=>partida(9));
+  assert.throws(()=>mazo({copias:{}}));
+  for(let n=2;n<=8;n++){
+    const m=partida(n);
+    assert.ok(m.hands.every(h=>h.length===5));
+    assert.match(m.state.top.valor,/^[1-8]$/);
+    assert.equal(m.deck.length,92-5*n-1);
   }
-  assert.equal(m.state.phase, "draw");
-});
-test("Dinamismo y las cartas adultas se filtran independientemente", () => {
-  for (const mode of ["normal", "fiesta", "adultos"])
-    for (const fisica of [true, false]) {
-      const d = mazo(datos, mode, fisica);
-      assert.equal(
-        d.some((c) => c[0] === "fisica"),
-        fisica,
-      );
-      assert.equal(
-        d.some((c) => datos.adultos.includes(c)),
-        mode === "adultos",
-      );
-    }
-});
-test("Votos privados, sin autovoto, sin duplicados y empate sin pérdidas", () => {
-  let m = partida();
-  assert.equal(enviar(m, 1, "draw"), null);
-  m = abrir(m, "voto");
-  assert.equal(enviar(m, 0, "answer", 0), null);
-  m = enviar(m, 0, "answer", 1);
-  assert.equal(enviar(m, 0, "answer", 2), null);
-  const p = decode(vistas(m).public);
-  for (const k of ["answers", "deck", "key"]) assert.ok(!(k in p));
-  for (const i of [1, 2, 3]) m = enviar(m, i, "answer", i % 2 ? 0 : 1);
-  assert.deepEqual(m.state.hp, [3, 3, 3, 3]);
-});
-test("Un escudo se consume una vez y no roba vidas", () => {
-  const m = abrir(partida(), "ruleta");
-  m.key = 0;
-  m.state.shield[0] = true;
-  const s = agotar(m).state;
-  assert.equal(s.hp[0], 3);
-  assert.equal(s.shield[0], false);
-});
-test("Un fantasma puede regresar una única vez y no interviene en la final", () => {
-  let m = abrir(partida(), "memoria");
-  m.state.hp[1] = 0;
-  m = enviar(m, 1, "answer", m.key);
-  m = agotar(m);
-  assert.equal(m.state.hp[1], 1);
-  m.state.hp[1] = 0;
-  assert.ok(!participantes(m.state).includes(1));
-  m.state.hp[2] = 0;
-  m = agotar(m);
-  assert.ok(m.state.duel);
-  assert.deepEqual([...m.state.finalists].sort(), [0, 3]);
 });
 
+test("El color o valor permite jugar. Se rechazan acciones ajenas, inválidas y atrasadas",()=>{
+  const m=partida(),s=m.state;
+  s.top={color:0,valor:"2"};
+  assert.ok(jugable(s,{color:1,valor:"2"}));
+  assert.ok(jugable(s,{color:0,valor:"4"}));
+  assert.equal(enviar(m,"4",2),undefined);
+  const a={type:"play",data:m.hands[0][0]?.id,seq:0,match:"test"};
+  m.hands[0][0].color=0;
+  for(const cambios of [{seq:1},{match:"vieja"},{data:500},{type:"timeout"}])
+    assert.equal(aplicar(m,"u0",{...a,...cambios},1),undefined);
+  assert.equal(aplicar(m,"u1",a,1),undefined);
+  assert.equal(aplicar(m,"u0",a,m.deadline),undefined);
+  assert.equal(enviar(m),undefined);
+  assert.equal(aplicar(m,null,{type:"timeout"},m.deadline).state.turn,1);
+  assert.equal(m.state.turn,0);
+});
+
+test("Los robos de diferente color se suman y pagar consume el turno",()=>{
+  let m=partida();
+  m.state.top.color=0;
+  m=enviar(m,"+4");
+  assert.equal(enviar(m,"giro"),undefined);
+  m=enviar(m,"+5",1);
+  assert.equal(m.state.debt,9);
+  m=enviar(m,"+2",2);
+  m=enviar(m);
+  assert.deepEqual(m.state.counts,[15,4,4]);
+  assert.equal(m.state.debt,0);
+  assert.equal(m.state.turn,1);
+});
+
+test("Sin jugada se roba hasta poder jugar y se conserva el turno",()=>{
+  const m=partida();
+  m.state.top={valor:"3",color:0};
+  m.hands[0].forEach(c=>Object.assign(c,{valor:"4",color:1}));
+  m.deck=[{valor:"2",color:1}];
+  m.discard=[{valor:"3",color:2}];
+  const r=enviar(m);
+  assert.equal(r.state.turn,0);
+  assert.equal(r.hands[0].length,7);
+  assert.deepEqual(r.state.top,m.state.top);
+  m.discard=[];
+  assert.equal(enviar(m).state.turn,1);
+});
+
+test("Bloqueo y giro respetan el sentido, incluso en pareja",()=>{
+  for(const n of [2,4]){
+    const m=partida(n);
+    m.state.top.color=0;
+    assert.equal(enviar(m,"bloqueo").state.turn,2%n);
+    const giro=enviar(m,"giro");
+    assert.equal(giro.state.direction,-1);
+    assert.equal(giro.state.turn,n===2?0:3);
+    assert.equal(enviar(giro,"bloqueo").state.turn,n===2?0:1);
+  }
+});
+
+test("La última carta gana al instante, también si es un ataque",()=>{
+  const m=partida();
+  m.state.top.color=0;
+  m.hands[0].length=1;
+  const r=enviar(m,"+5");
+  assert.equal(r.state.winner,0);
+  assert.equal(r.state.phase,"over");
+  assert.equal(r.state.debt,0);
+  assert.equal(enviar(r),undefined);
+});
+
+test("La vista pública excluye manos y mazo. Solo cambia la mano activa y se rechazan revisiones cruzadas",()=>{
+  const m=partida();
+  m.state.top.color=0;
+  const r=enviar(m,"giro"), a=vistas(m), b=vistas(r);
+  assert.deepEqual(decode(b.private),r);
+  const p=decode(b.public);
+  for(const key of ["hands","deck","discard"]) assert.ok(!(key in p));
+  assert.deepEqual(Object.keys(b.hands),["u0"]);
+  assert.equal(manoActual(p,0,a.hands.u0),null);
+  assert.equal(manoActual(p,0,{...b.hands.u0,match:"otra"}),null);
+  assert.deepEqual(manoActual(p,1,a.hands.u1),r.hands[1]);
+  assert.deepEqual(manoActual(p,0,b.hands.u0),r.hands[0]);
+});
 test("Los tres mazos de preguntas +18 quedan separados en todas las categorías", async () => {
-  const {mazoPartida} = await import("../js/content-manager.js?v=18.4.2");
+  const {mazoPartida} = await import("../js/content-manager.js?v=18.5.0");
   const leer = ruta => JSON.parse(readFileSync(new URL("../data/"+ruta,import.meta.url)));
   for(const m of leer("games.json").modos.filter(m=>m.contenido?.includes("adultos.json"))){
     const items=m.contenido.flatMap(file=>leer("content/"+m.id+"/"+file).items);
@@ -91,4 +116,28 @@ test("Los tres mazos de preguntas +18 quedan separados en todas las categorías"
       assert.ok(lote.every(i=>i.intensity===intensidad));
     }
   }
+});
+
+test("Al reciclar, los ataques gastados vuelven como números sin modificar la pila central",()=>{
+  const m=partida();
+  m.state.top={valor:"+4",color:1,id:82};
+  m.state.debt=4;
+  m.deck=[];
+  m.discard=[{valor:"+5",color:2,id:90}];
+  const r=enviar(m);
+  assert.deepEqual(r.hands[0].at(-1),{valor:"5",color:2,id:90});
+  assert.deepEqual(r.state.top,m.state.top);
+  assert.equal(m.discard[0].valor,"+5");
+  assert.equal(r.state.debt,0);
+  assert.equal(r.state.turn,1);
+});
+
+test("Al salir se mantiene la mano de cada invitado y se respeta el sentido",()=>{
+  const m=partida(4);
+  m.state.direction=-1;
+  const r=retirar(m,"u0",10);
+  assert.equal(r.state.people[r.state.turn].uid,"u3");
+  assert.deepEqual(r.hands[0],m.hands[1]);
+  assert.deepEqual(vistas(r).hands,{});
+  assert.equal(retirar(partida(2),"u1",10).state.phase,"cancel");
 });

@@ -1,30 +1,3 @@
 {
- "normal":[
- ["voto","¿Quién sobreviviría una semana fingiendo ser médico?"],
- ["voto","¿Quién vendería al grupo por wifi gratis?"],
- ["voto","¿Quién se haría famoso por un accidente ridículo?"],
- ["ab","¿Qué eliges para siempre?","Llegar tarde","Llegar una hora antes"],
- ["ab","¿Qué poder prefieres?","Pausar el tiempo","Leer mentes"],
- ["ab","¿Qué perderías un mes?","Música","Series"],
- ["quiz","¿Cuántos corazones tiene un pulpo?","Tres","Uno",0],
- ["quiz","¿Qué animal es un mamífero?","Tiburón","Delfín",1],
- ["quiz","¿Qué planeta tiene el día más largo?","Marte","Venus",1]
- ],
- "fiesta":[
- ["voto","¿Quién iría por hielo y regresaría con otra fiesta?"],
- ["voto","¿Quién acabaría de DJ sin que nadie se lo pida?"],
- ["voto","¿Quién confundiría una mirada con una declaración de amor?"],
- ["ab","¿Qué prefieres que se filtre?","Tus búsquedas","Tus audios borrados"],
- ["ab","¿Cómo salvas una cita aburrida?","Invento una emergencia","Propongo karaoke"],
- ["ab","¿Cuál es peor?","Que te dejen en visto","Que respondan «ok»"]
- ],
- "adultos":[
- ["ab","¿Qué te atrae más en una cita íntima?","La voz","La mirada"],
- ["voto","¿Quién improvisaría mejor una escena de seducción en una farmacia?"],
- ["ab","¿Qué te daría más vergüenza?","Un mensaje íntimo al chat equivocado","Que se escuche todo por el micro"],
- ["voto","¿Quién se reiría en el peor momento de una noche de pasión?"],
- ["ab","¿Qué arruina más la química?","Que hable de su ex","Que pregunte tu signo en pleno beso"],
- ["voto","¿Quién daría un taller de sexo seguro con ejemplos de fútbol?"]
- ],
- "fisicas":["Congelados. Señalen a quien se mueva primero.","Miradas serias. ¿Quién se ríe primero?","¡Manos arriba! ¿Quién fue el último?","Imiten un robot. ¿Quién rompió el personaje primero?"]
+  "copias": {"1":2,"2":2,"3":2,"4":2,"5":2,"6":2,"7":2,"8":2,"bloqueo":2,"giro":2,"+2":1,"+4":1,"+5":1}
 }
