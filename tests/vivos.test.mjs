@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {cast,decode,encode} from "../js/portrait.js";
-import {figure,expresion,modes,ganadores,gestoMesa} from "../js/figuras.js";
+import {figure,expresion,modes,ganadores,gestoMesa,gestoCartas,gestoPuntos} from "../js/figuras.js";
 
 test("Cada gesto conserva el vestidor sin modificar el perfil",()=>{
   for(const modelo of cast){
@@ -50,4 +50,25 @@ test("El retrato reacciona a aciertos, pases y rachas solo durante la fase indic
   assert.equal(gesto("describe",{accion:"pasar"}),"sad");
   assert.equal(gesto("listo",{accion:"pasar"}),"wave");
   assert.equal(modes[gestoMesa("charadas",{fase:"actuar",efecto:{racha:2}})][0],"cool");
+});
+
+test("El gesto de Fiesta Cards usa solo datos públicos y distingue atacar de recibir",()=>{
+  const a={match:"sala",seq:2,people:[{}, {}, {}],counts:[3,4,4],turn:0,direction:1,top:{id:1}};
+  const b={...a,seq:3,turn:1,counts:[2,4,4],debt:5,top:{id:2,valor:"+5"}};
+  assert.equal(gestoCartas(a,b,0),"laugh");
+  assert.equal(gestoCartas(a,b,1),"enfado");
+  assert.equal(gestoCartas(null,b,1),"enfado");
+  assert.equal(gestoCartas(a,b,2),"");
+  assert.equal(gestoCartas(b,{...b,seq:4,debt:0,turn:2,counts:[2,9,4]},1),"sad");
+  assert.equal(gestoCartas(a,{...b,top:{id:3,valor:"bloqueo"},turn:2,debt:0},1),"shock");
+  assert.equal(gestoCartas(null,{...a,counts:[3,4,1]},2),"cool");
+});
+
+test("El marcador celebra aciertos, respeta empates y distingue la última vida",()=>{
+  const panel={nombres:["Ana","Leo"],valores:[1,1]};
+  assert.equal(gestoPuntos(panel,0,true),"");
+  assert.equal(gestoPuntos({...panel,aciertos:["Leo"]},1,false),"win");
+  assert.equal(gestoPuntos({...panel,tipo:"vidas"},0,false),"fear");
+  assert.equal(gestoPuntos({...panel,valores:[1,0]},0,true),"win");
+  assert.equal(gestoPuntos({...panel,valores:[1,0]},1,true),"sad");
 });

@@ -1,24 +1,19 @@
-import { podioVivo } from "./podio.js?v=18.6.0";
-import { compartir } from "./resumen.js?v=18.6.0";
-import { barraSocial } from "./social.js?v=18.6.0";
-import { el, conSvg } from "./dom.js?v=18.6.0";
-import { svg, desdeSala } from "./characters.js?v=18.6.0";
-import { ir } from "./navigation.js?v=18.6.0";
-import { olvidarSala } from "./state.js?v=18.6.0";
-import * as S from "./rooms.js?v=18.6.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.6.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=18.6.0";
+import { podioVivo } from "./podio.js?v=18.7.0";
+import { compartir } from "./resumen.js?v=18.7.0";
+import { barraSocial } from "./social.js?v=18.7.0";
+import { gestoCartas } from "./figuras.js?v=18.7.0";
+import { retrato } from "./marcador.js?v=18.7.0";
+import { el } from "./dom.js?v=18.7.0";
+import { desdeSala } from "./characters.js?v=18.7.0";
+import { ir } from "./navigation.js?v=18.7.0";
+import { olvidarSala } from "./state.js?v=18.7.0";
+import * as S from "./rooms.js?v=18.7.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.7.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=18.7.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
-function avatar(p) {
-  return conSvg(
-    "span",
-    { class: "fc-avatar", "aria-hidden": "true" },
-    svg(desdeSala(p.character), p.name),
-  );
-}
-import { sonidoCartas } from "./cards-protocol.js?v=18.6.0";
-import { resultadoShot } from "./shot.js?v=18.6.0";
-import { colores, jugable, GAME, finalCards } from "../games/fiesta-cards.js?v=18.6.0";
+import { sonidoCartas } from "./cards-protocol.js?v=18.7.0";
+import { resultadoShot } from "./shot.js?v=18.7.0";
+import { colores, jugable, GAME, finalCards } from "../games/fiesta-cards.js?v=18.7.0";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -89,7 +84,8 @@ export function pintarCards(app, { codigo }, ctx) {
     const fin = p.phase !== "play";
     if (view?.p.match === p.match && view.p.seq === p.seq &&
         view.room.esAnfitrion === room.esAnfitrion) return;
-    const sonido=sonidoCartas(view?.p,p,me);
+    const anterior=view?.p;
+    const sonido=sonidoCartas(anterior,p,me);
     if (sonido) window.fiestaSound?.play(sonido);
     view = v;
     sent = false;
@@ -125,7 +121,9 @@ export function pintarCards(app, { codigo }, ctx) {
     const turno = p.turn === me;
     const asientos = node("div","asientos");
     p.people.forEach((j,i) => {
-      const puesto = node("div", i === p.turn ? "activo" : "",avatar(j),
+      const gesto = gestoCartas(anterior,p,i);
+      const puesto = node("div", i === p.turn ? "activo" : "",
+        retrato(desdeSala(j.character),j.name,gesto,"fc-avatar"),
         node("span","",i === me ? "Tú" : j.name),node("b","",String(p.counts[i])));
       puesto.ariaLabel = j.name + " · " + p.counts[i] + " cartas";
       asientos.append(puesto);

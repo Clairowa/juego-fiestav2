@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.7.0 — Personajes vivos
+- Los personajes reaccionan a bloqueos, robos acumulados y últimas cartas en Fiesta Cards.
+- Los indicadores de voto distinguen quién está pensando y quién respondió. Los marcadores celebran aciertos y victorias.
+- Las reacciones colectivas reúnen al grupo en pantalla. Con movimiento reducido se mantienen las expresiones sin animación.
+
 ## 18.6.0 — Sonidos de partida
 - Los doce juegos tienen efectos propios, desde el roce de las cartas hasta el lápiz y las falsas alarmas de Bomba.
 - Las votaciones ganan una cuenta atrás sonora, el dado rebota y la ruleta desacelera con clics.

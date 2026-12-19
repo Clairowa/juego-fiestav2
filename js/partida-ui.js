@@ -1,35 +1,34 @@
-import { expresion, figure } from "./figuras.js?v=18.6.0";
-import { podioVivo } from "./podio.js?v=18.6.0";
-import { compartir } from "./resumen.js?v=18.6.0";
-import { rarezas } from "./sorteo.js?v=18.6.0";
-import { avisoConsulta, consultar } from "./consulta.js?v=18.6.0";
-import { insignia } from "./insignias.js?v=18.6.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=18.6.0";
-import { celebrar } from "./marcador.js?v=18.6.0";
-import {crearMisiones} from "./misiones.js?v=18.6.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=18.6.0";
+import { figure } from "./figuras.js?v=18.7.0";
+import { podioVivo } from "./podio.js?v=18.7.0";
+import { compartir } from "./resumen.js?v=18.7.0";
+import { rarezas } from "./sorteo.js?v=18.7.0";
+import { avisoConsulta, consultar } from "./consulta.js?v=18.7.0";
+import { insignia } from "./insignias.js?v=18.7.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=18.7.0";
+import { celebrar, retrato } from "./marcador.js?v=18.7.0";
+import {crearMisiones} from "./misiones.js?v=18.7.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=18.7.0";
 // Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
 // Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=18.6.0";
-import { el, conSvg } from "./dom.js?v=18.6.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=18.6.0";
-import { estado, olvidarSala } from "./state.js?v=18.6.0";
-import { svg } from "./characters.js?v=18.6.0";
-import { cargarModos } from "./catalog.js?v=18.6.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=18.6.0";
-import { crearTransporteLocal } from "./transport-local.js?v=18.6.0";
-import { explicarError } from "./connection-status.js?v=18.6.0";
-import { barraSocial } from "./social.js?v=18.6.0";
-import * as E from "./game-engine.js?v=18.6.0";
+import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=18.7.0";
+import { el, conSvg } from "./dom.js?v=18.7.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=18.7.0";
+import { estado, olvidarSala } from "./state.js?v=18.7.0";
+import { cargarModos } from "./catalog.js?v=18.7.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=18.7.0";
+import { crearTransporteLocal } from "./transport-local.js?v=18.7.0";
+import { explicarError } from "./connection-status.js?v=18.7.0";
+import { barraSocial } from "./social.js?v=18.7.0";
+import * as E from "./game-engine.js?v=18.7.0";
 
 let catalogoEventos;
 async function cargarJuego(modo) {
   cargarEventos().then(datos => { catalogoEventos = datos; });
-  return (await import(`../${modo.modulo}?v=18.6.0`)).default;
+  return (await import(`../${modo.modulo}?v=18.7.0`)).default;
 }
 const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
-const avatar = (j,gesto=-1) => conSvg("span", { class: "mini-av" }, svg(expresion(j.personaje,gesto), j.name).replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"'));
+const avatar = (j,gesto=-1) => retrato(j.personaje,j.name,gesto,"mini-av");
 // Conserva el botón y su foco. Solo se sustituye el retrato que cambió.
 function marcarPersona(boton, jugador, marcada, gesto) {
   if (boton.getAttribute("aria-pressed") === String(marcada)) return;
@@ -55,7 +54,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}
       return;
     }
     [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=18.6.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
+    if(modo.mesa)return await (await import("./mesa-ui.js?v=18.7.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
     utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
 
@@ -123,14 +122,14 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=18.6.0"), import("./rooms.js?v=18.6.0")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=18.7.0"), import("./rooms.js?v=18.7.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
     if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
     const modo = (await cargarModos()).find(m => m.id === meta.game);
     if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=18.6.0")).jugarMesa(app,codigo,modo,contexto);
+    if(modo.mesa)return await (await import("./mesa-online.js?v=18.7.0")).jugarMesa(app,codigo,modo,contexto);
     const [items, juego] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
     if (!contexto.vigente()) return;
     const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);
@@ -462,6 +461,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       const listo = f.respuestas[j.id] !== undefined;
       if (ficha.title && ficha.classList.contains("ready") === listo) continue;
       if (ficha.title) ficha.classList.toggle("acaba-voto", listo);
+      ficha.firstElementChild.replaceWith(avatar(j,listo ? 0 : 4));
       ficha.classList.toggle("ready", listo);
       ficha.title = j.name + (listo ? " ya respondió" : " sigue pensando");
       ficha.setAttribute("aria-label", ficha.title);
@@ -470,7 +470,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
   function presencia(f) {
     const grupo = el("div", { class: "presence", "aria-label": "Estado de respuestas" });
     for (const j of f.jugadores) {
-      if (j.online) grupo.append(el("span", { role: "img" }, avatar(j), el("small", {}, j.name)));
+      if (j.online) grupo.append(el("span", { role: "img" }, el("span"), el("small", {}, j.name)));
     }
     actualizarPresencia(grupo, f);
     return grupo;
@@ -537,7 +537,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     r.filas.forEach(fila => {
       const j = f.jugadores.find(x => x.id === fila.id);
       const i = el("i"); i.style.width = `${fila.votos / max * 100}%`;
-      filas.append(el("li", { class: "fila-voto" + (r.ganadores.includes(fila.id) ? " ganador" : "") }, avatar(j,r.ganadores.includes(fila.id)?5:-1), el("strong", { class: "nombre" }, j.name), el("div", { class: "barra-voto" }, i), el("span", { class: "cuenta-votos" }, String(fila.votos))));
+      filas.append(el("li", { class: "fila-voto" + (r.ganadores.includes(fila.id) ? " ganador" : "") }, avatar(j,r.ganadores.includes(fila.id)?3:fila.votos?2:1), el("strong", { class: "nombre" }, j.name), el("div", { class: "barra-voto" }, i), el("span", { class: "cuenta-votos" }, String(fila.votos))));
     });
     const ultima = f.q + 1 >= f.total;
     const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), el("p", { class: "titular", role: "status" }, juego.textos.titular(r, nombres)), filas];
@@ -579,7 +579,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     const tabla = el("ol",{class:"tabla-final"},...lista.map(e=>{
       const lugar = 1 + lista.findIndex(x=>x.votos===e.votos);
       return el("li",{class:lideres.includes(e)?"destacado":""},
-        el("b",{},e.votos ? String(lugar) : "–"),avatar(j(e.id)),
+        el("b",{},e.votos ? String(lugar) : "–"),avatar(j(e.id),lideres.includes(e)?5:1),
         el("strong",{},j(e.id).name),el("span",{},e.votos+(e.votos===1?" voto":" votos")));
     }));
     const detalle = el("details", { class: "resumen-rondas" }, el("summary", {}, "Qué dijo el grupo en cada pregunta"),
@@ -684,7 +684,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       partes.unshift(tarjeta);
       if (["texto","exito","pacto"].includes(evento.id)) {
         const tipo = evento.id === "pacto" ? 2 : evento.id === "texto" ? 0 : evento.suerte < .6 ? 0 : evento.suerte < .9 ? 1 : 2;
-        poderes ??= fetch("data/content/ruleta.json?v=18.6.0").then(r=>r.json()).catch(()=>null);
+        poderes ??= fetch("data/content/ruleta.json?v=18.7.0").then(r=>r.json()).catch(()=>null);
         poderes.then(datos => {
           const lista = datos?.niveles[nivel-1]?.[tipo]?.poderes;
           if (!lista || !tarjeta.isConnected) return;

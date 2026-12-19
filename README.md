@@ -54,8 +54,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.6.0
+## Novedades de la versión 18.7.0
 
-- Los doce juegos tienen efectos propios, desde el roce de las cartas hasta el lápiz y las falsas alarmas de Bomba.
-- Las votaciones ganan una cuenta atrás sonora, el dado rebota y la ruleta desacelera con clics.
-- Silenciar, cambiar de pantalla u ocultar la pestaña corta los sonidos pendientes. Sin música de fondo.
+- Los personajes reaccionan a bloqueos, robos acumulados y últimas cartas en Fiesta Cards.
+- Los indicadores de voto distinguen quién está pensando y quién respondió. Los marcadores celebran aciertos y victorias.
+- Las reacciones colectivas reúnen al grupo en pantalla. Con movimiento reducido se mantienen las expresiones sin animación.

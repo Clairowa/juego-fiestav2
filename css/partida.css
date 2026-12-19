@@ -607,7 +607,7 @@ button.ab-carta[aria-pressed="true"] {
     var(--sirena-azul)
   );
 }
-.estallido svg {
+.estallido > div:first-child > svg {
   width: min(36vw, 165px);
   filter: drop-shadow(0 6px var(--panel));
 }
@@ -630,13 +630,13 @@ button.ab-carta[aria-pressed="true"] {
       comboIn 0.3s ease-out,
       comboOut 0.3s 2s forwards;
   }
-  .estallido svg {
+  .estallido > div:first-child > svg {
     animation: comboPop 0.45s alternate infinite;
   }
-  .estallido[data-icon="1"] svg {
+  .estallido[data-icon="1"] > div:first-child > svg {
     animation: alarma 0.35s alternate infinite;
   }
-  .estallido[data-icon="6"] svg {
+  .estallido[data-icon="6"] > div:first-child > svg {
     animation: salpica 0.45s ease-out forwards;
   }
   @keyframes comboIn {

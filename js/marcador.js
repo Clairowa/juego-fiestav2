@@ -1,12 +1,19 @@
-import { el, conSvg } from "./dom.js?v=18.6.0";
-import { svg } from "./characters.js?v=18.6.0";
+import { el, conSvg } from "./dom.js?v=18.7.0";
+import { expresion, modes, gestoPuntos } from "./figuras.js?v=18.7.0";
+import { svg } from "./characters.js?v=18.7.0";
 
-export function retrato(personaje, nombre) {
-  return conSvg(
-    "span",
-    { class: "rostro-mini", "aria-hidden": "true" },
-    svg(personaje, nombre),
-  );
+// La cara cambia solo en la copia de presentación. Los accesorios se conservan.
+export function retrato(personaje, nombre, gesto="", clase="rostro-mini") {
+  const tipo = typeof gesto==="number" ? modes[gesto]?.[0] : gesto;
+  const k = tipo==="enfado" ? 3 : modes.findIndex(m=>m[0]===tipo);
+  let cara = svg(k<0 ? personaje : expresion(personaje,k),nombre);
+  const detalle = {
+    enfado:'<path d="M83 19q0 10-9 10m16-10q0 10 9 10M83 36q0-2-9-2m16 2q0-2 9-2" stroke="var(--red)" stroke-width="5" fill="none"/>',
+    fear:'<path d="M93 34q-15 21 0 21t0-21" fill="var(--celeste-local)" stroke-width="3"/>',
+    sad:'<path d="M38 69q-11 17 0 17t0-17" fill="var(--celeste-local)" stroke-width="2"/>'
+  }[tipo];
+  if (detalle) cara=cara.replace("</svg>",detalle+"</svg>");
+  return conSvg("span",{class:clase,"aria-hidden":"true","data-animo":tipo || null},cara);
 }
 export function celebrar(cantidad = 32, pausa = 60) {
   const lluvia = el("div", { class: "papelitos", "aria-hidden": "true" });
@@ -41,7 +48,7 @@ export function marcador(v, personajes, local) {
     activo,
     aciertos = [],
   } = v.panel;
-  const cara = (i) => retrato(personajes?.[local ? i : nombres[i]], nombres[i]);
+  const cara = (i,gesto) => retrato(personajes?.[local ? i : nombres[i]], nombres[i],gesto);
   const tablero = el("div", {
     class: "marcador " + tipo + (v.clock ? " compacto" : ""),
   });
@@ -66,7 +73,7 @@ export function marcador(v, personajes, local) {
       }
       if (!v.clock)
         for (const k of grupo)
-          cuadro.append(el("div", {}, cara(k), el("span", {}, nombres[k])));
+          cuadro.append(el("div", {}, cara(k,v.fin && valores[0]!==valores[1] ? (valores[i]>valores[1-i]?"win":"sad") : ""), el("span", {}, nombres[k])));
       cuadro.dataset.indice=i;
       tablero.append(cuadro);
     });
@@ -98,7 +105,7 @@ export function marcador(v, personajes, local) {
         el(
           "div",
           { class: "ficha-rol" },
-          cara(i),
+          cara(i,palabra?"shock":"sus"),
           el("strong", {}, nombres[i]),
         ),
       );
@@ -127,7 +134,7 @@ export function marcador(v, personajes, local) {
           String(1 + orden.findIndex((k) => valores[k] === valor)),
         ),
       );
-    fila.append(cara(i), el("strong", {}, nombres[i]));
+    fila.append(cara(i,gestoPuntos(v.panel,i,v.fin)), el("strong", {}, nombres[i]));
     if (acerto) fila.classList.add("sumo");
     if (acerto) fila.append(el("b", { class: "acierto" }, "+1"));
     if (vidas)

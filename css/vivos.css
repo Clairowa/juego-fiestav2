@@ -231,3 +231,44 @@ dialog.pase-edad {
   .nivel-adulto[aria-pressed=true] span::before {animation:activar-nivel .18s ease-out}
   @keyframes activar-nivel {from {transform:translateX(0)}}
 }
+
+/* Los gestos duran un instante. Las caras permanecen legibles sin movimiento. */
+.estallido .coro {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:4px;
+  max-width:min(94vw,480px); margin-top:12px; pointer-events:none;
+}
+.coro .eco { width:clamp(36px,13vw,64px); filter:drop-shadow(0 3px var(--linea)) }
+.coro .eco svg { width:100%; display:block }
+@media (max-height:440px) {
+  .estallido .coro { margin-top:4px }
+  .estallido .eco { width:33px }
+  #app .estallido > div:first-child > svg { width:22dvh }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-animo] > svg { transform-origin:50% 80% }
+  [data-animo="sus"] .ojitos, [data-animo="fear"] .ojitos {
+    animation:mirada-inquieta .8s ease-out 2;
+  }
+  [data-animo="enfado"] > svg { animation:protesta .48s ease-in-out 2 }
+  [data-animo="shock"] > svg { animation:fp-pop .32s both }
+  [data-animo="laugh"] > svg { animation:fp-jump .26s 3 }
+  [data-animo="sad"] > svg { animation:fp-droop .7s both }
+  [data-animo="cool"] > svg { animation:fp-lean .55s 2 }
+  [data-animo="win"] > svg { animation:fp-jump .42s 2 }
+  [data-animo="fear"] > svg { animation:fp-shake .14s 4 }
+  .coro .eco { animation:ola-grupo .62s var(--demora) both }
+  .coro .eco > svg, .fila-mesa [data-animo] > svg { animation-delay:var(--demora,0s) }
+  @keyframes mirada-inquieta {
+    20%,38% { transform:translateX(-3px) }
+    60%,78% { transform:translateX(3px) }
+  }
+  @keyframes protesta {
+    25% { transform:rotate(-10deg) scale(1.1) }
+    55% { transform:rotate(9deg) scale(1.06) }
+    80% { transform:rotate(-4deg) }
+  }
+  @keyframes ola-grupo {
+    from { opacity:0; transform:translateY(15px) scale(.7) }
+    52% { opacity:1; transform:translateY(-8px) }
+  }
+}

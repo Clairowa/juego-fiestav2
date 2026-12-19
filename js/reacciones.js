@@ -1,7 +1,11 @@
-import { alarma } from "./ciclo.js?v=18.6.0";
-import { el, conSvg } from "./dom.js?v=18.6.0";
-import { svg } from "./characters.js?v=18.6.0";
+import { alarma } from "./ciclo.js?v=18.7.0";
+import { el, conSvg } from "./dom.js?v=18.7.0";
+import { svg } from "./characters.js?v=18.7.0";
 
+import { retrato } from "./marcador.js?v=18.7.0";
+import { expresion, modes } from "./figuras.js?v=18.7.0";
+
+const gestos = ["laugh","shock","cool","fear","win","sus","sad","win","sus","wave","shock","cool"];
 const arte = [
   [
     "Payaso",
@@ -217,14 +221,22 @@ export function instalar({
               textos.length
           ];
         show.dataset.icon = ganador;
-        show.replaceChildren(icono(ganador), el("strong", {}, texto));
+        // Reacciona todo el grupo activo, sin identificar quién votó qué.
+        const coro = el("div",{class:"coro","aria-hidden":"true"});
+        for (const persona of lista) {
+          if (persona.online === false || !persona.personaje) continue;
+          const cara = retrato(persona.personaje, persona.name, gestos[ganador], "eco");
+          cara.style.setProperty("--demora",coro.childElementCount*35+"ms");
+          coro.append(cara);
+        }
+        show.replaceChildren(icono(ganador), el("strong", {}, texto), coro);
         show.hidden = false;
         window.fiestaSound?.play("combo" + ganador);
-        despues(show, 2300, () => (show.hidden = true));
+        despues(show, 2300, () => { show.hidden = true; show.replaceChildren(); });
       }
     } else if (!document.hidden) {
       const g = el("span", {}, icono(icon), el("small", {}, nombre));
-      if (j.personaje) g.prepend(conSvg("div", {}, svg(j.personaje, j.name)));
+      if (j.personaje) g.prepend(conSvg("div", {}, svg(expresion(j.personaje,modes.findIndex(m=>m[0]===gestos[icon])), j.name)));
       if (capa.childElementCount >= 3) {
         cancelar(capa.firstChild);
         capa.firstChild.remove();

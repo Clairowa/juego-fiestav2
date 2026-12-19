@@ -1,18 +1,18 @@
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.6.0";
-import { podioVivo } from "./podio.js?v=18.6.0";
-import { compartir, podio } from "./resumen.js?v=18.6.0";
-import { cargarEventos } from "./dinamica.js?v=18.6.0";
-import { prepararEventos } from "./eventos-mesa.js?v=18.6.0";
-import { insignia } from "./insignias.js?v=18.6.0";
-import { efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=18.6.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=18.6.0";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.6.0";
-import { el, conSvg } from "./dom.js?v=18.6.0";
-import { svg } from "./characters.js?v=18.6.0";
-import { ir, regresar } from "./navigation.js?v=18.6.0";
-import { crear, mover, pantalla } from "./mesa.js?v=18.6.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.6.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.6.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.7.0";
+import { podioVivo } from "./podio.js?v=18.7.0";
+import { compartir, podio } from "./resumen.js?v=18.7.0";
+import { cargarEventos } from "./dinamica.js?v=18.7.0";
+import { prepararEventos } from "./eventos-mesa.js?v=18.7.0";
+import { insignia } from "./insignias.js?v=18.7.0";
+import { efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=18.7.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=18.7.0";
+import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.7.0";
+import { el, conSvg } from "./dom.js?v=18.7.0";
+import { svg } from "./characters.js?v=18.7.0";
+import { ir, regresar } from "./navigation.js?v=18.7.0";
+import { crear, mover, pantalla } from "./mesa.js?v=18.7.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.7.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.7.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -147,7 +147,7 @@ export function interfaz(
     top.dataset.gesto = modes[gesto]?.[0] || "normal";
     if ((face || v.fase === "bomba") && !v.fin)
       top.lastChild.prepend(
-        conSvg("span", { class: "turn-avatar" }, svg(expresion(face,gesto), v.name)),
+        retrato(face,v.name,gesto,"turn-avatar"),
       );
     if (!v.fin) {
       volver.setAttribute("aria-label", volver.textContent);
@@ -392,7 +392,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=18.6.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=18.7.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

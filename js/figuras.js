@@ -1,5 +1,5 @@
-import { cast, colors, decode, encode, palettes, portrait } from "./portrait.js?v=18.6.0";
-import { desdeSala } from "./characters.js?v=18.6.0";
+import { cast, colors, decode, encode, palettes, portrait } from "./portrait.js?v=18.7.0";
+import { desdeSala } from "./characters.js?v=18.7.0";
 
 export const modes=[
  ['wave','Saludo',1,0,'¡Holaaa!'],['laugh','Risa',2,6,'JAJA'],['shock','Sorpresa',4,4,'¡¿Qué?!'],
@@ -68,4 +68,32 @@ export function gestoMesa(juego, vista) {
   if (fase === "revela" || fase === "identidad" || fase === "cuadro") return 2;
   if (fase === "listo") return 0;
   return -1;
+}
+
+// Los asientos se calculan con el descarte y los recuentos que ya ve la sala.
+export function gestoCartas(anterior, mesa, i) {
+  const activo = i === mesa.turn;
+  if (activo && mesa.debt) return mesa.debt >= 5 ? "enfado" : "fear";
+  if (anterior?.match === mesa.match && anterior.seq + 1 === mesa.seq &&
+      anterior.people.length === mesa.people.length) {
+    if (mesa.counts[i] > anterior.counts[i]) return anterior.debt ? "sad" : "shock";
+    if (mesa.top.id !== anterior.top.id) {
+      if (mesa.top.valor === "bloqueo" &&
+          i === (anterior.turn + anterior.direction + mesa.people.length) % mesa.people.length)
+        return "shock";
+      if (i === anterior.turn && mesa.debt) return "laugh";
+      if (mesa.top.valor === "giro" && !activo) return "sus";
+    }
+  }
+  if (mesa.counts[i] === 1) return "cool";
+  return activo ? "sus" : "";
+}
+
+export function gestoPuntos(panel, i, fin) {
+  const {valores, aciertos, nombres, tipo} = panel;
+  if (aciertos?.includes(nombres[i])) return "win";
+  if (tipo === "vidas" && valores[i] === 0) return "sad";
+  if (fin && !valores.every(n=>n===valores[0]))
+    return valores[i] === Math.max(...valores) ? "win" : "sad";
+  return tipo === "vidas" && valores[i] === 1 ? "fear" : "";
 }
