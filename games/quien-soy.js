@@ -1,4 +1,4 @@
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=18.2.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=18.3.0";
 function vista(s) {
   const nombre=s.names[s.i];
   if (s.phase==="inicio") return {title:"¿Quién pone las identidades?",buttons:["Al azar","Entre amigos"]};
@@ -10,7 +10,7 @@ function vista(s) {
     buttons:["Empezar 60 s"]};
   const identidad=s.elegida || carta(s);
   if (s.phase==="identidad") return {title:"Era "+identidad,note:s.resultado,panel:panel(s),buttons:["Continuar"]};
-  return {title:s.online ? "¿Quién soy?" : identidad, privado:s.online, publico:identidad+" · Responde sí o no.",
+  return {title:s.online ? "¿Quién soy?" : identidad, privado:s.online, tituloPublico:identidad, publico:"Responde sí o no.",
     note:s.online ? "Haz preguntas de sí o no por voz." : "Responde sí o no.",clock:s.end,duracion:60,
     buttons:["Adiviné","Pasar"]};
 }

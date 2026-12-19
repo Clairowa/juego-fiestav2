@@ -1810,3 +1810,89 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 @media (prefers-reduced-motion:no-preference) {
   .rol-secreto.visible strong, .protagonista svg { animation:repartir .23s ease-out }
 }
+
+/* Fiesta Express */
+.mesa-fiesta:is([data-fase="actuar"],[data-fase="preguntar"],[data-fase="dibujar"]) .mesa-carta {
+  background:none;
+  border:none;
+  box-shadow:none;
+  padding:0;
+}
+.mesa-fiesta:is([data-fase="actuar"],[data-fase="preguntar"]) .mesa-acciones {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.mesa-fiesta:is([data-fase="actuar"],[data-fase="preguntar"],[data-fase="dibujar"]) .mesa-acciones .play {
+  background:var(--mint);
+  color:var(--sobre-color);
+}
+.mesa-fiesta:is([data-fase="actuar"],[data-fase="preguntar"]) .mesa-acciones .sec {
+  background:var(--red);
+  color:var(--sobre-color);
+}
+.mesa-fiesta[data-fase="actuar"] .mesa-carta h1 {
+  display:grid;
+  align-items:center;
+  min-height:clamp(148px,29dvh,290px);
+  font:clamp(38px,11vw,65px)/1.04 var(--title);
+  text-transform:uppercase;
+  text-wrap:balance;
+  margin:6px 0;
+  user-select:none;
+}
+.mesa-fiesta:is([data-fase="actuar"],[data-fase="preguntar"]) .mesa-carta p,
+.mesa-fiesta[data-fase="dibujar"] .mesa-carta h1 {
+  background:var(--panel);
+  color:var(--texto);
+  border:var(--edge);
+  border-radius:15px;
+  font:clamp(17px,4.7vw,22px)/1.2 var(--title);
+  box-shadow:var(--lift);
+  margin:10px auto;
+  padding:9px;
+}
+.mesa-fiesta[data-fase="actuar"] .mesa-carta button { font-size:16px; margin:4px 0 }
+.mesa-fiesta[data-fase="preguntar"] .mesa-carta h1 {
+  position:relative;
+  z-index:1;
+  rotate:-3deg;
+  background:var(--sun);
+  color:var(--sobre-color);
+  border:var(--edge);
+  box-shadow:var(--lift);
+  border-radius:15px;
+  width:fit-content;
+  min-width:56%;
+  max-width:95%;
+  margin:16px auto 0;
+  padding:8px 14px;
+  font:clamp(30px,8vw,48px)/1.06 var(--title);
+}
+.personaje-incognito { width:clamp(105px,22dvh,170px); margin:-30px auto 0 }
+.mesa-fiesta[data-fase="dibujar"] .papel {
+  background-image:radial-gradient(color-mix(in srgb,var(--texto) 16%,transparent) 1px,transparent 1px);
+  background-size:15px 15px;
+  box-shadow:var(--lift);
+}
+.mesa-fiesta .paleta { gap:9px; margin:14px auto 6px }
+.mesa-fiesta .paleta button { width:clamp(42px,12vw,50px); line-height:1; box-shadow:0 2px var(--linea) }
+.mesa-fiesta .paleta [aria-pressed=true] { outline-offset:2px }
+.pista-dibujo { display:flex; flex-wrap:nowrap; justify-content:center; gap:2px; margin:6px 0; min-height:29px }
+.pista-dibujo:empty::before { content:"Primera pista a los 40 s restantes"; font-weight:800; font-size:13px; align-self:center }
+.pista-dibujo span {
+  background:var(--panel);
+  border:var(--edge);
+  border-radius:6px;
+  font:18px/1.35 var(--title);
+  width:21px;
+  text-transform:uppercase;
+}
+@media (orientation:landscape) and (max-height:530px) {
+  #app .mesa-fiesta[data-fase="actuar"] .mesa-carta h1 { min-height:30dvh; font-size:clamp(30px,8vw,60px) }
+  #app .mesa-fiesta[data-fase="preguntar"] .mesa-carta h1 { margin:8px auto 0; font-size:clamp(26px,6vw,44px) }
+  .personaje-incognito { width:32dvh; margin-top:-20px }
+  .mesa-fiesta .paleta { gap:5px }
+  #app .mesa-fiesta .mesa-carta:has(.pista-dibujo) .papel { width:min(100%,calc((100dvh - 205px)*1.33)) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .personaje-incognito, .pista-dibujo span, .mesa-fiesta[data-fase="actuar"] h1 { animation:repartir .22s ease-out }
+}

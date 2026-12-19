@@ -1,18 +1,18 @@
-import { expresion, ganadores } from "./figuras.js?v=18.2.0";
-import { podioVivo } from "./podio.js?v=18.2.0";
-import { compartir, podio } from "./resumen.js?v=18.2.0";
-import { cargarEventos } from "./dinamica.js?v=18.2.0";
-import { prepararEventos } from "./eventos-mesa.js?v=18.2.0";
-import { insignia } from "./insignias.js?v=18.2.0";
-import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.2.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=18.2.0";
-import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.2.0";
-import { el, conSvg } from "./dom.js?v=18.2.0";
-import { svg } from "./characters.js?v=18.2.0";
-import { ir, regresar } from "./navigation.js?v=18.2.0";
-import { crear, mover, pantalla } from "./mesa.js?v=18.2.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.2.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.2.0";
+import { expresion, figure, ganadores } from "./figuras.js?v=18.3.0";
+import { podioVivo } from "./podio.js?v=18.3.0";
+import { compartir, podio } from "./resumen.js?v=18.3.0";
+import { cargarEventos } from "./dinamica.js?v=18.3.0";
+import { prepararEventos } from "./eventos-mesa.js?v=18.3.0";
+import { insignia } from "./insignias.js?v=18.3.0";
+import { efectosMesa, mostrarTiempo } from "./mesa-efectos.js?v=18.3.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=18.3.0";
+import { marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.3.0";
+import { el, conSvg } from "./dom.js?v=18.3.0";
+import { svg } from "./characters.js?v=18.3.0";
+import { ir, regresar } from "./navigation.js?v=18.3.0";
+import { crear, mover, pantalla } from "./mesa.js?v=18.3.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.3.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.3.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -70,11 +70,9 @@ export function interfaz(
     class: "tarjeta ancho mesa",
     style: "--mesa:" + modo.color,
   });
-  if (["el-impostor","bomba-de-palabras","cuanto-me-conoces","palabra-prohibida"].includes(modo.id)) {
-    box.classList.add("mesa-fiesta");
-    app.style.setProperty("--juego-base", modo.color);
-    contexto.alSalir(() => app.style.removeProperty("--juego-base"));
-  }
+  box.classList.add("mesa-fiesta");
+  app.style.setProperty("--juego-base", modo.color);
+  contexto.alSalir(() => app.style.removeProperty("--juego-base"));
   app.replaceChildren(box);
   const reloj = alarma(ahora);
   let dibujo, quitarGesto;
@@ -212,6 +210,12 @@ export function interfaz(
       { class: "mesa-carta" },
       el("h1", {}, v.title),
     );
+    if (v.fase === "preguntar") {
+      const figura = conSvg("div", {class:"personaje-incognito"}, figure(face, 4));
+      const identidad = tarjeta.querySelector("h1");
+      if (v.actor && !local) identidad.textContent = "???";
+      identidad.after(figura);
+    }
     if (v.protagonista && v.actor) {
       const personaje = personajes?.[local ? v.sobre : v.protagonista];
       const quien = el("div", {class:"protagonista"}, el("strong", {}, "Sobre " + v.protagonista));
@@ -311,7 +315,9 @@ export function interfaz(
         if (accion === 0) b.classList.add("acertar");
         if (accion === 1) b.classList.add("anular");
       }
-      acciones.append(b);
+      // El orden visual y de teclado sigue el sentido del gesto.
+      if (v.fase === "actuar" && a === 1) acciones.prepend(b);
+      else acciones.append(b);
     });
     if(v.actor && v.fase==="actuar") quitarGesto=juego.gestos(tarjeta,pulsar);
     box.append(acciones, aviso);
@@ -347,7 +353,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=18.2.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=18.3.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

@@ -1,5 +1,5 @@
-import { eventoMesa } from "./eventos-mesa.js?v=18.2.0";
-import { barajar, elegirOrden } from "./content-manager.js?v=18.2.0";
+import { eventoMesa } from "./eventos-mesa.js?v=18.3.0";
+import { barajar, elegirOrden } from "./content-manager.js?v=18.3.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -36,7 +36,7 @@ export function pantalla(j, s, yo = s.i) {
     turn: v.ocultarTurno ? null : s.i,
     name: v.ocultarTurno ? "Respuesta anónima" : s.names[s.i],
     fin: s.phase === "fin",
-    title: visible ? v.title : v.ocultarTurno ? "¿De quién es?" : "Turno privado",
+    title: visible ? v.title : v.ocultarTurno ? "¿De quién es?" : v.tituloPublico ?? "Turno privado",
     note: visible ? v.note : v.publico,
     buttons: actor ? v.buttons : [],
     campo: actor ? v.campo : null,

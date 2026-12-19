@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { crear, mover, pantalla } from "../js/mesa.js?v=18.2.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=18.2.0";
-import mimos from "../games/charadas.js?v=18.2.0";
-import dibujo from "../games/dibuja-y-adivina.js?v=18.2.0";
-import quien from "../games/quien-soy.js?v=18.2.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=18.3.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=18.3.0";
+import mimos from "../games/charadas.js?v=18.3.0";
+import dibujo from "../games/dibuja-y-adivina.js?v=18.3.0";
+import quien from "../games/quien-soy.js?v=18.3.0";
 
 function partida(j,n=2,online=true) {
   const nombres=Array.from({length:n},(_,i)=>"J"+i);
@@ -86,4 +86,28 @@ test("Pistas y puntos respetan los límites de 20, 40 y 60 segundos",()=>{
     assert.equal(dibujo.vista(s).pistas.length,2);
     assert.equal(jugar(0,"",ms).points[0],puntos);
   }
+});
+
+test("La tarjeta de la frente oculta la identidad a quien adivina", () => {
+  const jugar = partida(quien, 3);
+  jugar(1);
+  jugar(0, "La reina del karaoke");
+  const s = jugar(0);
+  assert.equal(pantalla(quien, s, s.i).title, "¿Quién soy?");
+  for (const i of [1, 2]) {
+    const vista = pantalla(quien, s, i);
+    assert.equal(vista.title, "La reina del karaoke");
+    assert.deepEqual(vista.buttons, []);
+  }
+});
+
+test("Las casillas del lienzo reciben solo la longitud y la inicial como pistas", () => {
+  const jugar = partida(dibujo);
+  jugar(0);
+  jugar(0);
+  const s = jugar(1);
+  const palabra = pantalla(dibujo, s).title;
+  const invitado = pantalla(dibujo, s, 1);
+  assert.deepEqual(invitado.pistas, [palabra.length, palabra[0]]);
+  assert.ok(!JSON.stringify(invitado).includes(palabra));
 });

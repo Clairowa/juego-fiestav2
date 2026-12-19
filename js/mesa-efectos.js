@@ -1,7 +1,7 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=18.2.0";
-import { celebrar } from "./marcador.js?v=18.2.0";
+import { el } from "./dom.js?v=18.3.0";
+import { celebrar } from "./marcador.js?v=18.3.0";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";
@@ -28,6 +28,8 @@ export function mostrarTiempo(tarjeta, v, reloj, ahora) {
   const inicio = fin - (v.duracion || 45)*1000;
   const barra = el("div", { class: "tiempo-mesa", "aria-hidden": "true" }, el("i", {}));
   const contador = el("strong", { class: "chip suave" });
+  const pista = v.pistas && el("div", {class:"pista-dibujo", role:"status"});
+  if (pista) tarjeta.append(pista);
   tarjeta.prepend(contador, barra);
   barra.style.setProperty("--duracion", (fin - inicio) + "ms");
   barra.style.setProperty("--desfase", Math.min(0, inicio - ahora()) + "ms");
@@ -35,7 +37,20 @@ export function mostrarTiempo(tarjeta, v, reloj, ahora) {
     const t = ahora();
     const segundos = Math.max(0, Math.ceil((fin - t) / 1000));
     contador.textContent = segundos + " s";
-    if (v.pistas && segundos <= 40) contador.textContent += " · " + v.pistas[segundos<=20 ? 1 : 0];
+    if (pista && segundos <= 40) {
+      const [total, inicial] = v.pistas;
+      const etapa = segundos <= 20 ? "inicial" : "cantidad";
+      if (pista.dataset.etapa !== etapa) {
+        pista.dataset.etapa = etapa;
+        pista.setAttribute("aria-label", total + " letras y espacios" +
+          (etapa === "inicial" ? " · Empieza con " + inicial : ""));
+        for (let i = 0; i < total; i++) {
+          const letra = i === 0 && etapa === "inicial" ? inicial : "_";
+          if (pista.children[i]) pista.children[i].textContent = letra;
+          else pista.append(el("span", {"aria-hidden":"true"}, letra));
+        }
+      }
+    }
     tarjeta.classList.toggle("urgente", segundos <= 10);
     barra.style.setProperty("--restante", progreso(inicio, fin, t));
     if (segundos) reloj.hasta(fin - (segundos - 1) * 1000, tick);
