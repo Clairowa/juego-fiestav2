@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=18.8.0";
+import { el } from "./dom.js?v=18.9.0";
 
 // La imagen solo recibe los rótulos finales elegidos para compartir.
 export function podio(panel) {
@@ -13,7 +13,7 @@ export function compartir(juego,titulo,filas=[]) {
   b.onclick=async()=>{
     b.disabled=true;
     try {
-      const { tarjeta }=await import("./tarjeta-final.js?v=18.8.0");
+      const { tarjeta }=await import("./tarjeta-final.js?v=18.9.0");
       if(b.isConnected) tarjeta(juego,titulo,filas.slice(0,3));
     } catch { b.textContent="Reintentar resumen"; }
     finally { b.disabled=false; }

@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 18.9.0 — Resumen de la noche
+- Los doce juegos reúnen resultados y premios al terminar cada partida con el mismo grupo.
+- Se puede revisar, guardar y compartir una imagen con hasta tres premios.
+- El resumen se guarda por pestaña y se puede borrar con «Cerrar la noche».
+
 ## 18.8.0 — Sorpresas por juego
 - Hay 16 eventos nuevos y 54 en total. La guía indica en qué modalidad y situación aparece cada uno.
 - Charadas, Dibuja y adivina y ¿Quién soy? estrenan sorpresas al cerrar el turno.

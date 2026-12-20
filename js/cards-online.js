@@ -5,8 +5,8 @@ import {
   update,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=18.8.0";
-import * as S from "./rooms.js?v=18.8.0";
+import { getDb, getUid } from "./firebase.js?v=18.9.0";
+import * as S from "./rooms.js?v=18.9.0";
 import {
   nueva,
   vistas,
@@ -16,7 +16,7 @@ import {
   decode,
   encode,
   GAME,
-} from "./cards-protocol.js?v=18.8.0";
+} from "./cards-protocol.js?v=18.9.0";
 const path = (codigo, s = "") =>
   ref(getDb(), "rooms/" + codigo + (s ? "/" + s : ""));
 // .info es un nodo local del SDK; no se consulta con get() al servidor.

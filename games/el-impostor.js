@@ -1,11 +1,12 @@
-import { limpia, azar } from "../js/mesa.js?v=18.8.0";
+import { limpia, azar } from "../js/mesa.js?v=18.9.0";
 function candidatos(s) {
   return s.pool.filter((i) => i !== s.i);
 }
 function arranca(s, phase) {
   Object.assign(s, { phase, i: 0, votes: [] });
 }
-function terminar(s, msg) {
+function terminar(s, msg, grupoGano=false) {
+  s.grupoGano = grupoGano;
   s.phase = "fin";
   s.result = msg;
   s.i = 0;
@@ -85,7 +86,9 @@ export function vista(s) {
     case "fin":
       return {
         title: s.result,
-        panel: { tipo: "revelacion", indices: spies, palabra: card.text },
+        panel: { tipo: "revelacion", indices: spies, palabra: card.text,
+          ganadores: spies.length===n.length ? [] :
+            n.flatMap((_,i)=>spies.includes(i)!==s.grupoGano ? [i] : []) },
       };
   }
 }
@@ -164,14 +167,11 @@ export function actuar(s, a, text) {
       s.phase = "adivina";
       break;
     }
-    case "adivina":
-      terminar(
-        s,
-        !a && limpia(text) === limpia(s.deck[0].text)
-          ? "¡Acierto! Gana el bando impostor"
-          : "¡Gana el grupo!",
-      );
+    case "adivina": {
+      const acierto = !a && limpia(text) === limpia(s.deck[0].text);
+      terminar(s, acierto ? "¡Acierto! Gana el bando impostor" : "¡Gana el grupo!", !acierto);
       break;
+    }
   }
 }
 export default { vista, actuar };

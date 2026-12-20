@@ -73,3 +73,9 @@ En los cuatro juegos de preguntas la mayoría es más de la mitad de los jugador
 Los 54 eventos de `data/content/eventos.json` tienen condición, probabilidad y una frase por intensidad. La regla habitual es 30 %, 20 %, 10 % o 5 % al cumplir la condición. El traidor tiene 25 % cuando hay un único sí y todos respondieron. Entre dos eventos deben avanzar al menos tres rondas. En Verdad o reto se cuentan vueltas completas y las rachas se basan en elecciones, porque el juego no exige demostrar que se completó el reto. Los desempates son sociales y no cambian el marcador.
 
 En las encuestas, la pantalla solo muestra cuántos han votado. Una negativa, un voto ausente o un fallo al confirmar impiden revelar. En local, quien registró las respuestas ya las conoce. En línea, los votos de la pregunta original siguen siendo técnicamente legibles para los participantes. Ver [reglas de Firebase](../firebase/README.md).
+
+## Resumen de la noche
+
+Cada pestaña conserva en memoria y, si se permite, en `sessionStorage`, un resumen local y otro en línea. Cambiar de sala o de integrantes inicia otra cuenta en esa modalidad. No guarda cartas, roles, dibujos ni respuestas individuales. Si se pierde la conexión durante un final, hay que volver antes de que la sala pase al siguiente juego para que ese dispositivo lo cuente.
+
+Los juegos con ganador suman una victoria a cada integrante del bando o equipo ganador. Si todos empatan, nadie suma. ¿Quién es más probable? acumula votos y Verdad o reto cuenta retos elegidos. Las unanimidades de Yo nunca nunca y A o B requieren que responda todo el grupo. A o B también cuenta empates. La tarjeta compartida muestra hasta tres premios y siempre se revisa antes de enviarla.

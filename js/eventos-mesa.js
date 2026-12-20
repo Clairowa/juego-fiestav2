@@ -1,6 +1,6 @@
 // Solo el motor local o anfitrión detecta condiciones. Se publica el ID, nunca
 // el historial de predicciones, el reparto de roles ni la carta en curso.
-import { muestra, cargarEventos } from "./dinamica.js?v=18.8.0";
+import { muestra, cargarEventos } from "./dinamica.js?v=18.9.0";
 
 export async function prepararEventos(modo) {
   const catalogo = await cargarEventos();

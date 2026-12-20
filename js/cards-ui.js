@@ -1,21 +1,22 @@
-import { podioVivo } from "./podio.js?v=18.8.0";
-import { compartir } from "./resumen.js?v=18.8.0";
-import { barraSocial } from "./social.js?v=18.8.0";
-import { gestoCartas } from "./figuras.js?v=18.8.0";
-import { retrato } from "./marcador.js?v=18.8.0";
-import { el } from "./dom.js?v=18.8.0";
-import { desdeSala } from "./characters.js?v=18.8.0";
-import { ir } from "./navigation.js?v=18.8.0";
-import { olvidarSala } from "./state.js?v=18.8.0";
-import * as S from "./rooms.js?v=18.8.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.8.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=18.8.0";
+import { resumenNoche } from "./noche.js?v=18.9.0";
+import { podioVivo } from "./podio.js?v=18.9.0";
+import { compartir } from "./resumen.js?v=18.9.0";
+import { barraSocial } from "./social.js?v=18.9.0";
+import { gestoCartas } from "./figuras.js?v=18.9.0";
+import { retrato } from "./marcador.js?v=18.9.0";
+import { el } from "./dom.js?v=18.9.0";
+import { desdeSala } from "./characters.js?v=18.9.0";
+import { ir } from "./navigation.js?v=18.9.0";
+import { olvidarSala } from "./state.js?v=18.9.0";
+import * as S from "./rooms.js?v=18.9.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.9.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=18.9.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
-import { sonidoCartas } from "./cards-protocol.js?v=18.8.0";
-import { resultadoShot } from "./shot.js?v=18.8.0";
-import { cargarEventos, eventoCartas } from "./dinamica.js?v=18.8.0";
-import { cartelEvento } from "./insignias.js?v=18.8.0";
-import { colores, jugable, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=18.8.0";
+import { sonidoCartas } from "./cards-protocol.js?v=18.9.0";
+import { resultadoShot } from "./shot.js?v=18.9.0";
+import { cargarEventos, eventoCartas } from "./dinamica.js?v=18.9.0";
+import { cartelEvento } from "./insignias.js?v=18.9.0";
+import { colores, jugable, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=18.9.0";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -104,7 +105,10 @@ export function pintarCards(app, { codigo }, ctx) {
       const titulo = "¡Ganó " + j.name + "!";
       stage.replaceChildren(node("h1","",titulo),
         podioVivo([{name:j.name,personaje:desdeSala(j.character)}]),
-        node("p","","Última carta"),carta(p.top),compartir("Fiesta Cards",titulo),
+        node("p","","Última carta"),carta(p.top),
+        resumenNoche({sala:codigo+"/"+room.meta.created,id:p.match,juego:GAME,
+          grupo:p.people.map((j,i)=>({nombre:j.name,personaje:desdeSala(j.character),gano:i===p.winner}))}),
+        compartir("Fiesta Cards",titulo),
         room.esAnfitrion ? btn("Volver a la sala",volver,"principal") : node("p","","Esperando al anfitrión…"));
       const ultima = stage.querySelector(".fc-card");
       cargarEventos().then(catalogo=>{

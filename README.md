@@ -45,6 +45,10 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 - En Yo nunca nunca y A o B, con cuatro o más personas, puede aparecer una encuesta para revelar nombres. Solo se muestran si todos aceptan, incluida la persona implicada. Hay cinco segundos en línea y cinco por persona en un solo celular. Dejar pasar el tiempo protege el secreto.
 - En ¿Quién es más probable?, **¡Defiéndete!** ofrece 20 segundos para explicar el resultado cuando hay una sola persona ganadora en una ronda habilitada.
 
+## Resumen de la noche
+
+Al terminar una partida, abre **Resumen de la noche** para ver los premios acumulados y compartir una imagen. Mantén la misma pestaña, modalidad y grupo de nombres. En línea, continúa en la misma sala. Cada dispositivo cuenta los finales que recibió. **Cerrar la noche** borra el resumen de esa modalidad en la pestaña.
+
 ## Cómo crece el juego
 
 Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](data/games.json) y los [mazos](data/content/) se editan por separado. Los juegos comparten navegación, perfiles y relojes. Cada pantalla carga sus recursos al abrirse y debe liberar sus efectos y escuchas al salir.
@@ -54,8 +58,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.8.0
+## Novedades de la versión 18.9.0
 
-- Hay 16 eventos nuevos y 54 en total. La guía indica en qué modalidad y situación aparece cada uno.
-- Charadas, Dibuja y adivina y ¿Quién soy? estrenan sorpresas al cerrar el turno.
-- En Fiesta Cards, el último descarte puede activar La última factura o Foto finish para toda la sala.
+- Los doce juegos reúnen resultados y premios al terminar cada partida con el mismo grupo.
+- Se puede revisar, guardar y compartir una imagen con hasta tres premios.
+- El resumen se guarda por pestaña y se puede borrar con «Cerrar la noche».
