@@ -510,3 +510,32 @@ input::placeholder {
 .ajustes-opciones.atajos { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
 .atajos .btn.sec { flex:1; font-size:16px; padding:7px 4px; min-width:44px; }
 .atajos .btn.sec[aria-pressed=true] { background:var(--sun); color:var(--sobre-color); }
+
+/* Preferencias del dispositivo */
+.preferencias { text-align:left }
+.preferencias :is(header,label) { display:flex; justify-content:space-between; align-items:center; gap:12px }
+.preferencias :is(h1,h2,.volver) { margin:0 }
+.preferencias > :is(section,details) {
+  background:var(--panel); color:var(--texto); padding:14px; border:var(--edge); border-radius:18px;
+  margin-top:16px; box-shadow:var(--lift);
+}
+.preferencias :is(h2,summary) { font:22px var(--title) }
+.preferencias :is(button,summary) { cursor:pointer }
+.preferencias .ajustes-opciones { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:6px; margin-top:12px }
+.preferencias .ajustes-opciones .btn {
+  display:flex; flex-direction:column; justify-content:center; min-width:0;
+  gap:2px; margin:0; padding:8px 2px; font:clamp(15px,4vw,18px) var(--title)
+}
+.preferencias .ico { display:block; width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2; margin:0 auto 4px }
+.preferencias p { font-size:14px; margin:14px 0 0 }
+.preferencias :is(.sonido-control,.escuchar) {
+  display:flex; align-items:center; justify-content:center; gap:6px; background:var(--bg);
+  color:var(--texto); border:var(--edge); border-radius:15px; min-height:44px; padding:6px 10px;
+  font:17px var(--title); box-shadow:0 2px var(--linea);
+}
+.preferencias .sonido-control .ico { margin:0 }
+.preferencias .sonido-control[aria-pressed="true"] { background:var(--mint); color:var(--sobre-color) }
+.preferencias label { margin-top:15px; font-weight:900 }
+.preferencias input[type="range"] { width:100%; margin:0; padding:0; min-height:44px; accent-color:var(--texto) }
+.preferencias .escuchar { width:100%; background:var(--sun); color:var(--sobre-color) }
+.preferencias .escuchar:disabled { opacity:.6; cursor:default }

@@ -813,7 +813,7 @@
       ],
       "intensity": 2,
       "type": "truth",
-      "text": "¿Qué es lo más impulsivo que hiciste por atracción?",
+      "text": "¿Qué detalle te hizo perder el interés en alguien en plena cita?",
       "active": true,
       "tema": "personalidad"
     },
@@ -1077,7 +1077,7 @@
       ],
       "intensity": 2,
       "type": "truth",
-      "text": "¿Qué situación te hizo querer desaparecer de la vergüenza?",
+      "text": "Si tu último coqueteo fuera una película, ¿qué título le pondrías?",
       "active": true,
       "tema": "creatividad"
     }

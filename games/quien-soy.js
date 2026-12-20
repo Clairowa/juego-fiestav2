@@ -1,4 +1,4 @@
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=18.9.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=19.0.0";
 function vista(s) {
   const nombre=s.names[s.i];
   if (s.phase==="inicio") return {title:"¿Quién pone las identidades?",buttons:["Al azar","Entre amigos"]};
@@ -38,4 +38,8 @@ function actuar(s,a,t,now) {
     case "identidad": s.pos++; delete s.elegida; avanzar(s); preparar(s); break;
   }
 }
-export default {vista,actuar,tiempo:s=>cerrar(s,false)};
+function ofrecidas(antes, s) {
+  return antes.phase==="listo" && s.phase==="preguntar" && !s.elegida
+    ? [s.deck[s.pos%s.deck.length]] : [];
+}
+export default {vista,actuar,ofrecidas,tiempo:s=>cerrar(s,false)};

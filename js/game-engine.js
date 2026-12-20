@@ -1,4 +1,4 @@
-import { alarma } from "./ciclo.js?v=18.9.0";
+import { alarma } from "./ciclo.js?v=19.0.0";
 // Motor general de juegos (Etapa 6): rondas, reloj, quién respondió y ranking. No sabe de Firebase ni de ningún juego concreto:
 // cada modo aporta sus reglas (games/<modo>.js) y cada modalidad su transporte (transport-online.js / transport-local.js).
 export const RONDAS_POR_DEFECTO = 10, RONDAS_MAX = 30;
@@ -17,10 +17,11 @@ export function listaNombres(ids, jugadores) {
   return n.length < 2 ? (n[0] || "") : `${n.slice(0, -1).join(", ")} y ${n[n.length - 1]}`;
 }
 
-// ¿Respondieron todos los que están en línea?
-export const todosRespondieron = (respuestas, jugadores) => {
-  const enLinea = jugadores.filter(j => j.online);
-  return enLinea.length > 0 && enLinea.every(j => respuestas && respuestas[j.id] !== undefined);
+// Un corte a mitad de la pregunta no equivale a abstenerse. Solo esperamos a
+// quienes estuvieron conectados en esta ronda y siguen perteneciendo a la sala.
+export const todosRespondieron = (respuestas, jugadores, vistos) => {
+  const grupo = jugadores.filter(j => j.online || vistos?.has(j.id));
+  return grupo.length > 0 && grupo.every(j => respuestas?.[j.id] !== undefined);
 };
 
 // historial: [{ q, item, respuestas }]. Suma los votos recibidos en todas las rondas y cuántas rondas ganó cada uno.
@@ -56,12 +57,20 @@ export function crearReloj({ finaliza, ahora, alTick, alTerminar, cada = 1000, p
 // Reintenta solo la misma ronda, sin escrituras simultáneas ni temporizadores al salir.
 export function crearRevelador(revelar, { espera = 3000, programar = setTimeout, cancelar = clearTimeout } = {}) {
   let foto, timer, intento, cerrado = false;
+  const vistos = new Set();
   const elegible = f => f && !f.error && f.fase === "pregunta" &&
-    (f.ahora() >= f.finaliza || (f.esAnfitrion && todosRespondieron(f.respuestas, f.jugadores)));
+    (f.ahora() >= f.finaliza || (f.esAnfitrion && todosRespondieron(f.respuestas, f.jugadores, vistos)));
   const limpiar = () => { if (timer != null) cancelar(timer); timer = null; };
   function revisar(f) {
     if (cerrado) return;
-    if (foto?.q !== f?.q || foto?.fase !== f?.fase) { limpiar(); intento = null; }
+    if (foto?.q !== f?.q || foto?.fase !== f?.fase || foto?.finaliza !== f?.finaliza) {
+      limpiar();
+      intento = null;
+      vistos.clear();
+    }
+    if (f?.fase === "pregunta") {
+      for (const j of f.jugadores || []) if (j.online) vistos.add(j.id);
+    }
     foto = f;
     if (!elegible(f) || timer != null || intento) return;
     const actual = { q: f.q }; intento = actual;

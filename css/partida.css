@@ -1992,7 +1992,7 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   margin:-19px 0 0; padding:43px 12px 14px; background:var(--pink);
   clip-path:polygon(0 38px,100% 0,100% 100%,0 100%);
 }
-#app .ab-partida[data-juego]:has(.ab-registro) .ab-cartas .ab-carta { min-height:106px }
+#app .ab-partida[data-juego]:has(.ab-registro) .ab-cartas .ab-carta { min-height:94px }
 #app .ab-partida .ab-cartas .ab-carta strong { font:clamp(19px,5.5vw,27px)/1.1 var(--title); overflow-wrap:anywhere }
 #app .ab-cartas .ab-carta[aria-pressed=true] strong { text-decoration:underline }
 #app .ab-cartas .ab-carta:focus-visible strong { outline:3px solid currentColor }
@@ -2108,3 +2108,46 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 .noche > p { padding:0 12px; font-size:14px; color:var(--suave) }
 #app .noche > button.btn { width:calc(100% - 24px); margin:4px 12px 12px; font-size:18px }
 #app .noche > .compartir-final { background:var(--mint); color:var(--sobre-color) }
+
+/* La galería final mantiene visibles el marcador y las acciones del grupo. */
+.album { display:grid; gap:10px; min-width:0; margin-top:12px }
+.album strong { font:21px var(--title); overflow-wrap:anywhere }
+.album > div { display:flex; gap:12px; align-items:center; justify-content:center }
+.album span { min-width:66px; font:19px var(--title); font-variant-numeric:tabular-nums }
+.album button {
+  background:var(--sun); color:var(--sobre-color); font:30px/1 var(--title);
+  border:var(--edge); border-radius:15px; box-shadow:var(--lift); width:48px; height:44px;
+}
+.album button:active { transform:translateY(2px); box-shadow:none }
+
+/* Grupos grandes. Conservar el espacio de los controles en móviles estrechos. */
+#app .partida[data-fase="pregunta"] .objetivos:has(> :nth-child(7)) {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:6px 4px; margin:9px 0; padding:8px 4px;
+  max-height:clamp(190px,39dvh,380px);
+}
+#app .objetivos:has(> :nth-child(7)) .objetivo .mini-av { width:clamp(40px,13vw,58px) }
+#app .objetivos:has(> :nth-child(7)) .objetivo strong { font-size:13px; padding:2px 4px; line-height:1.15 }
+#app .partida:has(.ab-registro) .pregunta-texto { min-height:0; margin-block:9px }
+#app .partida .ab-registro:has(> :nth-child(5)) { padding:5px 5px 8px; gap:8px }
+#app .partida .ab-jugador:has([aria-pressed=true]) { border-color:var(--linea); background:var(--mint); color:var(--sobre-color) }
+.ab-registro + .ab-conteo { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; min-height:35px }
+.pendiente-ab {
+  background:var(--panel); color:var(--texto); border:var(--edge); border-radius:15px;
+  box-shadow:0 2px var(--linea); min-height:36px; font:15px var(--title); padding:4px 8px
+}
+@media(min-width:350px) {
+  #app .ab-registro:has(> :nth-child(7)) {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    & .ab-jugador { display:grid; grid-template-columns:32px minmax(0,1fr); padding:4px 6px; gap:4px 6px }
+    & .mini-av { width:32px; height:32px }
+    & .ab-botones { grid-column:1/-1 }
+    & .ab-voto { flex:1; min-height:42px }
+  }
+}
+#app .presence .desconectado { opacity:1 }
+.presence .desconectado .mini-av { opacity:.45 }
+.presence .desconectado small::after {
+  content:"Sin red"; display:block; position:absolute; inset:12px 0 auto;
+  font:13px/18px var(--title); border-radius:10px; color:var(--sobre-color); background:var(--sun)
+}

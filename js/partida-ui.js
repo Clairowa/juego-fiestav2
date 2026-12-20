@@ -1,33 +1,19 @@
-import { resumenNoche, cifrasClasicas } from "./noche.js?v=18.9.0";
-import { figure } from "./figuras.js?v=18.9.0";
-import { podioVivo } from "./podio.js?v=18.9.0";
-import { compartir } from "./resumen.js?v=18.9.0";
-import { rarezas } from "./sorteo.js?v=18.9.0";
-import { avisoConsulta, consultar } from "./consulta.js?v=18.9.0";
-import { insignia, cartelEvento } from "./insignias.js?v=18.9.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=18.9.0";
-import { celebrar, retrato } from "./marcador.js?v=18.9.0";
-import {crearMisiones} from "./misiones.js?v=18.9.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=18.9.0";
-// Pantallas del juego (Etapa 6): elegir rondas, votar, resultados y ranking final, en las dos modalidades.
-// Este archivo no usa Firebase de forma directa: el transporte en línea se descarga solo al entrar a una partida en línea.
-import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=18.9.0";
-import { el, conSvg } from "./dom.js?v=18.9.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=18.9.0";
-import { estado, olvidarSala } from "./state.js?v=18.9.0";
-import { cargarModos } from "./catalog.js?v=18.9.0";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=18.9.0";
-import { crearTransporteLocal } from "./transport-local.js?v=18.9.0";
-import { explicarError } from "./connection-status.js?v=18.9.0";
-import { barraSocial } from "./social.js?v=18.9.0";
-import * as E from "./game-engine.js?v=18.9.0";
+import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.0.0";
+import { figure } from "./figuras.js?v=19.0.0";
+import { podioVivo } from "./podio.js?v=19.0.0";
+import { compartir } from "./resumen.js?v=19.0.0";
+import { rarezas } from "./sorteo.js?v=19.0.0";
+import { consultar } from "./consulta.js?v=19.0.0";
+import { insignia, cartelEvento } from "./insignias.js?v=19.0.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=19.0.0";
+import { celebrar, retrato } from "./marcador.js?v=19.0.0";
+import {crearMisiones} from "./misiones.js?v=19.0.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.0.0";
+import { el, conSvg } from "./dom.js?v=19.0.0";
+import { ir, alSalir } from "./navigation.js?v=19.0.0";
+import { barraSocial } from "./social.js?v=19.0.0";
+import * as E from "./game-engine.js?v=19.0.0";
 
-let catalogoEventos;
-async function cargarJuego(modo) {
-  cargarEventos().then(datos => { catalogoEventos = datos; });
-  return (await import(`../${modo.modulo}?v=18.9.0`)).default;
-}
-const volver = (destino, datos, texto = "← Volver") => { const b = el("button", { type: "button", class: "volver" }, texto); b.addEventListener("click", () => regresar(destino, datos)); return b; };
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = (j,gesto=-1) => retrato(j.personaje,j.name,gesto,"mini-av");
 // Conserva el botón y su foco. Solo se sustituye el retrato que cambió.
@@ -36,127 +22,10 @@ function marcarPersona(boton, jugador, marcada, gesto) {
   boton.setAttribute("aria-pressed", String(marcada));
   boton.firstElementChild.replaceWith(avatar(jugador, marcada ? gesto : -1));
 }
-const tarjetaError = (app, titulo, texto, boton, alClic) => {
-  const b = el("button", { type: "button", class: "btn play" }, boton); b.addEventListener("click", alClic);
-  app.append(el("section", { class: "tarjeta", role: "alert" }, el("h1", {}, titulo), el("p", {}, texto), b));
-};
-
-/* ---------- Un solo celular: elegir rondas ---------- */
-export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia } = {}, contexto = { vigente: () => true }) {
-  const sesion = estado.local, caja = el("section", { class: "tarjeta" }, desdeGuia ? volver("local-jugadores", { juegoGuia: modoId }) : volver("catalogo", { modalidad: "local" }));
-  app.append(caja);
-  if (!sesion || sesion.jugadores.length < 2) { caja.append(el("h1", {}, "Faltan los jugadores"), el("p", {}, "Primero dinos quiénes juegan.")); return; }
-  let modo, todos, utiles, ajustes;
-  let actual = opciones();
-  try {
-    modo = (await cargarModos()).find(m => m.id === modoId);
-    if (!modo?.modalidades.includes("local")) {
-      caja.append(el("h1", {}, "Juego no disponible en un solo celular"));
-      return;
-    }
-    [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=18.9.0")).localMesa(app,modo,sesion.jugadores,todos,ajustes,contexto,desdeGuia);
-    utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
-  } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
-
-  if (!contexto.vigente()) return;
-  const porTurnos = modo.id === "verdad-o-reto";
-  const inicial = () => porTurnos ? 3 : E.rondasIniciales(capacidad(utiles));
-  let n = inicial();
-  const num = el("strong", { class: "num-rondas", "aria-live": "polite" }), menos = el("button", { type: "button", class: "icono", "aria-label": "Una ronda menos" }, "−"), mas = el("button", { type: "button", class: "icono", "aria-label": "Una ronda más" }, "+");
-  const rapidas=el("div");
-  const panel={}, controles = el("div"), cantidad = el("small");
-  const pintarSelector = () => {
-    controles.replaceChildren(selectorAjustes(ajustes, actual, true, nuevo => {
-      actual = nuevo;
-      utiles = mazoPartida(todos, { ...actual, jugadores: sesion.jugadores.length, modalidad: "local" });
-      n = inicial();
-      pintarSelector();
-      pintar();
-    }, modo.id,panel));
-  };
-  const pintar = () => {
-    n = capacidad(utiles) ? E.limitarRondas(n, capacidad(utiles)) : 0;
-    cantidad.textContent = capacidad(utiles) ? (porTurnos ? "" : "de " + capacidad(utiles) + " preguntas") : "No hay preguntas para esta combinación.";
-    empezar.disabled = iniciando || !capacidad(utiles); menos.disabled = n <= 1; mas.disabled = !capacidad(utiles) || n >= E.rondasMaximas(capacidad(utiles));
-    rapidas.replaceChildren(...(capacidad(utiles)?[atajosRondas(E.rondasMaximas(capacidad(utiles)),n,valor=>{n=valor;pintar();})]:[]));
-    num.textContent = String(n); menos.setAttribute("aria-disabled", String(n <= 1)); mas.setAttribute("aria-disabled", String(n >= E.rondasMaximas(capacidad(utiles)))); };
-  menos.addEventListener("click", () => { n = E.limitarRondas(n - 1, capacidad(utiles)); pintar(); });
-  mas.addEventListener("click", () => { n = E.limitarRondas(n + 1, capacidad(utiles)); pintar(); });
-  let iniciando = false;
-  const empezar = el("button", { type: "button", class: "btn play" }, "Empezar");
-  empezar.addEventListener("click", async () => {
-    if (!capacidad(utiles) || iniciando || !(await confirmarGrupo(actual,contexto))) return;
-    iniciando = true; empezar.disabled = true;
-    const elegibles = utiles, cantidad = porTurnos ? n * sesion.jugadores.length : n;
-    try {
-      const juego = await cargarJuego(modo);
-      if (!contexto.vigente()) return;
-      await iniciarConMazo(elegibles, cantidad, orden => {
-        if (!contexto.vigente()) throw new Error("Pantalla cerrada");
-        sesion.partida = { intensidad:actual.intensidad, modoId, modo, juego, todos: elegibles, n: cantidad, transporte: crearTransporteLocal({ items: orden, jugadores: sesion.jugadores, juego }) };
-      });
-      if (contexto.vigente()) ir("partida-local", { modo: modoId });
-    } catch (err) { console.error(err); iniciando = false; pintar(); }
-  });
-  pintarSelector();
-  pintar();
-  caja.classList.add("preparacion");
-  caja.append(el("h1", {}, modo.nombre), el("details",{class:"grupo-local"},
-    el("summary",{},sesion.jugadores.length+" jugadores"),el("p",{},sesion.jugadores.map(j => j.nombre).join(", "))),
-    ...(["yo-nunca-nunca","a-o-b"].includes(modoId) && sesion.jugadores.length >= 4
-      ? [el("small",{},avisoConsulta+" Pasen el celular para votar. Quien anota ya conoce las respuestas.")] : []),
-    controles, el("div", { class: "rondas" }, el("span", {}, "Rondas"), menos, num, mas, cantidad), rapidas, el("div",{class:"pie-inicio"},empezar));
-}
-
-/* ---------- Un solo celular: la partida ---------- */
-export function pintarPartidaLocal(app, { modo: modoId } = {}, contexto = { vigente: () => true, alSalir }) {
-  const p = estado.local && estado.local.partida;
-  if (!p || p.modoId !== modoId) return tarjetaError(app, "No encontramos la partida", "Elige el modo otra vez para empezar.", "Elegir un modo", () => ir("catalogo", { modalidad: "local" }));
-  const salir = () => { estado.local.partida = null; ir("menu"); };
-  montar({ app, transporte: p.transporte, juego: p.juego, modo: p.modo, contexto, acciones: { intensidad:p.intensidad, terminar: salir, salirMenu: salir, otraVez: async () => (await confirmarGrupo({ intensidad: p.todos.some(i => i.intensity === 3) ? 3 : 1 },contexto)) && iniciarConMazo(p.todos, p.n, orden => p.transporte.reiniciar(orden)) } });
-}
-
-/* ---------- En línea: la partida ---------- */
-export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vigente: () => true, alSalir }) {
-  const carga = el("section", { class: "tarjeta" }, el("div", { class: "spinner", "aria-hidden": "true" }), el("h1", { role: "status" }, "Entrando a la partida…"));
-  app.append(carga);
-  try {
-    let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=18.9.0"), import("./rooms.js?v=18.9.0")]); }
-    catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
-    const meta = await T.leerMeta(codigo);
-    if (!contexto.vigente()) return;
-    if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
-    const modo = (await cargarModos()).find(m => m.id === meta.game);
-    if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=18.9.0")).jugarMesa(app,codigo,modo,contexto,meta.created);
-    const [items, juego] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
-    if (!contexto.vigente()) return;
-    const transporte = await T.crearTransporteOnline(codigo, { items, juego }), relevo = S.vigilarRelevo(codigo);
-    if (!contexto.vigente()) return;
-    carga.remove();
-    montar({ app, transporte, juego, modo, contexto, acciones: {
-      consulta:T.consultaPrivada, misiones:T.canalMisiones(codigo), canal: S.canalReacciones?.(codigo), codigo,
-      rechazarAdultos: async () => {
-        await S.salirDeSala(codigo);
-        if (contexto.vigente()) ir("menu", {}, { reemplazar: true });
-      },
-      relevo, terminar: () => transporte.reiniciar(), otraVez: () => transporte.reiniciar(),
-      salirMenu: () => ir("menu"), alLobby: () => ir("lobby", { codigo }, { reemplazar: true }),
-      alSalir: motivo => { if (!contexto.vigente()) return; olvidarSala(); S.detenerPresencia(); ir("pronto", { titulo: motivo === "expulsado" ? "Saliste de la sala" : "La sala se cerró", texto: motivo === "expulsado" ? "El anfitrión te sacó de la sala." : "Ya no hay nadie en esa sala o no se puede abrir.", sinChip: true }); }
-    } });
-  } catch (err) {
-    if (!contexto.vigente()) return;
-    console.error("[Fiesta Party] Partida en línea:", err);
-    carga.remove();
-    const { titulo, ayuda } = err && err.code ? explicarError(err) : { titulo: "No se pudo abrir la partida", ayuda: err.message };
-    tarjetaError(app, titulo, ayuda, "Volver al menú", () => ir("menu"));
-  }
-}
-
 /* ---------- Pantalla común: votar, resultados y final ---------- */
-function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: () => true, alSalir } }) {
+export function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: () => true, alSalir } }) {
+  let catalogoEventos;
+  cargarEventos().then(datos => { catalogoEventos = datos; });
   const turnos = juego.tipoRespuesta === "turno";
   const online = transporte.modalidad === "online", confesion = juego.tipoRespuesta === "confesion", eleccion = juego.tipoRespuesta === "eleccion";
   const caja = el("section", { style:"--mesa:"+modo.color, class: "tarjeta ancho partida" + (eleccion ? " ab-partida" : "") });
@@ -376,13 +245,23 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       return partes;
     }
     // Un solo dispositivo: todos eligen y se registran sus votos, incluidos los que pasan.
-    partes.push(el("p", {}, "Cuenten 3, 2, 1 y elijan A o B. Registra los votos de cada persona."),
+    partes.push(el("p", {}, "Cuenten 3, 2, 1 y elijan a la vez."),
       el("div", { class:"ab-cartas", role:"group", "aria-label":"Opciones A y B" }, ...letrasAB.map(letra => tarjetaAB(f.item, letra))));
     const registro = el("div", { class:"ab-registro", role:"group", "aria-label":"Votos del grupo" });
     const conteo = el("p", { class:"ab-conteo", role:"status" });
+    const irPendiente = el("button", {type:"button",class:"pendiente-ab","aria-label":"Ir a la primera persona sin voto"});
+    irPendiente.onclick = () => {
+      const fila = registro.querySelector(".ab-jugador:not(:has([aria-pressed=true]))");
+      if (!fila) return;
+      fila.querySelector("button").focus({preventScroll:true});
+      fila.scrollIntoView({block:"nearest"});
+    };
     const actualizarConteo = () => {
       const n = Object.keys(votosAB).length;
-      conteo.textContent = n + " de " + f.jugadores.length + " votos registrados · " + (f.jugadores.length-n) + " sin respuesta";
+      const faltan = f.jugadores.length-n;
+      irPendiente.hidden = !faltan || f.jugadores.length<5;
+      irPendiente.textContent = "Buscar sin voto ↑";
+      conteo.replaceChildren(n + " de " + f.jugadores.length + " votos", irPendiente);
     };
     for (const j of f.jugadores) {
       const botones = letrasAB.map(letra => el("button", {
@@ -403,7 +282,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       registro.append(fila);
     }
     actualizarConteo();
-    partes.push(registro, conteo, el("small", {}, "Toca la misma letra de nuevo para quitar un voto. Se puede dejar a alguien sin responder."),
+    partes.push(registro, conteo, el("small", {}, "Repite la letra para quitar el voto. Se puede pasar."),
       botonAccion("Ver resultados", "play", () => {
         if (juego.validar(votosAB, f)) return transporte.responder({...votosAB}, f.q);
       }));
@@ -457,21 +336,21 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
     if (!grupo) return;
     let indice = 0;
     for (const j of f.jugadores) {
-      if (!j.online) continue;
       const ficha = grupo.children[indice++];
       const listo = f.respuestas[j.id] !== undefined;
       if (ficha.title && ficha.classList.contains("ready") === listo) continue;
       if (ficha.title) ficha.classList.toggle("acaba-voto", listo);
       ficha.firstElementChild.replaceWith(avatar(j,listo ? 0 : 4));
       ficha.classList.toggle("ready", listo);
-      ficha.title = j.name + (listo ? " ya respondió" : " sigue pensando");
+      ficha.title = j.name + (!j.online ? " sin conexión" : listo ? " ya respondió" : " sigue pensando");
       ficha.setAttribute("aria-label", ficha.title);
     }
   }
   function presencia(f) {
     const grupo = el("div", { class: "presence", "aria-label": "Estado de respuestas" });
     for (const j of f.jugadores) {
-      if (j.online) grupo.append(el("span", { role: "img" }, el("span"), el("small", {}, j.name)));
+      grupo.append(el("span", { role: "img", class:j.online ? "" : "desconectado" },
+        el("span"), el("small", {}, j.name)));
     }
     actualizarPresencia(grupo, f);
     return grupo;
@@ -541,7 +420,10 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       filas.append(el("li", { class: "fila-voto" + (r.ganadores.includes(fila.id) ? " ganador" : "") }, avatar(j,r.ganadores.includes(fila.id)?3:fila.votos?2:1), el("strong", { class: "nombre" }, j.name), el("div", { class: "barra-voto" }, i), el("span", { class: "cuenta-votos" }, String(fila.votos))));
     });
     const ultima = f.q + 1 >= f.total;
-    const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), el("p", { class: "titular", role: "status" }, juego.textos.titular(r, nombres)), filas];
+    const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), el("p", { class: "titular", role: "status" }, juego.textos.titular(r, nombres)),
+      r.filas.length > 6
+        ? el("details", {class:"tabla-compacta"}, el("summary",{},"Ver votos de los " + r.filas.length + " jugadores"),filas)
+        : filas];
     if (r.ganadores.length === 1 && f.q % 3 === 0) {
       const nombre = nombres(r.ganadores);
       const zona = el("div", {class:"defensa"});
@@ -687,7 +569,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
       partes.unshift(tarjeta);
       if (["texto","exito","pacto"].includes(evento.id)) {
         const tipo = evento.id === "pacto" ? 2 : evento.id === "texto" ? 0 : evento.suerte < .6 ? 0 : evento.suerte < .9 ? 1 : 2;
-        poderes ??= fetch("data/content/ruleta.json?v=18.9.0").then(r=>r.json()).catch(()=>null);
+        poderes ??= fetch("data/content/ruleta.json?v=19.0.0").then(r=>r.json()).catch(()=>null);
         poderes.then(datos => {
           const lista = datos?.niveles[nivel-1]?.[tipo]?.poderes;
           if (!lista || !tarjeta.isConnected) return;
@@ -715,9 +597,7 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
           f.esAnfitrion ? acciones.terminar : acciones.rechazarAdultos));
       return;
     }
-    const propia = online ? f.jugadores.filter(j => j.id === f.yo) : f.jugadores;
-    const clave = online ? JSON.stringify([acciones.codigo, f.yo, modo.id, f.sala?.meta?.order]) : null;
-    social.actualizar(f.error ? [] : propia, clave);
+    social.barra.hidden = !!f.error || (online && !f.jugadores.some(j => j.id === f.yo));
     if(!f.error) misiones.actualizar(f,f.sala?.meta?.intensity ?? acciones.intensidad);
     if(!f.error) social.colectiva(f,f.sala?.meta?.intensity ?? acciones.intensidad);
     const partes = f.error === "version"
@@ -745,7 +625,6 @@ function montar({ app, transporte, juego, modo, acciones, contexto = { vigente: 
         JSON.stringify(anterior?.jugadores.map(j=>[j.id,j.online])) !== JSON.stringify(f.jugadores.map(j=>[j.id,j.online]))) consulta.cancelar();
     if (previaShot?.open && (f.error || f.q !== anterior?.q || f.fase !== "pregunta" || f.dado || f.turno !== anterior?.turno)) previaShot.close();
     const cambio = !anterior || f.fase !== faseVista || f.q !== qVista || f.finaliza !== anterior.finaliza || f.error !== anterior.error;
-    if (anterior?.fase === "final" && f.fase === "pregunta") social.actualizar([], null, true);
     if (f.fase !== "final") faseCelebrada = false;
     foto = f;
     if (!anterior || anterior.fase !== f.fase || anterior.q !== f.q || anterior.error !== f.error) {

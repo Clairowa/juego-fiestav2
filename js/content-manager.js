@@ -3,8 +3,8 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { validar } from "./content-schema.js?v=18.9.0";
-export { validar } from "./content-schema.js?v=18.9.0";
+import { validar } from "./content-schema.js?v=19.0.0";
+export { validar } from "./content-schema.js?v=19.0.0";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
@@ -95,19 +95,34 @@ export function elegirOrden(items, n, azar = Math.random) {
   const usados = unicos.filter(i => antiguedad.has(i.id))
     .sort((a, b) => antiguedad.get(a.id) - antiguedad.get(b.id));
   const salida = [], temas = new Map();
+  // Mantener la variedad al pedir revancha, sin mezclar categorías ni intensidades.
+  const tema = i => i.tema || i.id;
+  let ultimo = usados.at(-1), anterior = usados.at(-2);
+  for (const reciente of [ultimo, anterior]) {
+    if (reciente?.tema) temas.set(reciente.tema, 1);
+  }
   // No sacrificar preguntas nuevas por variedad; alternar dentro del conjunto prioritario.
   while (salida.length < Math.min(n, unicos.length)) {
     const fuente = nuevos.length ? nuevos : usados;
     // Ventana limitada de las más antiguas, para no repetir las recientes.
-    const candidatos = fuente.slice(0, nuevos.length ? fuente.length : Math.min(4, fuente.length));
-    const previo = salida.at(-1);
-    const tema = i => i.tema || i.id;
-    const score = i => (previo && tema(i) === tema(previo) ? 12 : 0)
-      + (temas.get(tema(i)) || 0) * 2
-      + (previo && (i.votos || 1) > 1 && (previo.votos || 1) > 1 ? 8 : 0)
-      + (previo && (i.votos || 1) === (previo.votos || 1) ? 1 : 0);
-    const mejor = candidatos.reduce((a, b) => score(b) < score(a) ? b : a);
-    fuente.splice(fuente.indexOf(mejor), 1);
+    const limite = nuevos.length || Math.min(4, fuente.length);
+    let mejorIndice = 0, minimo = Infinity;
+    for (let k=0; k<limite; k++) {
+      const i = fuente[k], t = tema(i);
+      const score = (ultimo && t === tema(ultimo) ? 12 : 0)
+        + (anterior && t === tema(anterior) ? 4 : 0)
+        + (temas.get(t) || 0) * 2
+        + (ultimo && i.votos > 1 && ultimo.votos > 1 ? 8 : 0)
+        + (ultimo && (i.votos || 1) === (ultimo.votos || 1) ? 1 : 0);
+      if (score < minimo) {
+        mejorIndice = k;
+        minimo = score;
+        if (!minimo) break;
+      }
+    }
+    const [mejor] = fuente.splice(mejorIndice, 1);
+    anterior = ultimo;
+    ultimo = mejor;
     salida.push(mejor);
     temas.set(tema(mejor), (temas.get(tema(mejor)) || 0) + 1);
   }

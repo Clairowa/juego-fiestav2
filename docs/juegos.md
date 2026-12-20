@@ -12,6 +12,8 @@
 | A o B | Sí | Sí |
 | Fiesta Cards | Sí (2–8) | No |
 
+Si pierdes conexión durante una votación, puedes volver y responder mientras siga abierto el plazo. Se mantiene el reloj de la pregunta. Si ya estabas sin conexión al empezar la ronda, el grupo puede terminar antes de que vuelvas.
+
 ### Juegos de mesa
 
 | Juego | Personas | Mecánica |
@@ -47,9 +49,9 @@ En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picant
 - Los eventos dependen de los resultados, las rachas y las coincidencias en los doce juegos. No se repiten y pueden no aparecer. Fiesta Cards sortea sus sorpresas al final a partir del descarte y los recuentos públicos.
 - En Yo nunca nunca y A o B, con cuatro o más personas, puede aparecer una encuesta para revelar nombres. Solo se muestran si todos aceptan, incluida la persona implicada. Hay cinco segundos en línea y cinco por persona en un solo celular. Dejar pasar el tiempo protege el secreto.
 
-- El botón de sonido del inicio activa efectos de cartas, votos, resultados, ruleta y cuenta atrás. La preferencia queda guardada en el dispositivo.
+- El botón de sonido del inicio activa efectos de cartas, votos, resultados, ruleta y cuenta atrás. En **Ajustes** puedes probar un efecto y ajustar su volumen. El dispositivo recuerda el nivel aunque silencies el juego.
 - En los cuatro juegos de preguntas con al menos dos rondas hay un 40 % de probabilidad de activar misiones privadas para la partida completa. Si se activan, la primera ruleta llega en la ronda 2 o 3. Con dos rondas llega en la segunda y con una no hay misiones. Una ronda de Verdad o reto incluye un turno por participante. Hay dos destinatarios desde seis personas y uno en grupos más pequeños. El reparto alterna jugadores hasta dar una oportunidad a todos.
-- Al girar se descubre la recompensa antes de aceptar. Común (60 %), épica (30 %) y legendaria (10 %) duran dos, tres y cuatro rondas incluida la actual, como máximo hasta terminar la partida. Los poderes son acuerdos sociales voluntarios y no modifican votos ni puntos. Las misiones se editan en `data/content/ruleta.json`. Fiesta Cards conserva su sistema anterior.
+- Al girar se descubre la recompensa antes de aceptar. Común (60 %), épica (30 %) y legendaria (10 %) duran dos, tres y cuatro rondas incluida la actual, como máximo hasta terminar la partida. Los poderes son acuerdos sociales voluntarios y no modifican votos ni puntos. Las misiones se editan en `data/content/ruleta.json`. Fiesta Cards no reparte misiones personales.
 - En local todos pasan por una pantalla privada y los demás reciben distracciones. Se confía en que cada uno abra solo su mensaje. En línea el anfitrión reparte al inicio. Cada cuenta puede leer solo su buzón. Las decisiones se guardan en la pestaña. Los logros se anuncian a todos, con la misión y la recompensa. Cada aviso espera a que pulses «Listo» y queda en el historial de poderes. El reloj de la partida sigue corriendo. Para habilitarlo, publica los bloques `secretos` y `hazanas` de `firebase/database.rules.json` bajo `rooms/$code` en Realtime Database. Sin esos permisos se puede seguir jugando sin ruleta en línea.
 - En ¿Quién es más probable? el anfitrión puede ofrecer 20 segundos de defensa en la primera pregunta y cada tres después, si hay una sola persona ganadora. Se puede avanzar de inmediato.
 - En Verdad o reto cada ronda incluye una elección por persona con el grupo conectado al inicio. Se empieza con tres rondas. La partida local admite hasta 15 rondas y la sala en línea limita las rondas completas a un máximo de 100 turnos en total por las reglas de Firebase. Si alguien se desconecta se salta a la siguiente persona disponible. Tras agotar el mazo se baraja de nuevo.
@@ -59,6 +61,7 @@ En Verdad o reto, «Retos +18» empareja retos exclusivos con verdades de Picant
 
 Solo en línea para 2–8 personas. Se reparten cinco cartas a cada una. Gana quien vacía su mano primero, incluso al cerrar con una especial.
 
+- Si tienes más de cinco cartas y solo algunas se pueden jugar, toca **Jugables** para verlas. **Ver todas** recupera la mano completa.
 - Combina color, número o símbolo. Bloqueo salta al siguiente y Giro invierte el sentido. Entre dos, ambas dejan el turno a quien las juega.
 - Sin jugada, roba hasta encontrar una opción y conserva el turno. Frente a un robo, acumula cualquier +2, +4 o +5 o acepta el total y pasa.
 - Al reciclar los descartes, los ataques gastados pasan a números de su color. La carta central permanece en la mesa. Si faltan cartas se roba lo disponible y se pasa.

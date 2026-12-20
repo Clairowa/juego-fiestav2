@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 19.0.0 — Partidas más fluidas
+- Las votaciones respetan el tiempo que te queda al reconectar. En grupos grandes es más fácil encontrar votos pendientes y revisar resultados.
+- Fiesta Cards explica tus jugadas y permite filtrar manos largas. Dibuja y adivina envía menos datos y estrena una galería por turnos.
+- Los juegos de mesa cargan menos recursos y las revanchas separan mejor los temas. Se renovaron cuatro preguntas.
+- Ajustes permite probar los efectos y guardar su volumen. Los últimos segundos de los turnos con reloj visible tienen un aviso sonoro.
+
 ## 18.9.0 — Resumen de la noche
 - Los doce juegos reúnen resultados y premios al terminar cada partida con el mismo grupo.
 - Se puede revisar, guardar y compartir una imagen con hasta tres premios.

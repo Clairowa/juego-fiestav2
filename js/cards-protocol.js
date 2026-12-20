@@ -1,4 +1,5 @@
-export { nueva, aplicar, retirar, GAME } from "../games/fiesta-cards.js?v=18.9.0";
+import { jugable, colores } from "../games/fiesta-cards.js?v=19.0.0";
+export { nueva, aplicar, retirar, GAME } from "../games/fiesta-cards.js?v=19.0.0";
 export const encode = JSON.stringify,
   decode = (v) => (v?.body ? JSON.parse(v.body) : null);
 
@@ -30,4 +31,20 @@ export function sonidoCartas(previa,p,me) {
     return p.counts.some((n,i)=>n>previa.counts[i]) && p.counts.length===previa.counts.length ? "robo" : null;
   if (p.debt) return "ataque";
   return ["bloqueo","giro"].includes(p.top.valor) ? p.top.valor : "carta";
+}
+
+// Solo necesita el descarte público y la mano de este dispositivo.
+export function guiaMano(p, me, cartas) {
+  const turno = p.turn === me;
+  const opciones = new Set(turno ? cartas.filter(c => jugable(p,c)).map(c => c.id) : []);
+  const puedeRobar = turno && (!!p.debt || !opciones.size);
+  const accion = !turno ? "Juega " + p.people[p.turn].name :
+    p.debt ? (opciones.size ? "Acumula o roba " : "Te toca robar ") + p.debt :
+    opciones.size ? "Tu turno · Elige una carta" : "Toca el mazo para robar";
+  const pista = p.debt ? (turno && !opciones.size ? "No tienes un + para responder" : "Se acumulan +2, +4 y +5") :
+    turno && !opciones.size ? "Robas hasta poder jugar" :
+    p.top.valor === "giro" ? "Giro · cambia el sentido" :
+    p.top.valor === "bloqueo" ? "Bloqueo · salta a una persona" :
+    "Combina con " + colores[p.top.color] + " o con " + p.top.valor;
+  return { turno, opciones, puedeRobar, accion, pista };
 }

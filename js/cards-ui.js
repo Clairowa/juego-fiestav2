@@ -1,22 +1,23 @@
-import { resumenNoche } from "./noche.js?v=18.9.0";
-import { podioVivo } from "./podio.js?v=18.9.0";
-import { compartir } from "./resumen.js?v=18.9.0";
-import { barraSocial } from "./social.js?v=18.9.0";
-import { gestoCartas } from "./figuras.js?v=18.9.0";
-import { retrato } from "./marcador.js?v=18.9.0";
-import { el } from "./dom.js?v=18.9.0";
-import { desdeSala } from "./characters.js?v=18.9.0";
-import { ir } from "./navigation.js?v=18.9.0";
-import { olvidarSala } from "./state.js?v=18.9.0";
-import * as S from "./rooms.js?v=18.9.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=18.9.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=18.9.0";
+import { resumenNoche } from "./noche.js?v=19.0.0";
+import { podioVivo } from "./podio.js?v=19.0.0";
+import { compartir } from "./resumen.js?v=19.0.0";
+import { barraSocial } from "./social.js?v=19.0.0";
+import { gestoCartas } from "./figuras.js?v=19.0.0";
+import { retrato } from "./marcador.js?v=19.0.0";
+import { el } from "./dom.js?v=19.0.0";
+import { desdeSala } from "./characters.js?v=19.0.0";
+import { ir } from "./navigation.js?v=19.0.0";
+import { olvidarSala } from "./state.js?v=19.0.0";
+import * as S from "./rooms.js?v=19.0.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=19.0.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=19.0.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
-import { sonidoCartas } from "./cards-protocol.js?v=18.9.0";
-import { resultadoShot } from "./shot.js?v=18.9.0";
-import { cargarEventos, eventoCartas } from "./dinamica.js?v=18.9.0";
-import { cartelEvento } from "./insignias.js?v=18.9.0";
-import { colores, jugable, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=18.9.0";
+import { alarma } from "./ciclo.js?v=19.0.0";
+import { sonidoCartas, guiaMano } from "./cards-protocol.js?v=19.0.0";
+import { resultadoShot } from "./shot.js?v=19.0.0";
+import { cargarEventos, eventoCartas } from "./dinamica.js?v=19.0.0";
+import { cartelEvento } from "./insignias.js?v=19.0.0";
+import { colores, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=19.0.0";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -68,18 +69,39 @@ export function pintarCards(app, { codigo }, ctx) {
     msg.textContent = "Enviando…";
     transport.send(p,type,data).catch(() => { if (view?.p === p) error(); });
   }
+  const reloj = alarma(() => view.now());
   function tick(){
     if (!view || clock.hidden) return;
     const segundos = Math.max(0, Math.ceil((view.p.deadline - view.now())/1000));
     const texto = segundos + " s";
+    if (segundos && segundos<=3 && view.p.turn===view.me && clock.textContent!==texto)
+      window.fiestaSound?.play("reloj");
     if (clock.textContent !== texto) clock.textContent = texto;
     clock.classList.toggle("urgente", segundos <= 5);
+    if (segundos) reloj.hasta(view.p.deadline - (segundos-1)*1000,tick);
+  }
+  const asientos = node("div","asientos");
+  const mensaje = node("small","");
+  const robar = btn("Robar", () => enviar(view.p,"draw"),"mazofp");
+  const mesa = node("div","fc-tapete",mensaje,robar);
+  const estado = node("strong","fc-estado");
+  estado.setAttribute("role","status");
+  const ayuda = node("small","fc-info"), titulo = node("strong","");
+  const mano = node("div","fc-mano");
+  const filtro = btn("", () => filtrar(!mano.classList.contains("solo-validas")),"fc-filtro");
+  const cabecera = node("div","fc-titulo",titulo,filtro);
+  function filtrar(activo) {
+    mano.classList.toggle("solo-validas",activo);
+    filtro.setAttribute("aria-pressed",String(activo));
+    filtro.textContent = activo ? "Ver todas" : "Jugables · " + mano.querySelectorAll(":enabled").length;
   }
   function pintar(v) {
     if (!ctx.vigente()) return;
     const {p,room,me,cards} = v;
     const volver = () => reiniciarCards(codigo).catch(error);
     if (!p.top || me < 0) {
+      reloj.parar();
+      social.ocultar(true);
       stage.replaceChildren(node("p","","Esta partida es de otra versión o ya había empezado."),
         room.esAnfitrion ? btn("Volver a la sala",volver) : node("p","","Espera al anfitrión."));
       return;
@@ -93,9 +115,10 @@ export function pintarCards(app, { codigo }, ctx) {
     view = v;
     sent = false;
     msg.textContent = "";
+    reloj.parar();
     clock.hidden = fin;
     wake.actualizar(room.esAnfitrion && !fin);
-    social.actualizar(fin ? [] : [{id:String(me),name:p.people[me].name}],codigo+p.match+me);
+    social.ocultar(fin);
     if (p.phase === "cancel") {
       stage.replaceChildren(node("h2","","Queda una sola persona"),btn("Volver a la sala",volver,"principal"));
       return;
@@ -130,40 +153,68 @@ export function pintarCards(app, { codigo }, ctx) {
       return;
     }
     tick();
-    const turno = p.turn === me;
-    const asientos = node("div","asientos");
+    const nueva = !asientos.isConnected || anterior?.match !== p.match;
+    if (nueva) {
+      stage.replaceChildren(asientos,mesa,estado,ayuda,cabecera,mano);
+      mano.replaceChildren();
+      asientos.replaceChildren();
+    }
+    // Mantener los puestos y la mano para conservar el foco y el desplazamiento.
     p.people.forEach((j,i) => {
       const gesto = gestoCartas(anterior,p,i);
-      const puesto = node("div", i === p.turn ? "activo" : "",
-        retrato(desdeSala(j.character),j.name,gesto,"fc-avatar"),
-        node("span","",i === me ? "Tú" : j.name),node("b","",String(p.counts[i])));
-      puesto.ariaLabel = j.name + " · " + p.counts[i] + " cartas";
-      asientos.append(puesto);
+      let puesto = asientos.children[i];
+      if (!puesto) {
+        puesto = node("div","",node("span",""),node("span",""),node("b",""));
+        asientos.append(puesto);
+      }
+      if (anterior?.people[i]?.uid !== j.uid || (puesto.firstChild.dataset.animo || "") !== gesto || nueva)
+        puesto.firstChild.replaceWith(retrato(desdeSala(j.character),j.name,gesto,"fc-avatar"));
+      puesto.children[1].textContent = i === me ? "Tú" : j.name;
+      puesto.classList.toggle("activo",i===p.turn);
+      puesto.classList.toggle("ultima",p.counts[i]===1);
+      puesto.lastChild.textContent = String(p.counts[i]);
+      puesto.ariaLabel = j.name + " · " + p.counts[i] + (p.counts[i]===1 ? " carta" : " cartas");
     });
-    const puede = cards.some(c => jugable(p,c));
-    const accion = p.debt ? "Robar " + p.debt : "Robar";
-    const robar = btn(accion, () => enviar(p,"draw"),"mazofp");
-    robar.disabled = !turno || (!p.debt && puede);
-    const indicacion = !turno ? "Juega " + p.people[p.turn].name :
-      p.debt ? "Suma otro + o roba " + p.debt :
-      puede ? "Tu turno · Toca una carta" : "Tu turno · Roba hasta poder jugar";
-    const estado = node("strong","fc-estado",indicacion);
-    estado.setAttribute("role","status");
-    const sentido = p.direction === 1 ? "↻" : "↺";
-    const mesa = node("div","fc-tapete",node("small","",sentido+"  "+(p.debt ? "Robo acumulado +" + p.debt : p.message)),
-      robar,carta(p.top));
-    const mano = node("div","fc-mano");
-    for (const c of cards) {
-      const b = carta(c, id => enviar(p,"play",id));
-      b.disabled = !turno || !jugable(p,c);
-      mano.append(b);
+    while (asientos.childElementCount > p.people.length) asientos.lastChild.remove();
+    const { turno, opciones, puedeRobar, accion, pista } = guiaMano(p,me,cards);
+    robar.textContent = p.debt ? "Robar " + p.debt : "Robar";
+    robar.disabled = !puedeRobar;
+    estado.textContent = accion;
+    estado.classList.toggle("mi-turno",turno);
+    ayuda.textContent = pista;
+    mensaje.textContent = (p.direction===1 ? "↻  " : "↺  ") +
+      (p.debt ? "Robo acumulado +" + p.debt : p.message);
+    if (nueva || anterior.top.id !== p.top.id) {
+      mesa.querySelector(".fc-card")?.remove();
+      mesa.append(carta(p.top));
     }
-    stage.replaceChildren(asientos, mesa, estado,
-      node("small","fc-info",p.debt ? p.message :
-        p.top.valor === "giro" ? "Giro · cambia el sentido" :
-        p.top.valor === "bloqueo" ? "Bloqueo · salta a una persona" : "Combina color, número o símbolo"),
-      node("strong","fc-titulo","Tu mano · "+cards.length),mano);
-    if (turno) mano.querySelector(":enabled")?.scrollIntoView({block:"nearest",inline:"nearest"});
+    const viejas = new Map(Array.from(mano.children,b => [Number(b.dataset.carta),b]));
+    for (const [i,c] of cards.entries()) {
+      // Un ataque reciclado puede volver como número con el mismo ID.
+      let b = viejas.get(c.id);
+      if (b && b.dataset.valor !== c.valor) {
+        b.remove();
+        b = null;
+      }
+      if (!b) {
+        b = carta(c,id => enviar(view.p,"play",id));
+        b.dataset.carta = c.id;
+        b.dataset.valor = c.valor;
+      }
+      b.disabled = !opciones.has(c.id);
+      if (mano.children[i] !== b) mano.insertBefore(b,mano.children[i] || null);
+      viejas.delete(c.id);
+    }
+    for (const b of viejas.values()) b.remove();
+    titulo.textContent = "Tu mano · "+cards.length;
+    filtro.hidden = !opciones.size || opciones.size === cards.length || cards.length <= 5;
+    filtrar(false);
+    if (turno && opciones.size) {
+      const b = mano.querySelector(":enabled");
+      const x = b.getBoundingClientRect(), zona = mano.getBoundingClientRect();
+      if (x.left < zona.left || x.right > zona.right)
+        mano.scrollLeft += x.left - zona.left - (zona.width - x.width)/2;
+    }
   }
   const transport = conectarCards(codigo, {
     alCambiar:pintar,
@@ -178,9 +229,8 @@ export function pintarCards(app, { codigo }, ctx) {
     },
     alError:error
   });
-  const timer = setInterval(tick, 500);
   ctx.alSalir(() => {
-    clearInterval(timer);
+    reloj.parar();
     wake.cerrar();
     transport.close();
   });

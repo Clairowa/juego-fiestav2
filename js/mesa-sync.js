@@ -1,11 +1,15 @@
-import { pantalla } from "./mesa.js?v=18.9.0";
+import { pantalla } from "./mesa.js?v=19.0.0";
 
-// El mazo y los participantes solo se publican al abrir la partida.
-// Son privados del anfitrión y se recuperan juntos cuando cambia el mando.
+// La base privada permite recuperar el mazo y los dibujos al cambiar de anfitrión.
+// Un trazo nuevo nunca necesita reenviar los cuadros de los turnos anteriores.
 export function paquete(j, s, previo) {
-  const { deck, ids, names, ...dinamico } = s;
+  const { deck, ids, names, galeria, ...dinamico } = s;
   const cambios = { motor: JSON.stringify(dinamico), rev: s.rev };
-  if (!previo?.base) cambios.base = JSON.stringify({ deck, ids, names });
+  // En salas antiguas la galería estaba en motor. Se traslada en la primera jugada.
+  if (!previo?.base || (galeria && (s.phase === "listo" || s.phase === "fin" ||
+      previo.motor?.includes('"galeria":')))) {
+    cambios.base = JSON.stringify({ deck, ids, names, galeria });
+  }
   if (previo?.turn !== ids[s.i]) cambios.turn = ids[s.i];
   if (previo?.pedido) cambios.pedido = null;
   if (previo?.errores) cambios.errores = null;

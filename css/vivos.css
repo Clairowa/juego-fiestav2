@@ -71,7 +71,7 @@
 }
 @media (orientation:landscape) and (max-height:530px) {
   #app:has(.mesa:is([data-fase="actuar"],[data-fase="preguntar"],[data-fase="dibujar"]) .mesa-acciones button) {
-    padding:4px; max-width:none; width:100%; min-height:0;
+    padding:4px; max-width:none; width:100%; min-height:0; overflow-x:clip;
   }
   #app .mesa:is([data-fase="actuar"],[data-fase="preguntar"],[data-fase="dibujar"]):has(.mesa-acciones button) {
     display:grid; width:min(100%,960px); max-width:none; padding:5px;

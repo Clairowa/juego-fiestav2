@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=18.9.0";
+import { el } from "./dom.js?v=19.0.0";
 
 // Una coordenada por carácter. Un gesto cabe en un pedido de mesa (80 caracteres).
 const escala="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
@@ -10,7 +10,15 @@ function hoja(padre) {
   ctx.lineCap=ctx.lineJoin="round";
   // Mientras se arrastra el dedo solo cambia el último trazo.
   let fondo;
+  let previos;
   return (trazos,actual="",reusar=false)=>{
+    // Quien adivina recibe instantáneas completas. Añadir solo los trazos nuevos.
+    if (!actual && previos && previos.every((t,i) => t === trazos[i])) {
+      trazar(trazos.slice(previos.length));
+      previos = trazos;
+      return;
+    }
+    previos = actual ? null : trazos;
     ctx.clearRect(0,0,504,378);
     if(actual && reusar && fondo) {
       ctx.globalCompositeOperation="source-over";
@@ -27,6 +35,7 @@ function hoja(padre) {
     if(actual) trazar([actual]);
   };
   function trazar(trazos){
+    if (!trazos.length) return;
     const css=getComputedStyle(canvas);
     for (const t of trazos) {
       const tinta=tintas[t[0]];
@@ -44,11 +53,29 @@ function hoja(padre) {
   };
 }
 export function lienzo(padre,v,enviar) {
-  if (v.galeria) {
-    for(const cuadro of v.galeria) {
-      padre.append(el("strong",{},cuadro.nombre+" · "+cuadro.palabra));
-      hoja(padre)(cuadro.trazos);
+  if (v.galeria?.length) {
+    // Un único lienzo para todo el grupo, incluso en partidas de quince.
+    const galeria = el("section",{class:"album","aria-label":"Galería de dibujos"});
+    const titulo = el("strong",{"aria-live":"polite"});
+    const anterior = el("button",{type:"button","aria-label":"Dibujo anterior"},"‹");
+    const siguiente = el("button",{type:"button","aria-label":"Dibujo siguiente"},"›");
+    const posicion = el("span");
+    padre.append(galeria);
+    galeria.append(titulo);
+    const mostrar = hoja(galeria);
+    galeria.append(el("div",{},anterior,posicion,siguiente));
+    let indice = 0;
+    function cambiar(paso) {
+      const total = v.galeria.length;
+      indice = (indice + paso + total) % total;
+      const {nombre, palabra, trazos} = v.galeria[indice];
+      titulo.textContent = nombre + " · " + palabra;
+      posicion.textContent = (indice+1) + " / " + total;
+      mostrar(trazos);
     }
+    anterior.onclick = () => cambiar(-1);
+    siguiente.onclick = () => cambiar(1);
+    cambiar(0);
     return;
   }
   const pintar=hoja(padre);
@@ -86,7 +113,10 @@ export function lienzo(padre,v,enviar) {
   }
   function accion(a,t="") {
     if(cola.some(([n])=>n<2)) return;
-    if(a===3 && v.trazos.length+cola.length>=80) {
+    const pendientes = cola.reduce((n,[a]) => a===3 ? n+1 : Math.max(0,n-1),v.trazos.length);
+    if (a===2 && !pendientes) return;
+    aviso.textContent="";
+    if(a===3 && pendientes>=80) {
       aviso.textContent="Lienzo lleno. Deshaz un trazo."; dibujar(); return;
     }
     cola.push([a,t]); dibujar(); procesar();

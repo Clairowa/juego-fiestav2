@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sonidoMesa } from "../js/mesa-efectos.js?v=18.9.0";
-import { sonidoCartas } from "../js/cards-protocol.js?v=18.9.0";
+import { sonidoMesa } from "../js/mesa-efectos.js?v=19.0.0";
+import { sonidoCartas } from "../js/cards-protocol.js?v=19.0.0";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
@@ -63,4 +63,24 @@ test("Silenciar o esconder la página cancela incluso las notas futuras",()=>{
   s.play("final");
   assert.equal(fuentes.size,0);
   assert.equal(creados,1);
+});
+
+test("El volumen persiste, respeta el silencio y funciona sin almacenamiento",()=>{
+  const datos = new Map([["fiesta-volumen","120"]]);
+  function crear(localStorage) {
+    const window={addEventListener(){}};
+    runInNewContext(readFileSync(new URL("../js/pocket-sound.js",import.meta.url),"utf8"),
+      {window,document:{addEventListener(){}},localStorage});
+    return window.fiestaSound;
+  }
+  const store={getItem:k=>datos.get(k),setItem:(k,v)=>datos.set(k,v)};
+  const audio=crear(store);
+  assert.equal(audio.volumen(),100);
+  audio.ajustar(40);
+  assert.equal(audio.enabled(),false);
+  assert.equal(crear(store).volumen(),40);
+  const privado=crear();
+  privado.ajustar(25);
+  privado.ajustar(NaN);
+  assert.equal(privado.volumen(),25);
 });

@@ -2,7 +2,7 @@ import {
   ref,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb } from "./firebase.js?v=18.9.0";
+import { getDb } from "./firebase.js?v=19.0.0";
 
 // Firebase actualiza esta estimación al reconectar, sin escribir en la sala.
 export function observarDesfase(aplicar, error) {

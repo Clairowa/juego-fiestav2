@@ -120,3 +120,28 @@
 .fc-final strong { font:24px var(--title) }
 .fc-final p { margin:7px 0; font-weight:800 }
 .fc-final button { margin:5px }
+
+.fc-titulo { display:flex; align-items:center; justify-content:space-between; width:100%; gap:6px }
+.fiesta .fc-filtro { font:16px var(--title); background:var(--mint); color:var(--sobre-color); min-height:42px }
+.fiesta .fc-filtro[aria-pressed="true"] { background:var(--sun) }
+.fc-mano.solo-validas button:disabled { display:none }
+.fc-estado { padding:4px 13px; border:2px solid transparent; border-radius:30px }
+.fc-estado.mi-turno { background:var(--sun); color:var(--sobre-color); border:var(--edge); box-shadow:0 2px var(--linea) }
+.fiesta .asientos .ultima b { background:var(--red); color:var(--sobre-color); border:var(--edge) }
+.fiesta .aviso:empty { display:none }
+.fiesta .social { margin-block:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .asientos .ultima b, .fc-estado.mi-turno { animation:fc-aviso .35s ease-out }
+  .fc-mano > button { animation:fc-reparto .2s ease-out }
+  @keyframes fc-aviso { 45% { transform:translateY(-3px) scale(1.07) } }
+  @keyframes fc-reparto { from { opacity:.2; transform:translateY(12px) rotate(6deg) } }
+}
+@media (max-height:740px), (max-width:350px) {
+  .fiesta .fc-stage { gap:6px }
+  .fiesta .fc-mano { padding-block:13px }
+  .fiesta .fc-tapete { padding-block:10px 14px }
+  .fiesta .fc-tapete .fc-card,.fiesta .mazofp { width:67px }
+  .fiesta .fc-avatar svg { width:32px }
+  .fiesta .fc-estado { font-size:19px }
+  .fiesta .cab { margin-bottom:8px; font-size:20px }
+}

@@ -58,8 +58,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 18.9.0
+## Novedades de la versión 19.0.0
 
-- Los doce juegos reúnen resultados y premios al terminar cada partida con el mismo grupo.
-- Se puede revisar, guardar y compartir una imagen con hasta tres premios.
-- El resumen se guarda por pestaña y se puede borrar con «Cerrar la noche».
+- Las votaciones respetan el tiempo que te queda al reconectar. En grupos grandes es más fácil encontrar votos pendientes y revisar resultados.
+- Fiesta Cards explica tus jugadas y permite filtrar manos largas. Dibuja y adivina envía menos datos y estrena una galería por turnos.
+- Los juegos de mesa cargan menos recursos y las revanchas separan mejor los temas. Se renovaron cuatro preguntas.
+- Ajustes permite probar los efectos y guardar su volumen. Los últimos segundos de los turnos con reloj visible tienen un aviso sonoro.

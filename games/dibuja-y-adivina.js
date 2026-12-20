@@ -1,5 +1,5 @@
-import { lienzo } from "../js/lienzo.js?v=18.9.0";
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=18.9.0";
+import { lienzo } from "../js/lienzo.js?v=19.0.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=19.0.0";
 
 function vista(s) {
   switch(s.phase) {
@@ -8,7 +8,7 @@ function vista(s) {
     case "elegir": return {privado:true,title:"Elige en secreto",buttons:[0,1,2].map(i=>carta(s,i))};
     case "dibujar": {
       const palabra=carta(s,s.opcion);
-      return {title:s.online ? palabra : "¡Adivinen!",privado:s.online,publico:"¡Adivinen el dibujo!",
+      return {title:s.online ? palabra : "¡Adivinen!",privado:s.online,tituloPublico:"¿Qué está dibujando?",publico:"¡Adivinen en voz alta!",
         clock:s.end,duracion:60,trazos:s.trazos,pistas:[palabra.length, palabra[0]],
         buttons:["Acierto","Pasar","Deshacer","Trazo"]};
     }
@@ -42,4 +42,8 @@ function actuar(s,a,t,now) {
       avanzar(s);
   }
 }
-export default {lienzo,vista,actuar,tiempo:s=>cerrar(s,0)};
+function ofrecidas(antes, s) {
+  if (s.phase !== "elegir" || antes.phase === "elegir") return [];
+  return [0,1,2].map(i => s.deck[(s.pos+i)%s.deck.length]);
+}
+export default {lienzo,vista,actuar,ofrecidas,tiempo:s=>cerrar(s,0)};

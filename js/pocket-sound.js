@@ -1,11 +1,14 @@
 // Pequeños motivos originales. El audio se desbloquea con un gesto del usuario.
 (() => {
   let enabled = false,
+    volumen = 100,
     ctx,
     bus,
     last = 0;
   try {
     enabled = localStorage.getItem("fiesta-pocket-sound") === "1";
+    const valor = Number(localStorage.getItem("fiesta-volumen"));
+    if (Number.isInteger(valor) && valor >= 5 && valor <= 100) volumen = valor;
   } catch {}
   const sonidos = {
     tap: [510],
@@ -44,6 +47,7 @@
       if (!ctx) {
         ctx = new (window.AudioContext || window.webkitAudioContext)();
         bus = ctx.createGain();
+        bus.gain.value = volumen/100;
         bus.connect(ctx.destination);
       }
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
@@ -140,6 +144,13 @@
   window.fiestaSound = {
     enabled: () => enabled,
     play, parar,
+    volumen: () => volumen,
+    ajustar(valor) {
+      if (!Number.isFinite(valor)) return;
+      volumen = Math.max(5,Math.min(100,Math.round(valor)));
+      if (enabled && bus) bus.gain.value = volumen/100;
+      try { localStorage.setItem("fiesta-volumen", String(volumen)); } catch {}
+    },
     toggle() {
       parar();
       enabled = !enabled;
@@ -147,7 +158,7 @@
         localStorage.setItem("fiesta-pocket-sound", enabled ? "1" : "0");
       } catch {}
       preparar();
-      if (bus) bus.gain.value = enabled ? 1 : 0;
+      if (bus) bus.gain.value = enabled ? volumen/100 : 0;
       if (enabled) play("acierto");
     },
   };
@@ -165,7 +176,7 @@
       )
         play("voto");
       else if (b.matches(".carta-verdad,.carta-reto")) play("carta");
-      else if (!b.matches(".shot-lanzar,.fc-card,.mazofp,.mesa-acciones button,.rol-secreto")) play("tap");
+      else if (!b.matches(".sonido-control,.escuchar,.shot-lanzar,.fc-card,.mazofp,.mesa-acciones button,.rol-secreto")) play("tap");
     },
     true,
   );

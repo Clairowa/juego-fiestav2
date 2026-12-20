@@ -1,19 +1,19 @@
-import { resumenNoche } from "./noche.js?v=18.9.0";
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=18.9.0";
-import { podioVivo } from "./podio.js?v=18.9.0";
-import { compartir, podio } from "./resumen.js?v=18.9.0";
-import { cargarEventos } from "./dinamica.js?v=18.9.0";
-import { prepararEventos } from "./eventos-mesa.js?v=18.9.0";
-import { insignia, cartelEvento } from "./insignias.js?v=18.9.0";
-import { efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=18.9.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=18.9.0";
-import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=18.9.0";
-import { el, conSvg } from "./dom.js?v=18.9.0";
-import { svg } from "./characters.js?v=18.9.0";
-import { ir, regresar } from "./navigation.js?v=18.9.0";
-import { crear, mover, pantalla } from "./mesa.js?v=18.9.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=18.9.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=18.9.0";
+import { resumenNoche } from "./noche.js?v=19.0.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=19.0.0";
+import { podioVivo } from "./podio.js?v=19.0.0";
+import { compartir, podio } from "./resumen.js?v=19.0.0";
+import { cargarEventos } from "./dinamica.js?v=19.0.0";
+import { prepararEventos } from "./eventos-mesa.js?v=19.0.0";
+import { insignia, cartelEvento } from "./insignias.js?v=19.0.0";
+import { efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=19.0.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=19.0.0";
+import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=19.0.0";
+import { el, conSvg } from "./dom.js?v=19.0.0";
+import { svg } from "./characters.js?v=19.0.0";
+import { ir, regresar } from "./navigation.js?v=19.0.0";
+import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=19.0.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=19.0.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=19.0.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -81,7 +81,10 @@ export function interfaz(
   let actual,
     abierto = false;
   const esconder = () => {
-    if (document.hidden && actual?.privado) {
+    if (document.hidden && actual?.privado && actual.actor) {
+      // Conservar lo escrito solo en memoria al atender una llamada.
+      const campo = box.querySelector("input");
+      if (campo) actual.borrador = campo.value;
       abierto = false;
       render(actual);
     }
@@ -326,13 +329,13 @@ export function interfaz(
     const tablero = v.panel && (previo ? actualizarTablero(previo,v) : marcador(v, personajes, local));
     if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
     if (campo) {
-      if (v.fase === "publica") campo.value = v.borrador || "";
+      campo.value = v.borrador || "";
       campo.onkeydown = (e) => {
         if (e.key === "Enter" && !e.isComposing && v.fase !== "publica") pulsar(0);
       };
       box.append(campo);
     }
-    if (!v.actor && !v.fin && v.turn !== null)
+    if (!v.actor && !v.fin && v.turn !== null && v.fase !== "dibujar")
       box.append(el("p", {}, "Esperando a " + v.name + "…"));
     v.buttons?.forEach((label,a)=>{
       if (v.fase === "dibujar") {
@@ -402,7 +405,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=18.9.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=19.0.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};
@@ -481,8 +484,7 @@ export async function localMesa(
         if (next.end) timer.hasta(next.end, () => paso(s.rev, -1));
         else timer.parar();
       }
-      if (next.phase !== "fin" && (!s.rev || s.pos !== next.pos))
-        registrarOrden([next.deck[next.pos % next.deck.length]]);
+      registrarOrden(cartasMostradas(j,s,next));
       s = next;
       ver(pantalla(j, s));
     }

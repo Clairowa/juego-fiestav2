@@ -1,5 +1,5 @@
-import { eventoMesa } from "./eventos-mesa.js?v=18.9.0";
-import { barajar, elegirOrden } from "./content-manager.js?v=18.9.0";
+import { eventoMesa } from "./eventos-mesa.js?v=19.0.0";
+import { barajar, elegirOrden } from "./content-manager.js?v=19.0.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -56,12 +56,20 @@ export function pantalla(j, s, yo = s.i) {
     actor,
   };
 }
+// El historial refleja las cartas ofrecidas, sin guardar texto escrito por el grupo.
+export function cartasMostradas(j, antes, s) {
+  if (s.phase === "fin") return [];
+  if (j.ofrecidas) return j.ofrecidas(antes,s);
+  return !antes.rev || antes.pos !== s.pos ? [s.deck[s.pos % s.deck.length]] : [];
+}
 export function mover(j, s, yo, rev, a, t = "", now = Date.now()) {
   if (yo !== s.i || rev !== s.rev || s.phase === "fin") return;
   // Las cartas y la lista de participantes son constantes en una partida.
-  const { deck, names, ids, ...dinamico } = s;
+  const { deck, names, ids, galeria, ...dinamico } = s;
   const next = { ...structuredClone(dinamico), deck, names };
   if (ids) next.ids = ids;
+  // Cada cuadro terminado es inmutable. Solo cambia la lista al cerrar un turno.
+  if (galeria) next.galeria = galeria.slice();
   if (s.end && now >= s.end) j.tiempo(next);
   else {
     if (!Number.isInteger(a) || typeof t !== "string") return;

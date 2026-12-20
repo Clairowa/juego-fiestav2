@@ -1,16 +1,17 @@
-import {frame,button,face} from "./studio.js?v=18.9.0";
-import {figure,modes} from "./figuras.js?v=18.9.0";
-import {cast,encode} from "./portrait.js?v=18.9.0";
+import {frame,button,face} from "./studio.js?v=19.0.0";
+import {figure,modes} from "./figuras.js?v=19.0.0";
+import {cast,encode} from "./portrait.js?v=19.0.0";
 // Menú principal y pantallas de paso (Etapa 3): menú, modalidad, ajustes y avisos de "próximamente".
-import { el, conSvg } from "./dom.js?v=18.9.0";
-import { ir, regresar } from "./navigation.js?v=18.9.0";
-import { estado, salaGuardada } from "./state.js?v=18.9.0";
+import { el, conSvg } from "./dom.js?v=19.0.0";
+import { ir, regresar } from "./navigation.js?v=19.0.0";
+import { estado, salaGuardada } from "./state.js?v=19.0.0";
 
 const ICONS = {
   sol:'<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   luna:'<path stroke-linejoin="round" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>',
   'sound-off':'<path d="M3 9v6h4l5 4V5L7 9H3zm13 1 5 5m0-5-5 5"/>',
   'sound-on':'<path d="M3 9v6h4l5 4V5L7 9H3zm13 0a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>',
+  auto:'<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M10 2h4l1 3 2 1 3-1 2 3-2 3v2l2 3-2 3-3-1-2 1-1 3h-4l-1-3-2-1-3 1-2-3 2-3v-2L2 8l2-3 3 1 2-1z"/>'
 };
 const icon = nombre => conSvg("span", { class: "club-icon", "aria-hidden": "true" }, `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[nombre]}</svg>`);
@@ -87,7 +88,7 @@ let desplazamiento=0;
 async function mostrarPortadas(fila,contexto){
   try{
     const [{cargarModos},{arte}]=await Promise.all([
-      import("./catalog.js?v=18.9.0"),import("./portada.js?v=18.9.0")
+      import("./catalog.js?v=19.0.0"),import("./portada.js?v=19.0.0")
     ]);
     const modos=await cargarModos();
     if(!contexto.vigente())return;
@@ -169,7 +170,7 @@ function selectorTema() {
   for (const [valor, nombre] of [["auto", "Automático"], ["light", "Día"], ["dark", "Noche"]]) {
     const boton = el("button", {
       type: "button", class: "btn sec", "aria-pressed": String(tema.opcion === valor)
-    }, nombre);
+    }, icon({auto:"auto",light:"sol",dark:"luna"}[valor]), nombre);
     boton.addEventListener("click", () => {
       tema.elegir(valor);
       for (const opcion of grupo.children) {
@@ -183,17 +184,31 @@ function selectorTema() {
 
 export function pintarAjustes(app) {
   const zona = el("div", { class: "zona-conexion" });
-  const sonido = el("button", {type:"button", class:"btn sec"}, window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado");
-  sonido.addEventListener("click", () => { window.fiestaSound?.toggle(); sonido.textContent = window.fiestaSound?.enabled() ? "Sonido: activado" : "Sonido: desactivado"; });
+  const audio = window.fiestaSound;
+  const sonido = el("button", { type:"button", class:"sonido-control" });
+  const muestra = el("button",{type:"button",class:"escuchar"}, "Probar efecto");
+  const valor = el("output",{for:"volumen"});
+  const volumen = el("input", { type:"range", id:"volumen", min:5, max:100, step:5, value:audio?.volumen() ?? 100 });
+  function reflejar() {
+    const activo = !!audio?.enabled();
+    sonido.setAttribute("aria-pressed", String(activo));
+    sonido.replaceChildren(icon(activo ? "sound-on" : "sound-off"),activo ? "Activado" : "Silenciado");
+    volumen.disabled = muestra.disabled = !activo;
+    valor.textContent = volumen.value + " %";
+  }
+  sonido.onclick = () => { audio?.toggle(); reflejar(); };
+  volumen.oninput = () => { valor.textContent = volumen.value + " %"; };
+  volumen.onchange = () => { audio?.ajustar(volumen.valueAsNumber); audio?.play("acierto"); };
+  muestra.onclick = () => audio?.play("dado");
+  reflejar();
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
-  probar.addEventListener("click", () => import("./connection-status.js?v=18.9.0").then(m => m.probarConexion(zona)));
-  app.append(el("section", { class: "tarjeta" },
-    botonVolver("menu"),
-    el("h1", {}, "Ajustes"),
-    el("h2", { id: "titulo-tema" }, "Tema"),
-    selectorTema(),
-    el("p", {}, "Automático sigue el tema de tu celular."),
-    sonido,
-    el("p", {}, "Prueba si la app puede conectarse a Firebase, que se usa para jugar en línea."),
-    probar, zona));
+  probar.addEventListener("click", () => import("./connection-status.js?v=19.0.0").then(m => m.probarConexion(zona)));
+  app.append(el("section", { class: "tarjeta preferencias" },
+    el("header",{},botonVolver("menu"),el("h1", {}, "Ajustes")),
+    el("section",{},el("h2", { id: "titulo-tema" }, "Tema"),selectorTema(),
+      el("p", {}, "Automático sigue el tema de tu celular.")),
+    el("section",{},el("header",{},el("h2",{},"Sonido"),sonido),
+      el("label",{for:"volumen"},"Volumen de efectos",valor),volumen,muestra),
+    el("details",{},el("summary",{},"Conexión en línea"),
+      el("p", {}, "Comprueba si puedes conectarte a las salas."), probar, zona)));
 }
