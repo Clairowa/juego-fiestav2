@@ -2,9 +2,9 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { perfilCarta, ritmo } from "./ritmo.js?v=19.2.0";
-import { validar } from "./content-schema.js?v=19.2.0";
-export { validar } from "./content-schema.js?v=19.2.0";
+import { perfilCarta, ritmo } from "./ritmo.js?v=19.3.0";
+import { validar } from "./content-schema.js?v=19.3.0";
+export { validar } from "./content-schema.js?v=19.3.0";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
@@ -170,7 +170,11 @@ export function elegirParejas(items, n) {
 export function recordarVistas() {
   let ultima;
   return f => {
-    if (f.fase === "final") ultima = undefined;
+    if (f.fase === "final") {
+      // La última foto en línea puede incluir aún la carta de la ronda cerrada.
+      ultima = undefined;
+      return;
+    }
     if (f.error || !f.item || f.item.id === ultima || !f.esAnfitrion) return;
     ultima = f.item.id;
     registrarOrden([f.item]);

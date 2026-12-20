@@ -5,13 +5,13 @@ export function crearTransporteLocal({ items, jugadores, juego }) {
   const turnos = juego?.tipoRespuesta === "turno";
   const total = () => turnos ? lista.length / 2 : lista.length;
   const pareja = () => lista.slice(q*2,q*2+2);
-  const turno = () => jugadores[q % jugadores.length]?.id;
+  const turno = (i = q) => jugadores[i % jugadores.length]?.id;
   const limite = () => total()>10 ? 2 : 1;
   const usos = () => Object.values(salvavidas[turno()] || {});
   const dado = () => usos().find(u=>u.q===q)?.dado || null;
   const escuchas = new Set();
   const foto = () => ({
-    modalidad: "local", semilla, ultimoShot: !!dado() && usos().length === limite(), fase, q, total: total(), item: turnos ? juego.elegir(respuestas, pareja()) : lista[q], ...(turnos ? { pareja: pareja(), turno: turno(), salvavidas: limite()-usos().length, dado: dado() } : {}), defensa, finaliza: null, ahora: Date.now,
+    modalidad: "local", semilla, ultimoShot: !!dado() && usos().length === limite(), fase, q, total: total(), item: turnos ? juego.elegir(respuestas, pareja()) : lista[q], ...(turnos ? { pareja: pareja(), turno: turno(), siguiente: fase === "resultados" && q + 1 < total() ? turno(q+1) : null, salvavidas: limite()-usos().length, dado: dado() } : {}), defensa, finaliza: null, ahora: Date.now,
     jugadores: jugadores.map(j => ({ id: j.id, name: j.nombre, personaje: j.personaje, online: true })),
     yo: null, esAnfitrion: true, respuestas, historial
   });

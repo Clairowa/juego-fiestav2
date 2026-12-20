@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { crear, mover, pantalla } from "../js/mesa.js?v=19.2.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=19.2.0";
-import mimos from "../games/charadas.js?v=19.2.0";
-import dibujo from "../games/dibuja-y-adivina.js?v=19.2.0";
-import quien from "../games/quien-soy.js?v=19.2.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=19.3.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=19.3.0";
+import { desenlace } from "../js/mesa-efectos.js?v=19.3.0";
+import mimos from "../games/charadas.js?v=19.3.0";
+import dibujo from "../games/dibuja-y-adivina.js?v=19.3.0";
+import quien from "../games/quien-soy.js?v=19.3.0";
 
 function partida(j,n=2,online=true) {
   const nombres=Array.from({length:n},(_,i)=>"J"+i);
@@ -151,4 +152,39 @@ test("Una identidad inventada por el grupo no consume una carta aleatoria",()=>{
     const ofertas=quien.ofrecidas(antes,jugar(0));
     assert.deepEqual(ofertas,manual ? [] : [antes.deck[0]]);
   }
+});
+
+test("El dibujo y la identidad solo anuncian los puntos tras la revelación", () => {
+  for (const acierto of [true,false]) {
+    for (const j of [quien, dibujo]) {
+      const jugar = partida(j,2,j===dibujo);
+      jugar(0);
+      if (j===dibujo) jugar(0);
+      const turno = jugar(0);
+      for (const i of [0,1]) {
+        const v = pantalla(j,turno,i);
+        assert.equal(v.efecto,undefined);
+        assert.equal(desenlace(v),"");
+      }
+      const cierre = jugar(acierto ? 0 : 1);
+      for (const i of [0,1]) {
+        const v = pantalla(j,cierre,i);
+        assert.equal(v.efecto.puntos, cierre.points[0]);
+        assert.equal(desenlace(v),acierto ? "acierto" : "sin-punto");
+      }
+    }
+  }
+});
+
+test("El empate se decide por puntuación y no por número de ganadores", () => {
+  const final=(tipo,valores)=>desenlace({fin:true,panel:{tipo,valores}});
+  assert.equal(final("equipos",[3,3]),"empate");
+  assert.equal(final("equipos",[4,3]),"final");
+  assert.equal(final("puntos",[2,3,3]),"empate");
+  assert.equal(final("puntos",[0,0]),"empate");
+  assert.equal(final("vidas",[0,0,1]),"final");
+  assert.equal(desenlace({fin:true,panel:{tipo:"revelacion",ganadores:[1,2]}}),"final");
+  assert.equal(desenlace({fase:"secreto",panel:{aciertos:["Ana"]}}),"");
+  assert.equal(desenlace({fase:"revela",panel:{aciertos:["Ana"]}}),"acierto");
+  assert.equal(desenlace({fase:"autoria",panel:{aciertos:[]}}),"revelacion");
 });

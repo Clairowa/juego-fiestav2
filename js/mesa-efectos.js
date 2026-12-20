@@ -1,7 +1,7 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=19.2.0";
-import { celebrar } from "./marcador.js?v=19.2.0";
+import { el } from "./dom.js?v=19.3.0";
+import { celebrar } from "./marcador.js?v=19.3.0";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";
@@ -14,6 +14,23 @@ export function transicion(antes, v) {
   if (v.fase === "describe" && antes.fase === "describe" &&
       v.turn === antes.turn && v.efecto?.carta !== antes.efecto?.carta)
     return v.efecto?.accion || "";
+  return "";
+}
+
+// Los puntos y el veredicto se muestran únicamente en vistas ya reveladas.
+export function desenlace(v) {
+  if (v.fin) {
+    const {tipo, valores} = v.panel || {};
+    if (tipo === "equipos" || tipo === "puntos") {
+      const max = Math.max(...valores);
+      if (valores.filter(n => n === max).length > 1) return "empate";
+    }
+    return "final";
+  }
+  if (v.fase === "identidad" || v.fase === "cuadro")
+    return v.efecto?.puntos ? "acierto" : "sin-punto";
+  if (v.fase === "revela" || v.fase === "autoria")
+    return v.panel?.aciertos?.length ? "acierto" : "revelacion";
   return "";
 }
 
@@ -40,6 +57,7 @@ export function mostrarTiempo(tarjeta, v, reloj, ahora) {
     if (segundos && segundos<=3 && anterior>segundos) window.fiestaSound?.play("reloj");
     anterior=segundos;
     contador.textContent = segundos + " s";
+    contador.classList.toggle("ultimos", segundos > 0 && segundos <= 3);
     if (pista && segundos <= 40) {
       const [total, inicial] = v.pistas;
       const etapa = segundos <= 20 ? "inicial" : "cantidad";

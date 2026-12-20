@@ -1,5 +1,5 @@
-import { lienzo } from "../js/lienzo.js?v=19.2.0";
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=19.2.0";
+import { lienzo } from "../js/lienzo.js?v=19.3.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=19.3.0";
 
 function vista(s) {
   switch(s.phase) {
@@ -12,7 +12,7 @@ function vista(s) {
         clock:s.end,duracion:60,trazos:s.trazos,pistas:[palabra.length, palabra[0]],
         buttons:["Acierto","Pasar","Deshacer","Trazo"]};
     }
-    case "cuadro": return {title:carta(s,s.opcion),trazos:s.trazos,note:s.premio ? "+"+s.premio+" para "+s.names[s.i] : "Sin puntos",buttons:["Continuar"]};
+    case "cuadro": return {title:carta(s,s.opcion),trazos:s.trazos,efecto:{puntos:s.premio},note:s.premio ? "+"+s.premio+" para "+s.names[s.i] : "Sin puntos",buttons:["Continuar"]};
     case "fin": return {...final(s),galeria:s.galeria};
   }
 }

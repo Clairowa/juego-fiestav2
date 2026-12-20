@@ -1,4 +1,4 @@
-import { azar, limpia } from "../js/mesa.js?v=19.2.0";
+import { azar, limpia } from "../js/mesa.js?v=19.3.0";
 function proximo(s) {
   const otros = s.names.map((_, i) => i).filter((i) => s.lives[i] && i !== s.i);
   return s.tipo === 2

@@ -1,6 +1,6 @@
-import { el, conSvg } from "./dom.js?v=19.2.0";
-import { expresion, modes, gestoPuntos } from "./figuras.js?v=19.2.0";
-import { svg } from "./characters.js?v=19.2.0";
+import { el, conSvg } from "./dom.js?v=19.3.0";
+import { expresion, modes, gestoPuntos } from "./figuras.js?v=19.3.0";
+import { svg } from "./characters.js?v=19.3.0";
 
 // La cara cambia solo en la copia de presentación. Los accesorios se conservan.
 export function retrato(personaje, nombre, gesto="", clase="rostro-mini") {
@@ -33,7 +33,9 @@ export function celebrar(cantidad = 32, pausa = 60) {
       );
     // El octavo papel comparte el mayor retraso de la secuencia.
     const ultimo = lluvia.children[7] || lluvia.lastElementChild;
-    ultimo?.addEventListener("animationend", () => lluvia.remove(), { once: true });
+    const retirar = () => lluvia.remove();
+    ultimo?.addEventListener("animationend", retirar, { once: true });
+    ultimo?.addEventListener("animationcancel", retirar, { once: true });
   }
   return lluvia;
 }
@@ -100,11 +102,11 @@ export function marcador(v, personajes, local) {
           : "Sospechosos",
       ),
     );
-    for (const i of indices)
+    for (const [pos, i] of indices.entries())
       tablero.append(
         el(
           "div",
-          { class: "ficha-rol" },
+          { class: "ficha-rol", style: "--demora:" + Math.min(pos * 65, 240) + "ms" },
           cara(i,palabra?"shock":"sus"),
           el("strong", {}, nombres[i]),
         ),

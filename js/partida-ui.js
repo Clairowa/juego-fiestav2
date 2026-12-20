@@ -1,19 +1,19 @@
-import { recordarVistas } from "./content-manager.js?v=19.2.0";
-import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.2.0";
-import { figure } from "./figuras.js?v=19.2.0";
-import { podioVivo } from "./podio.js?v=19.2.0";
-import { compartir } from "./resumen.js?v=19.2.0";
-import { rarezas } from "./sorteo.js?v=19.2.0";
-import { consultar } from "./consulta.js?v=19.2.0";
-import { insignia, cartelEvento } from "./insignias.js?v=19.2.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=19.2.0";
-import { celebrar, retrato } from "./marcador.js?v=19.2.0";
-import {crearMisiones} from "./misiones.js?v=19.2.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.2.0";
-import { el, conSvg } from "./dom.js?v=19.2.0";
-import { ir, alSalir } from "./navigation.js?v=19.2.0";
-import { barraSocial } from "./social.js?v=19.2.0";
-import * as E from "./game-engine.js?v=19.2.0";
+import { recordarVistas } from "./content-manager.js?v=19.3.0";
+import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.3.0";
+import { figure } from "./figuras.js?v=19.3.0";
+import { podioVivo } from "./podio.js?v=19.3.0";
+import { compartir } from "./resumen.js?v=19.3.0";
+import { rarezas } from "./sorteo.js?v=19.3.0";
+import { consultar } from "./consulta.js?v=19.3.0";
+import { insignia, cartelEvento } from "./insignias.js?v=19.3.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=19.3.0";
+import { celebrar, retrato } from "./marcador.js?v=19.3.0";
+import {crearMisiones} from "./misiones.js?v=19.3.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.3.0";
+import { el, conSvg } from "./dom.js?v=19.3.0";
+import { ir, alSalir } from "./navigation.js?v=19.3.0";
+import { barraSocial } from "./social.js?v=19.3.0";
+import * as E from "./game-engine.js?v=19.3.0";
 
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = (j,gesto=-1) => retrato(j.personaje,j.name,gesto,"mini-av");
@@ -166,8 +166,16 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
   }
   function pintarResultadoConfesion(f) {
     const r = juego.resumir(f.respuestas, f.jugadores);
+    // Solo totales. Las marcas se agrupan por respuesta, nunca por asiento.
+    const titulo = !r.total ? "Nadie respondió" : !r.sinRespuesta && !r.no ? "¡Todos lo hicieron!"
+      : !r.sinRespuesta && !r.si ? "¡Nadie lo hizo!" : r.si === r.no ? "¡Mitad y mitad!"
+      : r.si + " de " + r.total + (r.si === 1 ? " lo hizo" : " lo hicieron");
+    const marcas = el("div", {class:"marcas-grupo", "aria-hidden":"true"});
+    for (const [n, tipo] of [[r.si,"si"], [r.no,"no"], [r.sinRespuesta,"sin-voto"]]) {
+      for (let i=0; i<n; i++) marcas.append(el("i", {class:tipo, style:"--i:"+marcas.childElementCount}));
+    }
     const partes = [cabecera(f), frase(f.item.text),
-      el("p",{class:"confesion-total"},r.si+" de "+f.jugadores.length+" lo han hecho"), resumenConfesion(r)];
+      el("p",{class:"confesion-total",role:"status"},titulo), marcas, resumenConfesion(r)];
     if (f.esAnfitrion) {
       partes.push(botonAccion(f.q+1 >= f.total ? "Ver resultados finales" : "Siguiente frase", "play", () => transporte.siguiente(f.q)));
       partes.push(botonTerminar());
@@ -295,7 +303,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     const resultados = el("div", { class:"ab-resultados" });
     for (const [letra, votos, porcentaje, i] of [["A", r.a, r.porcentajeA, 0], ["B", r.b, r.porcentajeB, 1]]) {
       const progreso = el("i"); progreso.style.width = porcentaje + "%";
-      resultados.append(el("div", { class:"ab-result " + claseAB(letra) },
+      resultados.append(el("div", { class:"ab-result " + claseAB(letra) + (r.mayoria === letra ? " elegida" : "") },
         el("span", { class:"ab-letra" }, letra), el("strong", {}, item.opciones[i]),
         el("span", { class:"ab-porcentaje" }, porcentaje + "%"),
         el("div", { class:"ab-barra", role:"img", "aria-label":porcentaje + "% de los votos" }, progreso),
@@ -309,8 +317,8 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
   function pintarResultadoAB(f) {
     const r = juego.resumir(f.respuestas, f.jugadores);
     const partes = [cabecera(f), el("h1", { class:"pregunta-texto" }, f.item.text),
-      el("p", { class:"ab-mayoria", role:"status" }, mensajeAB(r)), resumenAB(f.item, r),
-      el("p", { class:"ab-conteo" }, r.total + " votos · " + r.sinRespuesta + " sin respuesta"),
+      el("p", { class:"ab-mayoria", role:"status", "data-opcion":r.mayoria }, mensajeAB(r)), resumenAB(f.item, r),
+      el("p", { class:"ab-conteo" }, r.total + (r.total === 1 ? " voto · " : " votos · ") + r.sinRespuesta + " sin respuesta"),
       el("p", {}, r.total ? "¿Por qué eligieron esa opción? Comenten si quieren." : "Pueden pasar a la siguiente pregunta.")];
     if (r.total) partes.splice(3,0,el("div",{class:"reparto-ab","aria-hidden":"true"},
       ...[r.porcentajeA,r.porcentajeB].map((n,i)=>el("span",{style:"flex:"+n}, n>=25 ? (i?"B":"A")+" · "+n+"%" : ""))));
@@ -327,7 +335,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     const partes = [fiestaFinal(f,"¡Así votamos!",[[rondas.length,"Dilemas"],[total,"Votos"],[empates,"Empates"]]),
       el("details", { class:"resumen-rondas" }, el("summary", {}, "Resultados de cada pregunta"),
         el("ol", { class:"ab-historial" }, ...rondas.map(r => el("li", {}, el("strong", {}, r.item.text),
-          resumenAB(r.item, r), el("small", {}, mensajeAB(r) + " · " + r.total + " votos · " + r.sinRespuesta + " sin respuesta")))))];
+          resumenAB(r.item, r), el("small", {}, mensajeAB(r) + " · " + r.total + (r.total === 1 ? " voto · " : " votos · ") + r.sinRespuesta + " sin respuesta")))))];
     if (f.esAnfitrion) partes.push(botonAccion("Jugar otra vez", "play", () => acciones.otraVez()));
     else partes.push(el("p", { class:"espera" }, "Esperando al anfitrión…"));
     partes.push(botonAccion("Volver al menú", "sec", () => acciones.salirMenu()));
@@ -415,17 +423,33 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
 
   function pintarResultados(f) {
     const r = juego.resumir(f.respuestas, f.jugadores), max = Math.max(1, r.max);
-    const filas = el("ul", { class: "barras" });
-    r.filas.forEach(fila => {
-      const j = f.jugadores.find(x => x.id === fila.id);
-      const i = el("i"); i.style.width = `${fila.votos / max * 100}%`;
-      filas.append(el("li", { class: "fila-voto" + (r.ganadores.includes(fila.id) ? " ganador" : "") }, avatar(j,r.ganadores.includes(fila.id)?3:fila.votos?2:1), el("strong", { class: "nombre" }, j.name), el("div", { class: "barra-voto" }, i), el("span", { class: "cuenta-votos" }, String(fila.votos))));
-    });
     const ultima = f.q + 1 >= f.total;
-    const partes = [cabecera(f), el("h1", { class: "pregunta-texto" }, f.item.text), el("p", { class: "titular", role: "status" }, juego.textos.titular(r, nombres)),
-      r.filas.length > 6
-        ? el("details", {class:"tabla-compacta"}, el("summary",{},"Ver votos de los " + r.filas.length + " jugadores"),filas)
-        : filas];
+    const partes = [cabecera(f), el("h1", { class:"pregunta-texto" }, f.item.text)];
+    if (!r.ganadores.length)
+      partes.push(el("p", { class:"titular", role:"status" }, juego.textos.titular(r, nombres)));
+
+    // En las tablas plegadas, construir los retratos solo al consultar los votos.
+    const filas = el("ul", { class:"barras" });
+    function llenar() {
+      for (const fila of r.filas) {
+        const j = f.jugadores.find(x => x.id === fila.id);
+        const gana = r.ganadores.includes(fila.id);
+        const i = el("i");
+        i.style.width = (fila.votos / max * 100) + "%";
+        filas.append(el("li", { class:"fila-voto" + (gana ? " ganador" : "") },
+          avatar(j, gana ? 3 : fila.votos ? 2 : 1), el("strong", { class:"nombre" }, j.name),
+          el("div", { class:"barra-voto" }, i), el("span", { class:"cuenta-votos" }, String(fila.votos))));
+      }
+    }
+    if (!online || r.filas.length > 6) {
+      const tabla = el("details", {class:"tabla-compacta"},
+        el("summary",{},"Ver votos de los " + r.filas.length + " jugadores"),filas);
+      tabla.addEventListener("toggle", llenar, {once:true});
+      partes.push(tabla);
+    } else {
+      llenar();
+      partes.push(filas);
+    }
     if (r.ganadores.length === 1 && f.q % 3 === 0) {
       const nombre = nombres(r.ganadores);
       const zona = el("div", {class:"defensa"});
@@ -447,8 +471,9 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     }
     if(r.ganadores.length){
       const winners=f.jugadores.filter(j=>r.ganadores.includes(j.id));
-      partes.splice(1,0,el("div",{class:"winner"},el("strong",{},winners.length>1?"¡EMPATE!":"¡EL MÁS PROBABLE!"),el("section",{class:"coronados vivo"},...winners.map(j=>
-        el("div",{class:"win"},conSvg("div",{},figure(j.personaje,5,true)),el("span",{},j.name))))));
+      const titulo = winners.length > 1 ? "¡EMPATE!" : online && r.max === f.jugadores.length ? "¡UNÁNIME!" : "¡EL MÁS PROBABLE!";
+      partes.splice(1,0,el("div",{class:"winner",role:"status"},el("strong",{},titulo),el("section",{class:"coronados vivo"},...winners.map((j,i)=>
+        el("div",{class:"win",style:"--i:"+i},conSvg("div",{},figure(j.personaje,5,true)),el("span",{},j.name))))));
     }
     if (f.esAnfitrion) {
       partes.push(botonAccion(ultima ? "Ver resultados finales" : "Siguiente pregunta", "play", () => transporte.siguiente(f.q)));
@@ -493,8 +518,9 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     shot.disabled = !puede || f.fase !== "pregunta" || !!f.dado || !f.salvavidas;
     shot.setAttribute("aria-label", "Salvavidas Shot: " + f.salvavidas + " disponibles");
     encabezado.append(shot);
-    const partes = [encabezado, el("h1", {}, "Turno de " + (j?.name || "jugador"))];
-    if (j) partes.push(el("div", {class:"shot-avatar"}, avatar(j,f.dado?2:Object.keys(f.respuestas).length?3:1)));
+    const cerrado = f.fase === "resultados" && !f.dado;
+    const partes = [encabezado, el("h1", {}, cerrado ? (f.item ? "¡Turno cerrado!" : "Turno pasado") : "Turno de " + (j?.name || "jugador"))];
+    if (j && !cerrado) partes.push(el("div", {class:"shot-avatar"}, avatar(j,f.dado?2:Object.keys(f.respuestas).length?3:1)));
     const escogio = Object.values(f.respuestas).some(v => v !== undefined);
     if (f.dado) {
       const clave = f.q + ":" + f.turno + ":" + f.dado;
@@ -506,7 +532,12 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       partes.push(ultimoDado.nodo);
     } else ultimoDado=null;
     if (f.fase === "resultados") {
-      if (!f.dado) partes.push(el("h2", {}, f.item?.text || "Turno pasado"));
+      if (f.item && !f.dado) partes.push(el("details",{class:"carta-anterior"},
+        el("summary",{}, (f.item.type === "truth" ? "Verdad" : "Reto") + " de " + (j?.name || "jugador")),
+        el("p",{},f.item.text)));
+      const sigue = f.jugadores.find(p => p.id === f.siguiente);
+      if (sigue) partes.push(el("div",{class:"relevo",role:"status"},avatar(sigue,1),
+        el("div",{},el("small",{},online && f.yo === sigue.id ? "Te toca" : "Sigue"),el("strong",{},sigue.name))));
       if (f.esAnfitrion) partes.push(botonAccion(f.q+1 >= f.total ? "Ver final" : "Siguiente turno", "play", () => transporte.siguiente(f.q)), botonAccion("Volver al lobby o menú", "sec", () => acciones.terminar()));
       else partes.push(el("p", {}, "Esperando al anfitrión…"));
     } else if (f.dado) {
@@ -571,7 +602,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       partes.unshift(tarjeta);
       if (["texto","exito","pacto"].includes(evento.id)) {
         const tipo = evento.id === "pacto" ? 2 : evento.id === "texto" ? 0 : evento.suerte < .6 ? 0 : evento.suerte < .9 ? 1 : 2;
-        poderes ??= fetch("data/content/ruleta.json?v=19.2.0").then(r=>r.json()).catch(()=>null);
+        poderes ??= fetch("data/content/ruleta.json?v=19.3.0").then(r=>r.json()).catch(()=>null);
         poderes.then(datos => {
           const lista = datos?.niveles[nivel-1]?.[tipo]?.poderes;
           if (!lista || !tarjeta.isConnected) return;
@@ -664,9 +695,6 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       }
     } else pintar();
     if (cambio) window.scrollTo(0, 0);
-    if(cambio&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-      caja.animate([{opacity:.3,transform:"translateY(9px) scale(.98)"},{opacity:1,transform:"none"}],{duration:185,easing:"ease-out"});
-    }
     if (!turnos && cambio && online && f.fase === "pregunta" && !f.error) arrancarReloj(f);
     if (online) { revisarReveal(); if (acciones.relevo) acciones.relevo.revisar(f.sala); }
   };

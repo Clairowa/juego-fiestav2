@@ -72,13 +72,13 @@
   .ab-voto[aria-pressed="true"] {
     animation: stamp 0.32s ease-out;
   }
-  .cartas-eleccion .btn,
+  .entrada-ronda .cartas-eleccion .btn,
   .shot-avatar ~ .pregunta-texto,
-  .confesion-dato {
+  .entrada-ronda .confesion-dato {
     animation: flipIn 0.27s ease-out;
   }
-  .barra-voto i,
-  .ab-barra i {
+  .entrada-ronda .barra-voto i,
+  .entrada-ronda .ab-barra i {
     transform-origin: left;
     animation: tally 0.45s ease-out;
   }

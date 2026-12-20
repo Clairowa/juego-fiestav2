@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.3.0 — Revelaciones y cambios de turno
+- Las votaciones destacan los empates y las mayorías. Verdad o reto muestra quién sigue y deja la carta anterior a un toque.
+- Charadas mantiene los controles en su sitio y Palabra prohibida muestra antes la siguiente carta. Los juegos de mesa distinguen aciertos, pases y finales.
+- Fiesta Cards identifica giros, bloqueos, ataques y robos con efectos breves. Se respeta la preferencia de movimiento reducido.
+
 ## 19.2.0 — Ritmo de las preguntas
 - Los cuatro juegos de preguntas empiezan con cartas más ligeras y reservan las más atrevidas para el cierre cuando el mazo lo permite. Se mantiene el nivel elegido.
 - Las revanchas evitan situaciones parecidas y recuerdan solo las cartas que llegaron a mostrarse.

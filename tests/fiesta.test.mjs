@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { maxVueltas, rondaActual } from "../js/game-engine.js?v=19.2.0";
-import { elegirParejas, mazoPartida, capacidad } from "../js/content-manager.js?v=19.2.0";
-import { crearTransporteLocal } from "../js/transport-local.js?v=19.2.0";
-import juego from "../games/verdad-o-reto.js?v=19.2.0";
-import probable from "../games/quien-es-mas-probable.js?v=19.2.0";
+import { maxVueltas, rondaActual } from "../js/game-engine.js?v=19.3.0";
+import { elegirParejas, mazoPartida, capacidad } from "../js/content-manager.js?v=19.3.0";
+import { crearTransporteLocal } from "../js/transport-local.js?v=19.3.0";
+import juego from "../games/verdad-o-reto.js?v=19.3.0";
+import probable from "../games/quien-es-mas-probable.js?v=19.3.0";
 
 const leer = (ruta) =>
   JSON.parse(readFileSync(new URL("../data/" + ruta, import.meta.url)));
@@ -66,6 +66,7 @@ test("Diez rondas entre diez personas dan diez elecciones a cada una", () => {
     assert.equal(f.salvavidas, 2);
     t.responder(i % 2 ? "dare" : "truth");
     t.revelar();
+    assert.equal(t.foto().siguiente, i===99 ? null : String((i+1)%10));
     t.siguiente();
   }
   assert.equal(t.foto().fase, "final");

@@ -1051,7 +1051,7 @@ button.ab-carta[aria-pressed="true"] {
       backwards;
   }
   .ficha-rol {
-    animation: destapar 0.65s ease-out backwards;
+    animation: destapar .38s var(--demora,0s) ease-out backwards;
   }
   .acierto,
   .gran-final .mesa-arte,
@@ -1408,9 +1408,9 @@ button.ab-carta[aria-pressed="true"] {
   }
   @keyframes romperMesa { 60% { opacity: 1; } to { opacity: 0; } }
 
-  .nueva-carta > :is(h1, .vetos, p) { animation: flipIn .35s backwards; }
-  .nueva-carta:has(.salida-tabu) > :is(h1, .vetos, p) { animation-delay: .24s; }
-  .nueva-carta .vetos span { animation: temblorMesa .22s .32s; }
+  .nueva-carta > :is(h1, .vetos, p) { animation: flipIn .21s backwards; }
+  .nueva-carta:has(.salida-tabu) > :is(h1, .vetos, p) { animation-delay: .12s; }
+  .nueva-carta .vetos span { animation: temblorMesa .14s calc(.2s + var(--i) * 25ms); }
   .salida-tabu, .anuncio-equipo {
     display: grid;
     place-content: center;
@@ -1436,9 +1436,9 @@ button.ab-carta[aria-pressed="true"] {
     border-top: 4px solid var(--linea-veto);
     animation: tally .22s both;
   }
-  .salida-acierto { animation: deslizarMesa .28s .22s both; }
-  .salida-pasar { --salida: 105%; animation: deslizarMesa .34s both; }
-  .salida-anular { animation: romperMesa .48s both; }
+  .salida-acierto { animation: deslizarMesa .19s .12s both; }
+  .salida-pasar { --salida: 105%; animation: deslizarMesa .22s both; }
+  .salida-anular { animation: romperMesa .31s both; }
   .salida-anular strong { animation: temblorMesa .32s; }
   @keyframes deslizarMesa { to { transform: translateX(var(--salida,-105%)); opacity: 0; } }
   .anuncio-equipo { inset: 14px 6px auto; animation: bannerMesa 1.15s both; }
@@ -1448,10 +1448,10 @@ button.ab-carta[aria-pressed="true"] {
     23%, 77% { transform: translateX(0); }
     to { transform: translateX(110%); }
   }
-  .mesa[data-juego="cuanto-me-conoces"]:is([data-fase="revela"],[data-fase="autoria"],[data-fase="adivina"]) .mesa-carta > :is(h1,p) {
-    animation: destapar .48s backwards;
+  .entrada-mesa[data-juego="cuanto-me-conoces"]:is([data-fase="revela"],[data-fase="autoria"],[data-fase="adivina"]) .mesa-carta > :is(h1,p) {
+    animation: destapar .33s backwards;
   }
-  .mesa:is([data-fase="revela"],[data-fase="autoria"]) .fila-mesa .rostro-mini {
+  .entrada-mesa:is([data-fase="revela"],[data-fase="autoria"]) .fila-mesa .rostro-mini {
     animation: flipIn .38s var(--demora,0s) backwards;
   }
   .sumo .puntaje { animation: tally .38s var(--demora,0s) backwards; }
@@ -1540,7 +1540,7 @@ button.ab-carta[aria-pressed="true"] {
   border:var(--edge); border-radius:20px; font:19px var(--title); padding:4px 12px;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .racha-express { animation:racha-express .32s ease-out; }
+  .entrada-mesa .racha-express { animation:racha-express .23s ease-out; }
   @keyframes racha-express {
     from { opacity:0; transform:scale(.6) rotate(-10deg); }
     65% { transform:scale(1.12) rotate(4deg); }
@@ -2150,4 +2150,78 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 .presence .desconectado small::after {
   content:"Sin red"; display:block; position:absolute; inset:12px 0 auto;
   font:13px/18px var(--title); border-radius:10px; color:var(--sobre-color); background:var(--sun)
+}
+
+/* Revelaciones de ronda. Las acciones se pueden pulsar desde el primer cuadro. */
+.relevo {
+  display:flex; align-items:center; justify-content:center; gap:16px; padding:12px;
+  margin:18px auto; background:var(--sun); border:var(--edge); border-radius:22px;
+  color:var(--sobre-color); box-shadow:var(--lift); text-align:left;
+}
+.relevo .mini-av { width:74px; height:80px; flex:none }
+.relevo svg { width:100%; height:100% }
+.relevo small { font-weight:900; text-transform:uppercase; letter-spacing:.1em }
+.relevo strong { display:block; font:clamp(23px,7vw,32px)/1.1 var(--title); overflow-wrap:anywhere }
+.carta-anterior { padding:10px; overflow-wrap:anywhere; background:var(--panel); border:var(--edge); border-radius:14px }
+.carta-anterior summary { cursor:pointer; font-weight:900 }
+.marcas-grupo { display:flex; justify-content:center; gap:3px; margin:10px auto }
+.marcas-grupo i { flex:1; max-width:32px; height:21px; background:var(--panel); border:var(--edge); border-radius:7px }
+.marcas-grupo .si { background:var(--mint) }
+.marcas-grupo .no { background:var(--pink) }
+.partida .confesion-dato strong { font:32px var(--title) }
+.partida .ab-mayoria[data-opcion] {
+  width:fit-content; margin:14px auto; padding:5px 14px; font:21px var(--title); color:var(--sobre-color);
+  background:var(--sun); border:var(--edge); border-radius:24px; box-shadow:var(--lift)
+}
+.partida .ab-mayoria[data-opcion="A"] { background:var(--mesa) }
+.partida .ab-mayoria[data-opcion="B"] { background:var(--pink) }
+.partida[data-fase="resultados"] .ab-result.elegida { box-shadow:inset 5px 0 var(--ab-color),0 3px var(--linea) }
+.partida[data-fase="resultados"] .ab-result small { grid-column:2/-1; margin-top:-6px }
+.partida .reparto-ab span { white-space:nowrap; transform-origin:left }
+.partida .reparto-ab span + span { transform-origin:right }
+.partida .winner:has(.win + .win) { background:var(--sun) }
+.partida:not(.entrada-ronda) .coronados :is(.win,.actor,.left,.right) { animation:none }
+
+@media (prefers-reduced-motion:no-preference) {
+  .entrada-ronda .desafio.reto { animation:flipIn .27s ease-out }
+  .entrada-ronda .relevo .mini-av { animation:fp-jump .33s ease-out }
+  .entrada-ronda .relevo strong { animation:liftIn .21s .08s backwards }
+  .entrada-ronda .coronados .win { animation-delay:min(.24s,calc(var(--i) * 60ms)) }
+  .entrada-ronda .winner > strong, .entrada-ronda .ab-mayoria[data-opcion] { animation:stamp .24s .16s backwards }
+  .entrada-ronda .reparto-ab span { animation:tally .32s ease-out }
+  .entrada-ronda .ab-result.elegida .ab-letra { animation:stamp .25s .15s backwards }
+  .entrada-ronda .marcas-grupo i { animation:liftIn .18s calc(var(--i) * 18ms) backwards }
+  .entrada-ronda .confesion-dato:nth-child(2) { animation-delay:.06s; animation-fill-mode:backwards }
+  .entrada-ronda .confesion-dato:nth-child(3) { animation-delay:.12s; animation-fill-mode:backwards }
+}
+
+/* La palabra y el marcador se destapan con la vista pública. */
+.mesa-carta:is([data-resultado="acierto"],[data-resultado="sin-punto"]) > p:first-of-type {
+  width:fit-content; max-width:100%; margin:10px auto; padding:6px 13px;
+  border:var(--edge); border-radius:20px; box-shadow:var(--lift); background:var(--sun);
+  color:var(--sobre-color); font:18px/1.12 var(--title); overflow-wrap:anywhere;
+}
+.mesa-carta[data-resultado="acierto"] > p:first-of-type { background:var(--mint) }
+.mesa-carta[data-gesto="acierto"] .racha-express { background:var(--mint) }
+.mesa-carta[data-gesto="pase"] .racha-express { background:var(--pink) }
+.mesa .fila-mesa.sumo .acierto { background:var(--mint); color:var(--sobre-color); border:var(--edge); font:16px var(--title) }
+.mesa .gran-final[data-resultado="empate"] > small { background:var(--pink); color:var(--sobre-color); border-radius:12px; padding:3px 8px }
+.mesa .tiempo-turno.ultimos { outline:2px solid var(--texto); outline-offset:2px }
+@media (prefers-reduced-motion:no-preference) {
+  .entrada-mesa[data-fase="empate"] .mesa-carta h1,
+  .entrada-mesa [data-resultado="empate"] h1 { animation:fp-side .46s ease-out }
+  .entrada-mesa[data-fase="debate"] .mesa-carta h1 { animation:stamp .28s ease-out }
+  .entrada-mesa[data-fase="bomba"] .pase-actual strong { animation:liftIn .18s backwards }
+  .entrada-mesa[data-fase="bomba"] .pase-actual .turn-avatar { animation:fp-jump .23s .12s }
+  .entrada-mesa .primer-equipo .puesto-equipo, .entrada-mesa .sumo .acierto { animation:stamp .26s var(--demora,0s) backwards }
+  .entrada-mesa[data-fase="cuadro"] .papel { animation:colgar-cuadro .32s ease-out; transform-origin:center top }
+  .entrada-mesa[data-fase="identidad"] .mesa-carta h1 { animation:flipIn .3s ease-out }
+  .entrada-mesa .mesa-carta[data-resultado="acierto"] > p:first-of-type { animation:stamp .26s .12s backwards }
+  .entrada-mesa .mesa-carta[data-resultado="sin-punto"] > p:first-of-type { animation:liftIn .22s }
+  .entrada-mesa .mesa-carta[data-gesto] h1 { animation:cambio-mimo .19s ease-out }
+  .mesa-carta[data-gesto="pase"] { --lado-mimo:1 }
+  .mesa .tiempo-turno.ultimos { animation:latido-final 1s ease-out 3 }
+  @keyframes colgar-cuadro { from { transform:rotate(-3deg) scale(.96) } 64% { transform:rotate(1deg) } }
+  @keyframes cambio-mimo { from { opacity:.55; transform:translateX(calc(var(--lado-mimo,-1) * 24px)) } }
+  @keyframes latido-final { 16% { transform:scale(1.12) } 42% { transform:none } }
 }

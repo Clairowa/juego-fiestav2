@@ -93,7 +93,18 @@
 .fc-mano:has(:enabled) .fc-card:disabled {opacity:.66}
 .fiesta .aviso {display:block;min-height:1.4em}
 @media (prefers-reduced-motion:no-preference) {
-  .fc-tapete .fc-card {animation:fc-tirada .24s ease-out}
+  .fc-tapete [data-jugada="carta"] {animation:fc-tirada .24s ease-out}
+  .fc-tapete [data-jugada="giro"] {animation:fc-giro .36s ease-out}
+  .fc-tapete [data-jugada="ataque"] {animation:fc-ataque .28s ease-out}
+  .fc-tapete [data-jugada="bloqueo"], .fc-cierre {animation:stamp .29s ease-out}
+  .asientos .fc-robo {animation:fc-robo .3s ease-out}
+  @keyframes fc-giro { from { transform:rotate(calc(-190deg * var(--sentido))) scale(.7) } }
+  @keyframes fc-ataque {
+    from { transform:translateY(-16px) scale(1.16) }
+    45% { transform:translateY(4px) rotate(-7deg) scale(.94) }
+    72% { transform:rotate(5deg) }
+  }
+  @keyframes fc-robo { from { opacity:.55; transform:translateY(9px) } 58% { transform:scale(1.25) } }
   @keyframes fc-tirada {from {transform:translateY(32px) rotate(-18deg) scale(.85);opacity:.4}}
 }
 @media (max-height:720px) {

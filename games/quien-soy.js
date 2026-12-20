@@ -1,4 +1,4 @@
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=19.2.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=19.3.0";
 function vista(s) {
   const nombre=s.names[s.i];
   if (s.phase==="inicio") return {title:"¿Quién pone las identidades?",buttons:["Al azar","Entre amigos"]};
@@ -9,7 +9,8 @@ function vista(s) {
     note:s.online ? "Pregunta en voz alta. El grupo responde sí o no." : "Pon el celular en tu frente. Otra persona toca Empezar y marca el resultado.",
     buttons:["Empezar 60 s"]};
   const identidad=s.elegida || carta(s);
-  if (s.phase==="identidad") return {title:"Era "+identidad,note:s.resultado,panel:panel(s),buttons:["Continuar"]};
+  if (s.phase==="identidad") return {title:"Era "+identidad,efecto:{puntos:s.acierto ? 1 : 0},
+    note:s.acierto ? "¡Un punto para "+nombre+"!" : "Sin punto esta vez",panel:panel(s),buttons:["Continuar"]};
   return {title:s.online ? "¿Quién soy?" : identidad, privado:s.online, tituloPublico:identidad, publico:"Responde sí o no.",
     note:s.online ? "Haz preguntas de sí o no por voz." : "Responde sí o no.",clock:s.end,duracion:60,
     buttons:["Adiviné","Pasar"]};
@@ -22,7 +23,7 @@ function preparar(s) {
 }
 function cerrar(s,acierto) {
   if (acierto) s.points[s.i]++;
-  s.resultado=acierto ? "¡Un punto para "+s.names[s.i]+"!" : "Sin punto esta vez";
+  s.acierto=acierto;
   s.end=0;
   s.phase="identidad";
 }

@@ -1,8 +1,8 @@
 // Solo totales públicos. Nunca se persisten cartas, roles, trazos o respuestas.
-import { el } from "./dom.js?v=19.2.0";
-import { retrato } from "./marcador.js?v=19.2.0";
-import { compartir } from "./resumen.js?v=19.2.0";
-import { ranking } from "./game-engine.js?v=19.2.0";
+import { el } from "./dom.js?v=19.3.0";
+import { retrato } from "./marcador.js?v=19.3.0";
+import { compartir } from "./resumen.js?v=19.3.0";
+import { ranking } from "./game-engine.js?v=19.3.0";
 
 const memoria = new Map();
 const vacio = () => ({ victorias:0, votos:0, retos:0, bombas:0, cartas:0 });

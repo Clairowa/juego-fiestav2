@@ -1,19 +1,19 @@
-import { resumenNoche } from "./noche.js?v=19.2.0";
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=19.2.0";
-import { podioVivo } from "./podio.js?v=19.2.0";
-import { compartir, podio } from "./resumen.js?v=19.2.0";
-import { cargarEventos } from "./dinamica.js?v=19.2.0";
-import { prepararEventos } from "./eventos-mesa.js?v=19.2.0";
-import { insignia, cartelEvento } from "./insignias.js?v=19.2.0";
-import { efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=19.2.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=19.2.0";
-import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=19.2.0";
-import { el, conSvg } from "./dom.js?v=19.2.0";
-import { svg } from "./characters.js?v=19.2.0";
-import { ir, regresar } from "./navigation.js?v=19.2.0";
-import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=19.2.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=19.2.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=19.2.0";
+import { resumenNoche } from "./noche.js?v=19.3.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=19.3.0";
+import { podioVivo } from "./podio.js?v=19.3.0";
+import { compartir, podio } from "./resumen.js?v=19.3.0";
+import { cargarEventos } from "./dinamica.js?v=19.3.0";
+import { prepararEventos } from "./eventos-mesa.js?v=19.3.0";
+import { insignia, cartelEvento } from "./insignias.js?v=19.3.0";
+import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=19.3.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=19.3.0";
+import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=19.3.0";
+import { el, conSvg } from "./dom.js?v=19.3.0";
+import { svg } from "./characters.js?v=19.3.0";
+import { ir, regresar } from "./navigation.js?v=19.3.0";
+import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=19.3.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=19.3.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=19.3.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -229,6 +229,8 @@ export function interfaz(
       { class: "mesa-carta" },
       el("h1", {}, v.title),
     );
+    const resultado = desenlace(v);
+    if (resultado) tarjeta.dataset.resultado = resultado;
     if (v.fase === "preguntar") {
       const figura = el("div", {class:"personaje-incognito vivo"},
         conSvg("div", {class:cambioTurno ? "sus" : ""}, figure(face, gesto)));
@@ -266,7 +268,8 @@ export function interfaz(
     if (v.fin) {
       tarjeta.classList.add("gran-final");
       tarjeta.prepend(el("small", {}, "FIN DE PARTIDA"));
-      if (estreno && antes?.fase !== "bomba") box.append(celebrar());
+      if (estreno && antes?.fase !== "bomba" && !document.hidden)
+        box.append(resultado === "empate" ? celebrar(16, 25) : celebrar());
     }
     if(v.fase==="bomba") {
       if (v.letra) {
@@ -287,12 +290,17 @@ export function interfaz(
           "div",
           { class: "vetos" },
           el("strong", {}, "NO DIGAS"),
-          ...v.prohibidas.map((t) => el("span", {}, t)),
+          ...v.prohibidas.map((t,i) => el("span", {style:"--i:"+i}, t)),
         ),
       );
-    if (v.fase==="actuar" && v.actor && v.efecto?.racha>=2)
-      tarjeta.append(el("strong",{class:"racha-express"},"¡"+v.efecto.racha+" seguidas!"));
-    if (v.protagonista && v.note) {
+    if (v.fase === "actuar" && v.actor) {
+      // Reservar el mismo espacio en cada pase mantiene los botones bajo el dedo.
+      const racha = v.efecto?.racha || 0;
+      const pase = !racha && antes?.fase === "actuar" && antes.turn === v.turn && nuevaCarta;
+      if (pase || racha) tarjeta.dataset.gesto = pase ? "pase" : "acierto";
+      const texto = racha > 1 ? "¡"+racha+" seguidas!" : racha ? "¡Acierto! +1" : pase ? "Pase" : "¡A actuar!";
+      tarjeta.append(el("strong",{class:"racha-express",role:"status"},texto));
+    } else if (v.protagonista && v.note) {
       const [pregunta, ...ayuda] = v.note.split("\n");
       tarjeta.append(el("p", {}, pregunta));
       if (ayuda.length) tarjeta.append(el("small", {}, ayuda.join(" ")));
@@ -405,7 +413,7 @@ export async function localMesa(
   contexto,
   desdeGuia,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=19.2.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=19.3.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

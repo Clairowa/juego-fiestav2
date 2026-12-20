@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { elegirOrden, iniciarConMazo, recordarVistas, registrarOrden } from "../js/content-manager.js?v=19.2.0";
-import { perfilCarta } from "../js/ritmo.js?v=19.2.0";
-import { pausaParaLogro } from "../js/misiones.js?v=19.2.0";
+import { elegirOrden, iniciarConMazo, recordarVistas, registrarOrden } from "../js/content-manager.js?v=19.3.0";
+import { perfilCarta } from "../js/ritmo.js?v=19.3.0";
+import { pausaParaLogro } from "../js/misiones.js?v=19.3.0";
 
 const carta = (id, tema, text, game="ritmo") => ({id, game, type:"question", tema, text});
 test("La situación se reconoce también en las opciones aunque cambien tema y palabras", () => {
@@ -43,6 +43,7 @@ test("Reservar no gasta todo el mazo. Pasar o recibir un error no marca cartas v
   recordar({...f, item:banco[1], error:"version"});
   recordar({...f, item:null, pareja:banco.slice(1)});
   recordar({...f, esAnfitrion:false, item:banco[2]});
+  recordar({...f, fase:"final", item:banco[1]});
   const orden = elegirOrden(banco, 3, () => .99);
   assert.deepEqual(orden, [banco[1],banco[2],banco[0]]);
 });

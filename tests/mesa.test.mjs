@@ -1,13 +1,13 @@
-import { progreso, transicion } from "../js/mesa-efectos.js?v=19.2.0";
+import { progreso, transicion } from "../js/mesa-efectos.js?v=19.3.0";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=19.2.0";
-import { filtrar, validar } from "../js/content-manager.js?v=19.2.0";
-import imp from "../games/el-impostor.js?v=19.2.0";
-import bomba from "../games/bomba-de-palabras.js?v=19.2.0";
-import conoce from "../games/cuanto-me-conoces.js?v=19.2.0";
-import tabu from "../games/palabra-prohibida.js?v=19.2.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=19.3.0";
+import { filtrar, validar } from "../js/content-manager.js?v=19.3.0";
+import imp from "../games/el-impostor.js?v=19.3.0";
+import bomba from "../games/bomba-de-palabras.js?v=19.3.0";
+import conoce from "../games/cuanto-me-conoces.js?v=19.3.0";
+import tabu from "../games/palabra-prohibida.js?v=19.3.0";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));
