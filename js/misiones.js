@@ -1,8 +1,16 @@
-import { insignia } from "./insignias.js?v=19.1.0";
-import { celebrar, retrato } from "./marcador.js?v=19.1.0";
-import { rarezas } from "./sorteo.js?v=19.1.0";
-import { el } from "./dom.js?v=19.1.0";
-import { leer, planDePartida } from "./sorteo.js?v=19.1.0";
+import { insignia } from "./insignias.js?v=19.2.0";
+import { celebrar, retrato } from "./marcador.js?v=19.2.0";
+import { rarezas } from "./sorteo.js?v=19.2.0";
+import { el } from "./dom.js?v=19.2.0";
+import { leer, planDePartida } from "./sorteo.js?v=19.2.0";
+// Un logro se anuncia en la siguiente pausa sin encuesta, reloj ni evento.
+// La recompensa queda registrada al instante, aunque el aviso tenga que esperar.
+export function pausaParaLogro(f, evento, turnos) {
+  if (f.fase === "final") return true;
+  if (evento || f.dado || (f.defensa && f.defensa > f.ahora())) return false;
+  return f.fase === "resultados" || f.modalidad === "local" || turnos;
+}
+
 export function crearMisiones({ canal, contexto, turnos }) {
   const zona = el("div", { class: "misiones" });
   const entrada = el("div", { class: "buzon" });
@@ -40,6 +48,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
     rueda,
     pulsos = [],
     off,
+    pausa = false,
     fin = false,
     preparando = false,
     ultimo = 0,
@@ -103,7 +112,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
     listo();
   };
   function presentar() {
-    if (fin || document.hidden || panel.open || fiesta.open || !anuncios.length)
+    if (fin || !pausa || document.hidden || panel.open || fiesta.open || !anuncios.length)
       return;
     const { j, m } = anuncios[0];
     fiesta.dataset.tipo = m.tipo;
@@ -346,7 +355,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
           ),
         );
     } else {
-      if (r !== ultimo && f.jugadores.some((j) => plan[j.id]?.["m" + r])) {
+      if (f.fase === "pregunta" && r !== ultimo && f.jugadores.some((j) => plan[j.id]?.["m" + r])) {
         ultimo = r;
         cola = [...f.jugadores];
         pasar(cola[0]);
@@ -411,7 +420,12 @@ export function crearMisiones({ canal, contexto, turnos }) {
   }
   return {
     zona,
-    actualizar(foto, n) {
+    finConsulta() { zona.inert = false; },
+    actualizar(foto, n, evento, consultaActiva = false) {
+      pausa = pausaParaLogro(foto, evento, turnos);
+      if (!pausa && fiesta.open) fiesta.close();
+      if (consultaActiva && panel.open) cerrar();
+      zona.inert = consultaActiva;
       if (f?.fase === "final" && foto.fase === "pregunta" && !canal) {
         plan = null;
         preparando = fallo = false;
@@ -436,6 +450,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
       r = nueva;
       if (total >= 2 && !preparando) preparar();
       refrescar();
+      presentar();
     },
   };
 }

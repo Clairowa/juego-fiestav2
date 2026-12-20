@@ -42,6 +42,8 @@ En El impostor se dan pistas en voz alta. En Palabra prohibida solo quien explic
 
 Los cuatro juegos de preguntas tienen **1950 cartas activas**. Cada columna se reparte por igual entre Amigos, Pareja y Fiesta antes de filtrar por número de jugadores. El juego da prioridad a las cartas nuevas y procura alternar temas.
 
+En partidas de tres o más preguntas, el orden favorece un comienzo ligero y un cierre más atrevido dentro de la intensidad elegida. El juego compara temas y expresiones frecuentes, también en las opciones de A o B. Puede haber coincidencias si quedan pocas cartas. El celular que prepara el mazo recuerda los identificadores vistos. En Verdad o reto la opción que no se eligió sigue disponible para otra partida.
+
 | Juego | Normal | Picante | +18 | Total |
 |---|---:|---:|---:|---:|
 | ¿Quién es más probable? | 180 | 180 | 120 | 480 |

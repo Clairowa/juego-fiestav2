@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.2.0 — Ritmo de las preguntas
+- Los cuatro juegos de preguntas empiezan con cartas más ligeras y reservan las más atrevidas para el cierre cuando el mazo lo permite. Se mantiene el nivel elegido.
+- Las revanchas evitan situaciones parecidas y recuerdan solo las cartas que llegaron a mostrarse.
+- Los avisos de misión cumplida esperan una pausa para dejar libres el reloj y las encuestas.
+
 ## 19.1.0 — Más preguntas para cada grupo
 - Los cuatro juegos de preguntas suman 912 cartas nuevas y llegan a 1950. Hay situaciones peruanas, dilemas, humor negro y retos para actuar a distancia o en la misma mesa.
 - Amigos, Pareja y Fiesta tienen el mismo número de cartas por nivel antes del filtro de jugadores.

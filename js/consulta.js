@@ -1,5 +1,5 @@
-import { el } from "./dom.js?v=19.1.0";
-import { insignia } from "./insignias.js?v=19.1.0";
+import { el } from "./dom.js?v=19.2.0";
+import { insignia } from "./insignias.js?v=19.2.0";
 
 export const avisoConsulta = "Puede salir una encuesta de 5 s. Solo se muestran nombres si todos aceptan. Si no votas, se conserva el secreto.";
 
@@ -7,7 +7,7 @@ export function unanimidad(ids, marcas, veto) {
   return ids.length >= 4 && !veto && ids.every(id => marcas[id] === true);
 }
 
-export function consultar(f, evento, canal, avatar) {
+export function consultar(f, evento, canal, avatar, alCerrar) {
   const grupo = f.jugadores, ids = grupo.map(j => j.id);
   const objetivo = grupo.filter(j => evento.implicados.includes(j.id));
   const zona = el("section", {class:"consulta-evento"});
@@ -32,6 +32,7 @@ export function consultar(f, evento, canal, avatar) {
     zona.classList.remove("votando");
     if (siguiente) siguiente.disabled = false;
     detener();
+    alCerrar?.();
     cuerpo.replaceChildren(el("strong",{role:"status"},revelar ? "¡Se supo!" : "El secreto queda a salvo"));
     if (revelar) {
       for (const j of objetivo) cuerpo.append(el("div",{class:"revelado"},avatar(j),el("strong",{},j.name)));
@@ -122,5 +123,5 @@ export function consultar(f, evento, canal, avatar) {
       if (marcas[f.yo]) bloquear?.();
     },salvar);
   }
-  return { zona, cancelar: salvar, control(b) { siguiente = b; b.disabled = !cerrado; } };
+  return { zona, get activa() { return !cerrado; }, cancelar: salvar, control(b) { siguiente = b; b.disabled = !cerrado; } };
 }

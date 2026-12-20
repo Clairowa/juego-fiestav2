@@ -58,9 +58,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.1.0
+## Novedades de la versión 19.2.0
 
-- Los cuatro juegos de preguntas suman 912 cartas nuevas y llegan a 1950. Hay situaciones peruanas, dilemas, humor negro y retos para actuar a distancia o en la misma mesa.
-- Amigos, Pareja y Fiesta tienen el mismo número de cartas por nivel antes del filtro de jugadores.
-- Verdad o reto estrena 90 verdades exclusivas para adultos. Doce frases de Yo nunca nunca pasan de Picante a +18.
-- Las revanchas y las partidas largas de Verdad o reto reparten mejor los temas frecuentes.
+- Los cuatro juegos de preguntas empiezan con cartas más ligeras y reservan las más atrevidas para el cierre cuando el mazo lo permite. Se mantiene el nivel elegido.
+- Las revanchas evitan situaciones parecidas y recuerdan solo las cartas que llegaron a mostrarse.
+- Los avisos de misión cumplida esperan una pausa para dejar libres el reloj y las encuestas.

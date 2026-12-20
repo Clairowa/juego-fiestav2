@@ -1,7 +1,7 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=19.1.0";
-import { celebrar } from "./marcador.js?v=19.1.0";
+import { el } from "./dom.js?v=19.2.0";
+import { celebrar } from "./marcador.js?v=19.2.0";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";

@@ -1,5 +1,5 @@
-import { jugable, colores } from "../games/fiesta-cards.js?v=19.1.0";
-export { nueva, aplicar, retirar, GAME } from "../games/fiesta-cards.js?v=19.1.0";
+import { jugable, colores } from "../games/fiesta-cards.js?v=19.2.0";
+export { nueva, aplicar, retirar, GAME } from "../games/fiesta-cards.js?v=19.2.0";
 export const encode = JSON.stringify,
   decode = (v) => (v?.body ? JSON.parse(v.body) : null);
 
