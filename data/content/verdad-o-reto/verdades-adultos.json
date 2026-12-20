@@ -1,0 +1,1085 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "v19-amigos-3-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cuál sería la peor frase de un narrador deportivo durante una noche de pasión?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "v19-amigos-3-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué pregunta sobre intimidad te daba roche hacer y ahora te parece totalmente normal?",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "v19-amigos-3-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué debería incluir un kit de emergencia para la mañana después de una cita?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "v19-amigos-3-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué mito sobre el sexo te creíste hasta que alguien te lo explicó bien?",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "v19-amigos-3-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cómo distinguirías una invitación a dormir de una invitación a pasar la noche juntos?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v19-amigos-3-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué harías si se te escapa una carcajada en pleno momento sensual?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "v19-amigos-3-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué fantasía de película sospechas que en la vida real sería incomodísima?",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "v19-amigos-3-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Preferirías que tus amigos eligieran tu próxima cita o tu biografía en una app para adultos y por qué?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v19-amigos-3-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué recuerdo de una relación pasada preferirías no encontrarte al abrir una caja vieja?",
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "v19-amigos-3-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué lujo de hotel sí pagarías para una noche especial?",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "v19-amigos-3-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿En qué te pones más exigente a la hora de compartir cama?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-amigos-3-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué escena de una película te hizo mirar al techo porque estaba tu familia al lado?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v19-amigos-3-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué comentario de alguien sobre su vida sexual te haría descartar una segunda cita?",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "v19-amigos-3-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué le dirías a alguien que teme admitir que todavía no ha tenido sexo?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "v19-amigos-3-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "Si tu vida amorosa fuera investigada por un forense, ¿cuál sería la causa del desastre?",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "v19-amigos-3-16",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué tendría que pasar para que invites a desayunar a una cita que iba a ser de una noche?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "v19-amigos-3-17",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué te parece más seductor de una persona una vez que se acaba el misterio?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "v19-amigos-3-18",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿De qué te cuesta más hablar con alguien nuevo, de salud sexual o de lo que buscas en una relación?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "v19-amigos-3-19",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué título de noticia resumiría tu último intento de seducción sin dar nombres?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "v19-amigos-3-20",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué tema de educación sexual merecía una clase completa y apenas recibió cinco minutos?",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "v19-amigos-3-21",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué emoji te parece imposible de usar con inocencia después de cierta hora?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "v19-amigos-3-22",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué papel te darían tus amigos si abrieran una consultoría de citas íntimas?",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "v19-amigos-3-23",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué alimento jamás llevarías a un juego sensual por la limpieza del día siguiente?",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "v19-amigos-3-24",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cuándo deja de funcionar para ti un acuerdo de «solo cuando nos provoque»?",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "v19-amigos-3-25",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué búsqueda sobre deseo harías si el celular respondiera con absoluta discreción?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "v19-amigos-3-26",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué canción apagaría tu libido en los primeros dos segundos?",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "v19-amigos-3-27",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué objeto cotidiano sería muy difícil de explicar si apareciera en tu mesa de noche?",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v19-amigos-3-28",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué norma pondrías para compartir habitación de viaje con un amigo que piensa ligar?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "v19-amigos-3-29",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué argumento usarías para defender irte solo de una fiesta que prometía muchísimo?",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "v19-amigos-3-30",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué gesto de cariño te confundiría más en una relación puramente casual?",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "v19-pareja-3-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cómo te gustaría que empiece una noche íntima si vienes de un día agotador?",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "v19-pareja-3-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué deseo te sería más fácil escribir que decir mirando a los ojos?",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "v19-pareja-3-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cómo te gusta que te pregunten si quieres seguir o hacer una pausa?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "v19-pareja-3-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué tipo de música te haría sentir protagonista de una escena sensual?",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "v19-pareja-3-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué prenda de diario te parece más seductora que una elegida para impresionar?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v19-pareja-3-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué crees que se idealiza demasiado del sexo en pareja?",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "v19-pareja-3-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué gesto después de la intimidad te haría sentir especialmente cerca de alguien?",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "v19-pareja-3-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué curiosidad íntima te animarías a plantear en forma de pregunta hipotética?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "v19-pareja-3-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué parte de una cita larga reservarías para cuando estén completamente a solas?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "v19-pareja-3-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cómo te gustaría que reaccione tu pareja si le cuentas algo íntimo que nunca has probado?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "v19-pareja-3-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué cambio de actitud te resulta más atractivo que un cambio de ropa?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "v19-pareja-3-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué pequeño desastre en el dormitorio te haría reír en vez de pasar vergüenza?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "v19-pareja-3-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué opinas de planear el sexo con anticipación cuando ambos tienen la agenda llena?",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "v19-pareja-3-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué prefieres mantener fuera del dormitorio incluso en broma?",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "v19-pareja-3-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué clase de mensaje atrevido sí te gustaría recibir en un momento acordado?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "v19-pareja-3-16",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué le falta a tu habitación para ser el lugar perfecto para dos?",
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "v19-pareja-3-17",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué olor te transportaría a una noche que te gustaría repetir o imaginar?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v19-pareja-3-18",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "Si tuvieran una cita a oscuras, ¿cómo sorprenderías a tu pareja sin decir una palabra?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "v19-pareja-3-19",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué parte de un masaje te gusta decidir, la duración, la presión o quién empieza?",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "v19-pareja-3-20",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué te daría más nervios, proponer algo nuevo o que adivinen exactamente qué quieres?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v19-pareja-3-21",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cuál sería tu regla de oro para dormir juntos cuando hace demasiado calor?",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v19-pareja-3-22",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué lugar de una escapada romántica guardarías para ver el amanecer en privado?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "v19-pareja-3-23",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cómo dirías «hoy solo quiero abrazos» sin que se confunda con falta de interés?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "v19-pareja-3-24",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cuándo te resulta más fácil tomar la iniciativa en la intimidad?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-pareja-3-25",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué haría falta para que un juego de roles te pareciera divertido y no una actuación forzada?",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "v19-pareja-3-26",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué acuerdo te parece importante antes de intercambiar mensajes íntimos?",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "v19-pareja-3-27",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "Si el colchón pudiera dejar una reseña de los dos, ¿cuántas estrellas daría y por qué?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "v19-pareja-3-28",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué te parece más importante desaprender sobre el rendimiento sexual?",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "v19-pareja-3-29",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué detalle hace que un beso se sienta distinto después de una reconciliación?",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "v19-pareja-3-30",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "Si tuvieran veinticuatro horas sin responsabilidades, ¿qué tentación dejarías para el final?",
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "v19-fiesta-3-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué pregunta de un juego para adultos te daría curiosidad responder aunque pudieras pasar?",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "v19-fiesta-3-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué frase con doble sentido solo le perdonarías a alguien que te encanta?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v19-fiesta-3-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cuándo debería intervenir un amigo si alguien está coqueteando contigo en una fiesta?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "v19-fiesta-3-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué voz de la vida cotidiana te parece sospechosamente seductora?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "v19-fiesta-3-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "Si tu forma de ligar fuera un cóctel sin alcohol, ¿cómo se llamaría y qué advertencia llevaría?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "v19-fiesta-3-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué te gustaría que quedara claro antes de irte con alguien que conociste esta noche?",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "v19-fiesta-3-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué se necesita para que un baile sensual se sienta cómodo?",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "v19-fiesta-3-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cuál es la peor interrupción imaginable en una primera noche a solas?",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "v19-fiesta-3-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué tendría que decir un mensaje de madrugada para que lo respondas sin pensarlo?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "v19-fiesta-3-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué prefieres que jamás trascienda de una cita aunque la historia sea buenísima?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "v19-fiesta-3-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿En qué canción cambió todo cuando por fin entendiste el doble sentido?",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "v19-fiesta-3-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué te intimidaría más, conocer a las amistades de tu cita o que tu cita conozca las tuyas al amanecer?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v19-fiesta-3-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué pregunta harías a un panel anónimo de adultos de esta mesa?",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "v19-fiesta-3-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué dirías si el recepcionista del hotel fuera tu vecino de toda la vida?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "v19-fiesta-3-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué fantasía de una fiesta de disfraces te gustaría ver en una comedia romántica?",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "v19-fiesta-3-16",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cómo le explicarías a alguien con mucha experiencia que tú prefieres ir despacio?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "v19-fiesta-3-17",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué te hace sentir más deseable cuando entras a un sitio lleno de gente?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-fiesta-3-18",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué plan de madrugada te parece más íntimo que volver a casa juntos?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "v19-fiesta-3-19",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué diría el epitafio de tu dignidad después de mandar un mensaje atrevido sin revisar el autocorrector?",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "v19-fiesta-3-20",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cómo pedirías protección en una farmacia si por una apuesta no pudieras decir la palabra preservativo?",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "v19-fiesta-3-21",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué recuerdo de una noche especial te gustaría conservar si tuvieras que olvidar todo lo demás?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v19-fiesta-3-22",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Dónde termina para ti el coqueteo divertido y empieza la insistencia?",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "v19-fiesta-3-23",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué haría que valga la pena cruzar la ciudad por una cita a última hora?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v19-fiesta-3-24",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué cliché sexual de los programas de citas te parece el menos creíble?",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "v19-fiesta-3-25",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué palabra para hablar de sexo te suena tan formal que te mata de risa?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "v19-fiesta-3-26",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué sería imprescindible en una maleta para un fin de semana romántico improvisado?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "v19-fiesta-3-27",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué desayuno pedirías para dos si no recordaras los gustos de tu acompañante?",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "v19-fiesta-3-28",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Cómo anunciarías por altavoz que dos invitados tienen una tensión imposible de disimular sin identificarlos?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "v19-fiesta-3-29",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué gasto absurdo aceptarías con tal de tener unas horas de privacidad?",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "v19-fiesta-3-30",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "truth",
+      "text": "¿Qué gesto inesperadamente tierno te haría reconsiderar una aventura de una sola noche?",
+      "active": true,
+      "tema": "cariño"
+    }
+  ]
+}

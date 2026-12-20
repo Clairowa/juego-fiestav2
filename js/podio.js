@@ -1,5 +1,5 @@
-import { figure } from "./figuras.js?v=19.0.0";
-import { el, conSvg } from "./dom.js?v=19.0.0";
+import { figure } from "./figuras.js?v=19.1.0";
+import { el, conSvg } from "./dom.js?v=19.1.0";
 
 export function podioVivo(grupo) {
   return el("div",{class:"podio-vivo vivo"},

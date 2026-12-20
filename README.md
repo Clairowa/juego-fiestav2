@@ -35,7 +35,7 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 
 ## Elijan el tono de la partida
 
-**Amigos**, **Pareja** y **Fiesta** adaptan las cartas al grupo. **Normal** y **Picante** usan mazos separados. Donde esté disponible, **+18** requiere elegirlo expresamente y está reservado a grupos de adultos de acuerdo. En Verdad o reto combina verdades de Picante con retos exclusivos. Beber siempre es opcional.
+Los cuatro juegos de preguntas reúnen **1950 cartas** repartidas entre **Amigos**, **Pareja** y **Fiesta**. Cada nivel tiene cartas propias, incluidas las verdades y los retos. **Normal** es el nivel inicial. **Picante** y **+18** se eligen por separado. El nivel **+18** requiere que todos sean adultos y estén de acuerdo. Beber siempre es opcional.
 
 ## Qué puede pasar entre rondas
 
@@ -58,9 +58,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.0.0
+## Novedades de la versión 19.1.0
 
-- Las votaciones respetan el tiempo que te queda al reconectar. En grupos grandes es más fácil encontrar votos pendientes y revisar resultados.
-- Fiesta Cards explica tus jugadas y permite filtrar manos largas. Dibuja y adivina envía menos datos y estrena una galería por turnos.
-- Los juegos de mesa cargan menos recursos y las revanchas separan mejor los temas. Se renovaron cuatro preguntas.
-- Ajustes permite probar los efectos y guardar su volumen. Los últimos segundos de los turnos con reloj visible tienen un aviso sonoro.
+- Los cuatro juegos de preguntas suman 912 cartas nuevas y llegan a 1950. Hay situaciones peruanas, dilemas, humor negro y retos para actuar a distancia o en la misma mesa.
+- Amigos, Pareja y Fiesta tienen el mismo número de cartas por nivel antes del filtro de jugadores.
+- Verdad o reto estrena 90 verdades exclusivas para adultos. Doce frases de Yo nunca nunca pasan de Picante a +18.
+- Las revanchas y las partidas largas de Verdad o reto reparten mejor los temas frecuentes.

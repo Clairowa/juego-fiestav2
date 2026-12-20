@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 19.1.0 — Más preguntas para cada grupo
+- Los cuatro juegos de preguntas suman 912 cartas nuevas y llegan a 1950. Hay situaciones peruanas, dilemas, humor negro y retos para actuar a distancia o en la misma mesa.
+- Amigos, Pareja y Fiesta tienen el mismo número de cartas por nivel antes del filtro de jugadores.
+- Verdad o reto estrena 90 verdades exclusivas para adultos. Doce frases de Yo nunca nunca pasan de Picante a +18.
+- Las revanchas y las partidas largas de Verdad o reto reparten mejor los temas frecuentes.
+
 ## 19.0.0 — Partidas más fluidas
 - Las votaciones respetan el tiempo que te queda al reconectar. En grupos grandes es más fácil encontrar votos pendientes y revisar resultados.
 - Fiesta Cards explica tus jugadas y permite filtrar manos largas. Dibuja y adivina envía menos datos y estrena una galería por turnos.

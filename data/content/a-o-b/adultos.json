@@ -14,7 +14,8 @@
       "opciones": [
         "Una compra íntima inesperada",
         "Una marca de beso en el cuello"
-      ]
+      ],
+      "tema": "coqueteo"
     },
     {
       "id": "ab-adultos-002",
@@ -29,7 +30,8 @@
       "opciones": [
         "A tu amistad más directa",
         "A alguien que acaba de vivir lo mismo"
-      ]
+      ],
+      "tema": "intimidad"
     },
     {
       "id": "ab-adultos-003",
@@ -44,7 +46,8 @@
       "opciones": [
         "Que suene el himno nacional",
         "Que el asistente de voz pregunte si necesitas ayuda"
-      ]
+      ],
+      "tema": "citas"
     },
     {
       "id": "ab-adultos-004",
@@ -59,7 +62,8 @@
       "opciones": [
         "Tu diario de fantasías",
         "Tu colección de mensajes de madrugada"
-      ]
+      ],
+      "tema": "humor"
     },
     {
       "id": "ab-adultos-005",
@@ -74,7 +78,8 @@
       "opciones": [
         "Tu peor intento de seducción",
         "Tu duda más rara sobre sexo"
-      ]
+      ],
+      "tema": "deseo"
     },
     {
       "id": "ab-adultos-006",
@@ -89,7 +94,8 @@
       "opciones": [
         "Con cartas de preguntas",
         "En una conversación a oscuras"
-      ]
+      ],
+      "tema": "deseo"
     },
     {
       "id": "ab-adultos-007",
@@ -104,7 +110,8 @@
       "opciones": [
         "Un masaje por turnos",
         "Una cita con personajes inventados"
-      ]
+      ],
+      "tema": "recuerdos"
     },
     {
       "id": "ab-adultos-008",
@@ -119,7 +126,8 @@
       "opciones": [
         "Una nota atrevida escrita a mano",
         "Un audio coqueto con una pista para la noche"
-      ]
+      ],
+      "tema": "intimidad"
     },
     {
       "id": "ab-adultos-009",
@@ -134,7 +142,8 @@
       "opciones": [
         "Hablar de lo que te da vergüenza pedir",
         "Decir qué te hace sentir deseado"
-      ]
+      ],
+      "tema": "confianza"
     },
     {
       "id": "ab-adultos-010",
@@ -149,7 +158,8 @@
       "opciones": [
         "Una sorpresa romántica en la maleta",
         "Una sonrisa tras un mensaje picante"
-      ]
+      ],
+      "tema": "costumbres"
     },
     {
       "id": "ab-adultos-011",
@@ -164,7 +174,8 @@
       "opciones": [
         "Una cita rápida sin ver a la otra persona",
         "Un baile sin decir una palabra"
-      ]
+      ],
+      "tema": "intimidad"
     },
     {
       "id": "ab-adultos-012",
@@ -179,7 +190,8 @@
       "opciones": [
         "Que te llamen por otro nombre",
         "Que aparezca tu jefe en la pista"
-      ]
+      ],
+      "tema": "coqueteo"
     },
     {
       "id": "ab-adultos-013",
@@ -194,7 +206,8 @@
       "opciones": [
         "Una noche en un hotel temático",
         "Una clase de baile sensual"
-      ]
+      ],
+      "tema": "roche"
     },
     {
       "id": "ab-adultos-014",
@@ -209,7 +222,8 @@
       "opciones": [
         "Preguntar si busca algo casual",
         "Decir primero qué estás buscando"
-      ]
+      ],
+      "tema": "chat"
     },
     {
       "id": "ab-adultos-015",
@@ -224,6 +238,1687 @@
       "opciones": [
         "El beso de despedida",
         "La frase que le susurraste"
+      ],
+      "tema": "secretos"
+    },
+    {
+      "id": "b19-amigos-3-01",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué admitirías en una sobremesa de confianza?",
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "Que fantaseaste con una amistad",
+        "Que un beso cambió cómo ves al grupo"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-02",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué preferirías que figurara en tu epitafio?",
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Murió esperando que se decidieran",
+        "Por fin duerme en su propia cama"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-03",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te daría menos roche comprar con un amigo al lado?",
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Un libro de posturas",
+        "Un disfraz para una noche en pareja"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-04",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué favor pedirías a tu cómplice antes de ligar?",
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Que me recuerde mis propios límites",
+        "Que me avise si llevo media hora hablando de mí"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-05",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué harías si hay atracción con alguien con quien compartes depa?",
+      "active": true,
+      "tema": "dilemas",
+      "opciones": [
+        "Esperar hasta que venza el contrato",
+        "Hablar de qué pasa si sale mal"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-06",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué fallo técnico tolerarías en una noche romántica?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Cortinas automáticas con horario equivocado",
+        "Una cama que aplaude al moverte"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-07",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿En qué gastarías un vale anónimo de una tienda para adultos?",
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "En algo que me da roche preguntar",
+        "En un regalo elegido en pareja"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-08",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué consejo íntimo valorarías más de alguien que te conoce bien?",
+      "active": true,
+      "tema": "confianza",
+      "opciones": [
+        "Cómo bajar las expectativas",
+        "Cómo decir lo que me da curiosidad probar"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-09",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te sorprendería más que alguien encuentre sexy de ti?",
+      "active": true,
+      "tema": "atracción",
+      "opciones": [
+        "Mi forma de negociar",
+        "Mi voz cuando tengo sueño"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-10",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué salida incómoda elegirías tras un romance en un viaje de amigos?",
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "Ocho horas juntos en el bus",
+        "Un desayuno con el grupo haciendo preguntas"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-11",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué regla pondrías si una amistad pasa a tener derechos?",
+      "active": true,
+      "tema": "relaciones",
+      "opciones": [
+        "Nada de contarnos otras citas",
+        "Nada de fingir que no sentimos celos"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-12",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué notificación te asustaría más al conectar el celular al televisor?",
+      "active": true,
+      "tema": "chat",
+      "opciones": [
+        "Tu pedido íntimo está en camino",
+        "Tu cita calificó la experiencia"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-13",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué curiosidad mandarías a una columna anónima?",
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Por qué me atrae quien me contradice",
+        "Por qué se me van las ganas cuando hay planes"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-14",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué llevarías siempre en la mochila si tu vida amorosa fuera una comedia?",
+      "active": true,
+      "tema": "vida diaria",
+      "opciones": [
+        "Un polo limpio para la mañana",
+        "Un cartel de «no saques conclusiones»"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-15",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué mito sobre sexo preferirías desmontar en el grupo?",
+      "active": true,
+      "tema": "sexo",
+      "opciones": [
+        "Que la experiencia garantiza química",
+        "Que las ganas siempre llegan a la vez"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-16",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te costaría más contarle a tu mejor amistad?",
+      "active": true,
+      "tema": "amistad",
+      "opciones": [
+        "Que volví a dormir con quien tanto critiqué",
+        "Que me atrae alguien de su familia"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-17",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué sonido arruinaría antes el ambiente en tu cuarto?",
+      "active": true,
+      "tema": "música",
+      "opciones": [
+        "La marcha nupcial del vecino",
+        "Un tutorial para declarar impuestos"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-18",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué respuesta preferirías dar en recepción?",
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Sí, reservé la habitación con espejo",
+        "No, no sé cómo apagar las luces de colores"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-19",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué cita te haría pedir una llamada de rescate?",
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Quien compara todos sus besos",
+        "Quien ya eligió nombres para los hijos"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-20",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué tema te costaría menos iniciar con alguien nuevo?",
+      "active": true,
+      "tema": "comunicación",
+      "opciones": [
+        "Qué significa pasar la noche juntos",
+        "Cuándo fue nuestro último chequeo de salud sexual"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-21",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué sería peor explicar después de invitar a alguien a dormir?",
+      "active": true,
+      "tema": "familia",
+      "opciones": [
+        "Dos desayunos cargados a la cuenta familiar",
+        "Una corbata ajena en la sala"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-22",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué plan de solteros aceptarías con tus amigos?",
+      "active": true,
+      "tema": "aventuras",
+      "opciones": [
+        "Una clase de baile en barra",
+        "Un taller de escritura erótica"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-23",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué invento patentarías para salvar la intimidad en un depa compartido?",
+      "active": true,
+      "tema": "ingenio",
+      "opciones": [
+        "Paredes que convierten ruidos en lluvia",
+        "Un timbre que avisa antes de que vuelva alguien"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-24",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué recuerdo de una aventura te gustaría recuperar?",
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "El instante en que cambió la mirada",
+        "La charla sincera al amanecer"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-25",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te molestaría más que dieran por hecho después de una cita?",
+      "active": true,
+      "tema": "límites",
+      "opciones": [
+        "Que dormir juntos implica sexo",
+        "Que besarnos implica guardar un secreto"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-26",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué título tendría el documental de tus noches más intensas?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Madrugada con tarifa dinámica",
+        "La sábana que sabía demasiado"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-27",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te parece más atrevido proponer a una amistad con química?",
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Un beso para salir de dudas",
+        "Un fin de semana con camas separadas por si acaso"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-28",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué prefieres negociar con alguien que amaneció en tu casa?",
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "Quién baja por pan en ropa de ayer",
+        "Quién se enfrenta a la visita que llegó temprano"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-29",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué preguntarías si un especialista en intimidad se sienta en tu mesa?",
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Cómo hablar de placer sin ponerse solemne",
+        "Cómo perder el miedo a no saber qué hacer"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-30",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué sorpresa sería más difícil comentar en el grupo?",
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "Encontrar a dos amigos saliendo de un hotel",
+        "Descubrir que los dos te usaron de coartada"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-31",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué señal te haría sospechar que ya te importa tu aventura casual?",
+      "active": true,
+      "tema": "personalidad",
+      "opciones": [
+        "Querer presentarle a mis amigos",
+        "Guardar su lado de la cama"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-32",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué función pagarías en una app de citas para adultos?",
+      "active": true,
+      "tema": "tecnología",
+      "opciones": [
+        "Filtrar a quienes dicen «vemos» y desaparecen",
+        "Saber si de verdad buscan algo casual"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-33",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué preferirías que una amistad te diga después de escuchar tu historia íntima?",
+      "active": true,
+      "tema": "confianza",
+      "opciones": [
+        "Yo también pasé por eso",
+        "Creo que te estás enamorando"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-34",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué rescatarías primero de las cenizas de tu reputación?",
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Mi fama de besar bien",
+        "Mi récord de irme antes del drama"
+      ]
+    },
+    {
+      "id": "b19-amigos-3-35",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué condición pondrías para compartir casa de playa con varias parejas?",
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Sorteo de cuartos cada noche",
+        "Desayuno obligatorio sin interrogatorios"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-01",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te gustaría decir con una sola mirada?",
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Quiero un beso largo",
+        "Tengo ganas de irnos ya"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-02",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué cambiarías del cuarto para tener más intimidad?",
+      "active": true,
+      "tema": "casa",
+      "opciones": [
+        "Una puerta que por fin cierre bien",
+        "Unas paredes a prueba de chismes"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-03",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué conversación pendiente llevarías a un paseo sin celulares?",
+      "active": true,
+      "tema": "comunicación",
+      "opciones": [
+        "Qué nos gustaría explorar juntos",
+        "Qué nos hace sentir bajo presión"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-04",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué emergencia preferirías resolver en ropa interior?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Sacar una polilla gigante del cuarto",
+        "Desactivar una alarma que no es la tuya"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-05",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Cómo convertirías una tarde de trámites en una cita atrevida?",
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Un código secreto para decir «te deseo»",
+        "Una apuesta por quién se sonroja primero"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-06",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te gustaría aprender juntos sobre sexo?",
+      "active": true,
+      "tema": "sexo",
+      "opciones": [
+        "Cómo hablar durante el encuentro",
+        "Cómo reconocer qué nos funciona después"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-07",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué reservarías con un día libre entre semana?",
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Una mañana entera en la cama",
+        "Una habitación con salida al atardecer"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-08",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué elegirías para un baile privado?",
+      "active": true,
+      "tema": "música",
+      "opciones": [
+        "Una canción que nunca pondrías en público",
+        "Una lenta con la letra más descarada"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-09",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué pedirías después de una noche muy intensa?",
+      "active": true,
+      "tema": "cariño",
+      "opciones": [
+        "Desayuno y caricias sin hablar",
+        "Una ducha y tiempo para contar qué nos gustó"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-10",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué acuerdo te daría más tranquilidad al probar algo nuevo?",
+      "active": true,
+      "tema": "límites",
+      "opciones": [
+        "Parar con una palabra elegida entre los dos",
+        "Hacer pausas para preguntar cómo vamos"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-11",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿A qué instante volverías con lo que sabes hoy?",
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "La primera vez que nos quedamos a solas",
+        "La primera vez que hablamos de deseos"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-12",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué lujo elegirías para un aniversario íntimo?",
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "Una tina enorme con vista privada",
+        "Servicio al cuarto hasta el día siguiente"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-13",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te costaría más reconocer a media cita?",
+      "active": true,
+      "tema": "confianza",
+      "opciones": [
+        "Que estoy nervioso aunque parezca seguro",
+        "Que hoy solo quiero dormir abrazados"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-14",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué descuido te haría esconder la cara en la almohada?",
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Decir un apodo cursi en plena pasión",
+        "Que se me escape una risa de villano"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-15",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué lugar elegirías para despertar sin prisa juntos?",
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "Una cabaña con ducha al aire libre y privada",
+        "Un hotel donde nadie sepa nuestros nombres"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-16",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te parece más vulnerable en la intimidad?",
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Dejar que me vean sin preparar nada",
+        "Pedir que cambiemos el ritmo"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-17",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué inventarían para una noche distinta?",
+      "active": true,
+      "tema": "creatividad",
+      "opciones": [
+        "Un menú de caricias a la carta",
+        "Un mapa con pistas por el depa"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-18",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Cuándo te parece más irresistible tu pareja sin que lo intente?",
+      "active": true,
+      "tema": "atracción",
+      "opciones": [
+        "Al salir de la ducha cantando",
+        "Al ponerse mi ropa como si fuera suya"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-19",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué encabezado te daría más curiosidad en un mensaje suyo?",
+      "active": true,
+      "tema": "chat",
+      "opciones": [
+        "Tres cosas que no te dije anoche",
+        "Una idea para cuando tengas la casa libre"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-20",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué harías si solo tienen quince minutos de privacidad?",
+      "active": true,
+      "tema": "dilemas",
+      "opciones": [
+        "Un rato de besos sin mirar el reloj",
+        "Preparar una sorpresa para más tarde"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-21",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué límite definirías primero al hablar de fidelidad?",
+      "active": true,
+      "tema": "relaciones",
+      "opciones": [
+        "El coqueteo por mensajes",
+        "Dormir en la cama de alguien que te atrae"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-22",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué llevarías a un picnic para dos a puerta cerrada?",
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "Fruta para adivinar con los ojos cerrados",
+        "Una cena para comer sin cubiertos"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-23",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué sería más difícil arreglar sin matar el ambiente?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Una vela que huele a baño de oficina",
+        "Un espejo que apunta directo al desorden"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-24",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Cómo preferirías que nazca la tensión entre ustedes?",
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "De un reto que va subiendo de nivel",
+        "De una conversación que se vuelve muy personal"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-25",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué le entregarías en un sobre que solo puede abrir contigo?",
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "Un sueño atrevido contado como cuento",
+        "Una lista de cosas que me gustaría que me pregunte"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-26",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué detalle cambiarían al repetir su primera cita en versión adulta?",
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Llegar por separado y fingir que es a ciegas",
+        "Empezar por el beso y después presentarnos"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-27",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te animarías a dirigir por una noche?",
+      "active": true,
+      "tema": "personalidad",
+      "opciones": [
+        "El ambiente y la iluminación",
+        "El juego de seducción de principio a fin"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-28",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te daría más alivio escuchar antes de tener sexo?",
+      "active": true,
+      "tema": "sexo",
+      "opciones": [
+        "Aquí nadie tiene que demostrar nada",
+        "Podemos reírnos si algo sale raro"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-29",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué plan explorarían a su propio ritmo?",
+      "active": true,
+      "tema": "aventuras",
+      "opciones": [
+        "Una clase privada de baile sensual",
+        "Una caja sorpresa para parejas"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-30",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué momento cotidiano te parece mejor para lanzar una indirecta atrevida?",
+      "active": true,
+      "tema": "vida diaria",
+      "opciones": [
+        "Mientras esperamos que termine la lavadora",
+        "Cuando ya estamos listos para salir"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-31",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué botón pondrías junto a la cama?",
+      "active": true,
+      "tema": "tecnología",
+      "opciones": [
+        "Silenciar todo hasta mañana",
+        "Activar luces tenues y cerrar cortinas"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-32",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué recuerdo íntimo guardarías sin fotos?",
+      "active": true,
+      "tema": "cariño",
+      "opciones": [
+        "Su risa después de un beso torpe",
+        "Cómo me abrazó una noche difícil"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-33",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué tema te animas a poner sobre la mesa hoy?",
+      "active": true,
+      "tema": "comunicación",
+      "opciones": [
+        "Qué cosas nos encienden fuera del cuarto",
+        "Qué podemos cambiar cuando hay cansancio"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-34",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué elegirías si acuerdan una noche sensual sin sexo?",
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Besos de película con descansos para reír",
+        "Probar aromas y texturas con los ojos cerrados"
+      ]
+    },
+    {
+      "id": "b19-pareja-3-35",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué promesa te importa más al contar una fantasía?",
+      "active": true,
+      "tema": "confianza",
+      "opciones": [
+        "Que no se convierta en obligación",
+        "Que no salga en una broma después"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-01",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué mesa elegirías en una fiesta solo para adultos?",
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "Historias de citas que acabaron en desastre",
+        "Preguntas de intimidad sin decir nombres"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-02",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te parece más sensual al bailar con alguien por primera vez?",
+      "active": true,
+      "tema": "baile",
+      "opciones": [
+        "Que sepa acercarse sin apurar",
+        "Que mantenga la mirada desde lejos"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-03",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué harías si te atrae alguien que se va del país mañana?",
+      "active": true,
+      "tema": "dilemas",
+      "opciones": [
+        "Proponer una noche sin promesas",
+        "Intercambiar contactos y dejar la duda"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-04",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué letrero te pondrías al entrar a una fiesta de solteros?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Química sujeta a disponibilidad",
+        "Busco tensión sin contrato anual"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-05",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué frase te animarías a decirle a alguien con quien hay tensión?",
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Me estás complicando la despedida",
+        "Dime si también estás pensando en un beso"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-06",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué pregunta anónima te daría más curiosidad responder?",
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Qué sonido te parece sensual",
+        "Qué gesto te hace sentir deseado"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-07",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te haría perder la pose de seducción?",
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Que el hielo se me meta por la camisa",
+        "Que mi silla empiece a bajar sola"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-08",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué preferirías aclarar antes de aceptar un último trago en casa de alguien?",
+      "active": true,
+      "tema": "límites",
+      "opciones": [
+        "Hasta qué hora me puedo quedar",
+        "Qué significa la invitación para los dos"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-09",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué detalle te parecería más provocador en plena conversación?",
+      "active": true,
+      "tema": "atracción",
+      "opciones": [
+        "Que baje la voz al decir mi nombre",
+        "Que haga una pausa larga antes de responder"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-10",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué cantarías en un karaoke subido de tono?",
+      "active": true,
+      "tema": "música",
+      "opciones": [
+        "Un bolero con cara de conquista",
+        "Un reguetón leído como poema de amor"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-11",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué secreto te animarías a dejar en una urna anónima?",
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "Un lugar insólito donde fantaseaste con un beso",
+        "Una frase que siempre te quita las ganas"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-12",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué causa de muerte elegirías para tu soltería?",
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Exceso de química en un ascensor",
+        "Flechazo fulminante en la cola del baño"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-13",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué pregunta harías en una cita rápida para adultos?",
+      "active": true,
+      "tema": "comunicación",
+      "opciones": [
+        "Qué te hace querer quedarte hasta mañana",
+        "Qué prefieres que te pregunten antes de acercarse"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-14",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué propuesta posterior a la fiesta te da más intriga?",
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Un desayuno a las cuatro con quien te gusta",
+        "Un paseo para terminar una conversación atrevida"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-15",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "En un debate sobre sexo, ¿qué defenderías con más ganas?",
+      "active": true,
+      "tema": "sexo",
+      "opciones": [
+        "Que hablar claro puede ser sexy",
+        "Que esperar también puede aumentar el deseo"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-16",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué actividad elegirías en un festival para adultos?",
+      "active": true,
+      "tema": "aventuras",
+      "opciones": [
+        "Improvisar diálogos de cine romántico picante",
+        "Reconocer perfumes sin ver a quien los lleva"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-17",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te dejaría pensando más tiempo después de un beso?",
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Que se aleje sonriendo sin decir nada",
+        "Que me diga al oído «el siguiente lo pides tú»"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-18",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué historia de viaje escucharías en la sobremesa?",
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "Una aventura que empezó por un asiento equivocado",
+        "Una luna de miel que acabó en habitaciones separadas"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-19",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué ronda abrirías para romper el hielo sin señalar a nadie?",
+      "active": true,
+      "tema": "grupo",
+      "opciones": [
+        "Frases de conquista que deberían prohibirse",
+        "Excusas para irse al amanecer"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-20",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué mensaje esperarías menos de un ligue de una noche?",
+      "active": true,
+      "tema": "chat",
+      "opciones": [
+        "Mi mamá pregunta por ti",
+        "Encontré tu media dentro de mi casaca"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-21",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te parece más atractivo reconocer ante alguien que acabas de conocer?",
+      "active": true,
+      "tema": "personalidad",
+      "opciones": [
+        "Me pongo rojo si me hablas así",
+        "Tengo curiosidad pero voy despacio"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-22",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te daría más confianza en una cita casual?",
+      "active": true,
+      "tema": "confianza",
+      "opciones": [
+        "Que se preocupe por cómo vuelvo a casa",
+        "Que pregunte qué prefiero mantener en privado"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-23",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué invitarías a compartir después de una noche de coqueteo?",
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "Un caldo de gallina para recuperar la voz",
+        "Los últimos anticuchos antes de que cierren"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-24",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué objeto te quitaría las ganas de pasar la noche en casa de tu cita?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Una foto gigante de su boda",
+        "Una colección de almohadas con su cara"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-25",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué giro de una aventura casual te engancharía más como chisme?",
+      "active": true,
+      "tema": "relaciones",
+      "opciones": [
+        "Se encontraron después como padrinos de una boda",
+        "Sus familias se fueron de vacaciones juntas"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-26",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué premio darías a la mejor historia de tensión sexual sin resolver?",
+      "active": true,
+      "tema": "creatividad",
+      "opciones": [
+        "Trofeo al casi beso del año",
+        "Una cena para dos con fecha abierta"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-27",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te pondría más nervioso a la mañana siguiente?",
+      "active": true,
+      "tema": "vida diaria",
+      "opciones": [
+        "Esperar el ascensor con sus vecinos",
+        "Descubrir que el taxi es de un conocido"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-28",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué oferta de bar te parece más peligrosa para tu soltería?",
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "Postre gratis si vienes a una segunda cita",
+        "Una canción dedicada por cada mesa que se junte"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-29",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué inesperado cambio de look te haría mirar dos veces a alguien?",
+      "active": true,
+      "tema": "atracción",
+      "opciones": [
+        "Soltarse el pelo después de bailar",
+        "Remangarse para ayudar a cocinar"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-30",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué historia picante te daría menos roche contar en público?",
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Quedarme dormido en plena cita",
+        "Un intento de baile sensual que acabó en calambre"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-31",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué desafío verbal elegirías para ligar jugando?",
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Volver seductora una lista del mercado",
+        "Hacer un cumplido atrevido sin hablar del físico"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-32",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te gustaría normalizar en las conversaciones sobre intimidad?",
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Decir que no tengo experiencia",
+        "Admitir que mis gustos han cambiado"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-33",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué giro le darías a una fiesta de disfraces para adultos?",
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "Cambiar de personaje al dar las doce",
+        "Revelar al final quién inventó cada frase coqueta"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-34",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué te cuesta más decidir cuando ambos quieren alargar la noche?",
+      "active": true,
+      "tema": "dilemas",
+      "opciones": [
+        "Si decir de frente lo que me provoca",
+        "Si preguntar qué va a pasar mañana"
+      ]
+    },
+    {
+      "id": "b19-fiesta-3-35",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "choice",
+      "text": "¿Qué anécdota de esta noche te gustaría contar en diez años?",
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "Cómo una apuesta terminó en un romance",
+        "Cómo un ligue fallido me dio una gran amistad"
       ]
     }
   ]

@@ -1,4 +1,4 @@
-import { el, conSvg } from "./dom.js?v=19.0.0";
+import { el, conSvg } from "./dom.js?v=19.1.0";
 
 let carga;
 export function cargarAjustes() {
@@ -34,7 +34,7 @@ function sello() {
 }
 
 export function avisoAdultos(juego) {
-  const texto = juego==="verdad-o-reto" ? "Retos con temas sexuales y verdades de Picante. Puedes pasar cualquier reto." :
+  const texto = juego==="verdad-o-reto" ? "Verdades y retos con temas sexuales. Puedes pasar sin dar explicaciones." :
     "Las preguntas incluyen temas sexuales.";
   return el("aside",{class:"aviso-edad",role:"status"},sello(),
     el("div",{},el("strong",{},"Solo para adultos"),el("p",{},texto+" Todos deben aceptar.")));
@@ -148,7 +148,7 @@ export function selectorAjustes(config, actual, editable, cambiar, juego, estado
     const reto = juego === "verdad-o-reto";
     const activo = actual.intensidad === 3;
     const b = el("button", { type:"button", class:"btn sec nivel-adulto",disabled:!editable,
-      "aria-pressed":String(activo)},sello(),reto?"Retos +18":"Preguntas +18",el("span",{"aria-hidden":"true"}));
+      "aria-pressed":String(activo)},sello(),reto?"Cartas +18":"Preguntas +18",el("span",{"aria-hidden":"true"}));
     b.onclick=()=>cambiar({...actual,intensidad:activo ? 1 : 3});
     caja.append(b);
     if(activo) caja.append(avisoAdultos(juego));

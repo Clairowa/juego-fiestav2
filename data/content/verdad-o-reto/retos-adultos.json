@@ -540,6 +540,546 @@
       "active": true,
       "tema": "coqueteo",
       "text": "Improvisa una invitación atrevida para un personaje ficticio. El grupo elige si te responde su pareja, su asistente o su loro."
+    },
+    {
+      "id": "d19-amigos-3-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Da instrucciones para armar una cama como si el manual estuviera intentando seducirte.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "d19-amigos-3-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Simula que un audio atrevido se reproduce en el taxi. Improvisa tu frase al conductor.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "d19-amigos-3-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Eres el fantasma de una cita sin química. Explica qué asunto pendiente te impide descansar.",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "d19-amigos-3-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Inventa dos señales de que una cita quiere desayunar contigo mañana. Una debe ser ridícula.",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "d19-amigos-3-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Demuestra cómo preguntarías por protección con naturalidad en pleno coqueteo.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "d19-amigos-3-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "El grupo elige una letra. Di tres cosas que ayudan a tener buen sexo y empiezan con ella. Puedes cambiar de letra una vez.",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "d19-amigos-3-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Pon voz a los tres puntos de «escribiendo» después de una propuesta de una noche.",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "d19-amigos-3-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Da un consejo a un amigo ficticio que tiene una cita íntima y solo aprendió de las películas.",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "d19-amigos-3-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Interpreta a tu almohada intentando negociar mejores condiciones tras una visita romántica.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "d19-amigos-3-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Describe una fantasía disparatada de un personaje inventado. El grupo decide el presupuesto.",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "d19-amigos-3-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Simula que coincides con tu ex en una tienda para adultos. Cierra la escena con «qué chico es el mundo».",
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "d19-amigos-3-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Explica con mímica que tu cita olvidó una prenda en tu casa. Que adivinen cuál.",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "d19-amigos-3-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Improvisa una presentación de diez segundos para entrar al club de quienes coquetean mejor por escrito.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "d19-amigos-3-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Defiende la idea de dormir en camas separadas como si presentaras la próxima revolución romántica.",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "d19-amigos-3-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Cuenta una cita de una noche inventada en orden inverso. Empieza con el recibo del desayuno.",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "d19-pareja-3-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Haz una invitación a un masaje usando la voz de un operador de reservas con la agenda llena.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "d19-pareja-3-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Desafía a tu pareja a adivinar qué prenda elegiste mentalmente. Solo puedes contestar con cumplidos.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "d19-pareja-3-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Representa cómo cambiarías un plan sensual por uno tranquilo sin perder el cariño.",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "d19-pareja-3-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Tararea una melodía que pondrías en una escena íntima y cámbiala de golpe por una de suspenso.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "d19-pareja-3-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Cuenta hasta tres. Cada quien elige en voz alta entre «sorpresa» y «plan». Inventen una noche que sirva para ambos.",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "d19-pareja-3-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Explica cómo hablarías de sexo tras un primer encuentro sin convertirlo en una evaluación.",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "d19-pareja-3-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Haz de comentarista de moda y presenta una prenda cotidiana como la más seductora del año.",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "d19-pareja-3-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Inventa un mensaje romántico que parezca una lista de compras. Deja que descifren la intención.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "d19-pareja-3-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Elige al peor enemigo de una noche de pasión entre el sueño, el calor y la vergüenza. Explica tu voto.",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "d19-pareja-3-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Describe tu abrazo ideal como una receta. Incluye duración y temperatura.",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "d19-pareja-3-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Actúa cómo recuperarías el ambiente si al intentar poner música sensual empieza el himno nacional.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "d19-pareja-3-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Imagina un viaje para cumplir un deseo de pareja. Tu pareja elige el país y tú pones una condición absurda.",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "d19-pareja-3-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Propón tres maneras de decir «me encanta» sin usar esas dos palabras. Prueba un tono distinto en cada una.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "d19-pareja-3-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Haz una crítica de cine de la escena de un beso que aún no han filmado. Ponle nota a la iluminación.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "d19-pareja-3-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Duelo de miradas imaginario con el espejo de un hotel. Interpreta a ambos intentando no reír.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "d19-fiesta-3-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Que el grupo elija un objeto corriente. Haz que parezca el regalo estrella de una despedida de soltería.",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "d19-fiesta-3-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Da una clase de cinco segundos sobre cómo insinuar «me quiero quedar» sin acercarte a nadie.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "d19-fiesta-3-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Haz de DJ que intenta recuperar el ambiente tras cortar la música en plena confesión sexual.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "d19-fiesta-3-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Improvisa el mensaje de bienvenida de un hotel donde cada habitación tiene una complicación romántica absurda.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "d19-fiesta-3-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Haz un baile sensual de cinco segundos usando solo las cejas.",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "d19-fiesta-3-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Pronuncia las últimas palabras de una vela aromática que jamás vio acción.",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "d19-fiesta-3-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Explica para qué sirve un preservativo sin usar «sexo», «protección» ni «embarazo».",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "d19-fiesta-3-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Crea una cita para dos adultos que solo tienen quince minutos y están esperando un pedido de pollo.",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "d19-fiesta-3-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Pide un número del dos al cinco. Improvisa un mensaje insinuante con esa cantidad exacta de palabras.",
+      "active": true,
+      "tema": "duelo"
+    },
+    {
+      "id": "d19-fiesta-3-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Imita las indicaciones de un reloj inteligente que confunde una noche de pasión con una clase de cardio.",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "d19-fiesta-3-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Simula que pides aclaraciones sobre una invitación ambigua con la seriedad de un abogado.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "d19-fiesta-3-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Ponle nombre a una agencia que cumple fantasías imposibles. Rechaza su primer encargo de forma graciosa.",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "d19-fiesta-3-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Propón un brindis por las aventuras de una noche que acabaron en amistad. Incluye una rima.",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "d19-fiesta-3-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Haz de presentador de un concurso donde se gana por doblar una sábana ajustable después de una cita.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "d19-fiesta-3-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "dare",
+      "text": "Improvisa la portada de una revista de chismes sobre una escapada de dos personajes inventados. Omite sus nombres.",
+      "active": true,
+      "tema": "secretos"
     }
   ]
 }

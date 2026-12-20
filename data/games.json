@@ -106,6 +106,7 @@
       "contenido": [
         "verdades.json",
         "retos.json",
+        "verdades-adultos.json",
         "retos-adultos.json"
       ],
       "guia": {
@@ -120,7 +121,7 @@
         ],
         "reglas": [
           "En cada turno puedes elegir entre una verdad y un reto.",
-          "Retos +18 es opcional y solo para grupos de adultos que estén de acuerdo. Combina verdades de Picante con retos exclusivos. Las llamadas y mensajes se simulan.",
+          "El nivel +18 tiene sus propias verdades y retos. Es opcional y requiere que todos sean adultos y estén de acuerdo. Las llamadas y mensajes se simulan.",
           "Puedes pasar o terminar un turno sin penalización ni obligación de contar algo.",
           "El salvavidas Shot permite saltar un turno con una tirada simbólica. Hay uno por persona, o dos si la partida supera diez turnos."
         ],

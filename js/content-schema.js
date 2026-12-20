@@ -14,6 +14,8 @@ export function validar(json, juego, ruta = "contenido") {
   if (!json || !Array.isArray(json.items)) return [ruta + ": falta la lista 'items'"];
   const fallos = [], vistos = new Set();
   if (!Number.isInteger(json.version) || json.version < 1) fallos.push(ruta + ": versión inválida");
+  const tipoAdulto = ruta.endsWith("/verdades-adultos.json") ? "truth"
+    : ruta.endsWith("/retos-adultos.json") ? "dare" : null;
   json.items.forEach((it, i) => {
     const quien = ruta + ", ítem " + (it?.id || (i+1));
     const error = mensaje => fallos.push(quien + ": " + mensaje);
@@ -22,9 +24,9 @@ export function validar(json, juego, ruta = "contenido") {
     else if (vistos.has(it.id)) error("ID repetido"); else vistos.add(it.id);
     if (it.game !== juego) error("game debe ser " + juego);
     if (!(it.category === "todas" || (Array.isArray(it.category) && it.category.length && new Set(it.category).size===it.category.length && it.category.every(c => CATEGORIAS.includes(c))))) error("categoría inválida");
-    const adulto = juego === "verdad-o-reto" && ruta.endsWith("/retos-adultos.json");
-    if (adulto) {
-      if (it.intensity !== 3 || it.type !== "dare") error("solo retos +18 en este archivo");
+    if (tipoAdulto) {
+      if (juego !== "verdad-o-reto" || it.intensity !== 3 || it.type !== tipoAdulto)
+        error(tipoAdulto === "truth" ? "solo verdades +18 en este archivo" : "solo retos +18 en este archivo");
     } else if (ruta.endsWith("/adultos.json") && juego !== "verdad-o-reto") {
       if (it.intensity !== 3) error("nivel +18 obligatorio en este archivo");
     } else if (!INTENSIDADES.includes(it.intensity)) error("intensidad debe ser 1 o 2");

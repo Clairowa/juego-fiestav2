@@ -813,7 +813,7 @@
       ],
       "intensity": 2,
       "type": "truth",
-      "text": "¿Qué detalle te hizo perder el interés en alguien en plena cita?",
+      "text": "¿Qué regla tuya para las citas rompiste en cuanto te gustó alguien de verdad?",
       "active": true,
       "tema": "personalidad"
     },
@@ -1080,6 +1080,1086 @@
       "text": "Si tu último coqueteo fuera una película, ¿qué título le pondrías?",
       "active": true,
       "tema": "creatividad"
+    },
+    {
+      "id": "v19-amigos-1-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿A quién del grupo le confiarías tu última moneda y en qué crees que la gastaría?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "v19-amigos-1-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué plato peruano defenderías aunque te salga pésimo?",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "v19-amigos-1-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "Si fueras fantasma, ¿qué tontería te haría volver a este mundo?",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "v19-amigos-1-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué excusa darías para irte temprano de una reunión que tú organizaste?",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "v19-amigos-1-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué regla de tu casa descubriste tarde que nadie más tenía?",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v19-amigos-1-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué favor te han hecho aquí que la otra persona quizá ya olvidó?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "v19-amigos-1-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué sticker del grupo merece tener su propio feriado?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "v19-amigos-1-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿En qué competencia inútil te da rabia perder?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-amigos-1-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué entendiste mal durante tanto tiempo que ya te daba roche preguntar?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "v19-amigos-1-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿En qué lugar te quedaste dormido y dónde despertaste?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "v19-amigos-1-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "Si el grupo abre un negocio mañana, ¿a quién NO le darías la caja?",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "v19-amigos-1-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué aparato viejo extrañas aunque hoy tengas uno mejor?",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "v19-amigos-1-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué plan salió sorprendentemente bien a pesar de que nadie sabía qué hacer?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v19-amigos-1-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué castigo de tu infancia te parecería un premio hoy?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v19-amigos-1-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "Si tu mochila hablara, ¿de qué te denunciaría?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "v19-pareja-1-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué objeto tuyo tendría prohibido botar alguien que viva contigo?",
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "v19-pareja-1-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué plato pedirías para celebrar un día que salió redondo?",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "v19-pareja-1-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuándo te han cuidado bien sin tener que pedirlo?",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "v19-pareja-1-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué costumbre de tu familia te gustaría que sobreviviera otra generación?",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v19-pareja-1-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "Si hoy les sobran diez soles, ¿qué harías para convertirlos en un recuerdo?",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "v19-pareja-1-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué canción te gustaría que reconocieran como tu señal para bailar?",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "v19-pareja-1-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué minuto de un día cualquiera con tu pareja te gustaría volver a ver en video?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v19-pareja-1-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué parte de tu rutina de las mañanas nadie debería interrumpir?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-pareja-1-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué historia familiar exageras un poquito cada vez que la cuentas?",
+      "active": true,
+      "tema": "familia"
+    },
+    {
+      "id": "v19-pareja-1-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué tarea elegirías en un viaje por carretera y cuál evitarías?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "v19-pareja-1-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué tarea te cuesta delegar aunque la otra persona la haga mejor?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "v19-pareja-1-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cómo sería el escudo de un equipo formado por ustedes dos?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "v19-pareja-1-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "Si mañana intercambian agendas, ¿qué parte de la suya te daría más curiosidad?",
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "v19-pareja-1-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué frase te calma más cuando estás con los nervios de punta?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "v19-pareja-1-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué personaje de tu infancia habría sido un pésimo compañero de depa?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "v19-fiesta-1-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué detalle te hace sentir en casa cuando llegas a una reunión de desconocidos?",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "v19-fiesta-1-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué lugar de tu ciudad le enseñarías a alguien que tiene solo una hora?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "v19-fiesta-1-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuándo saludaste con demasiada confianza a la persona equivocada?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "v19-fiesta-1-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué comida del kiosco de tu colegio todavía comprarías?",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "v19-fiesta-1-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Para qué problema rarísimo te gustaría que este grupo te pida ayuda?",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "v19-fiesta-1-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué sueles hacer en una fiesta mientras esperas que llegue alguien conocido?",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "v19-fiesta-1-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué artista defendías antes de que se pusiera de moda?",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "v19-fiesta-1-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué plan aceptarías ahora mismo aunque tengas que levantarte temprano?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "v19-fiesta-1-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál es el peor consejo que te ha dado una aplicación?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "v19-fiesta-1-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué tema te convierte en especialista en cuanto empieza la conversación?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-fiesta-1-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué pequeña injusticia de las colas te saca de quicio?",
+      "active": true,
+      "tema": "vida diaria"
+    },
+    {
+      "id": "v19-fiesta-1-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Cuál fue tu primer concierto, aunque haya sido en la sala de tu casa?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v19-fiesta-1-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿De quién te sabes el número de memoria por si pierdes tu celular?",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "v19-fiesta-1-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué pondrías en una lápida para que el cementerio reciba buenas reseñas?",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "v19-fiesta-1-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "truth",
+      "text": "¿Qué aspecto de tu personalidad tarda más en aparecer cuando conoces gente?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "v19-amigos-2-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué consejo amoroso das con toda seguridad y jamás sigues?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "v19-amigos-2-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué parte de tu primera impresión sobre alguien de aquí tuviste que corregir?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "v19-amigos-2-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuánto te has desviado de tu camino para «casualmente» cruzarte con alguien?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v19-amigos-2-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué frase tuya merecería que el grupo te quite el celular un rato?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "v19-amigos-2-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué cosa buena aprendiste de una relación que no repetirías?",
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "v19-amigos-2-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué momento romántico te arruinó un ataque de risa?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "v19-amigos-2-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué defecto perdonas más rápido cuando te gusta alguien?",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "v19-amigos-2-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "Si tu crush pide referencias tuyas, ¿a quién de aquí intentarías sobornar?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v19-amigos-2-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué texto pondrías en la lápida de tu último casi algo?",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "v19-amigos-2-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿De qué personaje ficticio te enamorarías aunque el grupo te haga una intervención?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "v19-amigos-2-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué mentira sobre ti te convendría muchísimo que fuera cierta?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-amigos-2-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué secreto te ha costado más guardar, sin contar el secreto?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "v19-amigos-2-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿A quién del grupo elegirías para salvarte de una cita que se alarga demasiado?",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "v19-amigos-2-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué señal de que una cita iba muy bien interpretaste al revés?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "v19-amigos-2-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuándo te hiciste el difícil y calculaste mal?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "v19-pareja-2-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué indirecta tuya sigue sin recibir la respuesta que esperabas?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v19-pareja-2-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿En qué momento pensaste por primera vez «acá puede pasar algo»?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v19-pareja-2-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué cosa que hace tu pareja sin querer te distrae de lo que estás diciendo?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "v19-pareja-2-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te cuesta más pedir, tiempo para ti o más atención?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "v19-pareja-2-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te gustaría que tu familia nunca pregunte delante de tu pareja?",
+      "active": true,
+      "tema": "familia"
+    },
+    {
+      "id": "v19-pareja-2-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué plan dijiste que te encantaba solo para tener otra salida?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "v19-pareja-2-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué mensaje de dos palabras te haría salir de casa ahora mismo?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "v19-pareja-2-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te gustaría que tu pareja presuma de ti cuando no estás?",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "v19-pareja-2-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué cosa te parecía cursi hasta que te tocó vivirla?",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "v19-pareja-2-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué canción te animarías a bailar muy cerca si nadie grabara?",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "v19-pareja-2-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué habría pasado si la primera cita hubiera durado una hora más?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "v19-pareja-2-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cuál es tu forma menos disimulada de pedir cariño?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-pareja-2-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué prefieres que se quede entre ustedes aunque sea una historia buenísima?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v19-pareja-2-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué error de una relación pasada, tuya o ajena, reconoces ahora al toque?",
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "v19-pareja-2-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué pregunta te habría ahorrado un malentendido al principio?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "v19-fiesta-2-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cómo te das cuenta de que ya estás coqueteando sin proponértelo?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "v19-fiesta-2-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Cómo te gustaría que te presentaran a tu crush?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "v19-fiesta-2-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué chisme sobre ti se volvería más aburrido si contaras la verdad?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "v19-fiesta-2-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te convencería de aceptar un baile con alguien que acabas de conocer?",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "v19-fiesta-2-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué detalle de tu personalidad se nota más cuando intentas parecer interesante?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "v19-fiesta-2-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿A quién de esta mesa invitarías a fingir que se conocen de toda la vida y por qué?",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "v19-fiesta-2-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué encuentro de cinco minutos te tuvo pensando una semana?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "v19-fiesta-2-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué frase supuestamente seductora te da más risa que ganas de responder?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "v19-fiesta-2-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué talento te haría mirar dos veces a alguien que habías descartado?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "v19-fiesta-2-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿En qué momento te diste cuenta de que sobrabas en una conversación de dos?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "v19-fiesta-2-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te haría contestar un «¿sigues despierto?» a las tres de la mañana?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "v19-fiesta-2-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué sería peor aquí, que adivinen tu tipo o que lo adivine tu tipo?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "v19-fiesta-2-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué te animarías a admitir en una fiesta donde sabes que jamás volverás a ver a nadie?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "v19-fiesta-2-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "¿Qué pregunta te gustaría que te hicieran antes de invitarte a salir?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "v19-fiesta-2-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "truth",
+      "text": "Si esta fiesta fuera un reality, ¿qué escena tuya cortarías antes de emitirlo?",
+      "active": true,
+      "tema": "fiesta"
     }
   ]
 }

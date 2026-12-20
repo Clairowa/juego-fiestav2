@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nueva, aplicar, retirar, jugable, mazo, finalCards} from "../games/fiesta-cards.js?v=19.0.0";
-import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=19.0.0";
+import {nueva, aplicar, retirar, jugable, mazo, finalCards} from "../games/fiesta-cards.js?v=19.1.0";
+import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=19.1.0";
 const datos=JSON.parse(readFileSync(new URL("../data/content/fiesta-cards/mazo.json",import.meta.url)));
 const gente=Array.from({length:9},(_,i)=>({uid:"u"+i,name:"J"+i,character:null}));
 const partida=(n=3)=>nueva(gente.slice(0,n),0,"test",datos);
@@ -105,19 +105,6 @@ test("La vista pública excluye manos y mazo. Solo cambia la mano activa y se re
   assert.deepEqual(manoActual(p,1,a.hands.u1),r.hands[1]);
   assert.deepEqual(manoActual(p,0,b.hands.u0),r.hands[0]);
 });
-test("Los tres mazos de preguntas +18 quedan separados en todas las categorías", async () => {
-  const {mazoPartida} = await import("../js/content-manager.js?v=19.0.0");
-  const leer = ruta => JSON.parse(readFileSync(new URL("../data/"+ruta,import.meta.url)));
-  for(const m of leer("games.json").modos.filter(m=>m.contenido?.includes("adultos.json"))){
-    const items=m.contenido.flatMap(file=>leer("content/"+m.id+"/"+file).items);
-    for(const categoria of ["amigos","pareja","fiesta"]) for(const intensidad of [1,2,3]){
-      const lote=mazoPartida(items,{categoria,intensidad,jugadores:2});
-      assert.ok(lote.length>=5);
-      assert.ok(lote.every(i=>i.intensity===intensidad));
-    }
-  }
-});
-
 test("Al reciclar, los ataques gastados vuelven como números sin modificar la pila central",()=>{
   const m=partida();
   m.state.top={valor:"+4",color:1,id:82};
@@ -165,7 +152,7 @@ test("La tirada se conserva al reconectar y la excusa es ocasional",()=>{
   assert.equal(extras.size,2);
 });
 
-import { guiaMano } from "../js/cards-protocol.js?v=19.0.0";
+import { guiaMano } from "../js/cards-protocol.js?v=19.1.0";
 test("La ayuda de la mano distingue combinar, acumular y robar sin enseñar la mano rival",()=>{
   const p={turn:0,people:[{name:"Leo"},{name:"Ana"}],top:{color:1,valor:"2"}};
   const cartas=[{id:3,color:1,valor:"4"},{id:4,color:0,valor:"+5"}];

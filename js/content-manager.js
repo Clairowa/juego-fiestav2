@@ -1,10 +1,9 @@
-// Contenido de los juegos (Etapa 6): carga, validación y filtro de los JSON de data/content/<modo>/.
-// La pantalla para elegir categoría e intensidad llega en la Etapa 7; mientras tanto se usa OPCIONES_POR_DEFECTO.
+// Carga, validación y filtro de los JSON de data/content/<modo>/.
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { validar } from "./content-schema.js?v=19.0.0";
-export { validar } from "./content-schema.js?v=19.0.0";
+import { validar } from "./content-schema.js?v=19.1.0";
+export { validar } from "./content-schema.js?v=19.1.0";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
@@ -42,15 +41,8 @@ export const filtrar = (items, { categoria, intensidad, modalidad, jugadores, re
   && (it.category === "todas" || it.category.includes(categoria)) && it.intensity === intensidad
   && (!it.modalidades || !modalidad || it.modalidades.includes(modalidad)));
 
-// El complemento +18 sustituye únicamente los retos de Picante.
-export function mazoPartida(items, opciones) {
-  if (opciones.intensidad !== 3 || items[0]?.game !== "verdad-o-reto") return filtrar(items, opciones);
-  const juego = items.filter(i => i.game === "verdad-o-reto");
-  return [
-    ...filtrar(juego, { ...opciones, intensidad: 2 }).filter(i => i.type === "truth"),
-    ...filtrar(juego, opciones).filter(i => i.type === "dare")
-  ];
-}
+// Todas las cartas de la partida, incluidas las verdades y los retos, usan el mismo nivel.
+export const mazoPartida = filtrar;
 
 // Mazo persistente por juego: los IDs no usados tienen prioridad; después, los más antiguos.
 const memoria = new Map(), sinPersistir = new Set();
@@ -88,13 +80,19 @@ export function barajar(items, azar = Math.random) {
 // Selección pura: no cambia el historial hasta confirmar que la partida comenzó.
 export function elegirOrden(items, n, azar = Math.random) {
   if (!items.length || n <= 0) return [];
-  const historial = leerMazo(items[0].game);
+  return ordenarMazo(items, n, leerMazo(items[0].game), azar);
+}
+
+function ordenarMazo(items, n, historial, azar) {
   const antiguedad = new Map(historial.map((id, i) => [id, i]));
   const unicos = [...new Map(items.map(i => [i.id, i])).values()];
   const nuevos = barajar(unicos.filter(i => !antiguedad.has(i.id)), azar);
   const usados = unicos.filter(i => antiguedad.has(i.id))
     .sort((a, b) => antiguedad.get(a.id) - antiguedad.get(b.id));
-  const salida = [], temas = new Map();
+  const salida = [], temas = new Map(), pendientes = new Map();
+  for (const {tema} of nuevos) {
+    if (tema) pendientes.set(tema, (pendientes.get(tema) || 0) + 1);
+  }
   // Mantener la variedad al pedir revancha, sin mezclar categorías ni intensidades.
   const tema = i => i.tema || i.id;
   let ultimo = usados.at(-1), anterior = usados.at(-2);
@@ -109,9 +107,13 @@ export function elegirOrden(items, n, azar = Math.random) {
     let mejorIndice = 0, minimo = Infinity;
     for (let k=0; k<limite; k++) {
       const i = fuente[k], t = tema(i);
+      // Si aplazar este tema ya no dejaría dos cartas entre apariciones,
+      // darle preferencia antes de que quede una racha al final del mazo.
+      const faltan = pendientes.get(t) || 0;
+      const repartir = faltan > 1 && 3 * (faltan - 1) >= nuevos.length - 1;
       const score = (ultimo && t === tema(ultimo) ? 12 : 0)
         + (anterior && t === tema(anterior) ? 4 : 0)
-        + (temas.get(t) || 0) * 2
+        + (repartir ? 0 : 6 + (temas.get(t) || 0) * 2)
         + (ultimo && i.votos > 1 && ultimo.votos > 1 ? 8 : 0)
         + (ultimo && (i.votos || 1) === (ultimo.votos || 1) ? 1 : 0);
       if (score < minimo) {
@@ -124,6 +126,7 @@ export function elegirOrden(items, n, azar = Math.random) {
     anterior = ultimo;
     ultimo = mejor;
     salida.push(mejor);
+    if (fuente === nuevos && mejor.tema) pendientes.set(mejor.tema, pendientes.get(mejor.tema) - 1);
     temas.set(tema(mejor), (temas.get(tema(mejor)) || 0) + 1);
   }
   return salida;
@@ -138,11 +141,9 @@ export function elegirParejas(items, n) {
     const banco = items.filter(i => i.type === tipo);
     const cartas = elegirOrden(banco, n);
     while (cartas.length < n) {
-      const lote = barajar(banco, Math.random);
-      // Priorizar las menos recientes también al cruzar dos lotes.
-      const recientes = cartas.slice(-Math.floor(banco.length / 2));
-      lote.sort((a,b) => Number(recientes.includes(a)) - Number(recientes.includes(b)));
-      cartas.push(...lote.slice(0, n - cartas.length));
+      // Aplicar la misma rotación de temas al reciclar sin alterar el historial guardado.
+      const recientes = cartas.slice(-Math.floor(banco.length / 2)).map(i => i.id);
+      cartas.push(...ordenarMazo(banco, n - cartas.length, recientes, Math.random));
     }
     return cartas;
   };

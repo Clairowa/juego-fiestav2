@@ -4800,6 +4800,966 @@
       ],
       "active": true,
       "tema": "confesiones"
+    },
+    {
+      "id": "b19-amigos-1-01",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué deuda de cinco soles te daría más roche cobrar?",
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "La de tu cumpleaños",
+        "La que lleva tres años"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-02",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harías si todos llegan disfrazados menos tú?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Decir que vas de civil encubierto",
+        "Pedir una prenda a cada amigo"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-03",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Quién debería quedarse con la cama buena del viaje?",
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "Quien manejó todo el camino",
+        "Quien consiguió la oferta"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-04",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué encargo dejarías en tu testamento?",
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Borrar mis audios de karaoke",
+        "Cobrar los Yapes pendientes"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-05",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué tragedia aceptarías en una pollada?",
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "Pollo sin cremas",
+        "Cremas sin papas"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-06",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué vale más rescatar de un celular viejo?",
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "Los memes que hacíamos",
+        "Los videos que nunca editamos"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-07",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué regla pondrías al que llega tarde?",
+      "active": true,
+      "tema": "grupo",
+      "opciones": [
+        "Narrar su trayecto como partido",
+        "Servir la gaseosa a todos"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-08",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prefieres que te devuelva un amigo?",
+      "active": true,
+      "tema": "costumbres",
+      "opciones": [
+        "Tu táper lleno en un mes",
+        "Tu táper vacío mañana"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-09",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué salvarías si se corta la luz en plena final?",
+      "active": true,
+      "tema": "ingenio",
+      "opciones": [
+        "La transmisión en un celular",
+        "El helado para todo el grupo"
+      ]
+    },
+    {
+      "id": "b19-amigos-1-10",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué privilegio merece quien lava los platos?",
+      "active": true,
+      "tema": "música",
+      "opciones": [
+        "Elegir la música toda la noche",
+        "Vetar una canción para siempre"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-01",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué comprarían primero con un premio inesperado?",
+      "active": true,
+      "tema": "casa",
+      "opciones": [
+        "Un colchón de hotel",
+        "Un proyector para el techo"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-02",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué imitación tuya debería aprender tu pareja?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Yo pidiendo rebaja",
+        "Yo hablando con mi mascota"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-03",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué mitad del desayuno te pides?",
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "El pan con chicharrón",
+        "Los picarones recién hechos"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-04",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué harían si llegan un día antes al matrimonio?",
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Turismo con ropa elegante",
+        "Ayudar a decorar el local"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-05",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "En un viaje en bus, ¿qué tarea eliges?",
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "Cuidar las maletas en cada parada",
+        "Despertar a ambos antes de bajar"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-06",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué gesto te alegraría un lunes pesado?",
+      "active": true,
+      "tema": "cariño",
+      "opciones": [
+        "Que te guarden la parte crocante",
+        "Que te esperen en el paradero"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-07",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué tendría su alcancía más tentadora?",
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "Monedas para antojos nocturnos",
+        "Billetes para una escapada al año"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-08",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué recrearías con tu pareja en diez años?",
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "El primer plato que les salió mal",
+        "La foto donde peor posaron"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-09",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué puesto elegirías si abrieran un chifa juntos?",
+      "active": true,
+      "tema": "ingenio",
+      "opciones": [
+        "Probar la sazón de cada plato",
+        "Inventar nombres para los combos"
+      ]
+    },
+    {
+      "id": "b19-pareja-1-10",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué competencia casera inventarías para dos?",
+      "active": true,
+      "tema": "creatividad",
+      "opciones": [
+        "Doblaje de telenovelas en silencio",
+        "Desfile con lo que queda por lavar"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-01",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te convence de entrar a un tono sin conocer a nadie?",
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "Una pista ya llena",
+        "Un perro recibiendo en la puerta"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-02",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué canción te animas a cantar con desconocidos?",
+      "active": true,
+      "tema": "música",
+      "opciones": [
+        "Una cumbia sin pista",
+        "Una balada con cambio de voz"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-03",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué defenderías en una discusión de sobremesa?",
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "El arroz extra en el menú",
+        "La sopa aunque haga calor"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-04",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué prefieres que te pase en una reunión?",
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Aplaudir antes de que acabe el discurso",
+        "Soplar una vela que era de adorno"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-05",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué aceptarías con cinco minutos de aviso?",
+      "active": true,
+      "tema": "aventuras",
+      "opciones": [
+        "Una clase de marinera",
+        "Un torneo de fulbito de mesa"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-06",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué pista cuenta mejor quién eres?",
+      "active": true,
+      "tema": "personalidad",
+      "opciones": [
+        "El fondo de tu celular",
+        "El llavero que llevas"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-07",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué talento falso te inventarías para presentarte?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Detecto sandías dulces al oído",
+        "Adivino la ruta de cualquier combi"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-08",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué te gustaría que repartieran en tu velorio?",
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Tarjetas con mis mejores frases",
+        "Premios por la mejor anécdota"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-09",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué elegirías para volver a casa en grupo?",
+      "active": true,
+      "tema": "vida diaria",
+      "opciones": [
+        "Caminata de veinte minutos con charla",
+        "Taxi en silencio con aire acondicionado"
+      ]
+    },
+    {
+      "id": "b19-fiesta-1-10",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "choice",
+      "text": "¿Qué paso aprenderías de alguien que acabas de conocer?",
+      "active": true,
+      "tema": "baile",
+      "opciones": [
+        "Uno que se baila en pareja",
+        "Uno para entrar solo a la pista"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-01",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué pacto del grupo romperías por amor?",
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "No repetir destino de viaje",
+        "No llevar parejas al partido"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-02",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué ayuda aceptarías antes de una cita?",
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Que el grupo elija tu ropa",
+        "Que ensayen contigo la despedida"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-03",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué preferirías que tu crush oyera de tus amigos?",
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Tu apodo de infancia",
+        "Tu teoría de por qué no responde"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-04",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué sería más difícil perdonarle a un amigo?",
+      "active": true,
+      "tema": "amistad",
+      "opciones": [
+        "Que te junte con quien te gusta sin avisar",
+        "Que lo sepa y nunca los presente"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-05",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harías si te gusta quien siempre arma los planes?",
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Llegar media hora antes a ayudar",
+        "Quedarte al final a ordenar"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-06",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te costaría más borrar por accidente?",
+      "active": true,
+      "tema": "chat",
+      "opciones": [
+        "La respuesta perfecta que ibas a mandar",
+        "La prueba de que te coqueteó primero"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-07",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué título le pondrían tus amigos a tu vida amorosa?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Obras en la vía",
+        "Se alquila con referencias"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-08",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué rumor desmentirías primero?",
+      "active": true,
+      "tema": "relaciones",
+      "opciones": [
+        "Que están saliendo por apuesta",
+        "Que llevan meses planeando una boda"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-09",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te dolería descubrir tras una cita doble?",
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "Que fuiste para completar la promo",
+        "Que todos apostaron por tu primer beso"
+      ]
+    },
+    {
+      "id": "b19-amigos-2-10",
+      "game": "a-o-b",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harías si tu mejor amigo y tu crush se caen pésimo?",
+      "active": true,
+      "tema": "dilemas",
+      "opciones": [
+        "Organizar una tregua con comida",
+        "Separar planes hasta nuevo aviso"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-01",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué capricho romántico te da más roche pedir?",
+      "active": true,
+      "tema": "cariño",
+      "opciones": [
+        "Un apodo que solo usemos a solas",
+        "Una bienvenida de película en el aeropuerto"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-02",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué negociación te pondría más nervioso?",
+      "active": true,
+      "tema": "dilemas",
+      "opciones": [
+        "Decidir a qué familia visitar en Navidad",
+        "Acordar cuánto tiempo necesitamos a solas"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-03",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te distraería en una mesa formal?",
+      "active": true,
+      "tema": "atracción",
+      "opciones": [
+        "Que te guiñe un ojo desde lejos",
+        "Que te pase una nota bajo el plato"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-04",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué discutirían en un juicio por celos absurdos?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "El trato especial que recibe el gato",
+        "Las horas que se lleva la liga de fútbol"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-05",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te gustaría encontrar al buscar tu nombre en su chat?",
+      "active": true,
+      "tema": "chat",
+      "opciones": [
+        "La primera vez que habló de ti",
+        "El día que pidió ideas para sorprenderte"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-06",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Cómo intentarías reconquistar a tu pareja en un bar?",
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Presentarme con otra profesión",
+        "Mandarle su piqueo favorito con una nota"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-07",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué guardas mejor en secreto?",
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "El momento en que casi dijiste «te amo»",
+        "La canción que pondrías en la boda"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-08",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué pregunta esquivarías en el almuerzo familiar?",
+      "active": true,
+      "tema": "familia",
+      "opciones": [
+        "Quién dio el primer paso y cómo",
+        "Qué costumbre del otro todavía no soportas"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-09",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué cita pondría a prueba su paciencia?",
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Armar un mueble sin instrucciones",
+        "Aprender juntos a manejar bicicleta doble"
+      ]
+    },
+    {
+      "id": "b19-pareja-2-10",
+      "game": "a-o-b",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué admitirías primero después de una pelea?",
+      "active": true,
+      "tema": "comunicación",
+      "opciones": [
+        "Que ensayé mis argumentos en la ducha",
+        "Que ya quería hacer las paces al minuto"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-01",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué invitación te animas a lanzar sin conocer bien a alguien?",
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Enséñame ese paso",
+        "Ayúdame a elegir la siguiente canción"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-02",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te delataría más al intentar impresionar?",
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Saludar dos veces a la misma persona",
+        "Olvidar de qué estabas hablando"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-03",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué harías si tu cita baila increíble y tú apenas sigues el ritmo?",
+      "active": true,
+      "tema": "baile",
+      "opciones": [
+        "Pedir una clase en la pista",
+        "Retarla a un duelo de pasos malos"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-04",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué te daría más curiosidad de quien te mira desde hace rato?",
+      "active": true,
+      "tema": "atracción",
+      "opciones": [
+        "Qué le contó de ti a su grupo",
+        "Qué cree que haces para vivir"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-05",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué puesto elegirías en una boda de desconocidos?",
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "Al lado de la persona más coqueta",
+        "En la mesa que conoce el chisme completo"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-06",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué señal digital te haría tomar la iniciativa?",
+      "active": true,
+      "tema": "chat",
+      "opciones": [
+        "Una canción dedicada en la cola compartida",
+        "Una invitación a salir en la foto de perfil"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-07",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué confesarías en una ronda de primeras impresiones?",
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "A quién cambiarías de sitio para tenerlo cerca",
+        "Quién parecía inalcanzable hasta que habló"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-08",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Cómo salvarías una frase para ligar que salió fatal?",
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Repetirla con voz de comercial",
+        "Pedir una segunda toma con aplausos"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-09",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué detalle te haría aceptar otra salida después del tono?",
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Que se acuerde de tu pedido exacto",
+        "Que te gane una apuesta sin cobrarla"
+      ]
+    },
+    {
+      "id": "b19-fiesta-2-10",
+      "game": "a-o-b",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "choice",
+      "text": "¿Qué papel prefieres cuando notas química entre dos personas?",
+      "active": true,
+      "tema": "personalidad",
+      "opciones": [
+        "Hacer la presentación más exagerada posible",
+        "Inventar una excusa para dejarles espacio"
+      ]
     }
   ]
 }

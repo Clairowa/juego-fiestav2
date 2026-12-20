@@ -10,7 +10,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "secretos"
     },
     {
       "id": "qp-adultos-002",
@@ -21,7 +22,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "humor"
     },
     {
       "id": "qp-adultos-003",
@@ -32,7 +34,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "citas"
     },
     {
       "id": "qp-adultos-004",
@@ -43,7 +46,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "intimidad"
     },
     {
       "id": "qp-adultos-005",
@@ -54,7 +58,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "deseo"
     },
     {
       "id": "qp-adultos-006",
@@ -65,7 +70,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "música"
     },
     {
       "id": "qp-adultos-007",
@@ -76,7 +82,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "intimidad"
     },
     {
       "id": "qp-adultos-008",
@@ -87,7 +94,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "costumbres"
     },
     {
       "id": "qp-adultos-009",
@@ -98,7 +106,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "fiesta"
     },
     {
       "id": "qp-adultos-010",
@@ -109,7 +118,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "recuerdos"
     },
     {
       "id": "qp-adultos-011",
@@ -120,7 +130,8 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "deseo"
     },
     {
       "id": "qp-adultos-012",
@@ -131,7 +142,8 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "roche"
     },
     {
       "id": "qp-adultos-013",
@@ -142,7 +154,8 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "dilemas"
     },
     {
       "id": "qp-adultos-014",
@@ -153,7 +166,8 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "citas"
     },
     {
       "id": "qp-adultos-015",
@@ -164,7 +178,1270 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "ingenio"
+    },
+    {
+      "id": "q19-amigos-3-01",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién terminaría desayunando con toda la familia de su aventura de una noche?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "q19-amigos-3-02",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién tendría que pedirle a su cita la clave del wifi para buscar cómo quitar una mancha de aceite de masaje?",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "q19-amigos-3-03",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién llevaría una bata de hotel a una cita en casa porque «había que vestirse elegante»?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "q19-amigos-3-04",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién tendría un club de lectura erótica del que recién nos enteraríamos hoy?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "q19-amigos-3-05",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién le preguntaría a su cita si el beso de despedida incluye segunda temporada?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "q19-amigos-3-06",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién dejaría en su testamento la contraseña de su cuenta de citas como castigo?",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "q19-amigos-3-07",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién diría «igualmente» cuando le preguntan qué le gusta en la cama?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "q19-amigos-3-08",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién explicaría la diferencia entre deseo y cariño usando un partido de fútbol?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "q19-amigos-3-09",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pondría «disponible por las noches» en la app equivocada?",
+      "active": true,
+      "tema": "trabajo"
+    },
+    {
+      "id": "q19-amigos-3-10",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién improvisaría un cartel de «no molestar» con la tapa de una caja de pizza?",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "q19-amigos-3-11",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pediría un descanso en pleno momento íntimo para sacarse los lentes de contacto?",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "q19-amigos-3-12",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién contestaría un mensaje subido de tono con una nota de voz grabada en el ascensor?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "q19-amigos-3-13",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Qué dos serían los peores cómplices para comprar un regalo en una tienda erótica sin reírse?",
+      "active": true,
+      "tema": "grupo",
+      "votos": 2
+    },
+    {
+      "id": "q19-amigos-3-14",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién elegiría una noche de sueño completo antes que una propuesta irresistible?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "q19-amigos-3-15",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién escondería los preservativos tan bien que acabaría comprando otros?",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "q19-amigos-3-16",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién acabaría haciendo terapia de pareja con alguien que conoció el viernes?",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "q19-amigos-3-17",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pediría a su mamá un consejo de seducción y lo pondría en práctica?",
+      "active": true,
+      "tema": "familia"
+    },
+    {
+      "id": "q19-amigos-3-18",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién llevaría una cita de lujo al lugar que le da más puntos por consumo?",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "q19-amigos-3-19",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién reservaría una habitación con espejos sin darse cuenta hasta encender la luz?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "q19-amigos-3-20",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién dejaría su propia cita para ir a consolar a un amigo recién plantado?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "q19-amigos-3-21",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién tendría una fantasía tan específica que harían falta permisos municipales?",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "q19-amigos-3-22",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se sentiría atraído por la voz de quien anuncia las ofertas del supermercado?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "q19-amigos-3-23",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién admitiría que le da más vergüenza quedarse a desayunar que pasar la noche?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "q19-amigos-3-24",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién acabaría ofreciendo clases de baile sensual después de un solo tutorial?",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "q19-amigos-3-25",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién recordaría la fecha de su primer beso y olvidaría el nombre de la persona?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "q19-amigos-3-26",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién propondría un código de colores para hablar de límites sin ponerse nervioso?",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "q19-amigos-3-27",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién iría a comprar hielo en bata después de que se rompiera el aire acondicionado del hotel?",
+      "active": true,
+      "tema": "vida diaria"
+    },
+    {
+      "id": "q19-amigos-3-28",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién descubriría que se oye todo al conocer la opinión musical de los vecinos?",
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "q19-amigos-3-29",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién convertiría una canción de cumbia en la mejor dedicatoria para una noche a solas?",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "q19-amigos-3-30",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se reiría tanto al intentar una postura nueva que daría por hecho el ejercicio del día?",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "q19-amigos-3-31",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién haría la primera pregunta incómoda sobre salud sexual en una cita?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "q19-amigos-3-32",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién inventaría un seudónimo de novela para contar sus citas en un podcast?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "q19-amigos-3-33",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién llegaría a la despedida de soltería con un regalo tan práctico que todos pedirían el enlace?",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "q19-amigos-3-34",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién frenaría un beso para averiguar si todavía atiende el chifa?",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "q19-amigos-3-35",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién acabaría diciéndole «amor» a alguien con quien pactó cero romance?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "q19-pareja-3-01",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién iniciaría un momento íntimo apagando todos los celulares de la casa?",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "q19-pareja-3-02",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se pillaría un dedo intentando desabrochar algo con estilo?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "q19-pareja-3-03",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién escribiría una lista de deseos íntimos en el reverso de una boleta?",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "q19-pareja-3-04",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién le pondría un nombre provocador a cada plato de una cena casera?",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "q19-pareja-3-05",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién aprovecharía que los dos llevan audífonos para enviar una nota de voz atrevida?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "q19-pareja-3-06",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién propondría una palabra de pausa tan graciosa que habría que cambiarla?",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "q19-pareja-3-07",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién priorizaría veinte minutos de abrazos aunque mañana se madrugue?",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "q19-pareja-3-08",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién practicaría una entrada sensual y terminaría entrando por la puerta del clóset?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "q19-pareja-3-09",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién admitiría que una de sus fantasías salió de un anuncio de perfume?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "q19-pareja-3-10",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién preguntaría en recepción cuánto cuesta prolongar la luna de miel una hora más?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "q19-pareja-3-11",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pondría una canción de seis minutos para que el baile privado dure más?",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "q19-pareja-3-12",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién propondría volver a tener citas con la misma emoción de cuando todavía no había confianza?",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "q19-pareja-3-13",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién elegiría el colchón por lo poco que suena?",
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "q19-pareja-3-14",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién mandaría una foto de una simple llave y conseguiría que la otra persona llegue temprano?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "q19-pareja-3-15",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién diseñaría cupones románticos con letra pequeña y fecha de caducidad?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "q19-pareja-3-16",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién propondría cenar a oscuras y acabaría dándole de comer al mantel?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "q19-pareja-3-17",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se pondría formal para decir por primera vez qué quiere probar en la intimidad?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "q19-pareja-3-18",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién encontraría más seductor ver a su pareja armar un mueble que posar para una foto?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "q19-pareja-3-19",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién propondría ir juntos a una charla de sexualidad y terminaría en primera fila?",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "q19-pareja-3-20",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pediría a un asistente de voz que bajara las luces y acabaría discutiendo con él?",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "q19-pareja-3-21",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién contaría un sueño erótico absurdo a la hora del desayuno?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "q19-pareja-3-22",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién dejaría una prenda en la casa de su pareja para asegurarse otra visita?",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "q19-pareja-3-23",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién rescataría una noche romántica sin luz con una linterna y papel de colores?",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "q19-pareja-3-24",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se gastaría el presupuesto de la escapada en una sola noche de hotel?",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "q19-pareja-3-25",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién elegiría revelar una fantasía antes que enseñar su primer intento de mensaje sensual?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "q19-pareja-3-26",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién querría recrear el día exacto en que se dio cuenta de que había deseo?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "q19-pareja-3-27",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pediría una pista sobre dónde quiere recibir el siguiente beso?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "q19-pareja-3-28",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién tendría más éxito seduciendo con salsa que con un baile ensayado frente al espejo?",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "q19-pareja-3-29",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se inventaría una costumbre de pareja para escaparse temprano de las reuniones?",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "q19-pareja-3-30",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién intentaría que sus amigos adivinen cuál de los dos tomó la iniciativa?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "q19-pareja-3-31",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién juraría amor eterno y preguntaría si la cláusula incluye la vida después de la muerte?",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "q19-pareja-3-32",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién tendría más dificultades para mantener la cara seria si los demás adivinan su mayor tentación?",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "q19-pareja-3-33",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién planearía una escapada íntima al campo y olvidaría que en la carpa se ve la silueta?",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "q19-pareja-3-34",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién cambiaría el final de una película para incluir una fantasía de los dos?",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "q19-pareja-3-35",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién prepararía el desayuno de madrugada porque después de la pasión le entra hambre?",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "q19-fiesta-3-01",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién usaría el reflejo de la bola de discoteca para comprobar si le devuelven la mirada?",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "q19-fiesta-3-02",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién preguntaría si el «final feliz» del menú de la fiesta incluye torta?",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "q19-fiesta-3-03",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién terminaría hablando de exclusividad mientras todavía suena la primera canción?",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "q19-fiesta-3-04",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién iría a recoger su casaca y saldría de una habitación pidiendo disculpas?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "q19-fiesta-3-05",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién conseguiría una invitación a una segunda cita bailando sin levantarse de la silla?",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "q19-fiesta-3-06",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pediría una cama enorme en el hotel solo para dormir en diagonal?",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "q19-fiesta-3-07",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se guardaría hasta el último minuto que conoce al protagonista de la anécdota más subida de tono?",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "q19-fiesta-3-08",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se daría cuenta de que el parlante sigue conectado al empezar a escuchar un audio íntimo?",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "q19-fiesta-3-09",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién confesaría que le atrae alguien por cómo da instrucciones en un juego?",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "q19-fiesta-3-10",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién preferiría contar su mayor fracaso en la cama antes que cantar a capela?",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "q19-fiesta-3-11",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién invitaría a su entierro a todas sus citas fallidas para llenar la sala?",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "q19-fiesta-3-12",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pediría el nombre del perfume y se olvidaría de preguntar el de su cita?",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "q19-fiesta-3-13",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién improvisaría una cita de madrugada con un carrito de anticuchos y dos bancos?",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "q19-fiesta-3-14",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Qué dos montarían un consultorio de dudas sexuales en la cocina y terminarían cobrando entrada?",
+      "active": true,
+      "tema": "grupo",
+      "votos": 2
+    },
+    {
+      "id": "q19-fiesta-3-15",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién preguntaría «¿estamos ligando o eres así con todos?» en plena pista?",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "q19-fiesta-3-16",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién diría en voz alta la pregunta que todos querían hacer sobre las relaciones abiertas?",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "q19-fiesta-3-17",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se inventaría un código para avisar al grupo de que se va con su cita?",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "q19-fiesta-3-18",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pondría una balada dramática para despedir a dos que se acaban de conocer?",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "q19-fiesta-3-19",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién guardaría el contacto como «beso pendiente» para acordarse de la promesa?",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "q19-fiesta-3-20",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se enteraría por una tía de que está saliendo con alguien famoso en el barrio?",
+      "active": true,
+      "tema": "familia"
+    },
+    {
+      "id": "q19-fiesta-3-21",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién acabaría reservando dos pasajes a la playa por una conversación de diez minutos?",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "q19-fiesta-3-22",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién sería la persona a la que todos consultarían tras su primera visita a una tienda para adultos?",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "q19-fiesta-3-23",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién regatearía el precio de un hotel en plena escapada romántica?",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "q19-fiesta-3-24",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién llevaría medias de repuesto para quien se quede a dormir después del tono?",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "q19-fiesta-3-25",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién se inscribiría en un concurso de besos y pediría ver las reglas del jurado?",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "q19-fiesta-3-26",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién abandonaría su intento de conquista por ayudar a inventar la mejor frase de entrada para otra persona?",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "q19-fiesta-3-27",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién narraría su peor noche de pasión como un documental de naturaleza?",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "q19-fiesta-3-28",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pediría permiso para usar el baño y volvería con la rutina facial completa de su cita?",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "q19-fiesta-3-29",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién mojaría una fresa en chocolate con tanto entusiasmo que salpicaría a toda la mesa?",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "q19-fiesta-3-30",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién frenaría un juego de preguntas íntimas para proponer una opción más divertida para quien pase?",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "q19-fiesta-3-31",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién reconocería a una antigua cita por su forma de reírse al fondo de la sala?",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "q19-fiesta-3-32",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién llegaría al desayuno del hotel con la pulsera de tres fiestas distintas?",
+      "active": true,
+      "tema": "vida diaria"
+    },
+    {
+      "id": "q19-fiesta-3-33",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién ganaría un concurso de educación sexual gracias a escuchar podcasts en la combi?",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "q19-fiesta-3-34",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién intentaría hacer un brindis sensual y acabaría citando a su contador?",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "q19-fiesta-3-35",
+      "game": "quien-es-mas-probable",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "question",
+      "text": "¿Quién pediría el último baile a quien le dijo que jamás saldría con alguien de una fiesta?",
+      "active": true,
+      "tema": "coqueteo"
     }
   ]
 }

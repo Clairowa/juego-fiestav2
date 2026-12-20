@@ -1080,6 +1080,1086 @@
       "text": "Con alguien que acepte, improvisa una despedida en la que los dos intentan quedarse un rato más. Empieza tú.",
       "active": true,
       "tema": "coqueteo"
+    },
+    {
+      "id": "d19-amigos-1-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz el sonido de tres notificaciones. Que el grupo adivine cuál es la de tu banco.",
+      "active": true,
+      "tema": "actuación"
+    },
+    {
+      "id": "d19-amigos-1-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Explica cómo llegar a tu casa desde la Luna sin usar la palabra «tierra».",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "d19-amigos-1-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Pide una letra. Di una comida, un animal y una excusa con esa inicial en diez segundos.",
+      "active": true,
+      "tema": "duelo"
+    },
+    {
+      "id": "d19-amigos-1-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Eres un ají en una entrevista de trabajo. Convence al pollo a la brasa de que te necesita.",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "d19-amigos-1-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Que alguien diga «ya». Cambia de cámara lenta a velocidad doble cada vez que lo oigas durante diez segundos.",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "d19-amigos-1-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Tu cactus acaba de morir de sed. Da la cara ante su familia en dos frases.",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "d19-amigos-1-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz una base de percusión con la boca y deja que alguien le ponga nombre a la canción.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "d19-amigos-1-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Di tres cosas que tu versión de ocho años creía que ya tendrías.",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "d19-amigos-1-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Mezcla dos palabras que te proponga el grupo y define el invento resultante.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "d19-amigos-1-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Eres un GPS resentido. Recalcula la ruta de alguien que te ignora por tercera vez.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "d19-amigos-1-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Nombra un superpoder de una amistad de aquí y una condición absurda para activarlo.",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "d19-amigos-1-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Pide vacaciones en tu primer día como espantapájaros. Tienes diez segundos.",
+      "active": true,
+      "tema": "trabajo"
+    },
+    {
+      "id": "d19-amigos-1-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Finge que te maquillas o afeitas en una combi que acaba de pasar por un rompemuelle.",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "d19-amigos-1-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Simula un audio para el grupo sin usar palabras de más de cuatro letras.",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "d19-amigos-1-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Responde dos preguntas sencillas como si supieras el futuro pero te hubieran prohibido contarlo.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "d19-pareja-1-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Dibuja con el dedo un recorrido que hicieron juntos. Que tu pareja adivine el destino.",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "d19-pareja-1-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa un sánguche que los represente. Explica qué ingrediente aporta cada quien.",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "d19-pareja-1-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Digan por turnos cosas que siempre se olvidan al salir. Intenten llegar a seis sin repetir.",
+      "active": true,
+      "tema": "duelo"
+    },
+    {
+      "id": "d19-pareja-1-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Regala un minuto imaginario de tu día a la otra persona. Explica cuál y por qué.",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "d19-pareja-1-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Interpreta la discusión entre las dos alarmas de sus celulares un lunes temprano.",
+      "active": true,
+      "tema": "actuación"
+    },
+    {
+      "id": "d19-pareja-1-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Tararea la canción que pondrías de fondo a una foto de los dos. Pide que la adivinen.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "d19-pareja-1-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Formen una estatua de pareja imaginaria. Cada quien describe la postura de una mitad.",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "d19-pareja-1-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa una contraseña hablada para entrar a su casa y una respuesta para cuando se les olvide.",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "d19-pareja-1-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Discúlpate con la almohada por todos los secretos que ha tenido que escuchar.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "d19-pareja-1-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Tienes veinte soles imaginarios para pasar un domingo en pareja. Di cómo los repartirías.",
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "d19-pareja-1-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Diseña en voz alta el cartel de una tienda que solo vende recuerdos de los dos.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "d19-pareja-1-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Adivina qué día de la semana repetiría tu pareja. Comprueba si acertaste.",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "d19-pareja-1-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz un paso de baile usando únicamente los hombros. Ponle el nombre de un lugar especial.",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "d19-pareja-1-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Elige dos objetos de casa y narra la final de un torneo entre ellos. Tu pareja decide el campeón.",
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "d19-pareja-1-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Intenta describir cómo te fue hoy usando únicamente preguntas.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "d19-fiesta-1-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Explica cómo se baila tu canción favorita como si dieras instrucciones de seguridad en un avión.",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "d19-fiesta-1-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Finge que olvidas el nombre de la persona a la que dedicas un premio. Sal del apuro sin decir «amigo».",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "d19-fiesta-1-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Pide dos sustantivos. Úsalos para inventar el próximo feriado nacional.",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "d19-fiesta-1-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Presenta un anticucho como si fuera una obra de arte que acaba de llegar al museo.",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "d19-fiesta-1-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Que alguien elija un color. Nombra cuatro cosas de ese color sin mirar alrededor.",
+      "active": true,
+      "tema": "duelo"
+    },
+    {
+      "id": "d19-fiesta-1-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Dale al grupo un ritmo de tres golpes. Si lo repiten bien, haz de director de orquesta.",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "d19-fiesta-1-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Actúa la transformación de quien dice «me quedo diez minutos» cuando llega su canción.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "d19-fiesta-1-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Canta el nombre de tres distritos o ciudades al ritmo de una cumbia.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "d19-fiesta-1-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz el anuncio de emergencia de una fiesta donde se acabó el hielo y la esperanza.",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "d19-fiesta-1-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Imita a una persona que busca dónde tirar su servilleta en una casa ajena.",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "d19-fiesta-1-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Presenta las noticias de mañana incluyendo un suceso imposible de esta reunión.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "d19-fiesta-1-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Haz que adivinen tu pasatiempo más reciente sin mencionar su nombre ni sus herramientas.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "d19-fiesta-1-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Inventa un saludo de reencuentro para dos personas que se vieron hace cinco minutos.",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "d19-fiesta-1-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Da tres pistas de un sitio que recomendarías visitar. Guarda la más fácil para el final.",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "d19-fiesta-1-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "type": "dare",
+      "text": "Interpreta a un animador de fiesta al que solo le queda un 2 % de energía.",
+      "active": true,
+      "tema": "actuación"
+    },
+    {
+      "id": "d19-amigos-2-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Tu ex te devuelve una polera después de dos años. Simula el reclamo de la lavandería.",
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "d19-amigos-2-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Coquetea con la voz de una máquina que cobra estacionamiento. Incluye «vuelto exacto».",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "d19-amigos-2-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Que alguien diga un defecto inventado. Conviértelo en el mejor motivo para salir contigo.",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "d19-amigos-2-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Finge que el corrector cambió «te extraño» por «te estafo». Salva la conversación en dos mensajes hablados.",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "d19-amigos-2-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz el doblaje de tu dignidad cuando vuelves a escribir después de jurar que no lo harías.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "d19-amigos-2-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Da una referencia laboral de un amigo para el puesto de pareja ideal. Incluye una debilidad graciosa.",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "d19-amigos-2-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Responde en cinco segundos a «¿qué somos?» sin usar «amigos», «pareja» ni «depende».",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "d19-amigos-2-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Baila diez segundos como si estuvieras tratando de llamar la atención sin que tus amigos lo noten.",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "d19-amigos-2-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Improvisa una cita a ciegas donde resulta que ambos fueron por el descuento.",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "d19-amigos-2-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Lee el parte médico de un corazón que sobrevivió a tres «jajaja» seguidos.",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "d19-amigos-2-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Cuenta dos supuestas señales de que te gusta alguien. Una debe ser inventada. Que el grupo apueste.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "d19-amigos-2-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Confiesa un crush ficticio sin emplear la letra A. Tienes dos intentos.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "d19-amigos-2-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Canta una despedida dramática dedicada al último mensaje que te dejaron en visto.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "d19-amigos-2-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Pide que te lancen dos palabras poco románticas. Úsalas en una sola declaración.",
+      "active": true,
+      "tema": "duelo"
+    },
+    {
+      "id": "d19-amigos-2-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Recrea tu saludo si la persona que te gusta te ve fingiendo que sabes patinar.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "d19-pareja-2-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Defiende en diez segundos quién de los dos debería tener la última palabra sobre la próxima cita.",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "d19-pareja-2-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz una invitación romántica que suene como una alerta de oferta por tiempo limitado.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "d19-pareja-2-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Pide a tu pareja que elija «ayer» o «mañana». Cuéntale un recuerdo o propón un plan según lo que elija.",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "d19-pareja-2-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Describe el instante en que notaste la química sin mencionar el lugar. Que lo adivinen.",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "d19-pareja-2-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Dicta una respuesta coqueta a «¿compraste el pan?» en siete palabras o menos.",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "d19-pareja-2-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Di algo que admiras de tu pareja como si trataras de disimularlo delante de sus amigos.",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "d19-pareja-2-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Da un cumplido que solo entienda quien conozca una de sus pequeñas costumbres.",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "d19-pareja-2-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Vuelve inolvidable una cita en una cola del banco. Improvisa los primeros quince segundos.",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "d19-pareja-2-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Tú dices una palabra, tu pareja otra. Armen en ocho palabras una invitación a escaparse juntos.",
+      "active": true,
+      "tema": "duelo"
+    },
+    {
+      "id": "d19-pareja-2-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Interpreta la cara que pondrías si te dedican una serenata a las seis de la mañana.",
+      "active": true,
+      "tema": "actuación"
+    },
+    {
+      "id": "d19-pareja-2-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Propón una apuesta de pareja cuyo premio sea un plan que nunca han hecho.",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "d19-pareja-2-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Declara lo que sientes con el ritmo de una barra de estadio.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "d19-pareja-2-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Cuenta una pista sobre una ocasión en la que querías impresionar a tu pareja. Deja que adivine el resto.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "d19-pareja-2-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Diseña un anuncio para vender la química de ustedes en frasco pequeño.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "d19-pareja-2-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Elige entre una cita con lluvia y una sin luz. Convence a tu pareja en una sola frase.",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "d19-fiesta-2-01",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Invita a bailar a una persona imaginaria usando solo nombres de platos.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "d19-fiesta-2-02",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Representa en cinco segundos el cambio de actitud cuando anuncian que llegó tu crush.",
+      "active": true,
+      "tema": "actuación"
+    },
+    {
+      "id": "d19-fiesta-2-03",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Deja que el grupo te ponga una profesión inventada. Di cómo ligarías en tu primer día.",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "d19-fiesta-2-04",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Simula una llamada para pedir que te rescaten de la cita sin que la cita se dé cuenta.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "d19-fiesta-2-05",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Vende tu peor manía como una ventaja para quien se anime a salir contigo.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "d19-fiesta-2-06",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Inventa un paso llamado «no te estaba mirando» y repítelo con toda la seguridad del mundo.",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "d19-fiesta-2-07",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Da dos pistas falsas y una real sobre tu tipo ideal. Revela cuál acertaron.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "d19-fiesta-2-08",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Dedica un bolero de dos versos al último taxi que te dejó plantado.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "d19-fiesta-2-09",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Describe tu cita perfecta como si fuera la ficha técnica de un celular.",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "d19-fiesta-2-10",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Haz de árbitro de un coqueteo imaginario. Saca una tarjeta por una indirecta terrible.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "d19-fiesta-2-11",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Pide al grupo una palabra prohibida. Habla diez segundos de tu crush sin decirla.",
+      "active": true,
+      "tema": "duelo"
+    },
+    {
+      "id": "d19-fiesta-2-12",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Consigue que adivinen una cualidad que te atrae mediante una mini escena sin palabras.",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "d19-fiesta-2-13",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Narra en voz alta cómo escribirías y borrarías una respuesta a «¿estás con alguien?».",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "d19-fiesta-2-14",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Crea una contraseña de tres gestos para decir «me gusta alguien de la fiesta».",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "d19-fiesta-2-15",
+      "game": "verdad-o-reto",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "type": "dare",
+      "text": "Anuncia la desaparición de tu sentido común. La última vez que lo vieron estabas por pedir un número.",
+      "active": true,
+      "tema": "humor negro"
     }
   ]
 }

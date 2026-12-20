@@ -10,7 +10,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "citas"
     },
     {
       "id": "ynn-adultos-002",
@@ -21,7 +22,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "humor"
     },
     {
       "id": "ynn-adultos-003",
@@ -32,7 +34,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "intimidad"
     },
     {
       "id": "ynn-adultos-004",
@@ -43,7 +46,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "recuerdos"
     },
     {
       "id": "ynn-adultos-005",
@@ -54,7 +58,8 @@
       "intensity": 3,
       "category": [
         "amigos"
-      ]
+      ],
+      "tema": "aventuras"
     },
     {
       "id": "ynn-adultos-006",
@@ -65,7 +70,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "intimidad"
     },
     {
       "id": "ynn-adultos-007",
@@ -76,7 +82,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "cariño"
     },
     {
       "id": "ynn-adultos-008",
@@ -87,7 +94,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "deseo"
     },
     {
       "id": "ynn-adultos-009",
@@ -98,7 +106,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "coqueteo"
     },
     {
       "id": "ynn-adultos-010",
@@ -109,7 +118,8 @@
       "intensity": 3,
       "category": [
         "pareja"
-      ]
+      ],
+      "tema": "roche"
     },
     {
       "id": "ynn-adultos-011",
@@ -120,7 +130,8 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "recuerdos"
     },
     {
       "id": "ynn-adultos-012",
@@ -131,7 +142,8 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "comida"
     },
     {
       "id": "ynn-adultos-013",
@@ -142,7 +154,8 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "música"
     },
     {
       "id": "ynn-adultos-014",
@@ -153,7 +166,8 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "coqueteo"
     },
     {
       "id": "ynn-adultos-015",
@@ -164,7 +178,1268 @@
       "intensity": 3,
       "category": [
         "fiesta"
-      ]
+      ],
+      "tema": "confianza"
+    },
+    {
+      "id": "ynn-164",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido una fantasía que jamás confesaría en voz alta.",
+      "active": true,
+      "tema": "fantasias"
+    },
+    {
+      "id": "ynn-151",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he mentido sobre mi cantidad de parejas sexuales.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "ynn-149",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que esconderme para que no me descubrieran en una situación íntima.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "ynn-147",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido un encuentro íntimo en casa ajena.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "ynn-146",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido curiosidad por hacer un trío.",
+      "active": true,
+      "tema": "fantasias"
+    },
+    {
+      "id": "ynn-145",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido una experiencia íntima en una fiesta.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "ynn-143",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido una conversación sexual por chat.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "ynn-142",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido una aventura con alguien mucho mayor que yo, siendo ambos adultos.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "ynn-141",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido sexo en un lugar público.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "ynn-125",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido un amigo con derechos.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "ynn-124",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido un encuentro de una noche.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "ynn-122",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he mandado una foto subida de tono.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "y19-amigos-3-01",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he comprado algo íntimo y le he pedido al vendedor una bolsa con otro logo.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "y19-amigos-3-02",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he oído una palabra común en otro contexto y recién he entendido un doble sentido de hace años.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "y19-amigos-3-03",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he fingido entender una broma sexual para no pedir explicaciones.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "y19-amigos-3-04",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he planeado una noche de pasión y he acabado armando un mueble.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "y19-amigos-3-05",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca me he olvidado de quitar el precio de la ropa interior nueva.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "y19-amigos-3-06",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he consultado con un amigo cómo decir que todavía no quiero tener sexo.",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "y19-amigos-3-07",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he recibido un mensaje insinuante justo cuando estaba mostrando un meme.",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "y19-amigos-3-08",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he llevado preservativos en un viaje y los he traído todos de vuelta.",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "y19-amigos-3-09",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he roto el hielo hablando de mi peor cita en los primeros cinco minutos.",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "y19-amigos-3-10",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he desayunado dos veces para no rechazar una invitación a la mañana siguiente.",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "y19-amigos-3-11",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he usado mi voz de ligar sin darme cuenta en una llamada de trabajo.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "y19-amigos-3-12",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca me ha atraído más la voz de un personaje que el actor que lo interpreta.",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "y19-amigos-3-13",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he terminado dando consejos amorosos a la persona con la que intentaba ligar.",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "y19-amigos-3-14",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he decidido quién se encargaría de mi cajón privado si mañana me atropella una combi.",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "y19-amigos-3-15",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he hecho una pausa para pedir comida a domicilio en medio de un encuentro íntimo.",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "y19-amigos-3-16",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he buscado cómo quitar una notificación de una app de citas de mi reloj.",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "y19-amigos-3-17",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he descubierto un gusto íntimo leyendo respuestas anónimas en internet.",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "y19-amigos-3-18",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he intentado poner reglas a una relación casual y he sido el primero en romperlas.",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "y19-amigos-3-19",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he compartido la cuenta de una habitación por Yape con un concepto absurdo.",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "y19-amigos-3-20",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he extrañado más la ducha del hotel que a la persona que me acompañaba.",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "y19-amigos-3-21",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he admitido que a veces prefiero la tensión previa al beso.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "y19-amigos-3-22",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he cambiado un plan íntimo porque no me sentía a gusto con el lugar.",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "y19-amigos-3-23",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he ayudado a elegir un nombre falso para una historia de pasión que contaba un amigo.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "y19-pareja-3-01",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido un beso de diez segundos y me he olvidado de contar.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "y19-pareja-3-02",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que parar un momento íntimo porque sonó una canción infantil de mi lista familiar.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "y19-pareja-3-03",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he hecho una prueba de sonido para saber cuánto se oye desde el pasillo.",
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "y19-pareja-3-04",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he explicado un deseo dibujando en el aire al no encontrar las palabras.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "y19-pareja-3-05",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he hablado de pruebas de salud sexual antes de la primera noche juntos.",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "y19-pareja-3-06",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he dejado una pista en el bolsillo de mi pareja para que la encuentre en el trabajo.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "y19-pareja-3-07",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he preferido quedarme a conversar en la oscuridad después de un momento íntimo.",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "y19-pareja-3-08",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he apagado la cámara en una videollamada romántica porque entró mi mascota.",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "y19-pareja-3-09",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he comprobado que el chocolate y las sábanas blancas son una pésima combinación.",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "y19-pareja-3-10",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que traducirle a mi pareja el significado de un emoji sugerente.",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "y19-pareja-3-11",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he acordado una señal para cambiar el ritmo durante el sexo.",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "y19-pareja-3-12",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he encontrado muy atractiva a mi pareja al verla concentrada en algo cotidiano.",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "y19-pareja-3-13",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he intentado apagar una vela de forma seductora y he salpicado cera.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "y19-pareja-3-14",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he conservado un perfume para recordar una noche especial.",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "y19-pareja-3-15",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he empezado una conversación difícil con «sé que antes dije que sí, pero ahora no quiero».",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "y19-pareja-3-16",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he hablado de si un chat erótico cuenta como infidelidad.",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "y19-pareja-3-17",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he reservado un alojamiento pensando en el tamaño de la bañera.",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "y19-pareja-3-18",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he propuesto una fantasía y he descubierto que mi pareja ya la había pensado.",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "y19-pareja-3-19",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he dejado que mi pareja crea que su sorpresa romántica era un secreto.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "y19-pareja-3-20",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he salido a cenar con mi pareja y hemos pedido todo para llevar por las ganas de estar a solas.",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "y19-pareja-3-21",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca me he reído al descubrir la cara que pongo al intentar seducir.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "y19-pareja-3-22",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he sentido vergüenza al pedir algo íntimo incluso después de años de confianza.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "y19-pareja-3-23",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he ahorrado para una prenda que usé menos de cinco minutos.",
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "y19-pareja-3-24",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he usado un dado para elegir entre distintos planes románticos.",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "y19-pareja-3-25",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he acampado en la sala solo para hacer algo diferente en pareja.",
+      "active": true,
+      "tema": "aventuras"
+    },
+    {
+      "id": "y19-pareja-3-26",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he comprobado tres veces que la puerta estuviera cerrada antes de poder relajarme.",
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "y19-pareja-3-27",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he intentado bailar para mi pareja sin quitarme las pantuflas.",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "y19-pareja-3-28",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que elegir entre seguir una conversación atrevida y no perder el último bus.",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "y19-pareja-3-29",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he abierto un preservativo y he tenido que sacar otro porque lo hice mal.",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "y19-pareja-3-30",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he interrumpido un beso para pedir que apaguen el ventilador.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "y19-pareja-3-31",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he configurado una luz especial para las noches a solas.",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "y19-pareja-3-32",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he preparado una botella de agua y algo dulce para después del sexo.",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "y19-pareja-3-33",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he inventado una escala del uno al diez para contar qué me daba curiosidad probar.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "y19-pareja-3-34",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he propuesto una apuesta en pareja con un premio que convenía a los dos.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "y19-pareja-3-35",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he contado una fantasía aclarando que quería dejarla en la imaginación.",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "y19-fiesta-3-01",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he ido a una despedida de soltería en la que la persona más tímida ganó todos los juegos.",
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "y19-fiesta-3-02",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca me ha interesado alguien después de escuchar cómo hablaba de sus límites.",
+      "active": true,
+      "tema": "atracción"
+    },
+    {
+      "id": "y19-fiesta-3-03",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he recibido un regalo para adultos en un intercambio sin saber cómo agradecerlo.",
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "y19-fiesta-3-04",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he intentado guiñar un ojo de forma seductora y me han ofrecido gotas.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "y19-fiesta-3-05",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca me he sentado frente a alguien con quien hice match y nunca llegué a hablar.",
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "y19-fiesta-3-06",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he elegido volver a casa a solas después de pasar toda la noche ligando.",
+      "active": true,
+      "tema": "dilemas"
+    },
+    {
+      "id": "y19-fiesta-3-07",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que parar un baile pegado porque se engancharon nuestras cadenas.",
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "y19-fiesta-3-08",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he aprendido una forma nueva de llamar al sexo en un viaje.",
+      "active": true,
+      "tema": "comunicación"
+    },
+    {
+      "id": "y19-fiesta-3-09",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido cambiar la pregunta de un juego para que alguien no tuviera que explicar su vida íntima.",
+      "active": true,
+      "tema": "límites"
+    },
+    {
+      "id": "y19-fiesta-3-10",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he escuchado una canción en plena fiesta y he recordado una noche que jamás conté.",
+      "active": true,
+      "tema": "música"
+    },
+    {
+      "id": "y19-fiesta-3-11",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he sido la primera persona en admitir que tenía poca experiencia.",
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "y19-fiesta-3-12",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he vuelto a una reunión después de escaparme un rato a besar a alguien.",
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "y19-fiesta-3-13",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he organizado una salida de solteros que terminó siendo una cena de parejas.",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "y19-fiesta-3-14",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido una cita doble en la que conecté más con la otra pareja como amigos.",
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "y19-fiesta-3-15",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he pasado de hablar del clima a debatir sobre sexo en menos de un minuto.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "y19-fiesta-3-16",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he cambiado el final de un sueño atrevido al contarlo en público.",
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "y19-fiesta-3-17",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he aprendido más sobre preservativos en una conversación de fiesta que en una clase.",
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "y19-fiesta-3-18",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he pasado a buscar a una amistad a un hotel porque su cita se fue primero.",
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "y19-fiesta-3-19",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he sido la única persona de una mesa que defendía las relaciones sin compromiso.",
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "y19-fiesta-3-20",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido un plato sin ajo por si la noche terminaba en beso.",
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "y19-fiesta-3-21",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he descubierto que una cita de una noche trabajaba en mi mismo edificio.",
+      "active": true,
+      "tema": "trabajo"
+    },
+    {
+      "id": "y19-fiesta-3-22",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he intentado borrar una búsqueda íntima mientras el celular se conectaba al proyector.",
+      "active": true,
+      "tema": "tecnología"
+    },
+    {
+      "id": "y19-fiesta-3-23",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he dicho que mi vida sexual necesitaba una junta médica para declarar la hora de muerte.",
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "y19-fiesta-3-24",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he rescatado un brindis que se estaba volviendo demasiado explícito.",
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "y19-fiesta-3-25",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he comprado un pasaje de regreso abierto por si conocía a alguien.",
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "y19-fiesta-3-26",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he ido a una boda con un ligue casual y nos han preguntado para cuándo la nuestra.",
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "y19-fiesta-3-27",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he recibido un abrazo que me puso más nervioso que cualquier propuesta atrevida.",
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "y19-fiesta-3-28",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he inventado un nombre artístico para participar en una clase de baile sensual.",
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "y19-fiesta-3-29",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he discutido en grupo si una pareja abierta puede ser celosa.",
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "y19-fiesta-3-30",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he regresado de una noche de fiesta con una almohada que no era mía.",
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "y19-fiesta-3-31",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido que alguien me enseñe a decir algo atrevido en su idioma.",
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "y19-fiesta-3-32",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he escondido una marca de beso con maquillaje prestado en el baño de un local.",
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "y19-fiesta-3-33",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he participado en un juego donde todos pensaban que una confesión mía era inventada.",
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "y19-fiesta-3-34",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he llamado a una persona por su nombre de usuario al presentársela a mis amigos.",
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "y19-fiesta-3-35",
+      "game": "yo-nunca-nunca",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "type": "statement",
+      "text": "Yo nunca nunca he llegado al brunch sin dormir y he pedido que nadie me pregunte por qué.",
+      "active": true,
+      "tema": "intimidad"
     }
   ]
 }

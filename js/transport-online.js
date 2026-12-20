@@ -1,13 +1,13 @@
-import {leerDesfase} from "./reloj-sala.js?v=19.0.0";
-import {planDePartida} from "./sorteo.js?v=19.0.0";
+import {leerDesfase} from "./reloj-sala.js?v=19.1.0";
+import {planDePartida} from "./sorteo.js?v=19.1.0";
 // Transporte en línea (Etapa 6): la partida vive en Firebase y todos los celulares ven lo mismo.
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=19.0.0";
-import { ordenar } from "./rooms.js?v=19.0.0";
-import { desdeSala } from "./characters.js?v=19.0.0";
-import { firma } from "./content-manager.js?v=19.0.0";
+import { getDb, getUid } from "./firebase.js?v=19.1.0";
+import { ordenar } from "./rooms.js?v=19.1.0";
+import { desdeSala } from "./characters.js?v=19.1.0";
+import { firma } from "./content-manager.js?v=19.1.0";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
@@ -70,11 +70,7 @@ export async function crearTransporteOnline(codigo, { items, juego }) {
     if (turnos && (!Number.isInteger(grupo) || grupo < 2 || grupo > 15 || !total || total % grupo)) return {...base, error:"version"};
     // Si el contenido de este celular no coincide con el del anfitrión (página en caché), no se puede jugar bien.
     if (meta.contentVersion !== version || order.some(id => !porId.has(id)) || (turnos && (!meta.turn || order.length !== total*2 || order.some((id,i) => porId.get(id)?.type !== (i%2 ? "dare" : "truth"))))) return { ...base, error: "version" };
-    if (order.some(id => {
-      const carta = porId.get(id);
-      const nivel = meta.intensity === 3 && carta.type === "truth" ? 2 : (meta.intensity ?? 1);
-      return carta.intensity !== nivel;
-    })) return { ...base, error: "version" };
+    if (order.some(id => porId.get(id).intensity !== (meta.intensity ?? 1))) return { ...base, error: "version" };
     const q = meta.q || 0, hechas = fase === "final" ? total : q;
     const pareja = i => order.slice(i*2,i*2+2).map(id => porId.get(id));
     // Conservar los votos de esta foto aunque se consulte el historial más tarde.

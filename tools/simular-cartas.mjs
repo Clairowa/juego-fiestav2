@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nueva, aplicar, jugable, mazo} from "../games/fiesta-cards.js?v=19.0.0";
+import {nueva, aplicar, jugable, mazo} from "../games/fiesta-cards.js?v=19.1.0";
 const datos = JSON.parse(readFileSync(new URL("../data/content/fiesta-cards/mazo.json",import.meta.url)));
 const partidas = Number(process.argv[2] || 2800);
 let seed = 746, acciones = 0, max = 0;

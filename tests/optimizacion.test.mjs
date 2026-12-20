@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { alarma, cicloPartida } from "../js/ciclo.js?v=19.0.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=19.0.0";
-import { mover } from "../js/mesa.js?v=19.0.0";
-import bomba from "../games/bomba-de-palabras.js?v=19.0.0";
+import { alarma, cicloPartida } from "../js/ciclo.js?v=19.1.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=19.1.0";
+import { mover } from "../js/mesa.js?v=19.1.0";
+import bomba from "../games/bomba-de-palabras.js?v=19.1.0";
 
 test("Repetir y salir retira cada escucha una sola vez", () => {
   const salidas = [];
@@ -94,7 +94,7 @@ test("Solo el jugador activo recibe los términos privados", () => {
   assert.doesNotMatch(vistas.e, /secreto/);
 });
 
-import { crearReloj } from "../js/game-engine.js?v=19.0.0";
+import { crearReloj } from "../js/game-engine.js?v=19.1.0";
 
 test("La cuenta regresiva despierta al cambiar de segundo y omite segundos perdidos", () => {
   let tiempo = 450, aviso, finales = 0;
@@ -132,7 +132,7 @@ test("Salir antes del cierre impide revelar la ronda desde un aviso pendiente", 
   aviso();
 });
 
-import { elegirOrden, registrarOrden } from "../js/content-manager.js?v=19.0.0";
+import { elegirOrden, registrarOrden } from "../js/content-manager.js?v=19.1.0";
 
 test("La revancha separa temas recientes y sigue dando prioridad a las cartas nuevas", () => {
   const cartas = ["viajes","humor","humor","viajes","cocina","música"]
@@ -145,7 +145,21 @@ test("La revancha separa temas recientes y sigue dando prioridad a las cartas nu
   assert.deepEqual(elegirOrden(cartas.slice(0,1),2),cartas.slice(0,1));
 });
 
-import { crearRevelador } from "../js/game-engine.js?v=19.0.0";
+test("Las revanchas reparten el tema más frecuente antes de agotar los demás", () => {
+  const cartas = Array.from({length:60}, (_,i) => ({
+    game:"prueba-temas", id:String(i), tema:i < 17 ? "humor" : "tema-" + i
+  }));
+  const serie = [];
+  for (let partida = 0; partida < 6; partida++) {
+    const orden = elegirOrden(cartas, 10, () => .99);
+    registrarOrden(orden);
+    serie.push(...orden);
+  }
+  assert.equal(new Set(serie.map(i => i.id)).size, cartas.length);
+  assert.ok(serie.every((item, i) => item.tema !== serie[i-1]?.tema));
+});
+
+import { crearRevelador } from "../js/game-engine.js?v=19.1.0";
 test("Un corte a mitad de ronda deja votar al regresar sin extender el plazo",async () => {
   const cierres=[];
   let tiempo=0;

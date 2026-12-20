@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { maxVueltas, rondaActual } from "../js/game-engine.js?v=19.0.0";
-import { elegirParejas, mazoPartida } from "../js/content-manager.js?v=19.0.0";
-import { crearTransporteLocal } from "../js/transport-local.js?v=19.0.0";
-import juego from "../games/verdad-o-reto.js?v=19.0.0";
-import probable from "../games/quien-es-mas-probable.js?v=19.0.0";
+import { maxVueltas, rondaActual } from "../js/game-engine.js?v=19.1.0";
+import { elegirParejas, mazoPartida, capacidad } from "../js/content-manager.js?v=19.1.0";
+import { crearTransporteLocal } from "../js/transport-local.js?v=19.1.0";
+import juego from "../games/verdad-o-reto.js?v=19.1.0";
+import probable from "../games/quien-es-mas-probable.js?v=19.1.0";
 
 const leer = (ruta) =>
   JSON.parse(readFileSync(new URL("../data/" + ruta, import.meta.url)));
@@ -17,6 +17,37 @@ const banco = ["verdades", "retos"].flatMap(
   (f) => leer("content/verdad-o-reto/" + f + ".json").items,
 );
 const cartas = mazoPartida(banco, { intensidad: 1, categoria: "amigos" });
+
+test("Los cuatro juegos mantienen cartas distintas por nivel, grupo y modalidad", () => {
+  const cantidades = {
+    "quien-es-mas-probable": [60, 60, 40],
+    "yo-nunca-nunca": [50, 60, 40],
+    "verdad-o-reto": [60, 60, 60],
+    "a-o-b": [60, 60, 40],
+  };
+  const { modos } = leer("games.json");
+  for (const [id, porNivel] of Object.entries(cantidades)) {
+    const modo = modos.find(m => m.id === id);
+    const items = modo.contenido.flatMap(f => leer("content/" + id + "/" + f).items)
+      .filter(i => i.active);
+    const textos = items.map(i => [i.text, ...(i.opciones || [])].join("|").trim().toLowerCase());
+    assert.equal(new Set(textos).size, items.length, id);
+    assert.ok(items.every(i => i.tema), id);
+    for (const modalidad of ["local", "online"]) {
+      for (const categoria of ["amigos", "pareja", "fiesta"]) {
+        for (const intensidad of [1, 2, 3]) {
+          const filtro = { modalidad, categoria, intensidad };
+          const todos = mazoPartida(items, { ...filtro, jugadores: 15 });
+          assert.equal(todos.length, porNivel[intensidad - 1], id);
+          assert.ok(todos.every(i => i.intensity === intensidad && i.category.includes(categoria)));
+          const dos = mazoPartida(items, { ...filtro, jugadores: 2 });
+          assert.ok(dos.length >= 30);
+          assert.deepEqual(dos, todos.filter(i => (i.votos || 1) === 1));
+        }
+      }
+    }
+  }
+});
 
 test("Diez rondas entre diez personas dan diez elecciones a cada una", () => {
   const items = elegirParejas(cartas, 100);
@@ -39,8 +70,9 @@ test("Diez rondas entre diez personas dan diez elecciones a cada una", () => {
   }
   assert.equal(t.foto().fase, "final");
   assert.equal(t.foto().historial.length, 100);
-  for (let i = 0; i < items.length; i += 30) {
-    const lote = items.slice(i, i + 30);
+  const ciclo = capacidad(cartas) * 2;
+  for (let i = 0; i < items.length; i += ciclo) {
+    const lote = items.slice(i, i + ciclo);
     assert.equal(new Set(lote.map((i) => i.id)).size, lote.length);
     if (i) assert.notEqual(items[i + 1].id, items[i - 1].id);
   }
