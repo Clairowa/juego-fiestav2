@@ -12,6 +12,8 @@
 | A o B | Sí | Sí |
 | Fiesta Cards | Sí (2–8) | No |
 
+En las tres votaciones con reloj, toca el recuento debajo de Confirmar para ver quién respondió. A partir de cinco personas aparece plegado y se abre al votar. El indicador de envío espera la confirmación de la sala. La lista muestra el estado de cada persona y mantiene su elección oculta en la interfaz.
+
 Si pierdes conexión durante una votación, puedes volver y responder mientras siga abierto el plazo. Se mantiene el reloj de la pregunta. Si ya estabas sin conexión al empezar la ronda, el grupo puede terminar antes de que vuelvas.
 
 ### Juegos de mesa

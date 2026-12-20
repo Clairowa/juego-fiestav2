@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.4.0 — Votaciones en pantallas pequeñas
+- En línea, Confirmar queda junto a las opciones. Desde cinco jugadores puedes abrir el recuento para ver quién respondió. La lista se abre sola al votar.
+- Al reconectarse alguien se conservan la selección, el foco y el desplazamiento. Al llegar a cero se cierran los controles de voto.
+- ¿Quién es más probable? muestra cuántos nombres llevas elegidos cuando la carta permite varios. Cambiar una elección conserva la posición en la lista.
+
 ## 19.3.0 — Revelaciones y cambios de turno
 - Las votaciones destacan los empates y las mayorías. Verdad o reto muestra quién sigue y deja la carta anterior a un toque.
 - Charadas mantiene los controles en su sitio y Palabra prohibida muestra antes la siguiente carta. Los juegos de mesa distinguen aciertos, pases y finales.

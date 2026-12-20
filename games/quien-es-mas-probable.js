@@ -20,8 +20,8 @@ export default {
     return { filas, max, total: filas.reduce((s, f) => s + f.votos, 0), ganadores: max > 0 ? filas.filter(f => f.votos === max).map(f => f.id) : [] };
   },
   textos: {
-    instruccionOnline: n => n > 1 ? `Elige a ${n} personas (hasta ${n})` : "Elige a una persona",
-    instruccionLocal: n => n > 1 ? `Cuenten 3, 2, 1 y señalen. Toquen a las ${n} personas más señaladas` : "Cuenten 3, 2, 1 y señalen. Toquen a la persona más señalada",
+    instruccionOnline: n => n > 1 ? `Elige hasta ${n} personas` : "Elige a una persona",
+    instruccionLocal: n => n > 1 ? `Cuenten 3, 2, 1 y señalen. Marquen hasta ${n} nombres` : "Cuenten 3, 2, 1 y señalen. Toquen a la persona más señalada",
     titular(resumen, nombres) {
       if (!resumen.ganadores.length) return "Nadie recibió votos";
       return resumen.ganadores.length === 1 ? `Más probable: ${nombres(resumen.ganadores)}` : `Empate: ${nombres(resumen.ganadores)}`;

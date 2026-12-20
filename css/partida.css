@@ -2225,3 +2225,51 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   @keyframes cambio-mimo { from { opacity:.55; transform:translateX(calc(var(--lado-mimo,-1) * 24px)) } }
   @keyframes latido-final { 16% { transform:scale(1.12) } 42% { transform:none } }
 }
+
+/* El botón de voto queda junto a las opciones, por encima de la lista de la sala. */
+.partida .votos-sala {
+  margin:14px 0 6px; background:var(--panel); color:var(--texto);
+  border:var(--edge); border-radius:17px; box-shadow:0 3px var(--linea);
+}
+.votos-sala > summary {
+  display:grid; grid-template-columns:auto minmax(24px,1fr) auto; gap:6px 12px;
+  align-items:center; min-height:46px; padding:8px 12px; cursor:pointer;
+  font:clamp(16px,4.7vw,19px)/1.15 var(--title); text-align:left;
+}
+.votos-sala > summary::-webkit-details-marker { display:none }
+.votos-sala > summary::after {
+  content:""; grid-column:3; grid-row:1; width:8px; height:8px;
+  border:solid currentColor; border-width:0 3px 3px 0; transform:rotate(45deg); margin:0 2px 4px;
+}
+.votos-sala[open] > summary::after { transform:rotate(225deg); margin:4px 2px 0 }
+.votos-sala .avance-votos {
+  height:12px; background:var(--bg); border:var(--edge); border-radius:12px; overflow:hidden;
+}
+.avance-votos i { display:block; height:100%; background:var(--mint); transform-origin:left }
+.votos-sala .sin-red {
+  grid-column:1/-1; justify-self:start; color:var(--sobre-color); background:var(--sun);
+  font:900 13px PartyBody,sans-serif; padding:2px 8px; border-radius:10px;
+}
+.votos-sala .presence { margin:2px 6px 10px; gap:8px 4px }
+.votos-sala .presence > span { width:clamp(48px,15vw,60px) }
+.votos-sala .presence > span:not(.ready) { opacity:1 }
+.votos-sala .presence > span:not(.ready) .mini-av { opacity:.6 }
+.votos-sala .presence small { white-space:normal; overflow-wrap:anywhere; line-height:1.15; font-weight:800 }
+.votos-sala .ready:after { color:var(--sobre-color) }
+.cuenta-eleccion {
+  display:inline-block; padding:1px 7px; font:16px var(--title);
+  border:var(--edge); border-radius:16px; background:var(--sun); color:var(--sobre-color);
+}
+.partida:has(.votos-sala) .estado { font:21px var(--title); margin:15px auto 0 }
+.partida > .aviso-lobby { color:var(--error); font-weight:900 }
+@media (max-height:750px) {
+  #app .partida:has(.votos-sala) .pregunta-texto {
+    margin-block:12px; min-height:0; padding:12px; font-size:clamp(19px,5.5vw,24px);
+  }
+  #app .partida:has(.votos-sala) .ab-cartas { margin-block:10px }
+  #app .partida:has(.votos-sala) .ab-cartas .ab-carta { min-height:98px }
+  #app .partida:has(.votos-sala) .objetivos:has(> :nth-child(7)) { max-height:clamp(150px,34dvh,290px) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .avance-votos i { transition:transform .18s ease-out }
+}

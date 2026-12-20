@@ -1,8 +1,8 @@
-import { insignia } from "./insignias.js?v=19.3.0";
-import { celebrar, retrato } from "./marcador.js?v=19.3.0";
-import { rarezas } from "./sorteo.js?v=19.3.0";
-import { el } from "./dom.js?v=19.3.0";
-import { leer, planDePartida } from "./sorteo.js?v=19.3.0";
+import { insignia } from "./insignias.js?v=19.4.0";
+import { celebrar, retrato } from "./marcador.js?v=19.4.0";
+import { rarezas } from "./sorteo.js?v=19.4.0";
+import { el } from "./dom.js?v=19.4.0";
+import { leer, planDePartida } from "./sorteo.js?v=19.4.0";
 // Un logro se anuncia en la siguiente pausa sin encuesta, reloj ni evento.
 // La recompensa queda registrada al instante, aunque el aviso tenga que esperar.
 export function pausaParaLogro(f, evento, turnos) {

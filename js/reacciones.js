@@ -1,9 +1,9 @@
-import { alarma } from "./ciclo.js?v=19.3.0";
-import { el, conSvg } from "./dom.js?v=19.3.0";
-import { svg } from "./characters.js?v=19.3.0";
+import { alarma } from "./ciclo.js?v=19.4.0";
+import { el, conSvg } from "./dom.js?v=19.4.0";
+import { svg } from "./characters.js?v=19.4.0";
 
-import { retrato } from "./marcador.js?v=19.3.0";
-import { expresion, modes } from "./figuras.js?v=19.3.0";
+import { retrato } from "./marcador.js?v=19.4.0";
+import { expresion, modes } from "./figuras.js?v=19.4.0";
 
 const gestos = ["laugh","shock","cool","fear","win","sus","sad","win","sus","wave","shock","cool"];
 const arte = [

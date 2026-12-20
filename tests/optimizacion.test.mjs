@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { alarma, cicloPartida } from "../js/ciclo.js?v=19.3.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=19.3.0";
-import { mover } from "../js/mesa.js?v=19.3.0";
-import bomba from "../games/bomba-de-palabras.js?v=19.3.0";
+import { alarma, cicloPartida } from "../js/ciclo.js?v=19.4.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=19.4.0";
+import { mover } from "../js/mesa.js?v=19.4.0";
+import bomba from "../games/bomba-de-palabras.js?v=19.4.0";
 
 test("Repetir y salir retira cada escucha una sola vez", () => {
   const salidas = [];
@@ -94,7 +94,7 @@ test("Solo el jugador activo recibe los términos privados", () => {
   assert.doesNotMatch(vistas.e, /secreto/);
 });
 
-import { crearReloj } from "../js/game-engine.js?v=19.3.0";
+import { crearReloj } from "../js/game-engine.js?v=19.4.0";
 
 test("La cuenta regresiva despierta al cambiar de segundo y omite segundos perdidos", () => {
   let tiempo = 450, aviso, finales = 0;
@@ -132,7 +132,7 @@ test("Salir antes del cierre impide revelar la ronda desde un aviso pendiente", 
   aviso();
 });
 
-import { elegirOrden, registrarOrden } from "../js/content-manager.js?v=19.3.0";
+import { elegirOrden, registrarOrden } from "../js/content-manager.js?v=19.4.0";
 
 test("La revancha separa temas recientes y sigue dando prioridad a las cartas nuevas", () => {
   const cartas = ["viajes","humor","humor","viajes","cocina","música"]
@@ -159,7 +159,7 @@ test("Las revanchas reparten el tema más frecuente antes de agotar los demás",
   assert.ok(serie.every((item, i) => item.tema !== serie[i-1]?.tema));
 });
 
-import { crearRevelador } from "../js/game-engine.js?v=19.3.0";
+import { admiteVoto, crearRevelador, mismaLista } from "../js/game-engine.js?v=19.4.0";
 test("Un corte a mitad de ronda deja votar al regresar sin extender el plazo",async () => {
   const cierres=[];
   let tiempo=0;
@@ -170,6 +170,7 @@ test("Un corte a mitad de ronda deja votar al regresar sin extender el plazo",as
   });
   r.revisar(foto(0,true,{}));
   r.revisar(foto(0,false,{a:"A"}));
+  assert.deepEqual(r.progreso(), { total:2, recibidos:1, desconectados:1 });
   await Promise.resolve();
   assert.deepEqual(cierres,[]);
   r.revisar(foto(0,true,{a:"A",b:"B"}));
@@ -182,7 +183,54 @@ test("Un corte a mitad de ronda deja votar al regresar sin extender el plazo",as
   assert.deepEqual(cierres,[0,1]);
   tiempo=0;
   r.revisar(foto(2,false,{a:"A"}));
+  assert.deepEqual(r.progreso(), { total:1, recibidos:1, desconectados:1 });
   await Promise.resolve();
   assert.deepEqual(cierres,[0,1,2]);
   r.detener();
+});
+
+test("La lista admite cambios de conexión y detecta altas, bajas, orden y retratos", () => {
+  const grupo = ["Ana","Leo"].map((name,i) => ({
+    name, id:String(i), online:true, personaje:{cuerpo:"retrato1",color:"azul"}
+  }));
+  const copia = structuredClone(grupo);
+  copia[0].online = false;
+  assert.ok(mismaLista(grupo,copia));
+  assert.ok(!mismaLista(grupo,[...copia].reverse()));
+  assert.ok(!mismaLista(grupo,copia.slice(1)));
+  assert.ok(!mismaLista(copia.slice(1),grupo));
+  for (const cambio of [{id:"3"},{name:"Lía"},{personaje:{cuerpo:"retrato1",color:"rojo"}}]) {
+    assert.ok(!mismaLista(grupo,[{...copia[0],...cambio},copia[1]]));
+  }
+});
+
+test("La votación se cierra al llegar a cero aunque aún no se vea el resultado", () => {
+  let ahora = 19999;
+  const f = {yo:"a", fase:"pregunta", ahora:()=>ahora, finaliza:20000, respuestas:{}};
+  assert.ok(admiteVoto(f));
+  assert.ok(!admiteVoto({...f, fase:"resultados"}));
+  assert.ok(!admiteVoto({...f, error:"version"}));
+  for (const voto of [false,true,"A",["a","b"]])
+    assert.ok(!admiteVoto({...f, respuestas:{a:voto}}));
+  ahora = 20000;
+  assert.ok(!admiteVoto(f));
+  ahora++;
+  assert.ok(!admiteVoto(f));
+});
+
+test("El recuento solo muestra cantidades y conserva respuestas negativas mientras alguien regresa", () => {
+  const r = crearRevelador(()=>{});
+  const jugadores = ["a","b","c"].map(id=>({id,online:true}));
+  const ronda = {jugadores, fase:"pregunta", finaliza:100, ahora:()=>0, q:2, esAnfitrion:false};
+  r.revisar({...ronda, respuestas:{a:false, b:true}});
+  const primero = {total:3,recibidos:2,desconectados:0};
+  assert.deepEqual(r.progreso(),primero);
+  r.revisar({...ronda, respuestas:{a:true,b:false,otro:true}});
+  assert.deepEqual(r.progreso(),primero);
+  r.revisar({...ronda, jugadores:jugadores.map(j=>({...j,online:j.id!=="a"})),respuestas:{a:false,b:true}});
+  assert.deepEqual(r.progreso(),{...primero,desconectados:1});
+  r.revisar({...ronda, jugadores:jugadores.slice(1),respuestas:{a:false,b:true}});
+  assert.deepEqual(r.progreso(),{total:2,recibidos:1,desconectados:0});
+  r.detener();
+  assert.deepEqual(r.progreso(),{total:0,recibidos:0,desconectados:0});
 });

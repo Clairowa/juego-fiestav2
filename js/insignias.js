@@ -1,5 +1,5 @@
 // Dibujos locales. El título solo elige el diseño, nunca se inserta en el SVG.
-import { conSvg, el } from "./dom.js?v=19.3.0";
+import { conSvg, el } from "./dom.js?v=19.4.0";
 
 const dibujos = {
   serpiente: ["comun", '<path d="M10 33Q0 30 10 24L24 23Q30 22 24 18H15C1 15 7 3 20 4Q34 3 31 13L25 15Q40 26 26 31Z" fill="var(--sun)"/><path d="M19 10h1m7 0h1M14 29h8"/><path d="m12 15-6 3-3-2m3 2-1 3" stroke="var(--red)"/>'],

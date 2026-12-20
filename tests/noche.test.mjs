@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { acumular, cifrasClasicas, premiosNoche } from "../js/noche.js?v=19.3.0";
-import nunca from "../games/yo-nunca-nunca.js?v=19.3.0";
-import ab from "../games/a-o-b.js?v=19.3.0";
-import quien from "../games/quien-es-mas-probable.js?v=19.3.0";
-import verdad from "../games/verdad-o-reto.js?v=19.3.0";
-import impostor from "../games/el-impostor.js?v=19.3.0";
-import { pantalla } from "../js/mesa.js?v=19.3.0";
+import { acumular, cifrasClasicas, premiosNoche } from "../js/noche.js?v=19.4.0";
+import nunca from "../games/yo-nunca-nunca.js?v=19.4.0";
+import ab from "../games/a-o-b.js?v=19.4.0";
+import quien from "../games/quien-es-mas-probable.js?v=19.4.0";
+import verdad from "../games/verdad-o-reto.js?v=19.4.0";
+import impostor from "../games/el-impostor.js?v=19.4.0";
+import { pantalla } from "../js/mesa.js?v=19.4.0";
 const grupo=[{nombre:"Sol",gano:true},{nombre:"Ana"},{nombre:"Leo"}];
 const ronda={id:"a",juego:"fiesta-cards",grupo,sala:"ABC/1"};
 

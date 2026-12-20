@@ -1,4 +1,4 @@
-import { alarma } from "./ciclo.js?v=19.3.0";
+import { alarma } from "./ciclo.js?v=19.4.0";
 // Motor general de juegos (Etapa 6): rondas, reloj, quién respondió y ranking. No sabe de Firebase ni de ningún juego concreto:
 // cada modo aporta sus reglas (games/<modo>.js) y cada modalidad su transporte (transport-online.js / transport-local.js).
 export const RONDAS_POR_DEFECTO = 10, RONDAS_MAX = 30;
@@ -19,10 +19,33 @@ export function listaNombres(ids, jugadores) {
 
 // Un corte a mitad de la pregunta no equivale a abstenerse. Solo esperamos a
 // quienes estuvieron conectados en esta ronda y siguen perteneciendo a la sala.
-export const todosRespondieron = (respuestas, jugadores, vistos) => {
-  const grupo = jugadores.filter(j => j.online || vistos?.has(j.id));
-  return grupo.length > 0 && grupo.every(j => respuestas?.[j.id] !== undefined);
-};
+export function progresoVotos(respuestas, jugadores, vistos) {
+  let total = 0, recibidos = 0, desconectados = 0;
+  for (const j of jugadores) {
+    if (!j.online) desconectados++;
+    if (!j.online && !vistos?.has(j.id)) continue;
+    total++;
+    if (respuestas?.[j.id] !== undefined) recibidos++;
+  }
+  return { total, recibidos, desconectados };
+}
+
+export function todosRespondieron(respuestas, jugadores, vistos) {
+  const { total, recibidos } = progresoVotos(respuestas, jugadores, vistos);
+  return total > 0 && recibidos === total;
+}
+
+// Un cambio de conexión conserva el orden, los nombres y los retratos normalizados.
+export function mismaLista(a,b) {
+  return a === b || (a.length === b.length && a.every((j,i) =>
+    j.id === b[i].id && j.name === b[i].name &&
+    j.personaje?.cuerpo === b[i].personaje?.cuerpo && j.personaje?.color === b[i].personaje?.color));
+}
+
+export function admiteVoto(f) {
+  return !!f && !f.error && f.fase === "pregunta" &&
+    f.respuestas[f.yo] === undefined && f.ahora() < f.finaliza;
+}
 
 // historial: [{ q, item, respuestas }]. Suma los votos recibidos en todas las rondas y cuántas rondas ganó cada uno.
 export function ranking(juego, historial, jugadores) {
@@ -82,5 +105,9 @@ export function crearRevelador(revelar, { espera = 3000, programar = setTimeout,
       if (foto?.q === actual.q && elegible(foto)) timer = programar(() => { timer = null; revisar(foto); }, espera);
     });
   }
-  return { revisar, detener() { cerrado = true; limpiar(); intento = null; foto = null; } };
+  return {
+    revisar,
+    progreso: () => progresoVotos(foto?.respuestas, foto?.jugadores || [], vistos),
+    detener() { cerrado = true; limpiar(); intento = null; foto = null; vistos.clear(); }
+  };
 }

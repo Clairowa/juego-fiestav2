@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nueva, aplicar, retirar, jugable, mazo, finalCards} from "../games/fiesta-cards.js?v=19.3.0";
-import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=19.3.0";
+import {nueva, aplicar, retirar, jugable, mazo, finalCards} from "../games/fiesta-cards.js?v=19.4.0";
+import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=19.4.0";
 const datos=JSON.parse(readFileSync(new URL("../data/content/fiesta-cards/mazo.json",import.meta.url)));
 const gente=Array.from({length:9},(_,i)=>({uid:"u"+i,name:"J"+i,character:null}));
 const partida=(n=3)=>nueva(gente.slice(0,n),0,"test",datos);
@@ -152,7 +152,7 @@ test("La tirada se conserva al reconectar y la excusa es ocasional",()=>{
   assert.equal(extras.size,2);
 });
 
-import { guiaMano } from "../js/cards-protocol.js?v=19.3.0";
+import { guiaMano } from "../js/cards-protocol.js?v=19.4.0";
 test("La ayuda de la mano distingue combinar, acumular y robar sin enseñar la mano rival",()=>{
   const p={turn:0,people:[{name:"Leo"},{name:"Ana"}],top:{color:1,valor:"2"}};
   const cartas=[{id:3,color:1,valor:"4"},{id:4,color:0,valor:"+5"}];
