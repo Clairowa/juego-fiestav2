@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=19.4.0";
+import { el } from "./dom.js?v=19.5.0";
 
 export function tarjeta(juego,titulo,filas) {
   const dialogo=el("dialog",{class:"vista-resumen","aria-label":"Vista previa del resumen"});

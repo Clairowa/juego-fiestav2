@@ -1,4 +1,4 @@
-import { pantalla } from "./mesa.js?v=19.4.0";
+import { pantalla } from "./mesa.js?v=19.5.0";
 
 // La base privada permite recuperar el mazo y los dibujos al cambiar de anfitrión.
 // Un trazo nuevo nunca necesita reenviar los cuadros de los turnos anteriores.

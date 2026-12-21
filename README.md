@@ -58,8 +58,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.4.0
+## Novedades de la versión 19.5.0
 
-- En línea, Confirmar queda junto a las opciones. Desde cinco jugadores puedes abrir el recuento para ver quién respondió. La lista se abre sola al votar.
-- Al reconectarse alguien se conservan la selección, el foco y el desplazamiento. Al llegar a cero se cierran los controles de voto.
-- ¿Quién es más probable? muestra cuántos nombres llevas elegidos cuando la carta permite varios. Cambiar una elección conserva la posición en la lista.
+- Toca un retrato para que esa persona descanse esta partida. Al elegir otro juego, vuelve el grupo completo.
+- La pantalla muestra cuántos juegan y cuántos admite el juego. Agregar a alguien conserva los demás retratos.
+- En Editar puedes corregir nombres, cambiar personajes o quitar jugadores. Guarda los cambios o cancélalos para recuperar la lista.

@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.5.0 — Elige quién juega en un solo celular
+- Toca un retrato para que esa persona descanse esta partida. Al elegir otro juego, vuelve el grupo completo.
+- La pantalla muestra cuántos juegan y cuántos admite el juego. Agregar a alguien conserva los demás retratos.
+- En Editar puedes corregir nombres, cambiar personajes o quitar jugadores. Guarda los cambios o cancélalos para recuperar la lista.
+
 ## 19.4.0 — Votaciones en pantallas pequeñas
 - En línea, Confirmar queda junto a las opciones. Desde cinco jugadores puedes abrir el recuento para ver quién respondió. La lista se abre sola al votar.
 - Al reconectarse alguien se conservan la selección, el foco y el desplazamiento. Al llegar a cero se cierran los controles de voto.

@@ -1,12 +1,11 @@
-// Pantallas de un solo celular (Etapa 5): quiénes juegan y a quién le toca. No usa Firebase.
-// La lógica está en local-game.js; la tarjeta de contenido de la partida la llenará el motor de juegos (Etapa 6).
-import { el, conSvg } from "./dom.js?v=19.4.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=19.4.0";
-import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=19.4.0";
-import { svg, normalizar } from "./characters.js?v=19.4.0";
-import { cargarModos } from "./catalog.js?v=19.4.0";
-import * as L from "./local-game.js?v=19.4.0";
-import { MAX_NOMBRE } from "./players.js?v=19.4.0";
+// Selección del grupo y turnos locales. Funciona sin Firebase.
+import { el, conSvg } from "./dom.js?v=19.5.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=19.5.0";
+import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=19.5.0";
+import { svg, normalizar } from "./characters.js?v=19.5.0";
+import { cargarModos } from "./catalog.js?v=19.5.0";
+import * as L from "./local-game.js?v=19.5.0";
+import { MAX_NOMBRE, grupoLocal } from "./players.js?v=19.5.0";
 
 const botonVolver = (destino, datos, texto = "← Volver") => {
   const b = el("button", { type: "button", class: "volver" }, texto);
@@ -29,86 +28,204 @@ export function asegurarSesionLocal() {
 /* ---------- ¿Quiénes juegan? ---------- */
 export function pintarLocalJugadores(app, datos = {}) {
   const sesion = asegurarSesionLocal();
-  const min = datos.min || L.MIN_JUGADORES, max = datos.max || L.MAX_JUGADORES;
-  const volverA = datos.volverA || null; // "local-partida" cuando se editan jugadores en plena partida
-  let lista = sesion.jugadores, avisoT = null;
+  const { min = L.MIN_JUGADORES, max = L.MAX_JUGADORES, juegoGuia, volverA } = datos;
+  const fichas = new Map();
+  let lista = sesion.jugadores, borrador = null;
+  let descansan = lista.filter(j => datos.descansan?.includes(j.id)).map(j => j.id);
+  const participantes = () => grupoLocal(lista, descansan, { min, max });
 
-  const entrada = el("input", { id: "nuevo-jugador", type: "text", maxlength: String(MAX_NOMBRE), placeholder: "Nombre", autocomplete: "off", "aria-describedby": "error-jugador" });
-  const agregar = el("button", { type: "button", class: "btn play agregar" }, "Agregar");
-  const error = el("p", { class: "error-msg", id: "error-jugador", role: "alert" });
-  const conteo = el("p", { class: "conteo" });
-  const ul = el("ul", { class: "jugadores-local", "aria-label": "Jugadores" });
-  const aviso = el("p", { class: "aviso-lobby", role: "status" });
   const regreso = volverA ? botonVolver(volverA, { modo: datos.modo }, "← Volver a la partida")
-    : datos.juegoGuia ? botonVolver("catalogo", { consulta: true, reglas: datos.juegoGuia })
+    : juegoGuia ? botonVolver("catalogo", { consulta: true, reglas: juegoGuia })
     : botonVolver(datos.desdeModalidad ? "modalidad" : "menu");
-  const continuar = el("button", { type: "button", class: "btn play" }, volverA ? "Guardar y volver a la partida" : "Continuar");
-  const mezclar = el("button", { type: "button", class: "btn sec" }, "Mezclar el orden");
-  const desdeCero = el("button", { type: "button", class: "btn sec" }, "Empezar desde cero");
-  const anunciar = t => { aviso.textContent = t; clearTimeout(avisoT); avisoT = setTimeout(() => { aviso.textContent = ""; }, 3500); };
+  const boton = (texto, clase, fn) => {
+    const b = el("button", { type: "button", class: clase }, texto);
+    b.onclick = fn;
+    return b;
+  };
+  const titulo = el("h1");
+  const entrada = el("input", { id:"nuevo-jugador", type:"text", maxlength:MAX_NOMBRE, placeholder:"Nombre",
+    autocomplete:"off", enterkeyhint:"next", "aria-label":"Nombre del jugador", "aria-describedby":"error-jugador" });
+  const alta = el("div", { class:"fila-agregar" }, entrada, boton("Agregar","btn play agregar",sumar));
+  const error = el("p", { class:"error-msg", id:"error-jugador", role:"alert" });
+  const aviso = el("p", { class:"nota-grupo", role:"status" });
+  const conteo = el("strong", { class:"conteo", "aria-live":"polite" });
+  const ayuda = el("p", { class:"ayuda-grupo" });
+  const ul = el("ul", { class:"jugadores-local", "aria-label":"Jugadores" });
+  const editar = boton("Editar", "btn sec", () => edicion(lista.map(j => ({ ...j }))));
+  const mezclar = boton("Mezclar", "btn sec", () => {
+    guardar(L.mezclarLista(lista, Math.random, descansan));
+    pintar();
+    ul.scrollTop = 0;
+    aviso.textContent = "Orden mezclado.";
+  });
+  const reiniciar = boton("Empezar desde cero", "btn sec", () => {
+    const yo = estado.perfil && normalizar(estado.perfil.personaje);
+    edicion(yo ? [L.crearJugador(estado.perfil.nombre, yo)] : []);
+    aviso.textContent = "Guarda para reiniciar el grupo o cancela para recuperarlo.";
+  });
+  const cancelar = boton("Cancelar", "btn sec", () => edicion(null));
+  const continuar = boton(volverA ? "Guardar y volver a la partida" : "Continuar", "btn play", avanzar);
+  const guardarEdicion = boton("Guardar cambios", "btn play", () => {
+    const resultado = L.validarEdicion(borrador);
+    if (resultado.error) {
+      const campo = fichas.get(resultado.id).campo;
+      campo.focus();
+      campo.setAttribute("aria-invalid","true");
+      error.textContent = resultado.error;
+      return;
+    }
+    guardar(resultado.lista);
+    edicion(null);
+    aviso.textContent = "Cambios guardados.";
+  });
+  const caja = el("section", { class:"tarjeta ancho seleccion-local" },
+    el("header", {}, regreso, ...(datos.titulo ? [el("span", {class:"chip pronto"}, datos.titulo)] : [])),
+    titulo, alta, error, el("div", {class:"estado-grupo"}, conteo, el("span", {}, min+"–"+max+" jugadores")),
+    ayuda, ul, aviso, el("div", {class:"fila-botones"}, mezclar, editar, reiniciar, cancelar), continuar, guardarEdicion);
+  app.append(caja);
 
-  function guardar(nueva) { lista = nueva; sesion.jugadores = nueva; guardarListaLocal(nueva); pintar(); }
+  function guardar(nueva) {
+    lista = sesion.jugadores = nueva;
+    descansan = descansan.filter(id => lista.some(j => j.id === id));
+    guardarListaLocal(lista);
+  }
+
+  function edicion(nueva) {
+    borrador = nueva;
+    caja.classList.toggle("editando", !!borrador);
+    titulo.textContent = borrador ? "Editar grupo" : "¿Quiénes juegan?";
+    mezclar.hidden = editar.hidden = continuar.hidden = !!borrador;
+    reiniciar.hidden = cancelar.hidden = guardarEdicion.hidden = !borrador;
+    error.textContent = aviso.textContent = "";
+    pintar();
+    ul.scrollTop = 0;
+  }
+
+  function tocar(id) {
+    if (borrador) {
+      borrador = L.cambiarPersonaje(borrador, id);
+    } else if (juegoGuia) {
+      descansan = descansan.includes(id) ? descansan.filter(x => x !== id) : [...descansan, id];
+    } else return editar.click();
+    aviso.textContent = "";
+    pintar();
+  }
+
+  function ficha(j) {
+    const b = boton("", "miembro", () => tocar(j.id));
+    const nombre = el("strong", {class:"nombre"});
+    b.append(nombre);
+    const fila = el("li", {class:"jl"}, b);
+    return { b, nombre, fila };
+  }
+
+  function controles(f, j) {
+    const campo = el("input", { type:"text", maxlength:MAX_NOMBRE, autocomplete:"off", value:j.nombre,
+      "aria-label":"Nombre de "+j.nombre, "aria-describedby":"error-jugador" });
+    campo.oninput = () => {
+      borrador.find(p => p.id === j.id).nombre = campo.value;
+      campo.removeAttribute("aria-invalid");
+      error.textContent = "";
+    };
+    const quitar = boton("Quitar", "icono quitar", () => {
+      borrador = L.quitarJugador(borrador, j.id);
+      error.textContent = "";
+      pintar();
+    });
+    quitar.setAttribute("aria-label","Quitar a "+j.nombre);
+    f.fila.append(campo, quitar);
+    f.campo = campo;
+    f.b.removeAttribute("aria-pressed");
+    f.b.setAttribute("aria-label","Cambiar el personaje de "+j.nombre);
+  }
 
   function pintar() {
-    ul.replaceChildren();
-    lista.forEach((j, i) => {
-      const cambiar = el("button", { type: "button", class: "icono", "aria-label": `Cambiar el personaje de ${j.nombre}` }, "Cambiar");
-      const quitar = el("button", { type: "button", class: "icono quitar", "aria-label": `Quitar a ${j.nombre}` }, "Quitar");
-      cambiar.addEventListener("click", () => guardar(L.cambiarPersonaje(lista, j.id)));
-      quitar.addEventListener("click", () => { guardar(L.quitarJugador(lista, j.id)); anunciar(`${j.nombre} salió de la lista.`); entrada.focus(); });
-      ul.append(el("li", { class: "jl" },
-        el("span", { class: "num", "aria-hidden": "true" }, String(i + 1)),
-        conSvg("div", { class: "av" }, svg(j.personaje, j.nombre)),
-        el("strong", { class: "nombre" }, j.nombre), cambiar, quitar));
+    const personas = borrador || lista;
+    for (const [id, f] of fichas) if (!personas.some(j => j.id === id)) {
+      f.fila.remove();
+      fichas.delete(id);
+    }
+    personas.forEach((j, i) => {
+      let f = fichas.get(j.id);
+      if (!f) {
+        f = ficha(j);
+        fichas.set(j.id, f);
+      }
+      if (f.personaje !== j.personaje) {
+        const dibujo = conSvg("span", {class:"av", "aria-hidden":"true"}, svg(j.personaje));
+        if (f.av) f.av.replaceWith(dibujo);
+        else f.b.prepend(dibujo);
+        f.av = dibujo;
+        f.personaje = j.personaje;
+      }
+      if (borrador) {
+        if (!f.campo) controles(f, j);
+      } else {
+        if (f.campo) {
+          f.fila.replaceChildren(f.b);
+          f.campo = null;
+        }
+        const juega = !descansan.includes(j.id);
+        if (f.nombre.textContent !== j.nombre) f.nombre.textContent = j.nombre;
+        if (juegoGuia && f.b.getAttribute("aria-pressed") !== String(juega)) f.b.setAttribute("aria-pressed", String(juega));
+        const etiqueta = juegoGuia ? j.nombre + (juega ? ", juega" : ", descansa") : "Editar a "+j.nombre;
+        if (f.b.getAttribute("aria-label") !== etiqueta) f.b.setAttribute("aria-label", etiqueta);
+      }
+      if (ul.children[i] !== f.fila) ul.insertBefore(f.fila, ul.children[i] || null);
     });
-    const faltan = Math.max(0, min - lista.length);
-    conteo.textContent = `${lista.length} de ${max} jugadores` + (faltan ? ` · agrega ${faltan} más para empezar` : "");
-    continuar.setAttribute("aria-disabled", String(lista.length < min || lista.length > max));
-    mezclar.setAttribute("aria-disabled", String(lista.length < 2));
+    const { grupo, faltan, sobran } = participantes();
+    alta.hidden = !!borrador || lista.length >= L.MAX_JUGADORES;
+    editar.disabled = !lista.length;
+    mezclar.disabled = grupo.length < 2;
+    continuar.disabled = !!(faltan || sobran);
+    conteo.textContent = borrador || !descansan.length ? personas.length+" en el grupo"
+      : (grupo.length === 1 ? "Juega " : "Juegan ")+grupo.length+" de "+lista.length;
+    ayuda.textContent = borrador ? "Edita los nombres o toca un retrato para cambiarlo."
+      : sobran === 1 ? "Elige a alguien para que descanse."
+      : sobran ? "Elige a "+sobran+" para que descansen."
+      : faltan === 1 ? "Falta una persona para empezar."
+      : faltan ? "Faltan "+faltan+" personas para empezar."
+      : juegoGuia ? "Toca para descansar o volver al juego." : "Toca un personaje para editar el grupo.";
   }
 
   function sumar() {
-    error.textContent = ""; entrada.removeAttribute("aria-invalid");
-    if (lista.length >= max) { error.textContent = `Este juego admite hasta ${max} personas.`; return; }
+    if (borrador || lista.length >= L.MAX_JUGADORES) return;
     const r = L.agregarJugador(lista, entrada.value);
     if (r.error) {
-      error.textContent = r.error === "lleno" ? `Ya son ${L.MAX_JUGADORES} jugadores, el máximo.` : "Escribe un nombre.";
-      entrada.setAttribute("aria-invalid", "true"); entrada.focus(); return;
+      error.textContent = "Escribe un nombre.";
+      entrada.setAttribute("aria-invalid","true");
+      entrada.focus();
+      return;
     }
-    entrada.value = "";
+    error.textContent = aviso.textContent = entrada.value = "";
+    entrada.removeAttribute("aria-invalid");
     guardar(r.lista);
-    anunciar(r.renombrado ? `Ya había alguien con ese nombre: quedó como ${r.jugador.nombre}.` : `${r.jugador.nombre} se unió.`);
-    entrada.focus();
+    pintar();
+    ul.scrollTop = ul.scrollHeight;
+    if (r.renombrado) aviso.textContent = "Nombre repetido. Se agregó como "+r.jugador.nombre+".";
+    if (!alta.hidden) entrada.focus();
   }
 
-  agregar.addEventListener("click", sumar);
-  entrada.addEventListener("keydown", e => { if (e.key === "Enter") sumar(); });
-  entrada.addEventListener("input", () => { error.textContent = ""; entrada.removeAttribute("aria-invalid"); });
-  mezclar.addEventListener("click", () => { if (lista.length >= 2) { guardar(L.mezclarLista(lista)); anunciar("Orden mezclado."); } });
-  desdeCero.addEventListener("click", () => {
-    const yo = estado.perfil && normalizar(estado.perfil.personaje);
-    guardar(yo ? [L.crearJugador(estado.perfil.nombre, yo)] : []);
-    anunciar("Lista reiniciada."); entrada.focus();
-  });
-  continuar.addEventListener("click", () => {
-    if (lista.length > max) { anunciar(`Este juego admite hasta ${max} personas.`); return; }
-    if (lista.length < min) { anunciar(`Faltan ${min - lista.length} jugador${min - lista.length > 1 ? "es" : ""} para empezar.`); return; }
+  function avanzar() {
+    if (continuar.disabled || borrador) return;
     if (volverA) {
       if (sesion.turnos && L.sincronizarTurnos(sesion.turnos, lista).eraActual) sesion.turnos.siguiente();
-      ir(volverA, { modo: datos.modo });
-    } else { estado.modalidad = "local"; if(datos.juegoGuia)ir("partida-ajustes", { modo: datos.juegoGuia, desdeGuia: true });else ir("catalogo", { modalidad: "local" }); }
-  });
-  alSalir(() => clearTimeout(avisoT));
+      return ir(volverA, { modo: datos.modo });
+    }
+    estado.modalidad = "local";
+    if (!juegoGuia) return ir("catalogo", { modalidad:"local" });
+    // Atrás recupera esta selección. Entrar desde el catálogo vuelve a incluir a todos.
+    try {
+      const marca = history.state;
+      if (marca?.n === "local-jugadores") history.replaceState({ ...marca, d:{ ...datos, descansan } }, "");
+    } catch { /* El historial es opcional. */ }
+    ir("partida-ajustes", { modo:juegoGuia, desdeGuia:true, descansan });
+  }
 
-  app.append(el("section", { class: "tarjeta ancho" },
-    regreso,
-    ...(datos.titulo ? [el("strong", {}, datos.titulo)] : []),
-    el("h1", {}, "¿Quiénes juegan?"),
-    el("p", {}, `Escribe el nombre de cada persona (de ${min} a ${max}). Cada una recibe un personaje al azar.`),
-    el("div", { class: "fila-agregar" }, el("label", { for: "nuevo-jugador", class: "solo-lectores" }, "Nombre del jugador"), entrada, agregar),
-    error, conteo, ul, el("div", { class: "fila-botones" }, mezclar, desdeCero), continuar, aviso));
-  pintar();
-  entrada.focus();
+  entrada.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) sumar(); };
+  entrada.oninput = () => { error.textContent = ""; entrada.removeAttribute("aria-invalid"); };
+  edicion(null);
+  if (lista.length < min) entrada.focus();
 }
 
 /* ---------- Partida: a quién le toca ---------- */

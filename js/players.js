@@ -14,3 +14,13 @@ export function nombreUnico(nombre, existentes) {
   }
   return nombre;
 }
+
+// La lista guardada puede ser mayor que el grupo de esta partida.
+export function grupoLocal(lista, descansan = [], { min = MIN_JUGADORES, max = MAX_JUGADORES } = {}) {
+  const grupo = lista.filter(j => !descansan.includes(j.id));
+  return {
+    grupo,
+    faltan: Math.max(0, min - grupo.length),
+    sobran: Math.max(0, grupo.length - max)
+  };
+}

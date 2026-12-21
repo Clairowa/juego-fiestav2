@@ -1,8 +1,8 @@
 // Modalidad de un solo celular (Etapa 5): lista de jugadores, personajes al azar y turnos.
 // Es lógica pura: no toca pantallas ni Firebase, así el motor de juegos (Etapa 6) la puede usar en las dos modalidades.
-import {cast,encode} from "./portrait.js?v=19.4.0";
-import { normalizar } from "./characters.js?v=19.4.0";
-import { MIN_JUGADORES, MAX_JUGADORES, limpiarNombre, nombreUnico } from "./players.js?v=19.4.0";
+import {cast,encode} from "./portrait.js?v=19.5.0";
+import { normalizar } from "./characters.js?v=19.5.0";
+import { MIN_JUGADORES, MAX_JUGADORES, limpiarNombre, nombreUnico, grupoLocal } from "./players.js?v=19.5.0";
 
 export { MIN_JUGADORES, MAX_JUGADORES };
 const CAMPOS = ["cuerpo", "color", "ropa", "sombrero", "cara", "objeto"];
@@ -38,10 +38,27 @@ export const quitarJugador = (lista, id) => lista.filter(j => j.id !== id);
 // El personaje nuevo siempre es distinto al que tenía y a los de los demás.
 export const cambiarPersonaje = (lista, id, azar = Math.random) =>
   lista.map(j => j.id === id ? { ...j, personaje: personajeAlAzar(lista.map(x => x.personaje), azar) } : j);
-export function mezclarLista(lista, azar = Math.random) {
-  const r = [...lista];
+// Solo se intercambian los lugares de quienes juegan.
+export function mezclarLista(lista, azar = Math.random, descansan = []) {
+  const { grupo: r } = grupoLocal(lista, descansan);
   for (let i = r.length - 1; i > 0; i--) { const k = Math.floor(azar() * (i + 1)); [r[i], r[k]] = [r[k], r[i]]; }
-  return r;
+  let siguiente = 0;
+  return lista.map(j => descansan.includes(j.id) ? j : r[siguiente++]);
+}
+
+// Los cambios del editor se aplican juntos. Un nombre repetido se corrige
+// en la misma fila para no cambiar el nombre de otra persona sin avisar.
+export function validarEdicion(borrador) {
+  const nombres = new Set(), lista = [];
+  for (const j of borrador) {
+    const nombre = limpiarNombre(j.nombre);
+    if (!nombre) return { id: j.id, error: "Escribe un nombre." };
+    const clave = nombre.toLowerCase();
+    if (nombres.has(clave)) return { id: j.id, error: "Ese nombre ya está en el grupo." };
+    nombres.add(clave);
+    lista.push({ ...j, nombre });
+  }
+  return { lista };
 }
 
 // Recupera la lista guardada de la última vez, descartando lo que ya no sirva (nombres vacíos, personajes que cambiaron...).

@@ -12,6 +12,10 @@
 | A o B | Sí | Sí |
 | Fiesta Cards | Sí (2–8) | No |
 
+En **Un solo celular**, toca un retrato en **¿Quiénes juegan?** para dejar a esa persona en pausa o volver a incluirla. Por ejemplo, si hay 15 personas guardadas y eligen El impostor, pueden dejar a 3 en pausa y jugar con 12. **Mezclar** cambia el orden de quienes juegan. Al volver desde los ajustes se conserva la selección. Al elegir un juego desde el catálogo se incluye de nuevo a todo el grupo.
+
+En **Editar**, toca un personaje para cambiarlo o corrige el nombre en su casilla. **Guardar cambios** actualiza la lista del celular. **Cancelar** descarta también las bajas y el reinicio de la lista.
+
 En las tres votaciones con reloj, toca el recuento debajo de Confirmar para ver quién respondió. A partir de cinco personas aparece plegado y se abre al votar. El indicador de envío espera la confirmación de la sala. La lista muestra el estado de cada persona y mantiene su elección oculta en la interfaz.
 
 Si pierdes conexión durante una votación, puedes volver y responder mientras siga abierto el plazo. Se mantiene el reloj de la pregunta. Si ya estabas sin conexión al empezar la ronda, el grupo puede terminar antes de que vuelvas.

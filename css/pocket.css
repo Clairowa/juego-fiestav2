@@ -11,7 +11,7 @@ button{touch-action:manipulation}button:focus-visible{outline:3px solid var(--bl
 .btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
 input,select{min-height:46px;border-radius:7px;font-size:16px}
 .chip{border-radius:5px;max-width:100%;overflow-wrap:anywhere}
-.jugadores-local{grid-template-columns:1fr}.objetivo,.confesion-dato,.fila-voto{border-radius:8px}
+.objetivo,.confesion-dato,.fila-voto{border-radius:8px}
 .mini-av{background:var(--base-avatar)}
 .codigo{border:2px solid var(--sol-local);border-radius:8px;letter-spacing:.12em}
 .partida{background:var(--bg);border-color:transparent;box-shadow:none;padding:8px}
