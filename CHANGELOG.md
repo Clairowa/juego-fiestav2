@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.8.0 — Un gatito para cada juego
+- Toca **Jugar** y desliza las 12 portadas animadas. Puedes ver todos los juegos o elegir **Un celular** o **En línea**.
+- Abre **Cómo se juega** desde el inicio o el libro del catálogo para consultar reglas, eventos y beneficios. Al volver, conservas el filtro y la portada.
+- En horizontal, los botones del inicio se colocan junto a los personajes para que puedas jugar sin desplazarte.
+
 ## 19.7.1 — Juego sucio y sorpresas de ronda
 - Tocar una sorpresa la cierra sin pulsar el botón de abajo. Las cartas pendientes se anuncian al terminar el aviso o la defensa.
 - En un solo celular puedes omitir una encuesta mientras votas. Atrás y Adelante conservan el reparto y las cartas usadas.

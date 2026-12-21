@@ -1,17 +1,17 @@
-import { portada, avisoGrupo, arte } from "./portada.js?v=19.7.1";
-import { avisoConsulta } from "./consulta.js?v=19.7.1";
+import { portada, avisoGrupo, arte } from "./portada.js?v=19.8.0";
+import { avisoConsulta } from "./consulta.js?v=19.8.0";
 // Pantallas de las salas (Etapa 4): crear sala, unirse con código y lobby. La parte de Firebase está en rooms.js.
-import { panelAjustes, atajosRondas, cargarAjustes, opciones, resumenMazo, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=19.7.1";
-import { el } from "./dom.js?v=19.7.1";
-import { ir, alSalir, regresar } from "./navigation.js?v=19.7.1";
-import { estado, olvidarSala } from "./state.js?v=19.7.1";
-import { salaViva } from "./sala-viva.js?v=19.7.1";
-import { cargarModos } from "./catalog.js?v=19.7.1";
-import { explicarError } from "./connection-status.js?v=19.7.1";
-import * as S from "./rooms.js?v=19.7.1";
-import * as T from "./transport-online.js?v=19.7.1";
-import * as E from "./game-engine.js?v=19.7.1";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=19.7.1";
+import { panelAjustes, atajosRondas, cargarAjustes, opciones, resumenMazo, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=19.8.0";
+import { el } from "./dom.js?v=19.8.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=19.8.0";
+import { estado, olvidarSala } from "./state.js?v=19.8.0";
+import { salaViva } from "./sala-viva.js?v=19.8.0";
+import { cargarModos } from "./catalog.js?v=19.8.0";
+import { explicarError } from "./connection-status.js?v=19.8.0";
+import * as S from "./rooms.js?v=19.8.0";
+import * as T from "./transport-online.js?v=19.8.0";
+import * as E from "./game-engine.js?v=19.8.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad, firma, OPCIONES_POR_DEFECTO } from "./content-manager.js?v=19.8.0";
 
 const CARDS = "fiesta-cards";
 const MENSAJES_SALA = {
@@ -89,7 +89,7 @@ export function pintarUnirse(app, datos = {}, contexto = { vigente: () => true }
   entrar.addEventListener("click", intentar);
 
   app.append(el("section", { class: "tarjeta" },
-    botonVolver("menu"),
+    botonVolver(datos.desdeCatalogo ? "catalogo" : "menu"),
     el("h1", {}, "Unirse a una partida"),
     el("p", {}, "Escribe el código de 4 letras que te dio el anfitrión."),
     el("label", { for: "codigo" }, "Código de la sala"), entrada, error, entrar));
@@ -324,16 +324,16 @@ export function pintarLobby(app, { codigo }, contexto = { vigente: () => true, a
         iniciar.setAttribute("aria-disabled", "true"); pintarModo(est);
         try {
           if (modo.id === CARDS) {
-            const { iniciarCards } = await import("./cards-online.js?v=19.7.1");
+            const { iniciarCards } = await import("./cards-online.js?v=19.8.0");
             if (contexto.vigente()) await iniciarCards(codigo,opciones(est.meta).intensidad);
             return;
           }
           const items = await cargarContenido(modo), utiles = mazoPartida(items, filtrosSala(est));
-          if(modo.mesa){await (await import("./mesa-online.js?v=19.7.1")).iniciarMesa(codigo,modo,est,utiles,{ consignas });return}
+          if(modo.mesa){await (await import("./mesa-online.js?v=19.8.0")).iniciarMesa(codigo,modo,est,utiles,{ consignas });return}
           const grupo = modo.id === "verdad-o-reto" ? enLinea : 1;
           const rondas = grupo > 1 ? E.limitarRondas(est.meta.rounds ?? 3, E.maxVueltas(grupo)) * grupo
             : E.limitarRondas(est.meta.rounds ?? E.rondasIniciales(capacidad(utiles)), capacidad(utiles));
-          const juego = (await import(`../${modo.modulo}?v=19.7.1`)).default;
+          const juego = (await import(`../${modo.modulo}?v=19.8.0`)).default;
           await iniciarConMazo(utiles, rondas, async orden => {
             const metaActual = await T.leerMeta(codigo);
             if (grupo > 1 && ultimo.jugadores.filter(j => j.online).length !== grupo) throw new Error("Cambió el grupo");

@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=19.7.1";
+import { el } from "./dom.js?v=19.8.0";
 
 // Una coordenada por carácter. Un gesto cabe en un pedido de mesa (80 caracteres).
 const escala="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";

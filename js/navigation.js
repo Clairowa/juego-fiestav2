@@ -1,6 +1,6 @@
 // Cambio de pantallas con transición e historial (Etapas 2-3). Cada pantalla es una función registrada por nombre.
 // Con el historial, el botón "atrás" del celular o del navegador vuelve a la pantalla anterior en vez de salir de la página.
-import { el, conSvg } from "./dom.js?v=19.7.1";
+import { el, conSvg } from "./dom.js?v=19.8.0";
 
 const pantallas = new Map();
 let actual = null, turno = 0, primera = true, limpiezas = [];

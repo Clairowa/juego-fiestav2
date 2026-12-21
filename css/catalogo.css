@@ -28,67 +28,20 @@
   width: 37px; height: 37px; display: grid; place-items: center; font-size: 30px;
 }
 .fiesta-catalogo .ico { width: 20px; height: 20px; display:block; stroke: currentColor; stroke-width:2; fill:none; }
-.fiesta-catalogo header + .cat-filtros { margin-top:14px; }
 .cat-tabs { margin: 19px 0 9px; }
 .cat-tabs button { flex:1; min-height:41px; }
 .cat-tabs button[aria-pressed=true] { background: var(--sun); color: var(--sobre-color); }
-.cat-filtros,.ex-pista {
+.cat-filtros {
   overflow-x:auto;
   overscroll-behavior-x:contain;
   scrollbar-width:none;
   padding: 4px 2px 7px;
 }
-.cat-filtros::-webkit-scrollbar,.ex-pista::-webkit-scrollbar { display:none; }
+.cat-filtros::-webkit-scrollbar { display:none; }
 .cat-filtros button { flex:none; font-size:15px; padding:6px 13px; border-radius:20px; box-shadow:0 2px var(--linea); }
 .cat-filtros button[aria-pressed=true] { background: var(--mint); color: var(--sobre-color); }
-.express { margin: 9px 0 0; }
-.express header { margin-bottom:6px; }
-.express h2 span { font-size:19px; }
-.express .ex-pausa { box-shadow:none; width:32px; height:32px; border-radius:50%; font-size:14px; }
-.ex-pista { display:flex; gap:12px; scroll-snap-type:x mandatory; }
-.express .ex-juego {
-  flex:0 0 90%;
-  display:grid;
-  grid-template-columns: 59% 41%;
-  align-items:center;
-  color:var(--sobre-color);
-  background:var(--juego);
-  text-align:left;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  border-radius:21px;
-  padding:15px 6px 15px 15px;
-  scroll-snap-align:start;
-  box-shadow:var(--lift);
-}
-.ex-juego::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:repeating-conic-gradient(from 8deg at 79% 50%,var(--blanco) 0 9deg,transparent 9deg 24deg);
-  opacity:.16;
-}
-.ex-copy { display:grid; justify-items:start; gap:3px; font: 900 13px PartyBody,sans-serif; }
-.ex-copy strong { font:clamp(23px,6.6vw,31px)/1 var(--title); }
-.ex-copy small { font-size:12px; }
-.ex-copy b {
-  margin-top:6px;
-  padding:5px 16px;
-  border:var(--edge);
-  color:var(--sobre-color);
-  border-radius:10px;
-  background:var(--blanco);
-  box-shadow:0 3px var(--linea);
-  font:17px var(--title);
-}
 .cat-arte { display:grid; place-items:center; }
 .cat-arte svg { width:100%; height:auto; display:block; }
-.ex-puntos { justify-content:center; }
-.ex-puntos .ex-punto { border:0; background:transparent; width:24px; height:27px; box-shadow:none; }
-.ex-punto::before { content:""; display:block; width:9px; height:9px; border-radius:12px; border:var(--edge); margin:auto; background:var(--panel); }
-.ex-punto[aria-current=true]::before { width:23px; background:var(--sun); }
 .cat-fila { margin: 10px 0 14px; }
 .cat-fila .cat-azar { color:var(--sobre-color); background:var(--pink); padding:7px 10px; font-size:15px; }
 .cat-azar:disabled { opacity:.55; }
@@ -105,31 +58,16 @@
 .cat-portada .cat-arte svg { height:clamp(78px,23vw,102px); width:78%; margin-right:12%; }
 .cat-portada strong { padding:9px 9px 4px; font:clamp(17px,4.8vw,21px)/1.04 var(--title); }
 .cat-portada small { padding:0 9px 9px; margin-top:auto; color:var(--suave); font:900 13px PartyBody,sans-serif; }
-.cat-juego .cat-fav {
-  position:absolute; top:6px; right:6px; width:33px; height:33px; font: bold 21px/1 sans-serif;
-  border-radius:50%; box-shadow:0 2px var(--linea);
-}
-.cat-fav[aria-pressed=true] { background:var(--pink); color:var(--sobre-color); }
 .cat-vacio { grid-column:1/-1; }
 .cat-hero { margin:20px 0 14px; border:var(--edge); border-radius:22px; box-shadow:var(--lift); }
-.cat-hero svg { height:145px; padding:10px; }
+.cat-hero{overflow:hidden}
+.cat-hero svg{display:block;margin:auto;height:clamp(135px,24svh,195px);padding-top:8px;overflow:visible}
 .fiesta-catalogo .cat-nombre { font-size:30px; margin-bottom:5px; }
 .cat-pasos { padding:12px 15px 12px 34px; background:var(--panel); border:var(--edge); border-radius:16px; }
 .cat-pasos li { margin:6px 0; }
 .cat-pasos li::marker { font-family:var(--title); }
 .fiesta-catalogo .btn { width:100%; margin-bottom:12px; padding:11px; }
 .fiesta-catalogo .btn.play { color:var(--sobre-color); background:var(--sun); }
-@media (prefers-reduced-motion:no-preference) {
-  .ex-juego.activa .cat-arte { animation: flotarExpress 2.4s ease-in-out infinite alternate; }
-  .ex-punto::before { transition:width .22s; }
-  @keyframes flotarExpress {
-    from { transform:translateY(3px) rotate(-5deg); }
-    to { transform:translateY(-5px) rotate(5deg); }
-  }
-}
-.ex-pausa::before { content:""; display:block; margin:auto; width:4px; height:13px; border-inline:4px solid currentColor; box-sizing:content-box; }
-.ex-pausa[data-estado=play]::before { width:0; height:0; border:7px solid transparent; border-left:11px solid currentColor; border-right:0; }
-.ex-pista > .ex-juego:last-child { scroll-snap-align:end; }
 .fiesta-catalogo .cat-azar { white-space:nowrap; }
 @media(max-width:350px) {
   .fiesta-catalogo header { gap:5px; }
@@ -138,9 +76,9 @@
 
 .consulta-juegos .cat-tabs button { padding:4px; font-size:clamp(14px,4vw,17px); }
 .consulta-juegos input { width:100%; border:var(--edge); border-radius:14px; padding:11px; background:var(--panel); color:var(--texto); font:800 16px PartyBody,sans-serif; }
-.consulta-juegos .cat-filtros { margin:9px 0; }
-.consulta-juegos .cat-arte svg,.sala-grid .cat-arte svg { margin-right:0; }
-.consulta-juegos .cat-portada small { font-size:12px; }
+
+.sala-grid .cat-arte svg { margin-right:0; }
+
 .lobby .juego-sala { display:flex; align-items:center; border:var(--edge); background:var(--panel); border-radius:16px; overflow:hidden; margin:10px 0; }
 .juego-sala .cat-arte { flex:0 0 28%; background:var(--juego); align-self:stretch; padding:6px; }
 .juego-sala .cat-arte svg { height:72px; }
@@ -161,4 +99,104 @@
 .cat-noche small {
   flex:none; margin-left:auto; padding:3px 7px; font:13px PartyBody,sans-serif;
   border:var(--edge); border-radius:20px; background:var(--panel); color:var(--texto);
+}
+/* El catálogo conserva su propia posición al consultar la guía o una ficha. */
+#app[data-screen="catalogo"]:has(.escaparate){padding:0}
+.fiesta-catalogo.escaparate{
+  display:flex;flex-direction:column;container-type:size;
+  width:min(100%,450px);height:100dvh;min-height:340px;padding:0;
+}
+.escaparate header{justify-content:flex-start;padding:calc(4.6cqw + env(safe-area-inset-top)) 4.5cqw 1.2cqw;gap:2cqw}
+.escaparate header .marca-fiesta{flex:0 1 auto;min-width:0;margin:0 auto 0 1.4cqw;width:39cqw;line-height:1}
+.marca-fiesta svg,.libro svg{display:block;width:100%;height:auto;overflow:visible}
+.escaparate header button,.consulta-juegos .cat-atras{width:max(36px,10.3cqw);height:max(36px,10.3cqw);border-radius:37%;flex-shrink:0}
+.escaparate header .abrir-guia{background:var(--sun);color:var(--sobre-color)}
+.escaparate .club-icon,.consulta-juegos .club-icon{display:grid;place-items:center}
+.cat-scroll{flex:auto;min-height:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;overflow-anchor:none;padding:0 4.5cqw 6cqw}
+.cat-scroll::-webkit-scrollbar{display:none}
+.carrusel-gatos{margin-top:4.6cqw}
+.escaparate button.cat-banner,.escaparate .cat-mini{
+  position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;height:56cqw;
+  color:var(--sobre-color);background:var(--juego);box-shadow:var(--lift);border-radius:6cqw;
+}
+.escaparate .cat-banner{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.cat-banner::before,.cat-mini::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--ink) 17%, transparent 21%);background-size:2cqw 2cqw;opacity:.25;mask-image:linear-gradient(120deg,transparent 27%,black 112%);z-index:-1}
+.cat-copy{position:absolute;inset:4.3cqw auto 4.1cqw 4.1cqw;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;z-index:1}
+.cat-copy small,.cat-copy b,.cat-tabs button,.escaparate .salas-menu button{display:flex;align-items:center;justify-content:center}
+.cat-copy small{border-radius:9cqw;gap:1cqw;font:1000 3.5cqw/1.25 PartyBody;background:var(--ink);color:var(--blanco);padding:1cqw 2.45cqw}
+.cat-copy small .ico,.cat-copy b .ico{width:4cqw;height:4cqw}
+.cat-copy strong{display:block;font:10.1cqw/.88 var(--title);color:var(--cream);letter-spacing:-.22cqw;transform:rotate(-4deg);text-shadow:0 1cqw var(--ink);-webkit-text-stroke:1.1cqw var(--ink);paint-order:stroke fill;max-width:40cqw;text-wrap:balance}
+.cat-copy b{gap:2.4cqw;min-height:11.3cqw;padding:1.5cqw 5cqw;font:5.4cqw var(--title);border:2px solid var(--ink);border-radius:3.2cqw;background:var(--sun);color:var(--acento-texto);box-shadow:0 4px var(--ink)}
+.escaparate .cat-banner[data-juego="el-impostor"]{background:color-mix(in srgb,var(--juego) 76%,var(--cream))}
+.cat-banner[data-juego="quien-es-mas-probable"] strong{max-width:41cqw;font-size:6.5cqw;line-height:1.02}
+.cat-banner[data-juego="cuanto-me-conoces"] strong{max-width:40cqw;font-size:7.4cqw;line-height:.96}
+.cat-banner:is([data-juego="bomba-de-palabras"],[data-juego="yo-nunca-nunca"],[data-juego="dibuja-y-adivina"],[data-juego="palabra-prohibida"]) strong{font-size:8.35cqw;line-height:.94}
+.cat-gato svg,.cat-banner>.cat-arte{position:absolute;width:56%;right:-2%;bottom:-1%;overflow:visible}
+.cat-gato svg:not(.artista){width:58%;right:-4%;bottom:-2%}
+.cat-banner>.cat-arte{width:42%;right:3%;bottom:20%}
+.carrusel-gatos .ex-puntos{height:10cqw;gap:0;justify-content:center}
+.carrusel-gatos [hidden],.escaparate [hidden]{display:none}
+.carrusel-gatos .ex-punto{width:max(24px,6.4cqw);height:100%;border:0;background:none;box-shadow:none}
+.ex-punto::before{content:"";display:block;width:1.9cqw;height:1.9cqw;margin:auto;border-radius:10px;background:var(--texto);opacity:.29}
+.ex-punto[aria-current=true]::before{width:5.2cqw;opacity:1}
+.escaparate .cat-tabs{position:sticky;z-index:2;top:0;background:var(--bg);padding:1cqw 0 4.5cqw;margin:0;gap:2.1cqw}
+.escaparate .cat-tabs button{gap:.7cqw;white-space:nowrap;font-size:4.2cqw;min-height:max(37px,9.9cqw);border-radius:6cqw}
+.escaparate .cat-tabs .ico{width:4.6cqw;height:4.6cqw}
+.escaparate .cat-tabs [aria-pressed=true]{background:var(--ink);color:var(--blanco)}
+:root[data-theme="dark"] .escaparate .cat-tabs [aria-pressed=true]{background:var(--sun);color:var(--sobre-color)}
+.escaparate .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5cqw 2.6cqw}
+.escaparate .cat-mini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;height:35cqw;border-radius:4cqw}
+.cat-mini::before{background-size:1.7cqw 1.7cqw;mask-image:linear-gradient(135deg,transparent 48%,black 148%)}
+.cat-mini .cat-arte{width:64%;height:14cqw}
+.cat-mini .cat-arte svg{height:100%;width:100%}
+.cat-mini strong{padding:0 1cqw;font:4.1cqw/1.04 var(--title);text-wrap:balance}
+.escaparate .cat-fila{margin:6cqw 0 1cqw}
+.escaparate .cat-activo button{padding:5px 13px;margin-bottom:4cqw;background:var(--mint);color:var(--sobre-color)}
+.escaparate .cat-noche{margin:0 0 4cqw}
+.escaparate .salas-menu{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:3cqw 4.5cqw calc(4cqw + env(safe-area-inset-bottom))}
+.escaparate .salas-menu button{font-size:5.1cqw;min-height:max(44px,12cqw);border-radius:4cqw;gap:2cqw;box-shadow:var(--lift)}
+.escaparate .salas-menu .ico{width:6cqw;height:6cqw}
+.escaparate .salas-menu .t{background:var(--mint);color:var(--sobre-color)}
+.escaparate .salas-menu .b{background:var(--blue);color:var(--blanco)}
+.fiesta-catalogo .btn+.btn{margin-top:0}
+.cat-info{margin:5px 0 18px}
+.cat-info summary{cursor:pointer;font:20px var(--title)}
+@container(min-aspect-ratio:52/100){
+ .escaparate button.cat-banner{height:46cqw}
+ .cat-copy{top:2.7cqw;bottom:3.4cqw}
+ .cat-copy strong{font-size:9.4cqw}
+ .cat-gato svg,.cat-gato svg:not(.artista){width:50%;right:0}
+ .escaparate .cat-mini{height:30cqw}
+}
+@container(min-aspect-ratio:55/100){
+ .escaparate button.cat-banner{height:42cqw}
+ .cat-copy{top:2.25cqw;bottom:2.7cqw}
+ .cat-copy small{padding:.7cqw 2.2cqw}
+ .cat-copy b{min-height:10cqw;padding:1cqw 4cqw}
+ .cat-copy strong{font-size:8.2cqw;max-width:36cqw}
+ .cat-banner[data-juego]:is([data-juego="bomba-de-palabras"],[data-juego="yo-nunca-nunca"],[data-juego="dibuja-y-adivina"],[data-juego="palabra-prohibida"],[data-juego="cuanto-me-conoces"]) strong{font-size:7.1cqw}
+ .cat-gato svg,.cat-gato svg:not(.artista){width:45%;right:1%}
+ .escaparate .cat-mini{height:28.4cqw}
+}
+@media(prefers-reduced-motion:no-preference){
+ .cat-banner :is(.twinkle,.beat,.fuse,.question,.nervous,.swear,.pitch,.cards-in,.vote,.halo,.crown,.laugh,.choose,.drop,.zip){
+   transform-box:fill-box;transform-origin:center;
+ }
+ .cat-banner :is(.twinkle,.beat,.fuse){animation:shine .65s .19s cubic-bezier(.22,.76,.38,1.1)}
+ .cat-banner .fuse{animation-iteration-count:2}
+ .cat-banner .nervous{animation:nerves .21s ease .2s 3}
+ .cat-banner :is(.question,.pitch,.laugh,.swear,.vote){transform-origin:50% 95%;animation:gesture .6s .13s ease-in-out}
+ .cat-banner .vote+.vote{animation-delay:.29s}
+ .cat-banner :is(.halo,.crown,.drop){animation:floatHat .72s .2s ease-out}
+ .cat-banner .cards-in{animation:deal .48s .08s cubic-bezier(.29,.74,.43,1.31) backwards}
+ .cat-banner .choose{animation:accuse .48s .15s ease}
+ .cat-banner .zip{animation:seal .32s .12s cubic-bezier(.19,.78,.39,1.33) backwards}
+ @keyframes shine{0%,100%{scale:1}28%{scale:.6}60%{scale:1.22}}
+ @keyframes gesture{0%,100%{rotate:0deg}30%{rotate:6deg}64%{rotate:-4deg}}
+ @keyframes nerves{25%{translate:-1.8px 0}75%{translate:1.8px 0}}
+ @keyframes floatHat{40%{translate:0 -4px}75%{translate:0 1px}}
+ @keyframes deal{from{translate:0 29px;rotate:-5deg;opacity:.3}to{translate:0 0;rotate:0deg;opacity:1}}
+ @keyframes accuse{30%{translate:10px 0}57%{translate:-4px 0}}
+ @keyframes seal{from{scale:.25 1}}
+ .cat-banner .sombrero{transform-box:fill-box;transform-origin:60% 88%;animation:gesture .68s .25s ease}
 }

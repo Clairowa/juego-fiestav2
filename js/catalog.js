@@ -43,7 +43,7 @@ export function validar(json) {
 
 
 export function seleccionar(modos, modalidad, filtro, favoritos) {
-  return modos.filter(m => m.estado === "disponible" && m.modalidades.includes(modalidad) &&
+  return modos.filter(m => m.estado === "disponible" && (modalidad === "todos" || m.modalidades.includes(modalidad)) &&
     (filtro === "Todos" || (filtro === "Favoritos" ? favoritos.has(m.id) :
       filtro === "Express" ? !!m.express : m.etiquetas?.includes(filtro))));
 }

@@ -81,12 +81,6 @@ h2 {
   color: var(--blanco);
   background: var(--blue);
 }
-.playNow {
-  font-size: 34px;
-}
-.single {
-  background: var(--individual);
-}
 .face {
   display: block;
   width: var(--size);
@@ -128,61 +122,89 @@ svg {
   stroke: currentColor;
   stroke-width: 2;
 }
-.inicio {padding:0;gap:0;min-height:100dvh}
-.escena-inicio {
-  display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;
-  padding:calc(10px + env(safe-area-inset-top)) 12px 0;
-  background:repeating-conic-gradient(from -7deg at 50% 92%,var(--sol-inicio) 0 12deg,var(--rayo-inicio) 12deg 24deg);
-  flex:1;min-height:clamp(248px,44svh,420px);
+:host(.menu-inicio){container-type:inline-size;display:block}
+.inicio{min-height:100dvh;gap:0;overflow:hidden;padding:calc(5cqw + env(safe-area-inset-top)) 0 calc(6cqw + env(safe-area-inset-bottom))}
+.inicio header{gap:2.5cqw;padding:0 4.5cqw}
+.inicio header button{height:max(40px,10.4cqw);box-shadow:0 3px var(--linea)}
+.inicio .chip strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:1000}
+.inicio .chip .ico{width:16px;height:16px}
+.inicio .club-icon{flex:none}
+.inicio .icon-btn{width:max(40px,10.4cqw);border-radius:38%;padding:0;justify-content:center}
+.inicio .reingreso,.inicio [role=alert]{margin:14px 4.5cqw 0;padding:6px}
+.escena-inicio{position:relative;margin:auto 0 0;flex:1 1 auto;min-height:74cqw;max-height:114cqw}
+.confeti svg{position:absolute;height:auto;overflow:visible}
+.marca-fiesta{position:relative;margin:0 auto;width:72cqw;transform:translateY(24%) rotate(-3deg)}
+.marca-fiesta svg{height:auto;overflow:visible}
+.inicio .group{position:absolute;inset:auto 0 0;height:54%;overflow:hidden}
+.group button,.group button:active{position:absolute;bottom:0;background:none;border:0;box-shadow:none;padding:0;width:39%;translate:-50% 24%;transform-origin:50% 83%;outline-offset:-6px}
+.group button:first-child{left:21.5%;rotate:-13deg}
+.group button:nth-child(2){left:79%;rotate:13deg}
+.group .principal{width:51%;left:50%;translate:-50% 21%}
+.group span{display:block;aspect-ratio:136/179}
+.group .fp-figura>ellipse{display:none}
+.group .arm{transform-box:fill-box;transform-origin:top center}
+.group button:first-child .left{transform:rotate(-122deg)}
+.group button:nth-child(2) .right{transform:rotate(-118deg)}
+.group .principal .right{transform:rotate(-109deg)}
+.group .principal .left{transform:rotate(-91deg)}
+.inicio .playNow,.salas-menu button,.como-jugar{display:flex;align-items:center;justify-content:center;gap:2cqw;line-height:1.05;padding:0;border-radius:4.5cqw}
+.inicio .playNow{margin-inline:4.5cqw;position:relative;font-size:9.4cqw;min-height:21cqw;letter-spacing:.15cqw;gap:3cqw;box-shadow:0 5px var(--linea)}
+.inicio .playNow::before,.inicio .playNow::after{content:"";position:absolute;left:5cqw;width:4.8cqw;height:.85cqw;border-radius:2cqw;background:var(--ink);box-shadow:2cqw -2.6cqw,2cqw 2.6cqw;opacity:.26}
+.inicio .playNow::after{left:auto;right:5cqw;rotate:180deg}
+.inicio .playNow .ico{width:7.3cqw;height:7.3cqw}
+.salas-menu{display:grid;grid-template-columns:1fr 1fr;gap:3.5cqw;margin:5cqw 4.5cqw 0}
+.salas-menu button{min-height:max(46px,15.4cqw);font-size:5.55cqw}
+.salas-menu .ico{width:6.3cqw;height:6.3cqw}
+.como-jugar{justify-content:flex-start;text-align:left;margin:6.5cqw 4.5cqw auto;min-height:max(68px,22.4cqw);padding:2.7cqw 3.4cqw;gap:3.6cqw;font-size:6.15cqw}
+.como-jugar small{margin-top:1.4cqw;font:850 max(12px,3.7cqw)/1.15 PartyBody;color:var(--suave)}
+.libro{width:17.7cqw;flex:none}
+.como-jugar .club-icon{margin-left:auto}
+.inicio button:active{box-shadow:none}
+@media(max-height:790px){
+ .inicio{padding-block:calc(3cqw + env(safe-area-inset-top)) calc(4cqw + env(safe-area-inset-bottom))}
+ .marca-fiesta{width:clamp(52cqw,31svh,70cqw);transform:translateY(14%) rotate(-3deg)}
+ .inicio .playNow{min-height:18cqw}
+ .salas-menu button{min-height:max(44px,14cqw)}
+ .como-jugar{margin-top:5cqw}
 }
-.inicio header {gap:7px}
-.inicio .chip strong {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.inicio .chip span:last-child {font-size:19px}
-.inicio .icon-btn {padding:10px}
-.logo {position:relative;text-align:center;width:max-content;margin:9px auto 4px;
-  color:var(--cream);font:clamp(58px,min(21vw,10svh),92px)/.89 PartyTitle;
-  letter-spacing:-.04em;-webkit-text-stroke:1.5px var(--ink);text-shadow:0 5px var(--ink);transform:rotate(-3deg)}
-.logo b {display:inline-block;font-weight:400}
-.logo::before,.logo::after {content:"✦";position:absolute;font-size:.37em;top:25%;color:var(--mint);left:-17%;text-shadow:none}
-.logo::after {color:var(--pink);left:auto;right:-17%;top:58%}
-.logo span {display:block;width:max-content;margin:10px auto 0;
-  background:var(--marca);color:var(--blanco);letter-spacing:.12em;-webkit-text-stroke:0;text-shadow:none;
-  font-size:.42em;padding:4px 14px;border:var(--edge);border-radius:11px;box-shadow:var(--lift)}
-.group {margin:0 auto -6px;width:100%;max-width:min(420px,51svh);gap:0;align-items:flex-end}
-.group button,.group button:active {position:relative;background:none;border:0;box-shadow:none;padding:0;flex:1;min-width:0}
-.group .principal {flex:1.55}
-.group span {display:block;aspect-ratio:136/179}
-.group strong {position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--cream);
-  padding:1px 8px;border-radius:20px;font:13px PartyTitle;text-transform:uppercase}
-.acciones-inicio {display:flex;flex-direction:column;position:relative;gap:clamp(9px,1.6svh,15px);padding:clamp(14px,2.2svh,22px) 15px calc(12px + env(safe-area-inset-bottom));
-  border-radius:26px 26px 0 0;border-top:var(--edge);background:var(--bg)}
-.acciones-inicio button {min-height:44px;padding-block:clamp(7px,1.35svh,14px)}
-.acciones-inicio .playNow {font-size:clamp(30px,5svh,42px);min-height:clamp(55px,8svh,78px);box-shadow:0 6px var(--linea)}
-.ver-modos {display:flex;align-items:center;justify-content:space-between;margin-bottom:-12px}
-.ver-modos button {background:none;border:0;box-shadow:none;padding:0;font-size:20px}
-.ver-modos button:last-child {font:15px PartyBody}
-.portadas {display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;
-  margin:0 -15px;padding:4px 15px 7px;scroll-padding:15px;min-height:110px}
-.portadas .miniatura {display:grid;grid-template-rows:clamp(48px,8svh,72px) 1fr;flex:0 0 29%;min-width:86px;
-  padding:0;overflow:hidden;text-align:left;scroll-snap-align:start;border-radius:14px}
-.miniatura .cat-arte {display:block;background:var(--juego);padding:3px;border-bottom:var(--edge);min-height:0}
-.miniatura strong {padding:4px 6px;font:clamp(13px,3.5vw,15px)/1.04 PartyTitle;overflow-wrap:anywhere}
-@media(max-height:680px){.acciones-inicio {gap:9px;padding-top:12px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
-@media (orientation:landscape) and (max-height:540px) and (min-width:640px) {
-  .inicio {display:grid;grid-template-columns:43% minmax(0,1fr);align-items:stretch}
-  .inicio .acciones-inicio {border-radius:0;border-top:none;gap:7px;padding:8px 12px}
-  .inicio .group {max-width:100%;margin-bottom:10px}
-  .inicio .logo {font-size:clamp(46px,8vw,75px)}
-  .inicio .escena-inicio {padding-inline:7px;min-width:0}
-  .inicio .portadas {margin-inline:-12px}
+@media(max-height:680px){
+ .escena-inicio{min-height:66cqw}
+ .marca-fiesta{width:54cqw;transform:translateY(8%) rotate(-3deg)}
+ .group .principal{width:47%;translate:-50% 26%}
+ .group .invitado{width:36%;translate:-50% 26%}
 }
 @media(prefers-reduced-motion:no-preference){
-  .logo b {animation:hop .38s calc(.055s * var(--i)) backwards}
-  .group .ojitos {transform-box:fill-box;transform-origin:center;animation:parpadeo 5s var(--pausa) infinite}
-  .group .wave .right {animation:saludar .85s ease-in-out;transform-origin:80px 99px}
-  .group :is(.wave,.laugh,.shock) .actor {animation:salto-menu .34s 2}
-  @keyframes salto-menu {50% {transform:translateY(-5px)}}
-  .group .principal .body {animation:respirar 3s ease-in-out infinite;transform-origin:60px 118px}
+ .group .ojitos{transform-box:fill-box;transform-origin:center;animation:parpadeo 5s var(--pausa) infinite}
+ .group .wave .right{animation:saludar .85s ease-in-out}
+ .group :is(.wave,.laugh,.shock) .actor{animation:salto-menu .34s 2}
+ @keyframes salto-menu{50%{transform:translateY(-5px)}}
+ .group .principal .body{animation:respirar 3s ease-in-out infinite;transform-origin:60px 118px}
+}
+/* En horizontal, las acciones quedan al lado del grupo sin desplazar la portada. */
+@media (orientation:landscape) and (max-height:540px) and (min-width:640px) {
+  .inicio{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-content:center;align-items:center;gap:clamp(10px,4svh,20px) 4vw;
+    padding:8px max(3vw,env(safe-area-inset-right)) 12px max(3vw,env(safe-area-inset-left));
+  }
+  .inicio>*{grid-column:2}
+  .inicio .escena-inicio{
+    grid-column:1;grid-row:1/span 6;justify-self:center;margin:0;
+    height:min(88svh,42vw,408px);min-height:0;width:min(86svh,100%);border-bottom:var(--edge)
+  }
+  .inicio header{padding:0;gap:7px}
+  .inicio header button{height:38px}
+  .inicio header .icon-btn{width:38px}
+  .inicio .marca-fiesta{width:64%;transform:translateY(12%) rotate(-3deg)}
+  .inicio .playNow,.inicio .reingreso,.inicio .como-jugar,.inicio .salas-menu{margin:0;border-radius:16px}
+  .inicio .playNow{gap:10px;min-height:clamp(48px,15svh,70px);font-size:clamp(26px,8svh,40px)}
+  .inicio .playNow::before,.inicio .playNow::after{display:none}
+  .inicio .playNow .ico,.salas-menu .ico{width:22px;height:22px}
+  .inicio .salas-menu,.salas-menu button{gap:8px}
+  .salas-menu button{min-height:44px;font-size:clamp(16px,2.5vw,22px);border-radius:14px}
+  .inicio .como-jugar{min-height:60px;padding:5px 12px;gap:10px;font-size:20px}
+  .como-jugar small{font-size:12px;margin-top:2px}
+  .como-jugar .libro{width:48px}
 }
 .pick:after {
   content: "✓";
@@ -245,7 +267,7 @@ small:empty {
   }
 }
 @keyframes parpadeo{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.06)}}
-.y, .t, .single, .pick:after { color: var(--sobre-color); }
+.y, .t, .pick:after { color: var(--sobre-color); }
 .y { color: var(--acento-texto); }
 
 /* Vestidor */

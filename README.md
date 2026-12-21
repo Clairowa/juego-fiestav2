@@ -8,9 +8,11 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 
 ## Cómo empezar
 
-1. Elige un nombre y personaliza tu personaje en el vestidor. Puedes cambiar el peinado, la expresión, los accesorios y el diseño del polo, o elegir un animal. En el inicio, toca tu nombre para editarlo o un personaje para que reaccione. Desliza las portadas para consultar las reglas y elegir cómo jugar.
-2. En **Un solo celular**, elige un juego y agrega a los demás. Pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en sus dispositivos.
-3. En el catálogo, desliza Fiesta Express, guarda favoritos con el corazón o toca **Sorpréndeme** para elegir entre los juegos filtrados. Configuren la partida. Consulten **Modos de juego** para ver las reglas antes de empezar.
+1. Elige un nombre y personaliza tu personaje en el vestidor. En el inicio, toca tu nombre para editarlo o un personaje para que reaccione.
+2. Pulsa **Jugar**. Desliza las portadas o toca un juego en la cuadrícula. Los filtros **Un celular** y **En línea** muestran los juegos compatibles. Puedes guardar favoritos en cada ficha. Al final de la lista encontrarás **Sorpréndeme**, **Favoritos**, **Express** y los filtros por categoría.
+3. En **Un solo celular**, agrega a los demás y pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en sus dispositivos.
+
+En **Cómo se juega** puedes buscar un juego o un evento y consultar los beneficios. También puedes abrir la guía con el libro del catálogo.
 
 ## Los doce juegos
 
@@ -60,8 +62,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.7.1
+## Novedades de la versión 19.8.0
 
-- Tocar una sorpresa la cierra sin pulsar el botón de abajo. Las cartas pendientes se anuncian al terminar el aviso o la defensa.
-- En un solo celular puedes omitir una encuesta mientras votas. Atrás y Adelante conservan el reparto y las cartas usadas.
-- Si la persona elegida se desconecta antes de confirmar, conservas la carta y puedes elegir a otra.
+- Toca **Jugar** y desliza las 12 portadas animadas. Puedes ver todos los juegos o elegir **Un celular** o **En línea**.
+- Abre **Cómo se juega** desde el inicio o el libro del catálogo para consultar reglas, eventos y beneficios. Al volver, conservas el filtro y la portada.
+- En horizontal, los botones del inicio se colocan junto a los personajes para que puedas jugar sin desplazarte.

@@ -1,4 +1,4 @@
-import { el, conSvg } from "./dom.js?v=19.7.1";
+import { el, conSvg } from "./dom.js?v=19.8.0";
 
 export const arte = m => conSvg("span",{class:"cat-arte","aria-hidden":"true"},m.ilustracion);
 export function portada(m, abrir, extra, subtitulo=m.guia.jugadores+" jugadores") {
@@ -15,9 +15,9 @@ export function avisoGrupo(m,n) {
   if(n>max) return "Máximo "+max;
   return m.guia.jugadores+" jugadores";
 }
+export const normalizarBusqueda=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 export function filtrarGuia(modos,grupo,texto) {
-  const normalizar=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-  const q=normalizar(texto);
+  const q=normalizarBusqueda(texto);
   return modos.filter(m=>(grupo==="Todos" || (grupo==="Express"?m.express:m.etiquetas?.includes(grupo)))
-    && normalizar(m.nombre).includes(q));
+    && normalizarBusqueda(m.nombre).includes(q));
 }
