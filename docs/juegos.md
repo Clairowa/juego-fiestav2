@@ -95,6 +95,10 @@ En las encuestas, la pantalla solo muestra cuántos han votado. Una negativa, un
 
 ## Resumen de la noche
 
-Cada pestaña conserva en memoria y, si se permite, en `sessionStorage`, un resumen local y otro en línea. Cambiar de sala o de integrantes inicia otra cuenta en esa modalidad. No guarda cartas, roles, dibujos ni respuestas individuales. Si se pierde la conexión durante un final, hay que volver antes de que la sala pase al siguiente juego para que ese dispositivo lo cuente.
+Cada pestaña conserva en memoria y, si se permite, en `sessionStorage`, un resumen local y otro en línea. Guarda nombres y totales públicos. No guarda cartas, roles, dibujos ni respuestas individuales.
+
+En un solo celular, el resumen aparece también en el catálogo después de la primera partida. Mezclar el orden, cambiar de personaje o descansar conserva los premios. Cada persona aparece al terminar su primera partida y suma solo las que juega. Si se añade, quita o renombra a alguien en la lista, al terminar la siguiente partida empieza otra cuenta.
+
+En línea, cambiar de sala o de integrantes inicia otra cuenta. Si se pierde la conexión durante un final, hay que volver antes de que la sala pase al siguiente juego para que ese dispositivo lo cuente.
 
 Los juegos con ganador suman una victoria a cada integrante del bando o equipo ganador. Si todos empatan, nadie suma. ¿Quién es más probable? acumula votos y Verdad o reto cuenta retos elegidos. Las unanimidades de Yo nunca nunca y A o B requieren que responda todo el grupo. A o B también cuenta empates. La tarjeta compartida muestra hasta tres premios y siempre se revisa antes de enviarla.

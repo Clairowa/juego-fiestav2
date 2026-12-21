@@ -2094,17 +2094,35 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 }
 .noche > summary small { display:block; color:inherit; font:900 14px PartyBody,sans-serif }
 .noche[open] > summary { border-radius:15px 15px 0 0; border-bottom:var(--edge) }
-.noche-premios { display:grid; gap:10px; padding:12px }
-.noche-premios section {
-  display:grid; gap:3px; background:var(--mint); color:var(--sobre-color);
-  border:var(--edge); border-radius:15px; padding:10px; text-align:center;
+.resumen-local .noche > header {
+  padding:16px 8px; background:var(--sun); color:var(--sobre-color);
+  border-radius:15px 15px 0 0; border-bottom:var(--edge);
 }
-.noche-premios section:nth-child(even) { background:var(--pink) }
-.noche-premios strong { font:22px var(--title) }
-.noche-premios small { color:inherit; font-weight:900 }
-.noche-grupo { display:grid; grid-template-columns:repeat(auto-fit,minmax(115px,1fr)); padding:6px; gap:10px }
-.noche-grupo > div { display:grid; justify-items:center; text-align:center; font-size:15px }
-.noche-grupo .rostro-mini svg { width:56px; height:auto }
+.resumen-local .noche h1 { color:inherit; font-size:clamp(24px,6.4vw,32px); margin:0 0 6px }
+.noche-premios { display:grid; gap:10px; padding:12px; text-align:center }
+.noche-premios section {
+  display:flex; gap:12px; align-items:center; padding:10px;
+  background:var(--premios); color:var(--texto); text-align:left;
+  border:var(--edge); border-radius:14px; box-shadow:0 2px var(--linea);
+}
+.noche-premios section:nth-child(even) { background:var(--beneficio) }
+.noche-premios section > div { display:grid; min-width:0; gap:3px }
+.noche-premios strong { font:clamp(18px,5vw,22px)/1.1 var(--title) }
+.noche-premios b { font:16px/1.15 PartyBody,sans-serif }
+.noche-premios small { color:var(--suave); font-weight:900 }
+.noche > h2 { font-size:21px; margin:6px 0; text-align:center }
+.noche-grupo {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,102px),1fr));
+  gap:12px 4px; padding:10px;
+}
+.noche-grupo > div { display:grid; align-content:start; justify-items:center; text-align:center; font-size:15px }
+.noche-grupo .rostro-mini svg { width:52px; height:auto }
+.noche-grupo small { font-size:13px; color:var(--suave) }
+.noche-grupo strong { color:var(--ok); font-size:13px }
+@media (prefers-reduced-motion:no-preference) {
+  .noche-premios .insignia { animation:stamp .24s ease-out backwards }
+  .noche-premios section:nth-child(even) .insignia { animation-delay:.08s }
+}
 .noche > p { padding:0 12px; font-size:14px; color:var(--suave) }
 #app .noche > button.btn { width:calc(100% - 24px); margin:4px 12px 12px; font-size:18px }
 #app .noche > .compartir-final { background:var(--mint); color:var(--sobre-color) }

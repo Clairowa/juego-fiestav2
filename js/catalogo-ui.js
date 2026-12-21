@@ -1,9 +1,10 @@
-import { arte, portada } from "./portada.js?v=19.5.0";
-import { el } from "./dom.js?v=19.5.0";
-import { cargarModos, seleccionar } from "./catalog.js?v=19.5.0";
-import { ir, regresar, sinMovimiento } from "./navigation.js?v=19.5.0";
-import { controlesRapidos } from "./menu.js?v=19.5.0";
-import { estado } from "./state.js?v=19.5.0";
+import { arte, portada } from "./portada.js?v=19.6.0";
+import { el } from "./dom.js?v=19.6.0";
+import { cargarModos, seleccionar } from "./catalog.js?v=19.6.0";
+import { ir, regresar, sinMovimiento } from "./navigation.js?v=19.6.0";
+import { controlesRapidos } from "./menu.js?v=19.6.0";
+import { nocheLocal } from "./resumen.js?v=19.6.0";
+import { estado } from "./state.js?v=19.6.0";
 
 const clave = "fiesta-favoritos";
 const favoritos = new Set();
@@ -139,6 +140,13 @@ export async function pintarCatalogo(app, datos, contexto) {
       boton("btn play",()=>jugar(ficha),vista.modalidad==="local"?"Elegir jugadores":"Crear sala"),
       favorito(ficha,true));
     return;
+  }
+  const noche = vista.modalidad==="local" && nocheLocal();
+  if (noche) {
+    const total = noche.partidas+(noche.partidas===1 ? " partida" : " partidas");
+    raiz.append(boton("cat-noche",()=>{guardar();ir("noche-local");},
+      el("span",{"aria-hidden":"true"},"★"),"Resumen de la noche",el("small",{},total),
+      el("span",{"aria-hidden":"true"},"›")));
   }
   const filtros = el("div",{class:"cat-filtros"});
   const fila = el("div",{class:"cat-fila"});

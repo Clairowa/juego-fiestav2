@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=19.5.0";
+import { el } from "./dom.js?v=19.6.0";
 
 export function tarjeta(juego,titulo,filas) {
   const dialogo=el("dialog",{class:"vista-resumen","aria-label":"Vista previa del resumen"});
@@ -29,7 +29,14 @@ export function tarjeta(juego,titulo,filas) {
   dialogo.append(c,aviso,cerrar);
   cerrar.onclick=()=>dialogo.close();
   let url;
-  dialogo.onclose=()=>{if(url) URL.revokeObjectURL(url);dialogo.remove();};
+  // Si el móvil retrocede de pantalla, retira también la vista previa.
+  const salir=()=>dialogo.close();
+  window.addEventListener("popstate",salir);
+  dialogo.onclose=()=>{
+    window.removeEventListener("popstate",salir);
+    if(url) URL.revokeObjectURL(url);
+    dialogo.remove();
+  };
   document.body.append(dialogo);
   dialogo.showModal();
   c.toBlob(blob=>{

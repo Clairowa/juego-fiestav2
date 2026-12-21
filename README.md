@@ -47,7 +47,9 @@ Los cuatro juegos de preguntas reúnen **1950 cartas** repartidas entre **Amigos
 
 ## Resumen de la noche
 
-Al terminar una partida, abre **Resumen de la noche** para ver los premios acumulados y compartir una imagen. Mantén la misma pestaña, modalidad y grupo de nombres. En línea, continúa en la misma sala. Cada dispositivo cuenta los finales que recibió. **Cerrar la noche** borra el resumen de esa modalidad en la pestaña.
+Al terminar una partida, abre **Resumen de la noche** para ver los premios y compartir una imagen. En **Un solo celular** también puedes abrirlo desde el catálogo. Quien descansa conserva sus premios y solo suma las partidas que juega.
+
+Mantén la misma pestaña y los mismos nombres. En línea, sigue en la misma sala. Cada dispositivo cuenta los finales que recibió. **Cerrar la noche** borra el resumen de esa modalidad en la pestaña.
 
 ## Cómo crece el juego
 
@@ -58,8 +60,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.5.0
+## Novedades de la versión 19.6.0
 
-- Toca un retrato para que esa persona descanse esta partida. Al elegir otro juego, vuelve el grupo completo.
-- La pantalla muestra cuántos juegan y cuántos admite el juego. Agregar a alguien conserva los demás retratos.
-- En Editar puedes corregir nombres, cambiar personajes o quitar jugadores. Guarda los cambios o cancélalos para recuperar la lista.
+- En un solo celular, descansar una partida y volver conserva los premios del grupo.
+- Abre el resumen desde el catálogo local para ver los retratos, las partidas y las victorias de cada persona.
+- Volver a un resultado anterior con Atrás ya no suma la misma partida dos veces.

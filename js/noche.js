@@ -1,10 +1,10 @@
 // Solo totales públicos. Nunca se persisten cartas, roles, trazos o respuestas.
-import { el } from "./dom.js?v=19.5.0";
-import { retrato } from "./marcador.js?v=19.5.0";
-import { compartir } from "./resumen.js?v=19.5.0";
-import { ranking } from "./game-engine.js?v=19.5.0";
+import { el } from "./dom.js?v=19.6.0";
+import { retrato } from "./marcador.js?v=19.6.0";
+import { insignia } from "./insignias.js?v=19.6.0";
+import { claveNoche, leerNoche, guardarNoche, listaDeLaNoche, nocheLocal, compartir } from "./resumen.js?v=19.6.0";
+import { ranking } from "./game-engine.js?v=19.6.0";
 
-const memoria = new Map();
 const vacio = () => ({ victorias:0, votos:0, retos:0, bombas:0, cartas:0 });
 const categorias = [
   ["victorias","La corona de la noche","victoria","victorias"],
@@ -36,17 +36,25 @@ export function cifrasClasicas(juego,f) {
   return {grupo,unanimes,empates};
 }
 
-export function acumular(previo, {sala="",id,juego,grupo,unanimes=0,empates=0}) {
-  const nombres=grupo.map(p=>p.nombre).sort();
-  const clave=JSON.stringify([sala,nombres]);
+// El grupo completo identifica la noche. Solo participan en las cifras quienes
+// jugaron alguna vez. Una pausa y una mezcla conservan los totales por nombre.
+export function acumular(previo, {sala="",id,juego,grupo,lista=grupo,unanimes=0,empates=0}) {
+  const clave=claveNoche(sala, sala ? grupo : lista);
   const anterior=previo?.clave===clave ? previo : null;
-  // Un mismo final puede pintarse varias veces al volver a conectar.
   const partida=juego+"/"+id;
   if (previo?.cerrada===partida) return previo;
   if (anterior?.ultima===partida) return anterior;
-  const cifras=nombres.map((nombre,i)=>{
-    const p=grupo.find(j=>j.nombre===nombre);
-    const total={...vacio(),...anterior?.cifras[i]};
+  const presentes=new Map(grupo.map(j=>[j.nombre,j]));
+  const anteriores=new Map(anterior?.nombres.map((nombre,i)=>[nombre,anterior.cifras[i]]));
+  const nombres=[...new Set([...anteriores.keys(),...presentes.keys()])].sort();
+  const cifras=nombres.map(nombre=>{
+    const p=presentes.get(nombre);
+    const anteriorJugador=anteriores.get(nombre);
+    // En los resúmenes anteriores a 19.6 todos participaron en cada partida.
+    const jugadas=anteriorJugador ? anteriorJugador.partidas ?? anterior.partidas : 0;
+    const total={...vacio(),...anteriorJugador,partidas:jugadas};
+    if(!p) return total;
+    total.partidas++;
     if(p.gano) {
       total.victorias++;
       if(juego==="bomba-de-palabras") total.bombas++;
@@ -78,57 +86,87 @@ export function premiosNoche(n) {
   return premios;
 }
 
-function leer(k) {
-  if(memoria.has(k)) return memoria.get(k);
-  try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; }
-}
-function guardar(k,n) {
-  memoria.set(k,n);
-  try { sessionStorage.setItem(k,JSON.stringify(n)); } catch {}
-}
+const finalesLocales = new WeakSet();
 
 export function resumenNoche(datos) {
-  const k=datos.sala?"fp-noche-sala":"fp-noche-local";
-  let n;
-  try { n=acumular(leer(k),datos); } catch { n=acumular(null,datos); }
-  if(n.cerrada) return el("small",{},"Noche cerrada");
-  guardar(k,n);
-  const panel=el("details",{class:"noche"});
-  const cantidad=n.partidas+(n.partidas===1?" partida":" partidas")+" · "+n.juegos.length+
-    (n.juegos.length===1?" juego":" juegos");
-  panel.append(el("summary",{},el("span",{},"★ Resumen de la noche"),el("small",{},cantidad)));
+  const { sala, grupo, finalLocal } = datos;
+  const anterior=leerNoche(sala);
+  const registrados=sala ? grupo : listaDeLaNoche();
+  const lista=registrados.length ? registrados : grupo;
+  // Atrás puede recuperar un final anterior incluso después de editar el grupo.
+  if (finalLocal && finalesLocales.has(finalLocal) &&
+      (anterior?.ultima!==datos.juego+"/"+datos.id || anterior.clave!==claveNoche("",lista))) {
+    return el("small",{},anterior?.cerrada ? "Noche cerrada" : "Partida ya contabilizada");
+  }
+  const n=acumular(anterior,{...datos,lista});
+  if (n.cerrada) return el("small",{},"Noche cerrada");
+  if (finalLocal) finalesLocales.add(finalLocal);
+  if (n!==anterior) guardarNoche(sala,n);
+  const panel=el("details",{class:"noche"},
+    el("summary",{},el("span",{},"★ Resumen de la noche"),el("small",{},cantidad(n))));
   panel.ontoggle=()=>{
-    if(!panel.open || panel.children.length>1) return;
-    const premios=premiosNoche(n);
-    const lista=el("div",{class:"noche-premios"});
-    const filas=[];
-    for(const {titulo,nombres,detalle} of premios){
-      const quienes=nombres.join(" · ");
-      lista.append(el("section",{},el("strong",{},titulo),el("b",{},quienes),el("small",{},detalle)));
-      const rotulo=quienes.length>24 && nombres.length>1 ? nombres.length+" en empate" : quienes;
-      filas.push(titulo+" · "+(quienes==="Todo el grupo" ? detalle : rotulo));
-    }
-    const grupo=el("div",{class:"noche-grupo"});
-    const conVictorias=n.cifras.some(c=>c.victorias);
-    n.nombres.forEach((nombre,i)=>{
-      const j=datos.grupo.find(x=>x.nombre===nombre);
-      const v=n.cifras[i].victorias;
-      const ficha=el("div",{},retrato(j.personaje,nombre,v?"win":"laugh"),el("b",{},nombre));
-      if(conVictorias) ficha.append(el("small",{},v+(v===1?" victoria":" victorias")));
-      grupo.append(ficha);
-    });
-    if(!filas.length) filas.push(n.nombres.length+" participantes","¡Que siga la fiesta!");
-    if(!premios.length) lista.append(el("strong",{},"¡La noche sigue abierta!"));
-    const imagen=compartir("Resumen de la noche",cantidad,filas);
-    imagen.textContent="Compartir la noche";
-    const borrar=el("button",{type:"button",class:"btn sec"},"Cerrar la noche");
-    borrar.onclick=()=>{
-      if(!confirm("¿Borrar el resumen de esta noche en esta pestaña? La partida actual seguirá visible.")) return;
-      // Conserva solo la marca del último final para que una reconexión no lo vuelva a contar.
-      guardar(k,{cerrada:n.ultima});
-      panel.replaceWith(el("small",{},"Noche cerrada"));
-    };
-    panel.append(lista,grupo,el("p",{},"Solo en esta pestaña y con el mismo grupo. Los juegos sin ganador cuentan como partidas. La imagen incluye hasta tres premios."),imagen,borrar);
+    if (!panel.open || panel.children.length>1) return;
+    contenido(panel,n,lista,sala,()=>panel.replaceWith(el("small",{},"Noche cerrada")));
   };
   return panel;
+}
+
+const plural=(n,singular,multiple)=>n+" "+(n===1 ? singular : multiple);
+const partidas=n=>plural(n,"partida","partidas");
+const cantidad=n=>partidas(n.partidas)+" · "+plural(n.juegos.length,"juego","juegos");
+
+// Abrir la pantalla desde el catálogo es una consulta. No registra otro final.
+export function pintarNocheLocal(app,{volver}) {
+  const n=nocheLocal();
+  const atras=el("button",{type:"button",class:"volver"},"← Volver");
+  atras.onclick=volver;
+  const caja=el("section",{class:"tarjeta ancho resumen-local"},atras);
+  app.append(caja);
+  if (!n) {
+    caja.append(el("h1",{},"No hay una noche en curso"),el("p",{},"Terminen una partida para ver el resumen del grupo."));
+    return;
+  }
+  const panel=el("section",{class:"noche"},
+    el("header",{},el("h1",{},"Resumen de la noche"),el("strong",{},cantidad(n))));
+  contenido(panel,n,listaDeLaNoche(),"",volver);
+  caja.append(panel);
+}
+
+function contenido(panel,n,lista,sala,alCerrar) {
+  const premios=premiosNoche(n);
+  const tarjetas=el("div",{class:"noche-premios"});
+  const filas=[];
+  for (const {titulo,nombres,detalle} of premios) {
+    const quienes=nombres.join(" · ");
+    tarjetas.append(el("section",{},insignia(titulo),
+      el("div",{},el("strong",{},titulo),el("b",{},quienes),el("small",{},detalle))));
+    const rotulo=quienes.length>24 && nombres.length>1 ? nombres.length+" en empate" : quienes;
+    filas.push(titulo+" · "+(quienes==="Todo el grupo" ? detalle : rotulo));
+  }
+  if (!filas.length) {
+    filas.push(n.nombres.length+" participantes","¡Que siga la fiesta!");
+    tarjetas.append(el("strong",{},"¡La noche sigue abierta!"));
+  }
+  const imagen=compartir("Resumen de la noche",cantidad(n),filas);
+  imagen.textContent="Compartir la noche";
+
+  const grupo=el("div",{class:"noche-grupo"});
+  const conVictorias=n.cifras.some(c=>c.victorias);
+  n.nombres.forEach((nombre,i)=>{
+    const j=lista.find(x=>x.nombre===nombre);
+    const {victorias,partidas:jugadas=n.partidas}=n.cifras[i];
+    const ficha=el("div",{},retrato(j?.personaje,nombre,victorias?"win":"laugh"),el("b",{},nombre),
+      el("small",{},partidas(jugadas)));
+    if (conVictorias) ficha.append(el("strong",{},plural(victorias,"victoria","victorias")));
+    grupo.append(ficha);
+  });
+  const borrar=el("button",{type:"button",class:"btn sec"},"Cerrar la noche");
+  borrar.onclick=()=>{
+    if(!confirm("¿Borrar el resumen de esta noche en esta pestaña?")) return;
+    guardarNoche(sala,{cerrada:n.ultima});
+    alCerrar();
+  };
+  panel.append(tarjetas,imagen,el("h2",{},"Quiénes jugaron"),grupo,el("p",{},
+    "Solo en esta pestaña. "+(sala ? "Cada dispositivo cuenta los finales que recibió." : "Cada persona suma solo las partidas en las que jugó.")+
+    " La imagen incluye hasta tres premios."),borrar);
 }

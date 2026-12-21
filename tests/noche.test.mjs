@@ -1,12 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { acumular, cifrasClasicas, premiosNoche } from "../js/noche.js?v=19.5.0";
-import nunca from "../games/yo-nunca-nunca.js?v=19.5.0";
-import ab from "../games/a-o-b.js?v=19.5.0";
-import quien from "../games/quien-es-mas-probable.js?v=19.5.0";
-import verdad from "../games/verdad-o-reto.js?v=19.5.0";
-import impostor from "../games/el-impostor.js?v=19.5.0";
-import { pantalla } from "../js/mesa.js?v=19.5.0";
+import { acumular, cifrasClasicas, premiosNoche } from "../js/noche.js?v=19.6.0";
+import { leerNoche, nocheLocal } from "../js/resumen.js?v=19.6.0";
+import { estado } from "../js/state.js?v=19.6.0";
+import nunca from "../games/yo-nunca-nunca.js?v=19.6.0";
+import ab from "../games/a-o-b.js?v=19.6.0";
+import quien from "../games/quien-es-mas-probable.js?v=19.6.0";
+import verdad from "../games/verdad-o-reto.js?v=19.6.0";
+import impostor from "../games/el-impostor.js?v=19.6.0";
+import { pantalla } from "../js/mesa.js?v=19.6.0";
 const grupo=[{nombre:"Sol",gano:true},{nombre:"Ana"},{nombre:"Leo"}];
 const ronda={id:"a",juego:"fiesta-cards",grupo,sala:"ABC/1"};
 
@@ -54,4 +56,79 @@ test("El impostor solo identifica el bando ganador al revelar el final",()=>{
     impostor.actuar(s,0,texto);
     assert.deepEqual(pantalla(impostor,s).panel.ganadores,texto==="sol"?[1]:[0,2]);
   }
+});
+
+test("Descansar y volver mantiene las victorias y cuenta solo las partidas jugadas",()=>{
+  const datos={lista:grupo,juego:"bomba-de-palabras",grupo};
+  const una=acumular(null,{...datos,id:1});
+  const pausa={...datos,id:2,grupo:[{nombre:"Leo",gano:true},{nombre:"Ana"}]};
+  const dos=acumular(una,pausa);
+  assert.equal(acumular(dos,pausa),dos);
+  const tres=acumular(dos,{...datos,id:3,lista:grupo.toReversed(),grupo:grupo.toReversed()});
+  assert.equal(tres.partidas,3);
+  assert.deepEqual(tres.nombres,["Ana","Leo","Sol"]);
+  assert.deepEqual(tres.cifras.map(c=>[c.partidas,c.victorias]),[[3,0],[3,1],[2,2]]);
+  assert.deepEqual(premiosNoche(tres).map(p=>p.nombres),[["Sol"],["Sol"]]);
+  assert.equal(una.cifras[2].partidas,1);
+});
+
+test("Un nombre que entra después no hereda puntos ni aparece antes de jugar",()=>{
+  const lista=[...grupo,{nombre:"Zoe"}];
+  const primera=acumular(null,{id:1,lista,juego:"quien-es-mas-probable",
+    grupo:[{nombre:"Sol",votos:2},{nombre:"Leo",votos:1}]});
+  assert.deepEqual(primera.nombres,["Leo","Sol"]);
+  const otra=acumular(primera,{id:2,lista,juego:"verdad-o-reto",
+    grupo:[{nombre:"Ana",retos:1},{nombre:"Leo"}]});
+  assert.deepEqual(otra.nombres,["Ana","Leo","Sol"]);
+  assert.deepEqual(otra.cifras.map(c=>[c.partidas,c.votos,c.retos]),[[1,0,1],[2,1,0],[1,2,0]]);
+  assert.deepEqual(premiosNoche(otra).map(p=>p.nombres),[["Sol"],["Ana"]]);
+  assert.equal(otra.juegos.length,2);
+});
+
+test("Cambiar la lista local o los integrantes de una sala empieza otra cuenta",()=>{
+  const datos={id:"a",juego:"a-o-b",grupo:grupo.slice(1),lista:grupo};
+  const una=acumular(null,datos);
+  for(const lista of [datos.grupo,[...grupo,{nombre:"Luz"}],[{nombre:"Rosa"},...datos.grupo]]) {
+    assert.equal(acumular(una,{...datos,id:"b",lista}).partidas,1);
+  }
+  const sala=acumular(null,{...ronda,lista:grupo});
+  const otra=acumular(sala,{...ronda,id:"b",lista:grupo,grupo:datos.grupo});
+  assert.equal(otra.partidas,1);
+  assert.deepEqual(otra.nombres,["Ana","Leo"]);
+});
+
+test("Al continuar un resumen anterior, cada persona conserva sus partidas previas",()=>{
+  const datos={grupo,juego:"a-o-b",id:"a"};
+  const previo=acumular(acumular(null,datos),{...datos,id:"b"});
+  previo.cifras.forEach(c=>delete c.partidas);
+  const n=acumular(previo,{...datos,id:"c",lista:grupo,grupo:grupo.slice(1)});
+  assert.deepEqual(n.cifras.map(c=>c.partidas),[3,3,2]);
+});
+
+test("El catálogo comprueba el grupo de la pestaña y descarta datos dañados",t=>{
+  const anterior=estado.local;
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,"sessionStorage");
+  t.after(()=>{
+    estado.local=anterior;
+    if (descriptor) Object.defineProperty(globalThis,"sessionStorage",descriptor);
+    else delete globalThis.sessionStorage;
+  });
+  const n=acumular(null,{grupo:grupo.slice(1),lista:grupo,id:1,juego:"a-o-b"});
+  let almacenado=JSON.stringify(n);
+  Object.defineProperty(globalThis,"sessionStorage",{configurable:true,value:{
+    getItem:k=>k==="fp-noche-local" ? almacenado : null
+  }});
+  estado.local={jugadores:grupo.toReversed()};
+  assert.deepEqual(nocheLocal(),n);
+  assert.equal(leerNoche("ABC/1"),null);
+  estado.local={jugadores:grupo.slice(1)};
+  assert.equal(nocheLocal(),null);
+  estado.local={jugadores:grupo};
+  for (const dato of ["{",JSON.stringify({cerrada:n.ultima}),JSON.stringify({...n,cifras:[null,null]}),
+    JSON.stringify({...n,empates:-1}),JSON.stringify({...n,cifras:[1,1]})]) {
+    almacenado=dato;
+    assert.equal(nocheLocal(),null);
+  }
+  Object.defineProperty(globalThis,"sessionStorage",{configurable:true,get(){throw Error("bloqueado");}});
+  assert.equal(nocheLocal(),null);
 });

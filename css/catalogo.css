@@ -151,3 +151,14 @@
 .sala-grid .cat-portada { padding:0; background:var(--panel); border:var(--edge); color:var(--texto); cursor:pointer; }
 .sala-grid .cat-portada[aria-pressed=true] { background:var(--sun); color:var(--sobre-color); }
 .sala-grid [aria-pressed=true] small { color:inherit; }
+
+.fiesta-catalogo .cat-noche {
+  display:flex; align-items:center; gap:7px; width:100%; margin:14px 0 8px; padding:4px 10px;
+  min-height:44px; text-align:left; font-size:clamp(16px,4.8vw,19px);
+  background:var(--sun); color:var(--sobre-color);
+}
+.cat-noche span { font:24px/1 var(--title) }
+.cat-noche small {
+  flex:none; margin-left:auto; padding:3px 7px; font:13px PartyBody,sans-serif;
+  border:var(--edge); border-radius:20px; background:var(--panel); color:var(--texto);
+}

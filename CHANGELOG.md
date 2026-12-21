@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.6.0 — Resumen de la noche con todo el grupo
+- En un solo celular, descansar una partida y volver conserva los premios del grupo.
+- Abre el resumen desde el catálogo local para ver los retratos, las partidas y las victorias de cada persona.
+- Volver a un resultado anterior con Atrás ya no suma la misma partida dos veces.
+
 ## 19.5.0 — Elige quién juega en un solo celular
 - Toca un retrato para que esa persona descanse esta partida. Al elegir otro juego, vuelve el grupo completo.
 - La pantalla muestra cuántos juegan y cuántos admite el juego. Agregar a alguien conserva los demás retratos.

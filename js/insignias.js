@@ -1,5 +1,5 @@
 // Dibujos locales. El título solo elige el diseño, nunca se inserta en el SVG.
-import { conSvg, el } from "./dom.js?v=19.5.0";
+import { conSvg, el } from "./dom.js?v=19.6.0";
 
 const dibujos = {
   serpiente: ["comun", '<path d="M10 33Q0 30 10 24L24 23Q30 22 24 18H15C1 15 7 3 20 4Q34 3 31 13L25 15Q40 26 26 31Z" fill="var(--sun)"/><path d="M19 10h1m7 0h1M14 29h8"/><path d="m12 15-6 3-3-2m3 2-1 3" stroke="var(--red)"/>'],
@@ -19,6 +19,9 @@ const dibujos = {
   equipo: ["comun", '<path d="M8 36V4m1 2q7-5 14 0t12-1v17q-6 5-13 0T9 22z" fill="var(--sun)"/><path d="m16 13 4 4 7-6" fill="none"/>'],
 };
 const porNombre = new Map([
+  ["La corona de la noche","corona"], ["El más funado","micro"],
+  ["Sin miedo al ridículo","gesto"], ["Sobrevivió de milagro","bomba"],
+  ["As de la mesa","gema"], ["Una sola mente","estrella"], ["País dividido","equipo"],
   ["Testamento","cine"], ["Destino final","bomba"], ["Resurrección","halo"], ["Sobreviviente","corona"],
   ["El Judas","serpiente"], ["Manipulador profesional","lupa"], ["Se vendió solo","micro"],
   ["Cómplices involuntarios","gesto"], ["Amigo de utilería","cine"], ["Demasiada confianza","gema"],

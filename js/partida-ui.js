@@ -1,19 +1,19 @@
-import { recordarVistas } from "./content-manager.js?v=19.5.0";
-import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.5.0";
-import { figure } from "./figuras.js?v=19.5.0";
-import { podioVivo } from "./podio.js?v=19.5.0";
-import { compartir } from "./resumen.js?v=19.5.0";
-import { rarezas } from "./sorteo.js?v=19.5.0";
-import { consultar } from "./consulta.js?v=19.5.0";
-import { insignia, cartelEvento } from "./insignias.js?v=19.5.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=19.5.0";
-import { celebrar, retrato } from "./marcador.js?v=19.5.0";
-import {crearMisiones} from "./misiones.js?v=19.5.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.5.0";
-import { el, conSvg } from "./dom.js?v=19.5.0";
-import { ir, alSalir } from "./navigation.js?v=19.5.0";
-import { barraSocial } from "./social.js?v=19.5.0";
-import * as E from "./game-engine.js?v=19.5.0";
+import { recordarVistas } from "./content-manager.js?v=19.6.0";
+import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.6.0";
+import { figure } from "./figuras.js?v=19.6.0";
+import { podioVivo } from "./podio.js?v=19.6.0";
+import { compartir } from "./resumen.js?v=19.6.0";
+import { rarezas } from "./sorteo.js?v=19.6.0";
+import { consultar } from "./consulta.js?v=19.6.0";
+import { insignia, cartelEvento } from "./insignias.js?v=19.6.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=19.6.0";
+import { celebrar, retrato } from "./marcador.js?v=19.6.0";
+import {crearMisiones} from "./misiones.js?v=19.6.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.6.0";
+import { el, conSvg } from "./dom.js?v=19.6.0";
+import { ir, alSalir } from "./navigation.js?v=19.6.0";
+import { barraSocial } from "./social.js?v=19.6.0";
+import * as E from "./game-engine.js?v=19.6.0";
 
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = (j,gesto=-1) => retrato(j.personaje,j.name,gesto,"mini-av");
@@ -641,7 +641,8 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       if(!online) partes.splice(-1,0,botonAccion("Cambiar juego","sec",()=>ir("catalogo",{modalidad:"local",origen:"menu"})));
       partes.splice(1,0,resumenNoche({
         sala:online ? acciones.codigo+"/"+f.sala.meta.created : "",
-        id:online ? f.finaliza : f.semilla, juego:modo.id, ...cifrasClasicas(juego,f)
+        id:online ? f.finaliza : f.semilla, finalLocal:online ? null : f.historial,
+        juego:modo.id, ...cifrasClasicas(juego,f)
       }),tarjetaFinal);
       if(lista.length) partes.splice(1,0,el("section",{class:"premios"},el("strong",{},"🏆 Premios de la partida"),
         ...lista.map(([titulo,nombre,motivo])=>el("div",{},el("b",{},titulo),el("span",{},nombre),el("small",{},motivo)))));
@@ -661,7 +662,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       partes.unshift(tarjeta);
       if (["texto","exito","pacto"].includes(evento.id)) {
         const tipo = evento.id === "pacto" ? 2 : evento.id === "texto" ? 0 : evento.suerte < .6 ? 0 : evento.suerte < .9 ? 1 : 2;
-        poderes ??= fetch("data/content/ruleta.json?v=19.5.0").then(r=>r.json()).catch(()=>null);
+        poderes ??= fetch("data/content/ruleta.json?v=19.6.0").then(r=>r.json()).catch(()=>null);
         poderes.then(datos => {
           const lista = datos?.niveles[nivel-1]?.[tipo]?.poderes;
           if (!lista || !tarjeta.isConnected) return;
