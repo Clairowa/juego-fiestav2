@@ -1,19 +1,19 @@
-import { recordarVistas } from "./content-manager.js?v=19.7.0";
-import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.7.0";
-import { figure } from "./figuras.js?v=19.7.0";
-import { podioVivo } from "./podio.js?v=19.7.0";
-import { compartir } from "./resumen.js?v=19.7.0";
-import { rarezas } from "./sorteo.js?v=19.7.0";
-import { consultar } from "./consulta.js?v=19.7.0";
-import { insignia, cartelEvento } from "./insignias.js?v=19.7.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=19.7.0";
-import { celebrar, retrato } from "./marcador.js?v=19.7.0";
-import {crearMisiones} from "./misiones.js?v=19.7.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.7.0";
-import { el, conSvg } from "./dom.js?v=19.7.0";
-import { ir, alSalir } from "./navigation.js?v=19.7.0";
-import { barraSocial } from "./social.js?v=19.7.0";
-import * as E from "./game-engine.js?v=19.7.0";
+import { recordarVistas } from "./content-manager.js?v=19.7.1";
+import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.7.1";
+import { figure } from "./figuras.js?v=19.7.1";
+import { podioVivo } from "./podio.js?v=19.7.1";
+import { compartir } from "./resumen.js?v=19.7.1";
+import { cargarCartas, rarezas } from "./sorteo.js?v=19.7.1";
+import { consultar } from "./consulta.js?v=19.7.1";
+import { insignia, cartelEvento } from "./insignias.js?v=19.7.1";
+import { abrirShot, resultadoShot } from "./shot.js?v=19.7.1";
+import { celebrar, retrato } from "./marcador.js?v=19.7.1";
+import {crearMisiones} from "./misiones.js?v=19.7.1";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.7.1";
+import { el, conSvg } from "./dom.js?v=19.7.1";
+import { ir, alSalir } from "./navigation.js?v=19.7.1";
+import { barraSocial } from "./social.js?v=19.7.1";
+import * as E from "./game-engine.js?v=19.7.1";
 
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = (j,gesto=-1) => retrato(j.personaje,j.name,gesto,"mini-av");
@@ -33,7 +33,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
   caja.dataset.juego = modo.id;
   const social = barraSocial({juego:modo.id, contexto, canal:acciones.canal});
   const recordar = recordarVistas();
-  const misiones=crearMisiones({canal:acciones.misiones,contexto,turnos});
+  const misiones=crearMisiones({canal:acciones.misiones,contexto,turnos,transporte});
   app.append(misiones.zona,caja, social.barra);
   let finDefensa, segundoAnterior, animacionReloj;
   let votosAB = Object.create(null);
@@ -520,7 +520,10 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
             titulo.textContent = "¡Defiéndete! " + Math.ceil(ms/1000) + " s";
             progreso.value = ms/1000;
           },
-          alTerminar: () => zona.replaceChildren(el("strong", {}, "¡Tiempo!"))
+          alTerminar: () => {
+            zona.replaceChildren(el("strong", {}, "¡Tiempo!"));
+            if (zona.isConnected && !efecto && !consulta?.activa) misiones.finEvento();
+          }
         });
       } else if (f.esAnfitrion) {
         zona.append(botonAccion("¡Defiéndete! · 20 s", "sec", () => transporte.defender(f.q)),
@@ -632,22 +635,28 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     return partes;
   }
 
-  let catalogoRonda, consulta, poderes, efecto, finEfecto, sorpresaVista = false;
+  let catalogoRonda, consulta, efecto, finEfecto, sorpresaVista = false;
   function quitarEfecto() {
     clearTimeout(finEfecto);
-    document.removeEventListener("pointerdown", quitarEfecto, true);
+    document.removeEventListener("click", descartar, true);
     efecto?.remove();
     efecto = null;
+  }
+  function descartar() {
+    quitarEfecto();
+    misiones.finEvento();
   }
   contexto.alSalir(quitarEfecto);
   function sorpresaCentral(tarjeta) {
     if (sorpresaVista) return;
     sorpresaVista = true;
-    efecto = el("div", {class:"evento-central"}, tarjeta);
+    // El botón cubre solo el cartel. Un toque sobre él no activa lo que hay detrás.
+    const cerrar = el("button", {type:"button", class:"cerrar-evento", "aria-label":"Cerrar sorpresa"});
+    efecto = el("div", {class:"evento-central"}, el("div", {class:"aviso-central"}, tarjeta, cerrar));
     document.body.append(efecto);
-    document.addEventListener("pointerdown", quitarEfecto, true);
+    document.addEventListener("click", descartar, true);
     window.fiestaSound?.play("reaccion");
-    finEfecto = setTimeout(quitarEfecto, 2900);
+    finEfecto = setTimeout(descartar, 2900);
   }
   contexto.alSalir(() => consulta?.cancelar());
   function dinamica(f,partes){
@@ -669,17 +678,17 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     const nivel = f.sala?.meta.intensity ?? acciones.intensidad ?? 1;
     const texto = evento.frases[nivel - 1] ?? evento.frases[0];
     if (evento.consulta) {
-      consulta ??= consultar(f, {...evento,texto}, online ? acciones.consulta(acciones.codigo,f.finaliza) : null, avatar, misiones.finConsulta);
+      consulta ??= consultar(f, {...evento,texto}, online ? acciones.consulta(acciones.codigo,f.finaliza) : null, avatar, misiones.finEvento);
       partes.unshift(consulta.zona);
       const siguiente = partes.find(n => n.matches?.("button.play"));
       if (siguiente) consulta.control(siguiente);
+      if (!consulta.activa) return;
     } else {
       const tarjeta = cartelEvento(evento.id,evento,nivel);
       if (["texto","exito","pacto"].includes(evento.id)) {
         partes.unshift(tarjeta);
         const tipo = evento.id === "pacto" ? 2 : evento.id === "texto" ? 0 : evento.suerte < .6 ? 0 : evento.suerte < .9 ? 1 : 2;
-        poderes ??= fetch("data/content/ruleta.json?v=19.7.0").then(r=>r.json()).catch(()=>null);
-        poderes.then(datos => {
+        cargarCartas().catch(()=>null).then(datos => {
           const lista = datos?.niveles[nivel-1]?.[tipo]?.poderes;
           if (!lista || !tarjeta.isConnected) return;
           const reto = evento.id === "texto" ? "Si quieres, resume tu vida amorosa en tres palabras para ganar este poder." :
@@ -687,7 +696,10 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
           tarjeta.append(el("div",{class:"extra-poder"}, insignia(rarezas[tipo]),
             el("b",{},reto),el("span",{},lista[Math.floor(evento.suerte*997)%lista.length])));
         });
-      } else sorpresaCentral(tarjeta);
+      } else {
+        sorpresaCentral(tarjeta);
+        if (!efecto) return;
+      }
     }
     return evento;
   }
@@ -768,6 +780,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       const panel = caja.querySelector(".votos-sala");
       if (panel && anterior.jugadores !== f.jugadores) {
         social.colectiva(f, f.sala.meta.intensity);
+        misiones.presencia(f);
         const ms = Math.max(0, f.finaliza - f.ahora());
         if (Math.ceil(ms / 1000) !== segundoAnterior) actualizarReloj(ms);
         if (!ms) cerrarVoto();

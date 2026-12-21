@@ -1,9 +1,9 @@
-import { insignia } from "./insignias.js?v=19.7.0";
+import { insignia } from "./insignias.js?v=19.7.1";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el, conSvg } from "./dom.js?v=19.7.0";
+import { el, conSvg } from "./dom.js?v=19.7.1";
 
-import { cargarEventos } from "./dinamica.js?v=19.7.0";
-import { rarezas } from "./sorteo.js?v=19.7.0";
+import { cargarEventos } from "./dinamica.js?v=19.7.1";
+import { cargarCartas, rarezas } from "./sorteo.js?v=19.7.1";
 
 const ficha = (titulo, texto, tipo = titulo) => el("div", { class: "guia-modalidad" }, insignia(tipo),
   el("strong", {}, titulo), el("p", {}, texto));
@@ -25,15 +25,9 @@ const extras = {
   "palabra-prohibida": ["Reto de equipo", "Sol y Luna reciben un reto antes del reloj. Al final, el equipo que pierde recibe una misión de grupo. En empate se omite. Ninguna cambia los puntos."],
 };
 
-async function leer(url) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error("Catálogo no disponible");
-  return r.json();
-}
-
 export async function mostrarEventos(zona, modos, seccion="Eventos") {
   const [catalogo, ruleta] = await Promise.all([
-    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=19.7.0") : null,
+    cargarEventos(), seccion==="Beneficios" ? cargarCartas() : null,
   ]);
   if (!zona.isConnected) return;
   if (!Object.keys(catalogo).length) throw Error("Falta el catálogo de eventos");

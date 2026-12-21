@@ -1,13 +1,13 @@
-import {leerDesfase} from "./reloj-sala.js?v=19.7.0";
-import {planDePartida} from "./sorteo.js?v=19.7.0";
+import {leerDesfase} from "./reloj-sala.js?v=19.7.1";
+import {planDePartida} from "./sorteo.js?v=19.7.1";
 // Transporte en línea (Etapa 6): la partida vive en Firebase y todos los celulares ven lo mismo.
 //   rooms/{CODIGO}/meta   { host, state: lobby|question|results|final, q, order:[ids], rounds, endsAt, game, contentVersion, ... }
 //   rooms/{CODIGO}/votes/{q}/{uid} = respuesta de ese jugador (lista de ids)
 import { ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=19.7.0";
-import { ordenar } from "./rooms.js?v=19.7.0";
-import { desdeSala } from "./characters.js?v=19.7.0";
-import { firma } from "./content-manager.js?v=19.7.0";
+import { getDb, getUid } from "./firebase.js?v=19.7.1";
+import { ordenar } from "./rooms.js?v=19.7.1";
+import { desdeSala } from "./characters.js?v=19.7.1";
+import { firma } from "./content-manager.js?v=19.7.1";
 
 const R = (codigo, sub) => ref(getDb(), `rooms/${codigo}/${sub}`);
 const en = (obj, k) => obj == null ? undefined : (Array.isArray(obj) ? obj[k] : obj[k]); // Firebase devuelve lista u objeto según las claves
@@ -190,6 +190,7 @@ export function canalMisiones(codigo){
  return {
    async privado(){return (await get(R(codigo,"secretos/"+uid))).val()},
    escuchar(fn,error){return onValue(R(codigo,"hazanas"),s=>fn(s.val()||{}),error)},
+   async disponible(id){return (await get(R(codigo,"players/"+id+"/online"))).val() === true},
    cumplir(clave,valor){return set(R(codigo,"hazanas/"+uid+"/"+clave),valor)}
  };
 }

@@ -1986,7 +1986,7 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 }
 .consulta-evento.votando header { display:none }
 .consulta-evento.votando > div { grid-template-columns:repeat(2,minmax(0,1fr)); border:none; background:none }
-.consulta-evento.votando > div > :not(button) { grid-column:1/-1 }
+.consulta-evento.votando > div > :is(:not(button), .omitir-encuesta) { grid-column:1/-1 }
 .consulta-evento.votando strong { font:23px var(--title) }
 .consulta-evento.votando progress { accent-color:var(--sun); width:100% }
 .consulta-evento.votando .play { background:var(--mint); color:var(--sobre-color) }
@@ -2217,10 +2217,20 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   .avance-votos i { transition:transform .18s ease-out }
 }
 
-/* Las sorpresas dejan pasar los toques hacia la partida. */
+/* Solo la zona visible del cartel intercepta toques. */
 .evento-central {
   position:fixed; inset:0; z-index:140; pointer-events:none; display:grid; place-items:center;
   background:color-mix(in srgb,var(--linea) 35%,transparent);
+}
+.aviso-central { position:relative; pointer-events:auto }
+.aviso-central .cerrar-evento {
+  position:absolute; inset:0; padding:0; background:transparent; border:0;
+  width:100%; height:100%; border-radius:18px; box-shadow:none; cursor:pointer;
+}
+.cerrar-evento::before {
+  content:"×"; position:absolute; top:9px; right:9px; width:29px; height:29px;
+  background:var(--panel); color:var(--texto); border:var(--edge); border-radius:50%;
+  font:24px/1 var(--title); display:grid; place-items:center;
 }
 .evento-central .sorpresa[data-evento] {
   display:flex; flex-direction:column; align-items:center; text-align:center;
@@ -2229,7 +2239,20 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 .evento-central .insignia { --tam:68px }
 .evento-central .sorpresa strong { font:clamp(26px,7vw,34px)/1 var(--title) }
 .evento-central .sorpresa span:last-child { font-size:18px; line-height:1.2 }
-.misiones .destinos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:5px }
+.misiones .mini-carta { display:flex; align-items:center; justify-content:center; gap:10px; margin:10px auto; font:18px var(--title) }
+.mini-carta .insignia { --tam:32px }
+.misiones .destinos {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px;
+  padding:5px; max-height:41dvh; overflow:auto; overscroll-behavior:contain;
+}
+.misiones .privado > .rostro-mini svg { width:76px; height:76px }
+.misiones .privado > .beneficio { font:900 17px/1.3 PartyBody,sans-serif; text-wrap:balance }
+.misiones .privado :is(.destinos button, .beneficio) { overflow-wrap:anywhere }
+.misiones .privado > button { touch-action:manipulation }
+@media(prefers-reduced-motion:no-preference) {
+  .misiones .privado > .rostro-mini svg { animation:stamp .25s ease-out }
+}
+
 .misiones .privado .destinos button {
   display:grid; justify-items:center; padding:6px; margin:0; width:100%;
   background:var(--panel); color:var(--texto); overflow-wrap:anywhere;

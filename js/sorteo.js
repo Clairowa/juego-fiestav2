@@ -48,3 +48,31 @@ export function planDePartida(ids, total, azar = Math.random) {
     return repartir(ids, total, azar);
   return Object.fromEntries(ids.map(id => [id, {}]));
 }
+
+// El mismo transporte sobrevive a Atrás y Adelante. Una revancha cambia la
+// semilla y recibe su propio reparto. Nada de esto se escribe en el celular.
+const locales = new WeakMap();
+export function repartoLocal(transporte, semilla, ids, total, azar = Math.random) {
+  const anterior = locales.get(transporte);
+  if (anterior && anterior.semilla === semilla) return anterior;
+  const reparto = {
+    semilla, plan:planDePartida(ids, total, azar),
+    ronda:0, cola:[], jugadas:[], leidas:{}
+  };
+  locales.set(transporte, reparto);
+  return reparto;
+}
+
+// Las cartas, los beneficios de eventos y la guía leen el mismo archivo.
+let carga;
+export function cargarCartas() {
+  if (!carga) {
+    carga = fetch("data/content/ruleta.json?v=19.7.1")
+      .then(res => {
+        if (!res.ok) throw Error("No se pudieron cargar las cartas");
+        return res.json();
+      })
+      .catch(error => { carga = null; throw error; });
+  }
+  return carga;
+}

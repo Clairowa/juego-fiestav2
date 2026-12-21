@@ -1,7 +1,7 @@
 {
   "type": "module",
   "name": "fiesta-party",
-  "version": "19.7.0",
+  "version": "19.7.1",
   "private": true,
   "scripts": {
     "versionar": "node tools/versionar.mjs",

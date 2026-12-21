@@ -1,11 +1,11 @@
 // Selección del grupo y turnos locales. Funciona sin Firebase.
-import { el, conSvg } from "./dom.js?v=19.7.0";
-import { ir, alSalir, regresar } from "./navigation.js?v=19.7.0";
-import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=19.7.0";
-import { svg, normalizar } from "./characters.js?v=19.7.0";
-import { cargarModos } from "./catalog.js?v=19.7.0";
-import * as L from "./local-game.js?v=19.7.0";
-import { MAX_NOMBRE, grupoLocal } from "./players.js?v=19.7.0";
+import { el, conSvg } from "./dom.js?v=19.7.1";
+import { ir, alSalir, regresar } from "./navigation.js?v=19.7.1";
+import { estado, cargarListaLocal, guardarListaLocal } from "./state.js?v=19.7.1";
+import { svg, normalizar } from "./characters.js?v=19.7.1";
+import { cargarModos } from "./catalog.js?v=19.7.1";
+import * as L from "./local-game.js?v=19.7.1";
+import { MAX_NOMBRE, grupoLocal } from "./players.js?v=19.7.1";
 
 const botonVolver = (destino, datos, texto = "← Volver") => {
   const b = el("button", { type: "button", class: "volver" }, texto);

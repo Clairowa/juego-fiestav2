@@ -1,5 +1,5 @@
-import { el } from "./dom.js?v=19.7.0";
-import { insignia } from "./insignias.js?v=19.7.0";
+import { el } from "./dom.js?v=19.7.1";
+import { insignia } from "./insignias.js?v=19.7.1";
 
 export const avisoConsulta = "Puede salir una encuesta de 5 s. Solo se muestran nombres si todos aceptan. Si no votas, se conserva el secreto.";
 
@@ -40,6 +40,7 @@ export function consultar(f, evento, canal, avatar, alCerrar) {
     }
   }
   const salvar = () => terminar(false);
+  const omitir = canal ? null : boton("Omitir encuesta", salvar, "sec omitir-encuesta");
   function votar(fin, enviar) {
     zona.classList.add("votando");
     const tiempo = el("b", {});
@@ -56,6 +57,7 @@ export function consultar(f, evento, canal, avatar, alCerrar) {
     const pregunta = {traidor:"¿Revelamos quién dijo que sí?",santo:"¿Revelamos quién dijo que nunca?",
       complices:"¿Revelamos a las dos personas?",pasado:"¿Revelamos quién lleva tres síes?",rarito:"¿Revelamos quién votó distinto?"};
     cuerpo.replaceChildren(el("strong",{},pregunta[evento.id]),barra,tiempo,el("div",{class:"fila-grupo"},...personas),aceptar,negar);
+    if (omitir) cuerpo.append(omitir);
     let previo;
     const tick = () => {
       const s = Math.max(0,Math.ceil((fin-f.ahora())/1000));
@@ -86,7 +88,7 @@ export function consultar(f, evento, canal, avatar, alCerrar) {
         marcas[j.id] = true;
         indice++;
         pasar();
-      }),"play"),boton("Omitir encuesta",salvar));
+      }),"play"),omitir);
   }
   let bloquear, pendiente, iniciado = false;
   async function cerrarOnline() {

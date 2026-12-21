@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.7.1 — Juego sucio y sorpresas de ronda
+- Tocar una sorpresa la cierra sin pulsar el botón de abajo. Las cartas pendientes se anuncian al terminar el aviso o la defensa.
+- En un solo celular puedes omitir una encuesta mientras votas. Atrás y Adelante conservan el reparto y las cartas usadas.
+- Si la persona elegida se desconecta antes de confirmar, conservas la carta y puedes elegir a otra.
+
 ## 19.7.0 — Juego sucio
 - La ruleta de misiones da paso a cartas privadas que puedes guardar o jugar contra otra persona.
 - Las sorpresas de humor en los cuatro juegos de preguntas aparecen unos segundos en el centro. Un toque las retira.

@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { destinatarios, publicarCarta } from "../js/misiones.js?v=19.7.0";
-import { leer, repartir, planDePartida } from "../js/sorteo.js?v=19.7.0";
+import { destinatarios, publicarCarta } from "../js/misiones.js?v=19.7.1";
+import { cargarCartas, leer, repartir, planDePartida, repartoLocal } from "../js/sorteo.js?v=19.7.1";
 const datos = JSON.parse(readFileSync("data/content/ruleta.json", "utf8"));
 test("Sin sorteo en la primera ronda y una sola carta en parejas", () => {
   assert.deepEqual(repartir(["a", "b"], 1), { a: {}, b: {} });
@@ -95,6 +95,7 @@ test("El anuncio incluye el destino y solo usa el formato anterior si faltan per
   const valor=await publicarCarta(canal,carta,"luz");
   assert.deepEqual(valor,{codigo:carta.codigo,destino:"luz"});
   assert.deepEqual(envios,[["m2",valor]]);
+  canal.disponible=async id=>id==="luz";
   canal.cumplir=async (k,v)=>{
     if (typeof v==="object") throw Error("PERMISSION_DENIED");
     envios.push([k,v]);
@@ -105,4 +106,75 @@ test("El anuncio incluye el destino y solo usa el formato anterior si faltan per
   canal.cumplir=async ()=>{ intentos++; throw Error("sin conexión"); };
   await assert.rejects(publicarCarta(canal,carta,"luz"),/sin conexión/);
   assert.equal(intentos,1);
+});
+
+test("Una denegación por desconexión conserva la carta sin anunciarla en voz alta", async () => {
+  const carta = { codigo:"2-3-0-0-1", key:"m2" };
+  const envios = [];
+  const canal = {
+    async cumplir(k, v) {
+      envios.push([k, v]);
+      throw Error("PERMISSION_DENIED");
+    },
+    async disponible(id) { assert.equal(id, "luz"); return false; }
+  };
+  await assert.rejects(publicarCarta(canal, carta, "luz"), /PERMISSION_DENIED/);
+  assert.deepEqual(envios, [["m2", {codigo:carta.codigo, destino:"luz"}]]);
+});
+
+test("El formato anterior tampoco consume una carta si vence mientras se verifica la conexión", async () => {
+  let vigente = true, lecturas = 0, escrituras = 0;
+  const canal = {
+    async cumplir() { escrituras++; throw Error("Permission denied"); },
+    async disponible() { lecturas++; vigente = false; return true; }
+  };
+  const carta = { codigo:"2-3-0-0-1", key:"m2" };
+  for (let i=0; i<2; i++)
+    await assert.rejects(publicarCarta(canal, carta, "luz", () => vigente), /Permission denied/);
+  assert.equal(lecturas, 1);
+  assert.equal(escrituras, 2);
+});
+
+test("Volver a la partida local recupera los mensajes y las cartas jugadas sin sortear de nuevo", () => {
+  const transporte = {}, ids = ["a", "b", "c", "d", "e", "f"];
+  const original = repartoLocal(transporte, 1, ids, 5, () => 0);
+  original.ronda = 2;
+  original.cola.push("b", "c");
+  original.jugadas.push(["a", "m2", {codigo:original.plan.a.m2, destino:"b"}]);
+  original.leidas["logro:a:m2"] = "leida";
+  const regreso = repartoLocal(transporte, 1, ids, 5, () => assert.fail("Sorteo duplicado"));
+  assert.equal(regreso, original);
+  assert.ok(regreso.plan.b.m2);
+  assert.equal(regreso.jugadas.length, 1);
+  assert.deepEqual(regreso.cola, ["b", "c"]);
+  assert.equal(regreso.leidas["logro:a:m2"], "leida");
+});
+
+test("Otra partida y la revancha empiezan sin cartas ni anuncios de la anterior", () => {
+  const transporte = {}, ids = ["a", "b"];
+  const inicio = repartoLocal(transporte, 1, ids, 3, () => 0);
+  inicio.cola.push("a");
+  inicio.jugadas.push(["a", "m2", inicio.plan.a.m2]);
+  inicio.leidas["logro:a:m2"] = "leida";
+  for (const [sesion, semilla] of [[{}, 1], [transporte, 2]]) {
+    const nueva = repartoLocal(sesion, semilla, ids, 3, () => 0.8);
+    assert.deepEqual(nueva.plan, {a:{}, b:{}});
+    assert.deepEqual(nueva.cola, []);
+    assert.deepEqual(nueva.jugadas, []);
+    assert.deepEqual(nueva.leidas, {});
+  }
+});
+
+test("La guía, las cartas y los beneficios comparten la descarga y pueden reintentar tras un fallo", async t => {
+  let peticiones = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    peticiones++;
+    return {ok:peticiones > 1, json:async () => datos};
+  });
+  await assert.rejects(cargarCartas(), /cargar las cartas/);
+  const carga = cargarCartas();
+  assert.equal(cargarCartas(), carga);
+  assert.equal(await carga, datos);
+  assert.equal(await cargarCartas(), datos);
+  assert.equal(peticiones, 2);
 });

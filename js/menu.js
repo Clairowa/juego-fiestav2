@@ -1,10 +1,10 @@
-import {frame,button,face} from "./studio.js?v=19.7.0";
-import {figure,modes} from "./figuras.js?v=19.7.0";
-import {cast,encode} from "./portrait.js?v=19.7.0";
+import {frame,button,face} from "./studio.js?v=19.7.1";
+import {figure,modes} from "./figuras.js?v=19.7.1";
+import {cast,encode} from "./portrait.js?v=19.7.1";
 // Menú principal y pantallas de paso (Etapa 3): menú, modalidad, ajustes y avisos de "próximamente".
-import { el, conSvg } from "./dom.js?v=19.7.0";
-import { ir, regresar } from "./navigation.js?v=19.7.0";
-import { estado, salaGuardada } from "./state.js?v=19.7.0";
+import { el, conSvg } from "./dom.js?v=19.7.1";
+import { ir, regresar } from "./navigation.js?v=19.7.1";
+import { estado, salaGuardada } from "./state.js?v=19.7.1";
 
 const ICONS = {
   sol:'<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
@@ -88,7 +88,7 @@ let desplazamiento=0;
 async function mostrarPortadas(fila,contexto){
   try{
     const [{cargarModos},{arte}]=await Promise.all([
-      import("./catalog.js?v=19.7.0"),import("./portada.js?v=19.7.0")
+      import("./catalog.js?v=19.7.1"),import("./portada.js?v=19.7.1")
     ]);
     const modos=await cargarModos();
     if(!contexto.vigente())return;
@@ -202,7 +202,7 @@ export function pintarAjustes(app) {
   muestra.onclick = () => audio?.play("dado");
   reflejar();
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
-  probar.addEventListener("click", () => import("./connection-status.js?v=19.7.0").then(m => m.probarConexion(zona)));
+  probar.addEventListener("click", () => import("./connection-status.js?v=19.7.1").then(m => m.probarConexion(zona)));
   app.append(el("section", { class: "tarjeta preferencias" },
     el("header",{},botonVolver("menu"),el("h1", {}, "Ajustes")),
     el("section",{},el("h2", { id: "titulo-tema" }, "Tema"),selectorTema(),
