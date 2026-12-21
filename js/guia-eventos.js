@@ -1,9 +1,9 @@
-import { insignia } from "./insignias.js?v=19.6.0";
+import { insignia } from "./insignias.js?v=19.7.0";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el, conSvg } from "./dom.js?v=19.6.0";
+import { el, conSvg } from "./dom.js?v=19.7.0";
 
-import { cargarEventos } from "./dinamica.js?v=19.6.0";
-import { rarezas } from "./sorteo.js?v=19.6.0";
+import { cargarEventos } from "./dinamica.js?v=19.7.0";
+import { rarezas } from "./sorteo.js?v=19.7.0";
 
 const ficha = (titulo, texto, tipo = titulo) => el("div", { class: "guia-modalidad" }, insignia(tipo),
   el("strong", {}, titulo), el("p", {}, texto));
@@ -33,7 +33,7 @@ async function leer(url) {
 
 export async function mostrarEventos(zona, modos, seccion="Eventos") {
   const [catalogo, ruleta] = await Promise.all([
-    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=19.6.0") : null,
+    cargarEventos(), seccion==="Beneficios" ? leer("data/content/ruleta.json?v=19.7.0") : null,
   ]);
   if (!zona.isConnected) return;
   if (!Object.keys(catalogo).length) throw Error("Falta el catálogo de eventos");
@@ -61,14 +61,16 @@ export async function mostrarEventos(zona, modos, seccion="Eventos") {
     }
     return;
   }
-  zona.append(el("h2", {}, "Misiones y reacciones"), el("p", {}, comunes),
+  zona.append(el("h2", {}, "Juego sucio y reacciones"), el("p", {}, comunes),
     bloque("Reacción colectiva", "La mayoría activa una animación",
       ficha("¡Todos a una!", "Si más de la mitad elige la misma reacción en ocho segundos, se activa un efecto grupal. No cambia el resultado.")),
-    bloque("Ruleta de misiones", "Completa tu misión para usar un poder",
-      el("p", {}, "Solo algunas partidas tienen misiones. Si salen, una o dos personas reciben un mensaje privado en la segunda o tercera ronda. Al cumplirla se anuncia el logro. Los poderes se acuerdan en grupo y no modifican votos ni puntos."),
+    bloque("Juego sucio", "Guarda una carta y elige a quién jugarla",
+      el("p", {}, "En algunas partidas recibirás una carta privada desde la segunda o tercera ronda. Puedes guardarla hasta que venza. Elige a otra persona y confirma para revelar la consigna al grupo. Se puede pasar y no se alteran puntos ni votos."),
       ...rarezas.map((nombre, i) => bloque(nombre, [60,30,10][i] + " % · Hasta " + (i+2) + " rondas",
         ...ruleta.niveles.slice(0,2).flatMap((nivel, n) => [
           el("h3", {}, n ? "Picante" : "Normal"),
+          ...nivel[i].retos.map(p => ficha(...p.split(" · "), nombre)),
+          el("h3", {}, "Beneficios de eventos"),
           ...nivel[i].poderes.map(p => ficha(...p.split(" · "), nombre)),
         ]), el("p", {}, "La intensidad +18 tiene poderes propios, solo para partidas habilitadas.")))));
 }

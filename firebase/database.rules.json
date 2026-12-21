@@ -135,7 +135,10 @@
           ".write": "auth != null && data.parent().child('meta/host').val() === auth.uid && data.parent().child('meta/state').val() === 'lobby' && !newData.exists()",
           "$uid": {
             "$m": {
-              ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.isString() && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true && root.child('rooms/' + $code + '/meta/state').val().matches(/^(question|results)$/) && root.child('rooms/' + $code + '/meta/q').val() >= root.child('rooms/' + $code + '/secretos/' + auth.uid + '/limites/' + $m + '/desde').val() && root.child('rooms/' + $code + '/meta/q').val() <= root.child('rooms/' + $code + '/secretos/' + auth.uid + '/limites/' + $m + '/hasta').val() && newData.val() === root.child('rooms/' + $code + '/secretos/' + auth.uid + '/agenda/' + $m).val()"
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true && root.child('rooms/' + $code + '/meta/state').val().matches(/^(question|results)$/) && root.child('rooms/' + $code + '/meta/q').val() >= root.child('rooms/' + $code + '/secretos/' + auth.uid + '/limites/' + $m + '/desde').val() && root.child('rooms/' + $code + '/meta/q').val() <= root.child('rooms/' + $code + '/secretos/' + auth.uid + '/limites/' + $m + '/hasta').val() && ((newData.isString() && newData.val() === root.child('rooms/' + $code + '/secretos/' + auth.uid + '/agenda/' + $m).val()) || (newData.child('codigo').isString() && newData.child('codigo').val() === root.child('rooms/' + $code + '/secretos/' + auth.uid + '/agenda/' + $m).val() && newData.child('destino').isString() && newData.child('destino').val().matches(/^[a-zA-Z0-9_-]{1,128}$/) && newData.child('destino').val() !== auth.uid && root.child('rooms/' + $code + '/players/' + newData.child('destino').val() + '/online').val() === true))",
+              "codigo": { ".validate": "newData.isString()" },
+              "destino": { ".validate": "newData.isString()" },
+              "$other": { ".validate": false }
             }
           }
         },

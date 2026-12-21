@@ -1,10 +1,10 @@
-import { arte, portada } from "./portada.js?v=19.6.0";
-import { el } from "./dom.js?v=19.6.0";
-import { cargarModos, seleccionar } from "./catalog.js?v=19.6.0";
-import { ir, regresar, sinMovimiento } from "./navigation.js?v=19.6.0";
-import { controlesRapidos } from "./menu.js?v=19.6.0";
-import { nocheLocal } from "./resumen.js?v=19.6.0";
-import { estado } from "./state.js?v=19.6.0";
+import { arte, portada } from "./portada.js?v=19.7.0";
+import { el } from "./dom.js?v=19.7.0";
+import { cargarModos, seleccionar } from "./catalog.js?v=19.7.0";
+import { ir, regresar, sinMovimiento } from "./navigation.js?v=19.7.0";
+import { controlesRapidos } from "./menu.js?v=19.7.0";
+import { nocheLocal } from "./resumen.js?v=19.7.0";
+import { estado } from "./state.js?v=19.7.0";
 
 const clave = "fiesta-favoritos";
 const favoritos = new Set();

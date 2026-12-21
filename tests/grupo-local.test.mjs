@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { grupoLocal } from "../js/players.js?v=19.6.0";
-import { agregarJugador, cambiarPersonaje, mezclarLista, restaurarLista, validarEdicion } from "../js/local-game.js?v=19.6.0";
-import { crearTransporteLocal } from "../js/transport-local.js?v=19.6.0";
-import { crear, pantalla } from "../js/mesa.js?v=19.6.0";
-import verdad from "../games/verdad-o-reto.js?v=19.6.0";
-import impostor from "../games/el-impostor.js?v=19.6.0";
+import { grupoLocal } from "../js/players.js?v=19.7.0";
+import { agregarJugador, cambiarPersonaje, mezclarLista, restaurarLista, validarEdicion } from "../js/local-game.js?v=19.7.0";
+import { crearTransporteLocal } from "../js/transport-local.js?v=19.7.0";
+import { crear, pantalla } from "../js/mesa.js?v=19.7.0";
+import verdad from "../games/verdad-o-reto.js?v=19.7.0";
+import impostor from "../games/el-impostor.js?v=19.7.0";
 
 const { modos } = JSON.parse(readFileSync(new URL("../data/games.json", import.meta.url)));
 const lista = restaurarLista(Array.from({length:15}, (_, i) => ({ nombre:"Amigo "+(i+1) })), () => 0);

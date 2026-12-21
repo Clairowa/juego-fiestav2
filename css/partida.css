@@ -722,36 +722,6 @@ button.ab-carta[aria-pressed="true"] {
   padding: 10px;
   border-radius: 12px;
 }
-.privado .disco {
-  width: min(180px, 49vw);
-  aspect-ratio: 1;
-  border: 4px solid var(--linea);
-  border-radius: 50%;
-  margin: 0 auto 15px;
-  display: grid;
-  place-items: center;
-  background:
-    repeating-conic-gradient(var(--anillo) 0deg 1.5deg, transparent 1.5deg 36deg),
-    conic-gradient(var(--comun) 60%, var(--epica) 60% 90%, var(--legendaria) 90%);
-  box-shadow: 0 4px var(--linea);
-  position: relative;
-}
-.disco strong {
-  border-radius: 50%;
-  font-size: 29px;
-  background: var(--marcador);
-  border: 3px solid var(--linea);
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-}
-.puntero {
-  position: relative;
-  z-index: 1;
-  font-size: 27px;
-  margin-bottom: -14px;
-}
 .misiones .logro[open] {
   position: fixed;
   z-index: 160;
@@ -780,12 +750,6 @@ button.ab-carta[aria-pressed="true"] {
     animation: entradaFiesta 0.4s ease-out;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .privado .disco {
-    transition: none;
-  }
-}
-
 .mesa {
   display: grid;
   gap: 14px;
@@ -1085,36 +1049,14 @@ button.ab-carta[aria-pressed="true"] {
     }
   }
 }
-.disco span {
-  position: absolute;
-  inset: 0;
-  transform: rotate(var(--angulo));
-  padding: 5px;
-  font-size: 21px;
-  line-height: 1.2;
-}
-.disco strong {
-  z-index: 1;
-}
-.leyenda {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  justify-content: center;
-  margin: 6px auto;
-}
-.leyenda span,
-.rareza,
-.parada[data-tipo] {
+.rareza {
+  color:var(--sobre-color);
   display: inline-block;
   border: 2px solid var(--linea);
   border-radius: 16px;
   background: var(--nivel);
   padding: 4px 8px;
   font-weight: 900;
-}
-.leyenda span {
-  font-size: 12px;
 }
 [data-tipo="0"] {
   --nivel: var(--comun);
@@ -1124,9 +1066,6 @@ button.ab-carta[aria-pressed="true"] {
 }
 [data-tipo="2"] {
   --nivel: var(--legendaria);
-}
-.parada {
-  font: 23px var(--title);
 }
 .privado button:disabled {
   opacity: 1;
@@ -1172,25 +1111,11 @@ button.ab-carta[aria-pressed="true"] {
   background: var(--mint);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .parada[data-tipo],
   .logro .rostro-mini,
   .premio-publico {
     animation: premiar 0.5s ease-out;
   }
 }
-
-/* Diez sectores planos reutilizan los ángulos de la ruleta. */
-:root[data-theme="dark"] .privado .disco {
-  background: var(--linea);
-  overflow: hidden;
-}
-:root[data-theme="dark"] .disco span {
-  color: var(--sobre-color);
-  background: var(--comun);
-  clip-path: polygon(34% 0, 66% 0, 50% 50%);
-}
-:root[data-theme="dark"] .disco span:nth-of-type(n+7) { background: var(--epica); }
-:root[data-theme="dark"] .disco span:last-of-type { background: var(--legendaria); }
 
 /* Salvavidas de Verdad o Reto */
 .partida .shot-lateral {
@@ -2290,4 +2215,30 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 }
 @media (prefers-reduced-motion:no-preference) {
   .avance-votos i { transition:transform .18s ease-out }
+}
+
+/* Las sorpresas dejan pasar los toques hacia la partida. */
+.evento-central {
+  position:fixed; inset:0; z-index:140; pointer-events:none; display:grid; place-items:center;
+  background:color-mix(in srgb,var(--linea) 35%,transparent);
+}
+.evento-central .sorpresa[data-evento] {
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  width:min(88vw,350px); gap:8px; padding:22px 16px; margin:0; text-wrap:balance;
+}
+.evento-central .insignia { --tam:68px }
+.evento-central .sorpresa strong { font:clamp(26px,7vw,34px)/1 var(--title) }
+.evento-central .sorpresa span:last-child { font-size:18px; line-height:1.2 }
+.misiones .destinos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:5px }
+.misiones .privado .destinos button {
+  display:grid; justify-items:center; padding:6px; margin:0; width:100%;
+  background:var(--panel); color:var(--texto); overflow-wrap:anywhere;
+}
+:root[data-theme="dark"] .misiones .privado .destinos button { color:var(--texto) }
+.destinos .rostro-mini svg { width:52px }
+.misiones .privado > button:not(:last-child), .misiones .logro button { color:var(--sobre-color) }
+.misiones .logro .rostro-mini { display:inline-block; vertical-align:middle }
+@media (prefers-reduced-motion:no-preference) {
+  .evento-central .sorpresa[data-evento] { animation:stamp .32s ease-out }
+  .evento-central .insignia { animation:premiar .45s ease-out }
 }

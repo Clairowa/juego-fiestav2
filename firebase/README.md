@@ -2,6 +2,8 @@
 
 **Para actualizar las reglas en la consola solo necesitas [database.rules.json](database.rules.json).** El resto de esta carpeta sirve para administrar, probar y medir. Subirla a GitHub no despliega cambios en Firebase.
 
+En 19.7.0, publica las reglas de `hazanas` para compartir a quién va dirigida cada carta de Juego sucio. El nuevo formato incluye el código asignado y el identificador de otro jugador conectado. Las reglas anteriores permiten anunciar solo la carta y elegir en voz alta.
+
 Para compartir gestos en la sala de espera desde la versión 17.1.0, publica las reglas con el bloque `gestosSala`. Cada participante conectado puede enviar su propio gesto una vez por segundo mientras espera. Sin ese permiso, el gesto solo se ve en su dispositivo.
 
 ## 1. Reglas de Realtime Database

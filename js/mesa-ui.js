@@ -1,19 +1,19 @@
-import { resumenNoche } from "./noche.js?v=19.6.0";
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=19.6.0";
-import { podioVivo } from "./podio.js?v=19.6.0";
-import { compartir, podio } from "./resumen.js?v=19.6.0";
-import { cargarEventos } from "./dinamica.js?v=19.6.0";
-import { prepararEventos } from "./eventos-mesa.js?v=19.6.0";
-import { insignia, cartelEvento } from "./insignias.js?v=19.6.0";
-import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=19.6.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=19.6.0";
-import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=19.6.0";
-import { el, conSvg } from "./dom.js?v=19.6.0";
-import { svg } from "./characters.js?v=19.6.0";
-import { ir, regresar } from "./navigation.js?v=19.6.0";
-import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=19.6.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=19.6.0";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=19.6.0";
+import { resumenNoche } from "./noche.js?v=19.7.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=19.7.0";
+import { podioVivo } from "./podio.js?v=19.7.0";
+import { compartir, podio } from "./resumen.js?v=19.7.0";
+import { cargarEventos } from "./dinamica.js?v=19.7.0";
+import { prepararEventos } from "./eventos-mesa.js?v=19.7.0";
+import { insignia, cartelEvento } from "./insignias.js?v=19.7.0";
+import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=19.7.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=19.7.0";
+import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=19.7.0";
+import { el, conSvg } from "./dom.js?v=19.7.0";
+import { svg } from "./characters.js?v=19.7.0";
+import { ir, regresar } from "./navigation.js?v=19.7.0";
+import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=19.7.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=19.7.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=19.7.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -413,7 +413,7 @@ export async function localMesa(
   contexto,
   seleccion,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=19.6.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=19.7.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { leer, repartir, planDePartida } from "../js/sorteo.js?v=19.6.0";
+import { destinatarios, publicarCarta } from "../js/misiones.js?v=19.7.0";
+import { leer, repartir, planDePartida } from "../js/sorteo.js?v=19.7.0";
 const datos = JSON.parse(readFileSync("data/content/ruleta.json", "utf8"));
-test("Sin sorteo en la primera ronda y una sola misión en parejas", () => {
+test("Sin sorteo en la primera ronda y una sola carta en parejas", () => {
   assert.deepEqual(repartir(["a", "b"], 1), { a: {}, b: {} });
   const p = repartir(["a", "b"], 2, () => 0.99);
   assert.equal(p.b.m2, "2-2-2-3-2");
@@ -56,13 +57,13 @@ test("Límites de rareza, plazos y contenido en los tres niveles", () => {
     }
   assert.equal(leer("2-4-4-0-0", datos, 1), undefined);
 });
-test("Cada misión y cada beneficio tienen texto propio entre niveles", () => {
+test("Cada carta y cada beneficio tienen texto propio entre niveles", () => {
   const filas = datos.niveles.flat();
   assert.equal(new Set(filas.flatMap((f) => f.retos)).size, 36);
   assert.equal(new Set(filas.flatMap((f) => f.poderes)).size, 27);
 });
 
-test("Una sola decisión por partida, con agendas vacías para todo el grupo si no hay misiones", () => {
+test("Una sola decisión por partida, con agendas vacías para todo el grupo si no hay cartas", () => {
   const ids = ["a", "b", "c", "d", "e", "f"];
   for (const total of [2, 3, 50]) {
     let llamadas = 0;
@@ -74,4 +75,34 @@ test("Una sola decisión por partida, con agendas vacías para todo el grupo si 
     assert.equal(ids.filter(id => activo[id].m2).length, 2);
   }
   assert.deepEqual(planDePartida(["a", "b"], 1, () => 0), { a: {}, b: {} });
+});
+
+test("Juego sucio muestra título y consigna en las 36 cartas",()=>{
+  for (const fila of datos.niveles.flat()) {
+    for (const texto of fila.retos) assert.match(texto,/^[^·]+ · [^·]+$/);
+  }
+});
+
+test("Solo se puede elegir a otra persona disponible en la partida",()=>{
+  const grupo=[{id:"yo"},{id:"local"},{id:"sala",online:true},{id:"ausente",online:false}];
+  assert.deepEqual(destinatarios(grupo,"yo"),grupo.slice(1,3));
+});
+
+test("El anuncio incluye el destino y solo usa el formato anterior si faltan permisos",async()=>{
+  const carta={codigo:"2-3-0-0-1",key:"m2"};
+  const envios=[];
+  const canal={cumplir:async (k,v)=>envios.push([k,v])};
+  const valor=await publicarCarta(canal,carta,"luz");
+  assert.deepEqual(valor,{codigo:carta.codigo,destino:"luz"});
+  assert.deepEqual(envios,[["m2",valor]]);
+  canal.cumplir=async (k,v)=>{
+    if (typeof v==="object") throw Error("PERMISSION_DENIED");
+    envios.push([k,v]);
+  };
+  assert.equal(await publicarCarta(canal,carta,"luz"),carta.codigo);
+  assert.deepEqual(envios.at(-1),["m2",carta.codigo]);
+  let intentos=0;
+  canal.cumplir=async ()=>{ intentos++; throw Error("sin conexión"); };
+  await assert.rejects(publicarCarta(canal,carta,"luz"),/sin conexión/);
+  assert.equal(intentos,1);
 });

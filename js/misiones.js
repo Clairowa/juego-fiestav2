@@ -1,14 +1,29 @@
-import { insignia } from "./insignias.js?v=19.6.0";
-import { celebrar, retrato } from "./marcador.js?v=19.6.0";
-import { rarezas } from "./sorteo.js?v=19.6.0";
-import { el } from "./dom.js?v=19.6.0";
-import { leer, planDePartida } from "./sorteo.js?v=19.6.0";
-// Un logro se anuncia en la siguiente pausa sin encuesta, reloj ni evento.
-// La recompensa queda registrada al instante, aunque el aviso tenga que esperar.
+import { insignia } from "./insignias.js?v=19.7.0";
+import { celebrar, retrato } from "./marcador.js?v=19.7.0";
+import { el } from "./dom.js?v=19.7.0";
+import { leer, planDePartida } from "./sorteo.js?v=19.7.0";
+// La carta se registra al instante. El anuncio espera una pausa sin votación ni evento.
 export function pausaParaLogro(f, evento, turnos) {
   if (f.fase === "final") return true;
   if (evento || f.dado || (f.defensa && f.defensa > f.ahora())) return false;
   return f.fase === "resultados" || f.modalidad === "local" || turnos;
+}
+
+export function destinatarios(jugadores, autor) {
+  return jugadores.filter(j => j.id !== autor && j.online !== false);
+}
+
+export async function publicarCarta(canal, carta, destino) {
+  const valor = {codigo:carta.codigo, destino};
+  try {
+    await canal.cumplir(carta.key, valor);
+    return valor;
+  } catch (e) {
+    // Las reglas anteriores solo aceptan el código. El grupo elige en voz alta.
+    if (!/permission[_ ]denied/i.test(e.code || e.message)) throw e;
+    await canal.cumplir(carta.key, carta.codigo);
+    return carta.codigo;
+  }
 }
 
 export function crearMisiones({ canal, contexto, turnos }) {
@@ -21,11 +36,11 @@ export function crearMisiones({ canal, contexto, turnos }) {
   const registro = el(
     "details",
     { hidden: true },
-    el("summary", {}, "Poderes desbloqueados"),
+    el("summary", {}, "Cartas jugadas"),
   );
   const fiesta = el("dialog", {
     class: "logro",
-    "aria-label": "Misión cumplida",
+    "aria-label": "Juego sucio",
   });
   const anuncios = [];
   zona.append(entrada, panel, fiesta, registro);
@@ -45,8 +60,6 @@ export function crearMisiones({ canal, contexto, turnos }) {
     vistos = {},
     cola = [],
     actual,
-    rueda,
-    pulsos = [],
     off,
     pausa = false,
     fin = false,
@@ -55,9 +68,6 @@ export function crearMisiones({ canal, contexto, turnos }) {
     fallo = false;
   const pendientes = new Set();
   const cerrar = () => {
-    clearTimeout(rueda);
-    pulsos.forEach(clearTimeout);
-    pulsos = [];
     panel.close();
     panel.replaceChildren();
     actual = null;
@@ -93,7 +103,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
         m.inicio <= r &&
         r <= m.fin &&
         !vistos[id]?.[key] &&
-        hist[id + key] !== "no"
+        !pendientes.has(id + ":" + key)
       )
         return { ...m, key, id };
     }
@@ -114,22 +124,21 @@ export function crearMisiones({ canal, contexto, turnos }) {
   function presentar() {
     if (fin || !pausa || document.hidden || panel.open || fiesta.open || !anuncios.length)
       return;
-    const { j, m } = anuncios[0];
+    const { j, m, destino } = anuncios[0];
     fiesta.dataset.tipo = m.tipo;
     fiesta.replaceChildren(
       celebrar(),
-      el("small", {}, "★ MISIÓN CUMPLIDA ★"),
+      el("small", {}, "⚡ JUEGO SUCIO"),
       retrato(j.personaje, j.name),
-      el("h2", {}, "¡" + j.name + " lo logró!"),
+      ...(destino ? [el("b", {}, " → "), retrato(destino.personaje, destino.name, "fear")] : []),
+      el("h2", {}, destino ? j.name + " eligió a " + destino.name : j.name + " elige en voz alta"),
       el("strong", { class: "rareza" }, m.rareza),
-      el("p", {}, m.reto),
       el(
         "section",
         { class: "premio-publico" },
-        el("small", {}, "RECOMPENSA DESBLOQUEADA"),
-        el("b", {class:"poder-icono"}, insignia(m.rareza), m.poder),
+        el("b", {class:"poder-icono"}, insignia(m.rareza), m.reto),
       ),
-      el("small", {}, "Participar es voluntario."),
+      el("small", {}, "Puedes pasar sin penalización."),
       b("Listo", listo),
     );
     fiesta.showModal();
@@ -137,24 +146,24 @@ export function crearMisiones({ canal, contexto, turnos }) {
     window.fiestaSound?.play("final");
   }
   function anunciar(id, key, c) {
-    const m = leer(c, datos, nivel),
+    const m = leer(c?.codigo ?? c, datos, nivel),
+      destino = f.jugadores.find(x => x.id === c?.destino),
       j = f.jugadores.find((x) => x.id === id);
     if (!m || !j || vistos[id]?.[key]) return;
     (vistos[id] ??= {})[key] = c;
     registro.hidden = false;
-    const titulo = j.name + " · " + m.rareza;
+    const titulo = j.name + (destino ? " → " + destino.name : "") + " · " + m.rareza;
     registro.append(
       el(
         "section",
         {},
         el("strong", {}, titulo),
-        el("p", {}, m.reto),
-        el("b", {class:"poder-icono"}, insignia(m.rareza), m.poder),
+        el("b", {class:"poder-icono"}, insignia(m.rareza), m.reto),
       ),
     );
     const recibo = "logro:" + id + ":" + key;
     if (hist[recibo] !== "leida") {
-      anuncios.push({ j, m, id: recibo });
+      anuncios.push({ j, m, destino, id: recibo });
       presentar();
     }
   }
@@ -178,168 +187,65 @@ export function crearMisiones({ canal, contexto, turnos }) {
   function abrir(j) {
     actual = j;
     const m = encontrar(j.id);
-    const clave = m && j.id + m.key;
     const salir = () => (cola.length ? siguiente() : cerrar());
     const mostrar = () => {
       if (actual !== j) return;
-      const activo = m && hist[clave] === "si";
-      const titulo = el(
-        "h2",
-        {},
-        m ? "¡Misión " + m.rareza + "!" : "Tu coartada",
-      );
-      const elementos = m
-        ? [
-            titulo,
-            el("small", {}, "TU BENEFICIO"),
-            el("p", { class: "beneficio poder-icono", "data-tipo":m.tipo }, insignia(m.rareza), m.poder),
-            el("strong", {}, "Tu misión"),
-            el("p", {class:"consigna-privada"}, m.reto),
-            el(
-              "small",
-              {},
-              "Hasta el final de la ronda " + m.fin + " · Todo es voluntario",
-            ),
-          ]
-        : [
-            titulo,
-            el(
-              "p",
-              {},
-              datos.distracciones[
-                (f.jugadores.indexOf(j) + r) % datos.distracciones.length
-              ],
-            ),
-          ];
-      if (!m) elementos.push(b("Ocultar", salir));
-      else if (activo) {
-        elementos.push(
-          b("Misión cumplida", async (e) => {
-            const btn = e.currentTarget;
-            btn.disabled = true;
-            try {
-              if (canal) {
-                pendientes.add(m.key);
-                try {
-                  await canal.cumplir(m.key, m.codigo);
-                } finally {
-                  pendientes.delete(m.key);
-                }
-              }
-              if (fin) return;
-              anunciar(j.id, m.key, m.codigo);
-              if (actual === j) salir();
-              refrescar();
-            } catch {
-              btn.disabled = false;
-              btn.textContent = "No se publicó · Reintentar";
-            }
-          }),
-          b("Ocultar", salir),
-        );
-      } else
-        elementos.push(
-          b("Aceptar", () => {
-            hist[clave] = "si";
-            guardar();
-            salir();
-            refrescar();
-          }),
-          b("Rechazar", () => {
-            hist[clave] = "no";
-            guardar();
-            salir();
-            refrescar();
-          }),
-        );
-      panel.replaceChildren(...elementos);
+      if (!m) {
+        panel.replaceChildren(el("h2", {}, "Tu coartada"),
+          el("p", {}, datos.distracciones[(f.jugadores.indexOf(j) + r) % datos.distracciones.length]),
+          b("Ocultar", salir));
+        return;
+      }
+      panel.replaceChildren(
+        el("small", {}, "⚡ JUEGO SUCIO · " + m.rareza),
+        el("h2", {class:"consigna-privada"}, m.reto.split(" · ")[0]),
+        el("p", {class:"beneficio poder-icono","data-tipo":m.tipo}, insignia(m.rareza), m.reto.split(" · ")[1]),
+        el("small", {}, "Hasta la ronda " + m.fin + ". Quien reciba la carta puede pasar."),
+        b("Elegir a alguien", elegir), b("Guardar para después", salir));
     };
+    function elegir() {
+      const opciones = el("div", {class:"destinos"});
+      for (const otro of destinatarios(f.jugadores, j.id)) {
+        const opcion = b(otro.name, () => {
+          panel.replaceChildren(el("h2", {}, "¿Usar contra " + otro.name + "?"),
+            el("p", {}, m.reto), b("Jugar carta", () => jugar(otro)), b("Volver", elegir));
+        });
+        opcion.prepend(retrato(otro.personaje, otro.name));
+        opciones.append(opcion);
+      }
+      if (!opciones.childElementCount) opciones.append(el("p", {}, "Espera a que vuelva alguien."));
+      panel.replaceChildren(el("h2", {}, "¿A quién eliges?"), opciones, b("Volver", mostrar));
+    }
+    async function jugar(otro) {
+      if (pendientes.has(j.id + ":" + m.key) || !encontrar(j.id) || actual !== j) return;
+      let valor = {codigo:m.codigo, destino:otro.id};
+      pendientes.add(j.id + ":" + m.key);
+      try {
+        if (canal) {
+          panel.replaceChildren(el("p", {}, "Enviando la carta…"), b("Cerrar", cerrar));
+          valor = await publicarCarta(canal, m, otro.id);
+        }
+        if (fin) return;
+        anunciar(j.id, m.key, valor);
+        if (actual === j) { cola = []; salir(); }
+      } catch {
+        if (!fin && actual === j) panel.replaceChildren(
+          el("p", {}, "No se pudo jugar la carta. Revisa la conexión y los permisos de la sala."),
+          b("Volver", mostrar), b("Cerrar", cerrar));
+      } finally {
+        pendientes.delete(j.id + ":" + m.key);
+        if (!fin) refrescar();
+      }
+    }
+    mostrar();
     if (!panel.open) panel.showModal();
-    if (m && hist[clave]) return mostrar();
-    const disco = el("div", { class: "disco" }, el("strong", {}, "★"));
-    for (let i = 0; i < 10; i++)
-      disco.append(
-        el(
-          "span",
-          { style: "--angulo:" + (18 + i * 36) + "deg" },
-          i < 6 ? "✦" : i < 9 ? "◆" : "★",
-        ),
-      );
-    const resultado = el(
-      "div",
-      { class: "parada", role: "status" },
-      "¿Qué te tocará?",
-    );
-    const girar = b("Girar ruleta", () => {
-      girar.disabled = true;
-      window.fiestaSound?.play("mision");
-      const tipo = m?.tipo ?? Math.floor(Math.random() * 3);
-      const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      girar.textContent = "Girando…";
-      resultado.textContent = "¡Que gire!";
-      const grados = 2160 - [108, 270, 342][tipo];
-      if (!reducir) {
-        disco.animate(
-          [
-            { transform: "rotate(0deg)" },
-            { transform: "rotate(" + grados + "deg)" },
-          ],
-          {
-            duration: 5100,
-            easing: "cubic-bezier(.15,.44,.18,1)",
-            fill: "forwards",
-          },
-        );
-        pulsos = [
-          210, 470, 750, 1050, 1370, 1710, 2090, 2510, 2980, 3520, 4160,
-        ].map((ms) => setTimeout(() => window.fiestaSound?.play("clic"), ms));
-      } else disco.style.transform = "rotate(" + grados + "deg)";
-      rueda = setTimeout(
-        () => {
-          if (actual !== j) return;
-          resultado.dataset.tipo = tipo;
-          resultado.textContent = "¡" + rarezas[tipo] + "!";
-          girar.textContent = "¡Ya salió!";
-          window.fiestaSound?.play("resultado");
-          rueda = setTimeout(
-            () => {
-              if (m) {
-                hist[clave] = "vista";
-                guardar();
-              }
-              mostrar();
-            },
-            reducir ? 650 : 1350,
-          );
-        },
-        reducir ? 350 : 5100,
-      );
-    });
-    panel.replaceChildren(
-      el(
-        "h2",
-        {},
-        canal ? "¡Te tocó una misión secreta!" : "Tu mensaje secreto",
-      ),
-      el("div", { class: "puntero" }, "▼"),
-      disco,
-      resultado,
-      el(
-        "div",
-        { class: "leyenda" },
-        ...rarezas.map((x, i) =>
-          el("span", { "data-tipo": i }, x + " " + [60, 30, 10][i] + " %"),
-        ),
-      ),
-      girar,
-      b("Más tarde", cerrar),
-    );
+    panel.scrollTop = 0;
   }
   function refrescar() {
     entrada.replaceChildren();
     if (fin || f.fase === "final" || total < 2) return;
     if (fallo) {
-      entrada.textContent = "Misiones no disponibles. La partida continúa.";
+      entrada.textContent = "Juego sucio no disponible. La partida continúa.";
       return;
     }
     if (!plan || !datos) return;
@@ -348,9 +254,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
       if (m)
         entrada.append(
           b(
-            hist[f.yo + m.key] === "si"
-              ? "★ Mi misión · hasta la ronda " + m.fin
-              : "¡Te tocó una misión! · Girar",
+            "⚡ Mi carta · hasta la ronda " + m.fin,
             () => abrir(f.jugadores.find((j) => j.id === f.yo)),
           ),
         );
@@ -358,11 +262,11 @@ export function crearMisiones({ canal, contexto, turnos }) {
       if (f.fase === "pregunta" && r !== ultimo && f.jugadores.some((j) => plan[j.id]?.["m" + r])) {
         ultimo = r;
         cola = [...f.jugadores];
-        pasar(cola[0]);
+        // El buzón se abre al tocarlo, nunca tapa la pregunta.
       }
-      if (ultimo)
+      if (ultimo && (cola.length || f.jugadores.some(j => encontrar(j.id))))
         entrada.append(
-          b(cola.length ? "Continuar mensajes" : "Mensajes privados", () => {
+          b(cola.length ? "⚡ Juego sucio · Ver mensajes" : "Mensajes privados", () => {
             if (cola.length) return pasar(cola[0]);
             panel.replaceChildren(
               el("h2", {}, "¿Quién mira?"),
@@ -381,7 +285,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
         plan = planDePartida(f.jugadores.map(j => j.id), total);
         if (!Object.values(plan).some(agenda => Object.keys(agenda).length)) return;
       }
-      datos ??= await fetch("data/content/ruleta.json", {
+      datos ??= await fetch("data/content/ruleta.json?v=19.7.0", {
         cache: "no-cache",
       }).then((res) => res.json());
       if (fin) return;
@@ -403,7 +307,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
             if (fin) return;
             for (const [id, lista] of Object.entries(datos))
               for (const [k, c] of Object.entries(lista))
-                if (id !== f.yo || !pendientes.has(k)) anunciar(id, k, c);
+                if (id !== f.yo || !pendientes.has(id + ":" + k)) anunciar(id, k, c);
 
             refrescar();
           },
@@ -424,7 +328,7 @@ export function crearMisiones({ canal, contexto, turnos }) {
     actualizar(foto, n, evento, consultaActiva = false) {
       pausa = pausaParaLogro(foto, evento, turnos);
       if (!pausa && fiesta.open) fiesta.close();
-      if (consultaActiva && panel.open) cerrar();
+      if ((consultaActiva || foto.fase !== f?.fase) && panel.open) cerrar();
       zona.inert = consultaActiva;
       if (f?.fase === "final" && foto.fase === "pregunta" && !canal) {
         plan = null;

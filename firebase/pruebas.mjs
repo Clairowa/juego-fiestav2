@@ -85,6 +85,24 @@ test("Presencia, límites de tiempo y permisos de lectura y voto", async () => {
   assert.equal(await solicitar("ana","votes/0/ana","PUT",false),401);
 });
 
+test("Juego sucio solo admite la carta asignada, una vez y para otra persona conectada", async () => {
+  const codigo = "2-3-0-1-2";
+  await escribir("rooms/TEST", {
+    meta:{...meta,state:"results",q:1},
+    players:{ana,leo:{online:true},luz:{online:false}},
+    secretos:{leo:{agenda:{m2:codigo},limites:{m2:{desde:1,hasta:2}}}}
+  });
+  await escribir("rooms/TEST/players/ana/online",true);
+  const usar = valor => solicitar("leo","hazanas/leo/m2","PUT",valor);
+  const carta = {codigo,destino:"ana"};
+  for (const destino of ["leo","luz","otro","../ana"])
+    assert.equal(await usar({...carta,destino}),401);
+  assert.equal(await usar({...carta,codigo:"2-3-2-1-2"}),401);
+  assert.equal(await usar({...carta,extra:true}),401);
+  assert.equal(await usar(carta),200);
+  assert.equal(await usar(carta),401);
+});
+
 import { consumo } from "./consumo.mjs";
 test("Las métricas diferencian sumas, picos y series sin muestras", async () => {
   const r = await consumo("prueba", async url => {

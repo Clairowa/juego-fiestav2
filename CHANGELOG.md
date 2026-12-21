@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.7.0 — Juego sucio
+- La ruleta de misiones da paso a cartas privadas que puedes guardar o jugar contra otra persona.
+- Las sorpresas de humor en los cuatro juegos de preguntas aparecen unos segundos en el centro. Un toque las retira.
+- En un solo celular puedes avanzar durante una encuesta sin revelar nombres.
+
 ## 19.6.0 — Resumen de la noche con todo el grupo
 - En un solo celular, descansar una partida y volver conserva los premios del grupo.
 - Abre el resumen desde el catálogo local para ver los retratos, las partidas y las victorias de cada persona.

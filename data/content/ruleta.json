@@ -4,17 +4,17 @@
     "El comité del chisme te concede un descanso. Mantén cara de misterio.",
     "Hoy eres agente de incógnito sin tarea. Sonríe como si supieras algo.",
     "Mensaje ultrasecreto. No hay mensaje. Disimula.",
-    "No tienes misión. Devuelve el celular con una ceja levantada.",
+    "Esta vez no te tocó carta. Devuelve el celular con una ceja levantada.",
     "Tu expediente está limpio. Por ahora."
   ],
   "niveles": [
     [
       {
         "retos": [
-          "Convence a alguien de que hoy debería ser feriado. Tiene que proponer el motivo.",
-          "Haz que alguien diga «¿en serio?» después de escuchar un dato inventado sobre ti.",
-          "Consigue que otra persona bautice a un objeto que tengas cerca.",
-          "Logra que alguien termine una canción que tú empieces."
+          "Interrogatorio · ¿Qué excusa usaste la última vez que llegaste tarde y qué pasó de verdad?",
+          "Doblaje · Narra la próxima jugada como si fuera el último minuto de una final.",
+          "Salud · Brinda con lo que tengas por el peor plan que salió bien. Un sorbo si te provoca.",
+          "Delatado · ¿Qué cosa compraste con tanta fe que ahora te da vergüenza venderla?"
         ],
         "poderes": [
           "Director de doblaje · Elige a alguien para ponerle voz a tu próxima reacción durante 10 segundos.",
@@ -24,10 +24,10 @@
       },
       {
         "retos": [
-          "Consigue que alguien defienda dos lados opuestos de la misma discusión absurda.",
-          "Haz que el grupo invente un producto inútil y le ponga precio.",
-          "Consigue que una persona te pregunte la hora y luego cuestione tu respuesta.",
-          "Introduce un saludo secreto y consigue que alguien lo use en dos momentos distintos."
+          "Defensor de oficio · Tienes diez segundos para defender a quien dice «ya salí» desde la ducha.",
+          "Auditoría · ¿En qué se iría todo tu sueldo si nadie pudiera juzgarte?",
+          "Cara a cara · Quien te eligió dirá una palabra. Improvisa un comercial para venderla por cien soles.",
+          "Modo avión · ¿Qué mensaje dejaste sin contestar tanto tiempo que ya toca cambiar de país?"
         ],
         "poderes": [
           "Casting exprés · Elige a dos personas para venderte un objeto invisible. Tú decides qué anuncio gana.",
@@ -37,10 +37,10 @@
       },
       {
         "retos": [
-          "Consigue que inventen un restaurante, su plato estrella y una reseña de una estrella sin pedir las tres cosas directamente.",
-          "Haz que el grupo coree una palabra que tú inventaste en tres momentos distintos.",
-          "Consigue que alguien te dé tres consejos para sobrevivir a un apocalipsis absurdo sin mencionar la palabra «apocalipsis».",
-          "Lleva la conversación de una mascota a un robo y luego a una boda. Otra persona debe aportar un detalle en cada etapa."
+          "Juicio final · El grupo te acusa de arruinar el paseo. Elige a tu abogado y armen una excusa en diez segundos.",
+          "Revancha · Responde o devuelve la pregunta a quien te eligió. ¿Qué mentira se te cayó en plena explicación?",
+          "Director · Elige dos voces para que tú y quien te eligió discutan por el último pollo a la brasa.",
+          "Elige tu destino · Quien te eligió decide si presentas tu peor talento o das un discurso por tu propio despido."
         ],
         "poderes": [
           "Estudio de cine · Elige al reparto, el género y el objeto protagonista de una escena de 30 segundos. Puedes gritar «¡cambio!» para invertir los papeles.",
@@ -52,10 +52,10 @@
     [
       {
         "retos": [
-          "Haz que alguien diga «yo no soy así» sin señalar a nadie directamente.",
-          "Consigue que alguien transforme un cumplido inocente en una indirecta.",
-          "Haz que alguien proponga un emoji para salir de una conversación incómoda.",
-          "Logra que alguien intente adivinar tu tipo ideal y falle al menos en un detalle."
+          "Visto · ¿Qué indirecta publicaste esperando que la viera una sola persona?",
+          "Sin filtro · ¿Qué detalle te hizo perder el interés en alguien en cinco segundos?",
+          "Brindis incómodo · Dedica un brindis a tu peor intento de coqueteo. El sorbo es opcional.",
+          "Pantallazo · ¿Qué frase borraste antes de enviar un mensaje que te importaba?"
         ],
         "poderes": [
           "Cita a ciegas · Elige a alguien para enamorar a un objeto de la habitación en diez segundos.",
@@ -65,10 +65,10 @@
       },
       {
         "retos": [
-          "Consigue que alguien invente una excusa para dejar en visto y que luego la califique de mala.",
-          "Haz que el grupo convierta dos frases cotidianas en mensajes de ligue.",
-          "Logra que alguien describa una cita perfecta y después admita qué la arruinaría en cinco segundos.",
-          "Consigue que una persona te atribuya dos banderas rojas ficticias sin pedirle una lista."
+          "Coartada · Improvisa cómo explicarías que le diste me gusta a una foto de hace cuatro años.",
+          "Última conexión · ¿Qué hiciste para parecer ocupado cuando te morías por contestar?",
+          "La factura · Vende como un lujo la peor cita que hayas tenido o puedas imaginar.",
+          "Casting · Quien te eligió propone un objeto. Intenta conquistarlo con una sola frase."
         ],
         "poderes": [
           "Duelo de labia · Elige dos voluntarios para conquistar al grupo usando la misma frase ridícula. El aplauso decide.",
@@ -78,10 +78,10 @@
       },
       {
         "retos": [
-          "Consigue que el grupo invente una pareja de objetos, el motivo de su ruptura y quién se quedó con el sofá.",
-          "Logra que alguien se contradiga, se defienda y pida un testigo en una discusión de mentira.",
-          "Haz que tres temas distintos de la partida terminen en consejos de conquista sin pedir consejos directamente.",
-          "Consigue que el grupo te dé un nombre artístico, un escándalo ficticio y una frase para pedir disculpas."
+          "Rebote · Responde o devuelve la pregunta. ¿Por quién habrías cancelado un plan con tus amigos?",
+          "Doble cara · Tú y quien te eligió improvisan el mismo «te extraño». Uno sincero y otro por puro aburrimiento.",
+          "Sentencia · Quien te eligió decide si cuentas tu peor indirecta o inventas una declaración de amor a tu banco.",
+          "Fiscalía · El grupo te acusa de tener dos citas a la misma hora. Elige un testigo y defiéndete en diez segundos."
         ],
         "poderes": [
           "Reality en vivo · Elige a dos concursantes y un secreto inventado. Tienes 30 segundos para entrevistarlos y puedes cambiarles el secreto a mitad de escena.",
@@ -93,10 +93,10 @@
     [
       {
         "retos": [
-          "Consigue que alguien diga «eso no se cuenta» sin preguntar por experiencias personales.",
-          "Haz que alguien invente un nombre de cóctel inspirado en una cita desastrosa.",
-          "Logra que alguien encuentre un doble sentido en el nombre de una comida.",
-          "Consigue que alguien proponga una canción para una escena romántica que salió mal."
+          "Línea directa · ¿Qué te gustaría que alguien preguntara antes de dar el siguiente paso en una cita?",
+          "Tentación · ¿Qué gesto inesperado te parece más íntimo que un beso?",
+          "Última copa · Inventa un brindis por una noche que prefieras dejar sin detalles. El sorbo es opcional.",
+          "Confesionario · ¿Qué fantasía romántica te daría roche admitir en una primera cita?"
         ],
         "poderes": [
           "Brindis a medida · Elige a quien quiera dedicarte un brindis de cinco palabras. Con cualquier bebida o un gesto.",
@@ -106,10 +106,10 @@
       },
       {
         "retos": [
-          "Consigue que alguien improvise dos respuestas opuestas a un «¿sigues despierto?» ficticio.",
-          "Logra que alguien convierta un anuncio de alquiler en una insinuación y luego lo explique con total seriedad.",
-          "Haz que alguien invente un mensaje de madrugada y después se arrepienta de una palabra concreta.",
-          "Logra que el grupo proponga dos formas de escapar de una cita sin culpar al trabajo."
+          "Mensaje eliminado · Inventa el mensaje más atrevido que escribirías y borrarías a las dos de la mañana.",
+          "Cita secreta · ¿Qué condición pondrías para aceptar una propuesta de amigos con beneficios?",
+          "El manual · ¿Qué consejo sobre sexo o citas te parece el peor que has escuchado?",
+          "Química · Quien te eligió nombra un lugar absurdo. Inventa una frase para romper el hielo allí."
         ],
         "poderes": [
           "Lectura dramática · Elige dos voluntarios para interpretar un chat de ligue inventado. Tú decides el emoji que cambia el final.",
@@ -119,10 +119,10 @@
       },
       {
         "retos": [
-          "Consigue que el grupo invente tres usos inocentes para un objeto que suene comprometedor.",
-          "Haz que alguien improvise el comienzo de una cita, una interrupción desastrosa y el mensaje de la mañana siguiente.",
-          "Logra que el grupo encuentre tres dobles sentidos en una misma frase sin decir tú ninguno.",
-          "Consigue que alguien imagine una escapada secreta, invente una coartada y señale el detalle que la delataría."
+          "Rebote íntimo · Responde o devuelve la pregunta. ¿Qué te da más nervios pedir en la intimidad?",
+          "Dos versiones · Tú y quien te eligió inventan versiones opuestas de cómo terminó una cita a escondidas.",
+          "Bajo juramento · Quien te eligió decide si describes una cita prohibida de película o improvisas la excusa del día siguiente.",
+          "Pacto secreto · Elige un cómplice para improvisar una conversación de dos frases que suene atrevida y en realidad trate de comida."
         ],
         "poderes": [
           "Reparte tres brindis · Decide a quién va cada uno y por qué. Cada adulto elige un sorbo con o sin alcohol, un gesto o pasar.",

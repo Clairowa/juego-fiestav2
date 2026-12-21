@@ -1,5 +1,5 @@
-import { el } from "./dom.js?v=19.6.0";
-import { insignia } from "./insignias.js?v=19.6.0";
+import { el } from "./dom.js?v=19.7.0";
+import { insignia } from "./insignias.js?v=19.7.0";
 
 export const avisoConsulta = "Puede salir una encuesta de 5 s. Solo se muestran nombres si todos aceptan. Si no votas, se conserva el secreto.";
 
@@ -123,5 +123,13 @@ export function consultar(f, evento, canal, avatar, alCerrar) {
       if (marcas[f.yo]) bloquear?.();
     },salvar);
   }
-  return { zona, get activa() { return !cerrado; }, cancelar: salvar, control(b) { siguiente = b; b.disabled = !cerrado; } };
+  return { zona, get activa() { return !cerrado; }, cancelar: salvar, control(b) {
+    if (!canal) {
+      // Avanzar sin completar la encuesta local equivale a omitirla.
+      b.addEventListener("click", salvar, {capture:true,once:true});
+      return;
+    }
+    siguiente = b;
+    b.disabled = !cerrado;
+  } };
 }

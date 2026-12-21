@@ -1,19 +1,19 @@
-import { recordarVistas } from "./content-manager.js?v=19.6.0";
-import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.6.0";
-import { figure } from "./figuras.js?v=19.6.0";
-import { podioVivo } from "./podio.js?v=19.6.0";
-import { compartir } from "./resumen.js?v=19.6.0";
-import { rarezas } from "./sorteo.js?v=19.6.0";
-import { consultar } from "./consulta.js?v=19.6.0";
-import { insignia, cartelEvento } from "./insignias.js?v=19.6.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=19.6.0";
-import { celebrar, retrato } from "./marcador.js?v=19.6.0";
-import {crearMisiones} from "./misiones.js?v=19.6.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.6.0";
-import { el, conSvg } from "./dom.js?v=19.6.0";
-import { ir, alSalir } from "./navigation.js?v=19.6.0";
-import { barraSocial } from "./social.js?v=19.6.0";
-import * as E from "./game-engine.js?v=19.6.0";
+import { recordarVistas } from "./content-manager.js?v=19.7.0";
+import { resumenNoche, cifrasClasicas } from "./noche.js?v=19.7.0";
+import { figure } from "./figuras.js?v=19.7.0";
+import { podioVivo } from "./podio.js?v=19.7.0";
+import { compartir } from "./resumen.js?v=19.7.0";
+import { rarezas } from "./sorteo.js?v=19.7.0";
+import { consultar } from "./consulta.js?v=19.7.0";
+import { insignia, cartelEvento } from "./insignias.js?v=19.7.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=19.7.0";
+import { celebrar, retrato } from "./marcador.js?v=19.7.0";
+import {crearMisiones} from "./misiones.js?v=19.7.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=19.7.0";
+import { el, conSvg } from "./dom.js?v=19.7.0";
+import { ir, alSalir } from "./navigation.js?v=19.7.0";
+import { barraSocial } from "./social.js?v=19.7.0";
+import * as E from "./game-engine.js?v=19.7.0";
 
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = (j,gesto=-1) => retrato(j.personaje,j.name,gesto,"mini-av");
@@ -632,7 +632,23 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     return partes;
   }
 
-  let catalogoRonda, consulta, poderes;
+  let catalogoRonda, consulta, poderes, efecto, finEfecto, sorpresaVista = false;
+  function quitarEfecto() {
+    clearTimeout(finEfecto);
+    document.removeEventListener("pointerdown", quitarEfecto, true);
+    efecto?.remove();
+    efecto = null;
+  }
+  contexto.alSalir(quitarEfecto);
+  function sorpresaCentral(tarjeta) {
+    if (sorpresaVista) return;
+    sorpresaVista = true;
+    efecto = el("div", {class:"evento-central"}, tarjeta);
+    document.body.append(efecto);
+    document.addEventListener("pointerdown", quitarEfecto, true);
+    window.fiestaSound?.play("reaccion");
+    finEfecto = setTimeout(quitarEfecto, 2900);
+  }
   contexto.alSalir(() => consulta?.cancelar());
   function dinamica(f,partes){
     if(f.error) return;
@@ -659,10 +675,10 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       if (siguiente) consulta.control(siguiente);
     } else {
       const tarjeta = cartelEvento(evento.id,evento,nivel);
-      partes.unshift(tarjeta);
       if (["texto","exito","pacto"].includes(evento.id)) {
+        partes.unshift(tarjeta);
         const tipo = evento.id === "pacto" ? 2 : evento.id === "texto" ? 0 : evento.suerte < .6 ? 0 : evento.suerte < .9 ? 1 : 2;
-        poderes ??= fetch("data/content/ruleta.json?v=19.6.0").then(r=>r.json()).catch(()=>null);
+        poderes ??= fetch("data/content/ruleta.json?v=19.7.0").then(r=>r.json()).catch(()=>null);
         poderes.then(datos => {
           const lista = datos?.niveles[nivel-1]?.[tipo]?.poderes;
           if (!lista || !tarjeta.isConnected) return;
@@ -671,7 +687,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
           tarjeta.append(el("div",{class:"extra-poder"}, insignia(rarezas[tipo]),
             el("b",{},reto),el("span",{},lista[Math.floor(evento.suerte*997)%lista.length])));
         });
-      }
+      } else sorpresaCentral(tarjeta);
     }
     return evento;
   }
@@ -725,6 +741,8 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     if (!anterior || anterior.fase !== f.fase || anterior.q !== f.q || anterior.error !== f.error) {
       consulta?.cancelar();
       consulta = null;
+      quitarEfecto();
+      sorpresaVista = false;
       catalogoRonda = catalogoEventos;
     }
     if (f.defensa && !anterior?.defensa && f.defensa > f.ahora()) window.fiestaSound?.play("defensa");

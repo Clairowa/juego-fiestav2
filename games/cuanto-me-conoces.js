@@ -1,4 +1,4 @@
-import * as anonimo from "./de-quien-es.js?v=19.6.0";
+import * as anonimo from "./de-quien-es.js?v=19.7.0";
 
 function opciones(s) {
   return s.deck[s.pos].personas ? s.names : s.deck[s.pos].opciones;

@@ -1,9 +1,9 @@
 // Solo totales públicos. Nunca se persisten cartas, roles, trazos o respuestas.
-import { el } from "./dom.js?v=19.6.0";
-import { retrato } from "./marcador.js?v=19.6.0";
-import { insignia } from "./insignias.js?v=19.6.0";
-import { claveNoche, leerNoche, guardarNoche, listaDeLaNoche, nocheLocal, compartir } from "./resumen.js?v=19.6.0";
-import { ranking } from "./game-engine.js?v=19.6.0";
+import { el } from "./dom.js?v=19.7.0";
+import { retrato } from "./marcador.js?v=19.7.0";
+import { insignia } from "./insignias.js?v=19.7.0";
+import { claveNoche, leerNoche, guardarNoche, listaDeLaNoche, nocheLocal, compartir } from "./resumen.js?v=19.7.0";
+import { ranking } from "./game-engine.js?v=19.7.0";
 
 const vacio = () => ({ victorias:0, votos:0, retos:0, bombas:0, cartas:0 });
 const categorias = [

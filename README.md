@@ -39,7 +39,7 @@ Los cuatro juegos de preguntas reúnen **1950 cartas** repartidas entre **Amigos
 
 ## Qué puede pasar entre rondas
 
-- En los cuatro juegos de preguntas, una misión secreta puede llegar desde la segunda ronda. La ruleta revela su recompensa antes de aceptar. Al confirmar el logro, todo el grupo ve la misión y el premio.
+- En los cuatro juegos de preguntas puede aparecer **Juego sucio** desde la segunda ronda. Guarda tu carta o elige a alguien para una pregunta, un reto o un brindis opcional. Siempre se puede pasar.
 - Si más de la mitad del grupo coincide en una reacción en ocho segundos, aparece una animación colectiva. Al terminar se entregan premios.
 - Los eventos dependen de los resultados, las rachas y las coincidencias en los doce juegos. No se repiten y pueden no aparecer. En Fiesta Cards, Picante y Con alcohol (+18) ofrecen un dado opcional al perder y, a veces, una excusa improvisada.
 - En Yo nunca nunca y A o B, con cuatro o más personas, puede aparecer una encuesta para revelar nombres. Solo se muestran si todos aceptan, incluida la persona implicada. Hay cinco segundos en línea y cinco por persona en un solo celular. Dejar pasar el tiempo protege el secreto.
@@ -60,8 +60,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.6.0
+## Novedades de la versión 19.7.0
 
-- En un solo celular, descansar una partida y volver conserva los premios del grupo.
-- Abre el resumen desde el catálogo local para ver los retratos, las partidas y las victorias de cada persona.
-- Volver a un resultado anterior con Atrás ya no suma la misma partida dos veces.
+- La ruleta de misiones da paso a cartas privadas que puedes guardar o jugar contra otra persona.
+- Las sorpresas de humor en los cuatro juegos de preguntas aparecen unos segundos en el centro. Un toque las retira.
+- En un solo celular puedes avanzar durante una encuesta sin revelar nombres.
