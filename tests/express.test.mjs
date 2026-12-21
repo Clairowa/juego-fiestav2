@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { crear, mover, pantalla } from "../js/mesa.js?v=19.8.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=19.8.0";
-import { desenlace } from "../js/mesa-efectos.js?v=19.8.0";
-import mimos from "../games/charadas.js?v=19.8.0";
-import dibujo from "../games/dibuja-y-adivina.js?v=19.8.0";
-import quien from "../games/quien-soy.js?v=19.8.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=19.8.1";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=19.8.1";
+import { desenlace } from "../js/mesa-efectos.js?v=19.8.1";
+import mimos from "../games/charadas.js?v=19.8.1";
+import dibujo from "../games/dibuja-y-adivina.js?v=19.8.1";
+import quien from "../games/quien-soy.js?v=19.8.1";
 
 function partida(j,n=2,online=true) {
   const nombres=Array.from({length:n},(_,i)=>"J"+i);

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {seleccionar,validar} from "../js/catalog.js?v=19.8.0";
+import {seleccionar,validar} from "../js/catalog.js?v=19.8.1";
 const datos=JSON.parse(readFileSync("data/games.json","utf8"));
 const lista=(filtro,modalidad="local")=>seleccionar(datos.modos,modalidad,filtro,new Set(["fiesta-cards","a-o-b"])).map(m=>m.id);
 
@@ -48,7 +48,7 @@ test("Todos une ambas modalidades sin duplicar juegos ni mostrar pendientes",()=
 });
 
 test("Los doce gatitos dependen del ID y dejan usar el icono en juegos nuevos",async()=>{
-  const {gatito}=await import("../js/gatitos.js?v=19.8.0");
+  const {gatito}=await import("../js/gatitos.js?v=19.8.1");
   const ilustraciones=[...datos.modos].reverse().map(m=>gatito(m.id));
   assert.equal(new Set(ilustraciones).size,12);
   for(const svg of ilustraciones){

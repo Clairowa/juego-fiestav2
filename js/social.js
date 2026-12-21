@@ -1,5 +1,5 @@
-import { instalar, icono } from "./reacciones.js?v=19.8.0";
-import { el } from "./dom.js?v=19.8.0";
+import { instalar, icono } from "./reacciones.js?v=19.8.1";
+import { el } from "./dom.js?v=19.8.1";
 
 export function barraSocial({ juego, contexto, canal }) {
   const barra = el("div", { class: "social", "aria-label": "Extras de partida" });

@@ -67,7 +67,7 @@ export function repartoLocal(transporte, semilla, ids, total, azar = Math.random
 let carga;
 export function cargarCartas() {
   if (!carga) {
-    carga = fetch("data/content/ruleta.json?v=19.8.0")
+    carga = fetch("data/content/ruleta.json?v=19.8.1")
       .then(res => {
         if (!res.ok) throw Error("No se pudieron cargar las cartas");
         return res.json();

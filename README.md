@@ -10,7 +10,7 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 
 1. Elige un nombre y personaliza tu personaje en el vestidor. En el inicio, toca tu nombre para editarlo o un personaje para que reaccione.
 2. Pulsa **Jugar**. Desliza las portadas o toca un juego en la cuadrícula. Los filtros **Un celular** y **En línea** muestran los juegos compatibles. Puedes guardar favoritos en cada ficha. Al final de la lista encontrarás **Sorpréndeme**, **Favoritos**, **Express** y los filtros por categoría.
-3. En **Un solo celular**, agrega a los demás y pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en sus dispositivos.
+3. En **Un solo celular**, agrega a los demás y pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en Inicio o Jugar y escriben el código en la ventana que aparece.
 
 En **Cómo se juega** puedes buscar un juego o un evento y consultar los beneficios. También puedes abrir la guía con el libro del catálogo.
 
@@ -62,8 +62,7 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.8.0
+## Novedades de la versión 19.8.1
 
-- Toca **Jugar** y desliza las 12 portadas animadas. Puedes ver todos los juegos o elegir **Un celular** o **En línea**.
-- Abre **Cómo se juega** desde el inicio o el libro del catálogo para consultar reglas, eventos y beneficios. Al volver, conservas el filtro y la portada.
-- En horizontal, los botones del inicio se colocan junto a los personajes para que puedas jugar sin desplazarte.
+- Con **Unirme** escribes el código sin salir de Inicio o Jugar. Si cierras la ventana, conservas la portada, el filtro y la posición del catálogo.
+- En **¿Qué jugamos?** los siete juegos en línea tienen portadas compactas con sus gatitos. Toda la sala ve el juego elegido y el anfitrión puede cambiarlo.

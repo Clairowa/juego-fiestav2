@@ -155,7 +155,7 @@
 #app .panel-ajustes .ajustes-grupo strong {font-size:18px}
 #app .panel-ajustes [aria-label="Sabor local"] button {font-size:14px;overflow-wrap:normal}
 #app .panel-ajustes button {scroll-margin-bottom:85px}
-#app .modo-sala .juego-sala {scroll-margin-top:8px}
+#app .modo-sala {scroll-margin-top:8px}
 #app .modo-sala .rondas {padding:6px;gap:6px;margin:8px 0}
 #app .modo-sala .atajos button {padding:5px;min-height:44px}
 

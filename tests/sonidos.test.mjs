@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sonidoMesa } from "../js/mesa-efectos.js?v=19.8.0";
-import { sonidoCartas } from "../js/cards-protocol.js?v=19.8.0";
+import { sonidoMesa } from "../js/mesa-efectos.js?v=19.8.1";
+import { sonidoCartas } from "../js/cards-protocol.js?v=19.8.1";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 

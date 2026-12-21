@@ -1,15 +1,15 @@
-import { figure } from "./figuras.js?v=19.8.0";
-import { el, conSvg } from "./dom.js?v=19.8.0";
+import { figure } from "./figuras.js?v=19.8.1";
+import { el, conSvg } from "./dom.js?v=19.8.1";
 import {
   estado,
   guardarPerfil,
   guardarListaLocal,
   cargarListaLocal,
-} from "./state.js?v=19.8.0";
-import { ir, regresar } from "./navigation.js?v=19.8.0";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=19.8.0";
-import { svg, normalizar, igual } from "./characters.js?v=19.8.0";
-import { alAzar, estiloActual, estilosDisponibles, limits, cast, palettes, encode, decode } from "./portrait.js?v=19.8.0";
+} from "./state.js?v=19.8.1";
+import { ir, regresar } from "./navigation.js?v=19.8.1";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=19.8.1";
+import { svg, normalizar, igual } from "./characters.js?v=19.8.1";
+import { alAzar, estiloActual, estilosDisponibles, limits, cast, palettes, encode, decode } from "./portrait.js?v=19.8.1";
 export function frame(app, ctx) {
   app.classList.add("paper");
   ctx.alSalir(() => app.classList.remove("paper"));
@@ -17,7 +17,7 @@ export function frame(app, ctx) {
     root = host.attachShadow({ mode: "open" }),
     panel = el("section");
   root.append(
-    el("link", { rel: "stylesheet", href: "css/studio.css?v=19.8.0" }),
+    el("link", { rel: "stylesheet", href: "css/studio.css?v=19.8.1" }),
     panel,
   );
   app.append(host);
@@ -71,10 +71,8 @@ export function studio(app, datos, ctx) {
       guardarListaLocal(list);
     }
     guardarPerfil({ nombre, personaje });
-    const codigo = estado.salaPendiente;
-    estado.salaPendiente = null;
-    if (datos.volver && !codigo) regresar("menu");
-    else ir(codigo ? "unirse" : "menu", codigo ? { codigo } : {}, { reemplazar: true });
+    if (datos.volver && !estado.salaPendiente) regresar("menu");
+    else ir("menu", {}, { reemplazar: true });
   };
   panel.className="vestidor";
   panel.getRootNode().host.classList.add("editor-personaje");

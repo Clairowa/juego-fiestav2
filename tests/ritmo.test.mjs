@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { elegirOrden, iniciarConMazo, recordarVistas, registrarOrden } from "../js/content-manager.js?v=19.8.0";
-import { perfilCarta } from "../js/ritmo.js?v=19.8.0";
-import { pausaParaLogro } from "../js/misiones.js?v=19.8.0";
+import { elegirOrden, iniciarConMazo, recordarVistas, registrarOrden } from "../js/content-manager.js?v=19.8.1";
+import { perfilCarta } from "../js/ritmo.js?v=19.8.1";
+import { pausaParaLogro } from "../js/misiones.js?v=19.8.1";
 
 const carta = (id, tema, text, game="ritmo") => ({id, game, type:"question", tema, text});
 test("La situación se reconoce también en las opciones aunque cambien tema y palabras", () => {

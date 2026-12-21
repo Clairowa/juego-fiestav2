@@ -1,16 +1,9 @@
-import { el, conSvg } from "./dom.js?v=19.8.0";
+import { conSvg } from "./dom.js?v=19.8.1";
 
 export const arte = m => conSvg("span",{class:"cat-arte","aria-hidden":"true"},m.ilustracion);
-export function portada(m, abrir, extra, subtitulo=m.guia.jugadores+" jugadores") {
-  const b=el("button",{type:"button",class:"cat-portada",disabled:!abrir},
-    arte(m),el("strong",{},m.nombre),el("small",{},subtitulo));
-  b.onclick=abrir;
-  const ficha=el("article",{class:"cat-juego",style:"--juego:"+m.color},b);
-  if(extra) ficha.append(extra);
-  return ficha;
-}
+export const maxGrupo = m => m.max ?? (m.id === "fiesta-cards" ? 8 : 15);
 export function avisoGrupo(m,n) {
-  const min=m.min ?? 2, max=m.max ?? (m.id==="fiesta-cards"?8:15);
+  const min=m.min ?? 2, max=maxGrupo(m);
   if(n<min) return (min-n===1?"Falta ":"Faltan ")+(min-n);
   if(n>max) return "Máximo "+max;
   return m.guia.jugadores+" jugadores";

@@ -1,15 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { filtrarGuia, avisoGrupo } from "../js/portada.js?v=19.8.0";
-import { podio } from "../js/resumen.js?v=19.8.0";
-import { crear, mover, pantalla } from "../js/mesa.js?v=19.8.0";
-import bomba from "../games/bomba-de-palabras.js?v=19.8.0";
+import { normalizarCodigo, codigoAzar } from "../js/codigo-sala.js?v=19.8.1";
+import { filtrarGuia, avisoGrupo } from "../js/portada.js?v=19.8.1";
+import { podio } from "../js/resumen.js?v=19.8.1";
+import { crear, mover, pantalla } from "../js/mesa.js?v=19.8.1";
+import bomba from "../games/bomba-de-palabras.js?v=19.8.1";
 const {modos}=JSON.parse(readFileSync("data/games.json","utf8"));
 test("Búsqueda de la guía tolera tildes y respeta filtros",()=>{
   assert.equal(filtrarGuia(modos,"Express","QUIEN SOY")[0].id,"quien-soy");
   assert.equal(filtrarGuia(modos,"Todos","").length,12);
   assert.deepEqual(filtrarGuia(modos,"Cartas","charadas"),[]);
+});
+test("Unirme acepta letras pegadas y comparte el alfabeto de Crear sala", () => {
+  assert.equal(normalizarCodigo(" -a b- c D e"), "ABCD");
+  assert.equal(normalizarCodigo("0iL1O ñ."), "");
+  assert.equal(normalizarCodigo("FM"), "FM");
+  const codigo = codigoAzar();
+  assert.match(codigo, /^[A-HJKMNP-Z]{4}$/);
+  assert.equal(normalizarCodigo(codigo), codigo);
 });
 test("Avisos de sala según los jugadores conectados",()=>{
   const buscar=id=>modos.find(m=>m.id===id);

@@ -1,7 +1,7 @@
-import { insignia } from "./insignias.js?v=19.8.0";
-import { celebrar, retrato } from "./marcador.js?v=19.8.0";
-import { el } from "./dom.js?v=19.8.0";
-import { cargarCartas, leer, repartoLocal } from "./sorteo.js?v=19.8.0";
+import { insignia } from "./insignias.js?v=19.8.1";
+import { celebrar, retrato } from "./marcador.js?v=19.8.1";
+import { el } from "./dom.js?v=19.8.1";
+import { cargarCartas, leer, repartoLocal } from "./sorteo.js?v=19.8.1";
 // La carta se registra al instante. El anuncio espera una pausa sin votación ni evento.
 export function pausaParaLogro(f, evento, turnos) {
   if (f.fase === "final") return true;

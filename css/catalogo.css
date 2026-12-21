@@ -46,20 +46,8 @@
 .cat-fila .cat-azar { color:var(--sobre-color); background:var(--pink); padding:7px 10px; font-size:15px; }
 .cat-azar:disabled { opacity:.55; }
 .cat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px 12px; }
-.cat-juego { position:relative; }
-.cat-juego .cat-portada {
-  width:100%; height:100%; overflow:hidden;
-  display:flex; flex-direction:column; text-align:left; border-radius:17px;
-  box-shadow:var(--lift);
-}
-.cat-portada .cat-arte,.cat-hero {
-  width:100%; background:var(--juego); border-bottom:var(--edge);
-}
-.cat-portada .cat-arte svg { height:clamp(78px,23vw,102px); width:78%; margin-right:12%; }
-.cat-portada strong { padding:9px 9px 4px; font:clamp(17px,4.8vw,21px)/1.04 var(--title); }
-.cat-portada small { padding:0 9px 9px; margin-top:auto; color:var(--suave); font:900 13px PartyBody,sans-serif; }
 .cat-vacio { grid-column:1/-1; }
-.cat-hero { margin:20px 0 14px; border:var(--edge); border-radius:22px; box-shadow:var(--lift); }
+.cat-hero { width:100%; background:var(--juego); margin:20px 0 14px; border:var(--edge); border-radius:22px; box-shadow:var(--lift); }
 .cat-hero{overflow:hidden}
 .cat-hero svg{display:block;margin:auto;height:clamp(135px,24svh,195px);padding-top:8px;overflow:visible}
 .fiesta-catalogo .cat-nombre { font-size:30px; margin-bottom:5px; }
@@ -77,18 +65,48 @@
 .consulta-juegos .cat-tabs button { padding:4px; font-size:clamp(14px,4vw,17px); }
 .consulta-juegos input { width:100%; border:var(--edge); border-radius:14px; padding:11px; background:var(--panel); color:var(--texto); font:800 16px PartyBody,sans-serif; }
 
-.sala-grid .cat-arte svg { margin-right:0; }
-
-.lobby .juego-sala { display:flex; align-items:center; border:var(--edge); background:var(--panel); border-radius:16px; overflow:hidden; margin:10px 0; }
-.juego-sala .cat-arte { flex:0 0 28%; background:var(--juego); align-self:stretch; padding:6px; }
-.juego-sala .cat-arte svg { height:72px; }
-.juego-sala div { padding:9px; text-align:left; }
-.juego-sala strong { display:block; font:21px var(--title); }
-.juego-sala small { color:var(--suave); }
-.lobby .sala-grid { margin:14px 0; }
-.sala-grid .cat-portada { padding:0; background:var(--panel); border:var(--edge); color:var(--texto); cursor:pointer; }
-.sala-grid .cat-portada[aria-pressed=true] { background:var(--sun); color:var(--sobre-color); }
-.sala-grid [aria-pressed=true] small { color:inherit; }
+/* Selector de la sala en línea */
+.eleccion-sala { container-type:inline-size; margin:0 0 16px }
+.titulo-sala { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:11px }
+.titulo-sala h2 { font:clamp(20px,6.8cqw,28px)/1 var(--title); margin:0 }
+.titulo-sala button,.titulo-sala small,.espera-juego {
+  display:flex; align-items:center; gap:6px; color:var(--texto); background:var(--panel);
+  border:var(--edge); border-radius:24px; padding:5px 10px; font:900 13px PartyBody,sans-serif;
+}
+.titulo-sala small { color:var(--sobre-color); background:var(--sun) }
+.titulo-sala button { min-height:40px; cursor:pointer; font:16px var(--title); box-shadow:0 3px var(--linea) }
+.espera-juego { gap:12px; font-size:15px; justify-content:center; padding:20px 10px; border-radius:16px }
+.eleccion-sala .ico { display:block; width:17px; height:17px; stroke:currentColor; stroke-width:2.4; fill:none }
+.sala-grid { gap:13px 10px }
+.cartel-sala {
+  position:relative; isolation:isolate; overflow:hidden; text-align:left; width:100%; min-width:0;
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:7px;
+  min-height:clamp(83px,24cqw,110px); padding:9px 0 9px 2.7cqw; border-radius:16px;
+  border:var(--edge); box-shadow:var(--lift); color:var(--sobre-color); background:var(--juego);
+}
+button.cartel-sala { cursor:pointer }
+.cartel-sala strong { z-index:1; font:clamp(16px,5cqw,23px)/.99 var(--title); max-width:56%; text-wrap:balance }
+.cartel-sala small {
+  z-index:1; display:flex; align-items:center; gap:4px; border-radius:20px; background:var(--ink);
+  color:var(--blanco); padding:3px 7px; font:900 clamp(12px,3.4cqw,14px)/1.13 PartyBody,sans-serif;
+}
+.cartel-sala small .ico { width:14px; height:14px }
+.sala-grid .exceso .ico { display:none }
+.cartel-sala .exceso { background:var(--veto); color:var(--prohibido) }
+.mascota-sala { position:absolute; width:min(50%,110px); right:-1.6%; bottom:-6%; pointer-events:none }
+.mascota-sala svg { width:100%; display:block; overflow:visible }
+.cartel-sala:is(:first-child:nth-last-child(odd),.juego-sala) {
+  grid-column:1/-1; min-height:clamp(92px,28.5cqw,135px); padding-left:4cqw;
+}
+.cartel-sala:is(:first-child:nth-last-child(odd),.juego-sala) strong { max-width:61%; font-size:clamp(22px,6.7cqw,30px) }
+.cartel-sala:is(:first-child:nth-last-child(odd),.juego-sala) .mascota-sala { width:29%; right:3%; bottom:-9% }
+.cartel-sala[aria-pressed=true] { outline:3px solid var(--foco); outline-offset:2px }
+.cartel-sala b { position:absolute; right:4px; top:3px; border:var(--edge); border-radius:50%; background:var(--sun); font:900 15px/22px PartyBody; width:25px; text-align:center }
+.tiempo-sala { max-width:64%; font:900 clamp(12px,3.7cqw,15px)/1.1 PartyBody,sans-serif }
+@media (prefers-reduced-motion:no-preference) {
+  .juego-sala .mascota-sala { animation:elegirGato .34s ease-out }
+  @keyframes elegirGato { from { transform:translateY(80%) rotate(-8deg) } 65% { transform:translateY(-6%) rotate(4deg) } }
+}
 
 .fiesta-catalogo .cat-noche {
   display:flex; align-items:center; gap:7px; width:100%; margin:14px 0 8px; padding:4px 10px;
@@ -120,7 +138,7 @@
   color:var(--sobre-color);background:var(--juego);box-shadow:var(--lift);border-radius:6cqw;
 }
 .escaparate .cat-banner{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
-.cat-banner::before,.cat-mini::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--ink) 17%, transparent 21%);background-size:2cqw 2cqw;opacity:.25;mask-image:linear-gradient(120deg,transparent 27%,black 112%);z-index:-1}
+.cat-banner::before,.cat-mini::before,.cartel-sala::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--ink) 17%, transparent 21%);background-size:2cqw 2cqw;opacity:.25;mask-image:linear-gradient(120deg,transparent 27%,black 112%);z-index:-1}
 .cat-copy{position:absolute;inset:4.3cqw auto 4.1cqw 4.1cqw;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;z-index:1}
 .cat-copy small,.cat-copy b,.cat-tabs button,.escaparate .salas-menu button{display:flex;align-items:center;justify-content:center}
 .cat-copy small{border-radius:9cqw;gap:1cqw;font:1000 3.5cqw/1.25 PartyBody;background:var(--ink);color:var(--blanco);padding:1cqw 2.45cqw}

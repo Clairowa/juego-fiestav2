@@ -3,22 +3,20 @@
 //                         rooms/{CODIGO}/players/{uid} { name, character, online, joinedAt }
 // Este archivo solo habla con Firebase; la pantalla vive en lobby.js. Se carga cuando se necesita una sala.
 import { ref, set, update, get, remove, onValue, onDisconnect, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { connect, getDb, getUid } from "./firebase.js?v=19.8.0";
-import { guardarSala, olvidarSala } from "./state.js?v=19.8.0";
-import { paraSala } from "./characters.js?v=19.8.0";
+import { connect, getDb, getUid } from "./firebase.js?v=19.8.1";
+import { guardarSala, olvidarSala } from "./state.js?v=19.8.1";
+import { normalizarCodigo, codigoAzar } from "./codigo-sala.js?v=19.8.1";
+import { paraSala } from "./characters.js?v=19.8.1";
 
-import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=19.8.0";
+import { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico } from "./players.js?v=19.8.1";
 export { MIN_JUGADORES, MAX_JUGADORES, MAX_NOMBRE, nombreUnico };
 export const RELEVO_MS = 6000;
-const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ"; // sin I, L ni O para que no se confundan con 1 y 0
 
 export class SalaError extends Error {
   constructor(code, detail = "") { super(detail || code); this.name = "SalaError"; this.code = code; }
 }
 
 export const miUid = getUid;
-export const normalizarCodigo = txt => [...String(txt || "").toUpperCase()].filter(c => ALFABETO.includes(c)).join("").slice(0, 4);
-const codigoAzar = () => Array.from({ length: 4 }, () => ALFABETO[Math.floor(Math.random() * ALFABETO.length)]).join("");
 const esPermiso = e => !!e && (e.code === "PERMISSION_DENIED" || /permission[_ ]denied/i.test(e.message || ""));
 const R = (codigo, sub = "") => ref(getDb(), `rooms/${codigo}${sub ? "/" + sub : ""}`);
 
@@ -80,7 +78,7 @@ export async function crearSala(perfil, { juego = null, generarCodigo = codigoAz
   return codigo;
 }
 
-export async function unirseSala(codigoTxt, perfil) {
+export async function unirseSala(codigoTxt, perfil, vigente = () => true) {
   const codigo = normalizarCodigo(codigoTxt);
   if (codigo.length !== 4) throw new SalaError("codigo-invalido");
   await connect();
@@ -91,6 +89,7 @@ export async function unirseSala(codigoTxt, perfil) {
     if (!meta) throw new SalaError("no-existe");
     jugadores = (await get(R(codigo, "players"))).val() || {};
   } catch (err) { throw esPermiso(err) ? new SalaError("reglas") : err; }
+  if (!vigente()) return null; // se cerró el panel mientras se consultaba la sala
   if (jugadores[uid]) { // ya era parte de la sala: reconexión
     await set(R(codigo, `players/${uid}/online`), true);
   } else {

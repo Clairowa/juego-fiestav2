@@ -1,6 +1,6 @@
 // Cambio de pantallas con transición e historial (Etapas 2-3). Cada pantalla es una función registrada por nombre.
 // Con el historial, el botón "atrás" del celular o del navegador vuelve a la pantalla anterior en vez de salir de la página.
-import { el, conSvg } from "./dom.js?v=19.8.0";
+import { el, conSvg } from "./dom.js?v=19.8.1";
 
 const pantallas = new Map();
 let actual = null, turno = 0, primera = true, limpiezas = [];
@@ -21,6 +21,34 @@ function anotarHistorial(nombre, datos, reemplazar) {
     if (primera || reemplazar) history.replaceState(marca, ""); else history.pushState(marca, "");
   } catch { /* sin historial: la app sigue funcionando */ }
   primera = false;
+}
+
+// Un panel usa Atrás sin desmontar la pantalla, su carrusel ni su posición de lectura.
+let cambiarPanel;
+export function panelDePantalla(contexto, mostrar) {
+  let desmontar;
+  cambiarPanel = (abierto, datos) => {
+    if (abierto === !!desmontar) return false;
+    if (abierto) desmontar = mostrar(cerrar, datos);
+    else { desmontar(); desmontar = null; }
+    return true;
+  };
+  function cerrar() {
+    if (history.state?.panel) history.back();
+    else cambiarPanel(false);
+  }
+  contexto.alSalir(() => {
+    desmontar?.();
+    cambiarPanel = null;
+  });
+  if (history.state?.panel) cambiarPanel(true);
+  return datos => {
+    if (desmontar || !contexto.vigente()) return;
+    try {
+      history.pushState({ ...history.state, n: actual, anterior: actual, panel: true }, "");
+    } catch { /* el botón de cierre funciona también sin historial */ }
+    cambiarPanel(true, datos);
+  };
 }
 
 // Retroceder no debe añadir otra visita. Solo usamos Atrás si el destino
@@ -68,6 +96,7 @@ export async function ir(nombre, datos = {}, { desdeHistorial = false, sinHistor
 
 window.addEventListener("popstate", e => {
   const m = e.state;
+  if (m?.n === actual && cambiarPanel?.(!!m.panel)) return;
   if (m && pantallas.has(m.n)) ir(m.n, m.d || {}, { desdeHistorial: true });
 });
 

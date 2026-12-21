@@ -84,7 +84,6 @@ details code { display: block; margin-top: .4rem; word-break: break-all; }
 .btn[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
 
 /* ---------- Salas y lobby (Etapa 4) ---------- */
-.codigo-entrada { text-align: center; font-size: 2rem; letter-spacing: .4em; text-indent: .4em; text-transform: uppercase; font-weight: 800; }
 .codigo-caja { margin: .6rem 0 .4rem; }
 .codigo-caja p { margin: 0 0 .3rem; font-size: .85rem; }
 .codigo { display: inline-block; padding: .3rem 1.2rem .3rem 1.6rem; border: 3px dashed var(--acento); border-radius: 18px; background: var(--panel); color: var(--acento); font-size: 2.8rem; font-weight: 900; letter-spacing: .35em; line-height: 1.2; }

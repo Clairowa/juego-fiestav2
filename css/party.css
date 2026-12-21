@@ -584,3 +584,35 @@ input::placeholder {
 .preferencias input[type="range"] { width:100%; margin:0; padding:0; min-height:44px; accent-color:var(--texto) }
 .preferencias .escuchar { width:100%; background:var(--sun); color:var(--sobre-color) }
 .preferencias .escuchar:disabled { opacity:.6; cursor:default }
+
+/* Acceso a la sala desde Inicio y Jugar. */
+html:has(.entrada-sala[open]) { overflow:hidden }
+.entrada-sala {
+  position:fixed; inset:0; margin:auto auto 0; width:min(100%,460px); max-width:100%;
+  max-height:100dvh; padding:0; overscroll-behavior:contain;
+  border:var(--edge); border-bottom:0; border-radius:26px 26px 0 0;
+  color:var(--texto); background:var(--dialogo);
+}
+.entrada-sala::backdrop { background:color-mix(in srgb, var(--linea) 58%, transparent) }
+.entrada-sala form { padding:18px 20px calc(26px + env(safe-area-inset-bottom)) }
+.entrada-sala header { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.entrada-sala h2 { margin:0; font:clamp(23px,6.8vw,29px)/1 var(--title) }
+.cerrar-entrada {
+  display:grid; place-items:center; width:42px; height:42px; flex:none; padding:0;
+  background:var(--panel); color:var(--texto); border:var(--edge); border-radius:13px;
+  font:900 29px/1 PartyBody,sans-serif; box-shadow:0 3px var(--linea); cursor:pointer;
+}
+.entrada-sala p { margin:7px 0 14px; font:800 15px/1.35 PartyBody,sans-serif }
+.entrada-sala input.codigo-entrada {
+  width:100%; padding:12px 0; margin:0; text-align:center; font:38px/1 var(--title); letter-spacing:.25em; text-indent:.25em;
+}
+.entrada-sala input:focus { outline:3px solid var(--foco); outline-offset:2px }
+.entrada-sala [role=alert] { color:var(--error); margin:12px 0 0; font-size:14px }
+.entrada-sala [role=alert]:empty { margin:0 }
+.entrada-sala .btn { margin-top:20px; width:100%; background:var(--blue); color:var(--blanco); font-size:22px }
+.entrada-sala .btn span { font:900 22px/1 PartyBody,sans-serif }
+.entrada-sala .btn:disabled span { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .entrada-sala[open] { animation:subirEntrada .21s ease-out }
+  @keyframes subirEntrada { from { transform:translateY(100%) } }
+}

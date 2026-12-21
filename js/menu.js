@@ -1,10 +1,11 @@
-import { frame, button, face } from "./studio.js?v=19.8.0";
-import { figure, modes } from "./figuras.js?v=19.8.0";
-import { cast, encode } from "./portrait.js?v=19.8.0";
+import { frame, button, face } from "./studio.js?v=19.8.1";
+import { figure, modes } from "./figuras.js?v=19.8.1";
+import { cast, encode } from "./portrait.js?v=19.8.1";
 // Menú y accesos compartidos. El catálogo se descarga solo al abrirlo.
-import { el, conSvg } from "./dom.js?v=19.8.0";
-import { ir, regresar } from "./navigation.js?v=19.8.0";
-import { estado, salaGuardada } from "./state.js?v=19.8.0";
+import { el, conSvg } from "./dom.js?v=19.8.1";
+import { ir, regresar } from "./navigation.js?v=19.8.1";
+import { entradaSala } from "./unirse.js?v=19.8.1";
+import { estado, salaGuardada } from "./state.js?v=19.8.1";
 
 const ICONS = {
   pen: '<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/>',
@@ -17,6 +18,7 @@ const ICONS = {
   play: '<path d="M6 4q0-1.4 1.6-.6l13 7.5q1.5 1 0 2l-13 7.5Q6 21 6 20Z" fill="currentColor"/>',
   book: '<path d="M2 4q5-1.4 10 2 6-3 10-2v15q-5-1.4-10 2-5-3.4-10-2ZM12 6v15"/>',
   chev: '<path d="m9 5 7 7-7 7"/>',
+  cambiar: '<path d="M3 8h17l-4-4m5 12H4l4 4"/>',
   cerrar: '<path d="m5 5 14 14M5 19 19 5"/>',
   back: '<path d="M21 12H4M11 5l-7 7 7 7"/>',
   sol: '<circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
@@ -186,10 +188,11 @@ export function opcionesJuego(m, tipo, antes = () => {}) {
     );
   });
 }
-export function accesosSala(desdeCatalogo = false) {
+export function accesosSala(abrir) {
   const crear = button("", () => ir("sala-nueva"), "t");
   crear.append(icon("create"), "Crear sala");
-  const unirse = button("", () => ir("unirse", { desdeCatalogo }), "b");
+  const unirse = button("", () => abrir(), "b");
+  unirse.setAttribute("aria-haspopup", "dialog");
   unirse.append(icon("enter"), "Unirme");
   return el("div", { class: "salas-menu" }, crear, unirse);
 }
@@ -220,17 +223,25 @@ export function pintarMenu(app, datos = {}, contexto) {
     icon("chev"),
   );
   const sala = salaGuardada();
+  const abrir = entradaSala(contexto, () => {
+    if (!salaGuardada()) shell.querySelector(".reingreso")?.remove();
+  });
   shell.append(el("header", {}, jugador, tema, sonido, settings));
   if (!estado.guardadoOk) shell.append(el("small", { role: "alert" }, "El navegador no pudo guardar tu perfil."));
   if (sala)
     shell.append(
       button(
         "Volver a tu sala · " + sala,
-        () => ir("unirse", { codigo: sala, auto: true }, { sinHistorial: true }),
+        () => abrir({ codigo: sala, auto: true }),
         "t reingreso",
       ),
     );
-  shell.append(escena, jugar, accesosSala(), ayuda);
+  shell.append(escena, jugar, accesosSala(abrir), ayuda);
+  if (estado.salaPendiente) {
+    const codigo = estado.salaPendiente;
+    estado.salaPendiente = null;
+    abrir({ codigo });
+  }
 }
 
 export function pintarPronto(
@@ -327,7 +338,7 @@ export function pintarAjustes(app) {
   reflejar();
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
   probar.addEventListener("click", () =>
-    import("./connection-status.js?v=19.8.0").then((m) => m.probarConexion(zona)),
+    import("./connection-status.js?v=19.8.1").then((m) => m.probarConexion(zona)),
   );
   app.append(
     el(

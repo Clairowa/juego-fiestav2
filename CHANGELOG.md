@@ -1,5 +1,9 @@
 # Cambios de Fiesta Party
 
+## 19.8.1 — Entrar y elegir juego en la sala
+- Con **Unirme** escribes el código sin salir de Inicio o Jugar. Si cierras la ventana, conservas la portada, el filtro y la posición del catálogo.
+- En **¿Qué jugamos?** los siete juegos en línea tienen portadas compactas con sus gatitos. Toda la sala ve el juego elegido y el anfitrión puede cambiarlo.
+
 ## 19.8.0 — Un gatito para cada juego
 - Toca **Jugar** y desliza las 12 portadas animadas. Puedes ver todos los juegos o elegir **Un celular** o **En línea**.
 - Abre **Cómo se juega** desde el inicio o el libro del catálogo para consultar reglas, eventos y beneficios. Al volver, conservas el filtro y la portada.

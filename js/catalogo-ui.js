@@ -1,10 +1,11 @@
-import { arte } from "./portada.js?v=19.8.0";
-import { gatito } from "./gatitos.js?v=19.8.0";
-import { el, conSvg } from "./dom.js?v=19.8.0";
-import { cargarModos, seleccionar } from "./catalog.js?v=19.8.0";
-import { ir, regresar } from "./navigation.js?v=19.8.0";
-import { controlesRapidos, marca, icon, accesosSala, opcionesJuego } from "./menu.js?v=19.8.0";
-import { nocheLocal } from "./resumen.js?v=19.8.0";
+import { arte } from "./portada.js?v=19.8.1";
+import { gatito } from "./gatitos.js?v=19.8.1";
+import { el, conSvg } from "./dom.js?v=19.8.1";
+import { cargarModos, seleccionar } from "./catalog.js?v=19.8.1";
+import { ir, regresar } from "./navigation.js?v=19.8.1";
+import { entradaSala } from "./unirse.js?v=19.8.1";
+import { controlesRapidos, marca, icon, accesosSala, opcionesJuego } from "./menu.js?v=19.8.1";
+import { nocheLocal } from "./resumen.js?v=19.8.1";
 
 const clave = "fiesta-favoritos";
 const favoritos = new Set();
@@ -219,7 +220,7 @@ export async function pintarCatalogo(app, datos = {}, contexto) {
   const grid = el("div", { class: "cat-grid" });
   const portadaActual = el("div");
   const aviso = el("div", { class: "cat-activo" });
-  const pie = accesosSala(true);
+  const pie = accesosSala(entradaSala(contexto));
   pie.addEventListener("click", guardar, true);
   raiz.append(contenido, pie);
   contenido.append(portadaActual, tabs, aviso);
