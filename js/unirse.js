@@ -1,7 +1,7 @@
 // El formulario vive sobre el menú o el catálogo. Firebase solo se pide al confirmar.
-import { el } from "./dom.js?v=19.8.1";
-import { normalizarCodigo } from "./codigo-sala.js?v=19.8.1";
-import { ir, panelDePantalla } from "./navigation.js?v=19.8.1";
+import { el } from "./dom.js?v=19.9.0";
+import { normalizarCodigo } from "./codigo-sala.js?v=19.9.0";
+import { ir, panelDePantalla } from "./navigation.js?v=19.9.0";
 
 export function entradaSala(contexto, alCerrar) {
   return panelDePantalla(contexto, (cerrar, { codigo = "", auto = false } = {}) => {
@@ -49,7 +49,7 @@ export function entradaSala(contexto, alCerrar) {
       entrar.firstChild.data = "Entrando…";
       let mensaje;
       try {
-        const { entrarConCodigo } = await import("./lobby.js?v=19.8.1");
+        const { entrarConCodigo } = await import("./lobby.js?v=19.9.0");
         if (!vigente()) return;
         mensaje = await entrarConCodigo(entrada.value, vigente);
       } catch {

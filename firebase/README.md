@@ -2,6 +2,10 @@
 
 **Para actualizar las reglas en la consola solo necesitas [database.rules.json](database.rules.json).** El resto de esta carpeta sirve para administrar, probar y medir. Subirla a GitHub no despliega cambios en Firebase.
 
+Desde 19.9.0, publica las reglas con `rooms/$code/intentosDibujo` para activar el chat de **Dibuja y adivina**. Empieza una partida nueva después de publicar. Con las reglas anteriores la sala sigue usando el modo por voz.
+
+Cada participante conectado que adivina escribe un intento de hasta 40 caracteres en su propio espacio. Las reglas comprueban la partida, el dibujante, la hora del servidor y la vigencia del dibujo. El anfitrión de confianza procesa los intentos y los retira al actualizar la mesa. Solo comparte los últimos cinco mensajes del turno y sustituye las respuestas acertadas por los puntos. La galería conserva los dibujos sin el chat.
+
 En 19.7.0, publica las reglas de `hazanas` para compartir a quién va dirigida cada carta de Juego sucio. El nuevo formato incluye el código asignado y el identificador de otro jugador conectado. Las reglas anteriores permiten anunciar solo la carta y elegir en voz alta.
 
 Para compartir gestos en la sala de espera desde la versión 17.1.0, publica las reglas con el bloque `gestosSala`. Cada participante conectado puede enviar su propio gesto una vez por segundo mientras espera. Sin ese permiso, el gesto solo se ve en su dispositivo.

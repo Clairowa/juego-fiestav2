@@ -1,5 +1,10 @@
 # Cambios de Fiesta Party
 
+## 19.9.0 — Adivina en el chat
+- **Dibuja y adivina** valida tus respuestas, reparte puntos por orden de acierto y acorta el reloj. El chat requiere las [reglas actualizadas de Firebase](firebase/README.md).
+- Seis juegos explican sus variantes con tarjetas ilustradas antes de empezar.
+- El **sonido de espera** acompaña las pausas. Puedes apagarlo en Ajustes y conservar los demás efectos.
+
 ## 19.8.1 — Entrar y elegir juego en la sala
 - Con **Unirme** escribes el código sin salir de Inicio o Jugar. Si cierras la ventana, conservas la portada, el filtro y la posición del catálogo.
 - En **¿Qué jugamos?** los siete juegos en línea tienen portadas compactas con sus gatitos. Toda la sala ve el juego elegido y el anfitrión puede cambiarlo.

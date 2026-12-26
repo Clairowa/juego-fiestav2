@@ -88,6 +88,18 @@
             }
           }
         },
+        "intentosDibujo": {
+          ".read": "auth != null && data.parent().child('meta/host').val() === auth.uid",
+          ".write": "auth != null && !newData.exists() && data.parent().child('meta/host').val() === auth.uid",
+          "$uid": {
+            ".write": "auth != null && !newData.exists() && root.child('rooms/' + $code + '/meta/host').val() === auth.uid || auth != null && auth.uid === $uid && !data.exists() && newData.exists() && root.child('rooms/' + $code + '/players/' + auth.uid + '/online').val() === true && root.child('rooms/' + $code + '/meta/state').val() === 'question' && root.child('rooms/' + $code + '/meta/game').val() === 'dibuja-y-adivina' && root.child('rooms/' + $code + '/mesa/turn').val() !== auth.uid && root.child('rooms/' + $code + '/mesa/dibujo/fin').val() > now",
+            ".validate": "newData.hasChildren(['inicio','texto','at'])",
+            "inicio": { ".validate": "newData.isNumber() && newData.val() === root.child('rooms/' + $code + '/mesa/dibujo/inicio').val()" },
+            "texto": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+            "at": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        },
         "mesa": {
           ".read": "auth != null && data.parent().child('meta/host').val() === auth.uid",
           ".write": "auth != null && data.parent().child('meta/host').val() === auth.uid",

@@ -1,19 +1,20 @@
-import { resumenNoche } from "./noche.js?v=19.8.1";
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=19.8.1";
-import { podioVivo } from "./podio.js?v=19.8.1";
-import { compartir, podio } from "./resumen.js?v=19.8.1";
-import { cargarEventos } from "./dinamica.js?v=19.8.1";
-import { prepararEventos } from "./eventos-mesa.js?v=19.8.1";
-import { insignia, cartelEvento } from "./insignias.js?v=19.8.1";
-import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=19.8.1";
-import { cicloPartida, alarma } from "./ciclo.js?v=19.8.1";
-import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=19.8.1";
-import { el, conSvg } from "./dom.js?v=19.8.1";
-import { svg } from "./characters.js?v=19.8.1";
-import { ir, regresar } from "./navigation.js?v=19.8.1";
-import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=19.8.1";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=19.8.1";
-import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=19.8.1";
+import { variantes, selectorVariantes } from "./variantes.js?v=19.9.0";
+import { resumenNoche } from "./noche.js?v=19.9.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=19.9.0";
+import { podioVivo } from "./podio.js?v=19.9.0";
+import { compartir, podio } from "./resumen.js?v=19.9.0";
+import { cargarEventos } from "./dinamica.js?v=19.9.0";
+import { prepararEventos } from "./eventos-mesa.js?v=19.9.0";
+import { insignia, cartelEvento } from "./insignias.js?v=19.9.0";
+import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=19.9.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=19.9.0";
+import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=19.9.0";
+import { el, conSvg } from "./dom.js?v=19.9.0";
+import { svg } from "./characters.js?v=19.9.0";
+import { ir, regresar } from "./navigation.js?v=19.9.0";
+import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=19.9.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=19.9.0";
+import { opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=19.9.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -77,7 +78,7 @@ export function interfaz(
   box.classList.add("mesa-fiesta");
   app.replaceChildren(box);
   const reloj = alarma(ahora);
-  let dibujo, quitarGesto;
+  let dibujo, actualizarChat, ajustarReloj, quitarGesto;
   let actual,
     abierto = false;
   const esconder = () => {
@@ -97,12 +98,19 @@ export function interfaz(
   });
   function render(v, apertura = false) {
     if (!contexto.vigente()) return;
-    if (dibujo && v.fase==="dibujar" && actual.clock===v.clock && !document.hidden) {
+    window.fiestaSound?.esperar?.(!v.fin && (local
+      ? ["listo", "prepara", "debate"].includes(v.fase)
+      : !v.actor && (!v.chat || !!v.chat.mio)));
+    if (dibujo && actual?.fase === "dibujar" && v.fase === "dibujar" && actual.turn === v.turn &&
+        actual.chat?.inicio === v.chat?.inicio && !(document.hidden && v.actor)) {
+      if (v.clock !== actual.clock) ajustarReloj?.(v.clock);
+      if (v.chat?.aciertos.length) box.querySelector(".mesa-acciones .btn")?.remove();
+      actualizarChat?.(v);
       actual=v;
       dibujo.actualizar(v);
       return;
     }
-    dibujo=null;
+    dibujo = actualizarChat = ajustarReloj = null;
     quitarGesto?.();
     reloj.parar();
     if (
@@ -194,6 +202,12 @@ export function interfaz(
       }
     };
     box.replaceChildren(top);
+    const opcionesInicio = variantes(modo.id, v);
+    if (opcionesInicio) {
+      selectorVariantes(box, modo, v, opcionesInicio, pulsar);
+      box.append(aviso);
+      return;
+    }
     if (modo.id === "el-impostor" && v.fase === "rol" && v.actor) {
       const rol = rolSecreto(v, () => pulsar(0));
       window.addEventListener("blur", rol.ocultar);
@@ -329,11 +343,15 @@ export function interfaz(
       }).catch(() => {}); // Un extra opcional nunca bloquea el turno.
     }
     if (v.clock) {
-      mostrarTiempo(tarjeta, v, reloj, ahora);
+      ajustarReloj = mostrarTiempo(tarjeta, v, reloj, ahora);
       top.querySelector("strong").replaceWith(tarjeta.querySelector(".tiempo-turno"));
     }
     box.append(tarjeta);
     if (v.trazos || v.galeria) dibujo=juego.lienzo(tarjeta,v,enviar);
+    if (v.chat) actualizarChat = juego.chatDibujo(box, v, enviar);
+    if (v.reparto?.length) box.append(el("ol", {class:"premios-dibujo"},
+      ...v.reparto.map(({nombre,puntos}, i) => el("li", {}, el("b", {}, (i+1)+"º"),
+        el("strong",{},nombre), el("span",{},"+"+puntos)))));
     const tablero = v.panel && (previo ? actualizarTablero(previo,v) : marcador(v, personajes, local));
     if (tablero && v.fase !== "bomba" && !v.clock) box.append(tablero);
     if (campo) {
@@ -346,6 +364,7 @@ export function interfaz(
     if (!v.actor && !v.fin && v.turn !== null && v.fase !== "dibujar")
       box.append(el("p", {}, "Esperando a " + v.name + "…"));
     v.buttons?.forEach((label,a)=>{
+      if (!label) return;
       if (v.fase === "dibujar") {
         if (a === 3) return;
         if (a === 2) {
@@ -413,7 +432,7 @@ export async function localMesa(
   contexto,
   seleccion,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=19.8.1")).default;
+  const j = (await import("../" + modo.modulo + "?v=19.9.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

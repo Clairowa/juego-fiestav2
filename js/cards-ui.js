@@ -1,23 +1,23 @@
-import { resumenNoche } from "./noche.js?v=19.8.1";
-import { podioVivo } from "./podio.js?v=19.8.1";
-import { compartir } from "./resumen.js?v=19.8.1";
-import { barraSocial } from "./social.js?v=19.8.1";
-import { gestoCartas } from "./figuras.js?v=19.8.1";
-import { retrato } from "./marcador.js?v=19.8.1";
-import { el } from "./dom.js?v=19.8.1";
-import { desdeSala } from "./characters.js?v=19.8.1";
-import { ir } from "./navigation.js?v=19.8.1";
-import { olvidarSala } from "./state.js?v=19.8.1";
-import * as S from "./rooms.js?v=19.8.1";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=19.8.1";
-import { crearPantallaActiva } from "./wake-lock.js?v=19.8.1";
+import { resumenNoche } from "./noche.js?v=19.9.0";
+import { podioVivo } from "./podio.js?v=19.9.0";
+import { compartir } from "./resumen.js?v=19.9.0";
+import { barraSocial } from "./social.js?v=19.9.0";
+import { gestoCartas } from "./figuras.js?v=19.9.0";
+import { retrato } from "./marcador.js?v=19.9.0";
+import { el } from "./dom.js?v=19.9.0";
+import { desdeSala } from "./characters.js?v=19.9.0";
+import { ir } from "./navigation.js?v=19.9.0";
+import { olvidarSala } from "./state.js?v=19.9.0";
+import * as S from "./rooms.js?v=19.9.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=19.9.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=19.9.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
-import { alarma } from "./ciclo.js?v=19.8.1";
-import { sonidoCartas, guiaMano } from "./cards-protocol.js?v=19.8.1";
-import { resultadoShot } from "./shot.js?v=19.8.1";
-import { cargarEventos, eventoCartas } from "./dinamica.js?v=19.8.1";
-import { cartelEvento } from "./insignias.js?v=19.8.1";
-import { colores, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=19.8.1";
+import { alarma } from "./ciclo.js?v=19.9.0";
+import { sonidoCartas, guiaMano } from "./cards-protocol.js?v=19.9.0";
+import { resultadoShot } from "./shot.js?v=19.9.0";
+import { cargarEventos, eventoCartas } from "./dinamica.js?v=19.9.0";
+import { cartelEvento } from "./insignias.js?v=19.9.0";
+import { colores, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=19.9.0";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -98,6 +98,7 @@ export function pintarCards(app, { codigo }, ctx) {
   function pintar(v) {
     if (!ctx.vigente()) return;
     const {p,room,me,cards} = v;
+    window.fiestaSound?.esperar?.(p.top && me >= 0 && p.phase === "play" && p.turn !== me);
     const volver = () => reiniciarCards(codigo).catch(error);
     if (!p.top || me < 0) {
       reloj.parar();

@@ -454,13 +454,15 @@
         "pasos": [
           "Elige en secreto una de tres palabras.",
           "Dibuja sin usar letras ni números.",
-          "Marca el primer acierto o pasa. Al final verán la galería."
+          "Escriban sus respuestas en el chat. Se ven los intentos fallidos. Los aciertos muestran el nombre y los puntos.",
+          "El turno termina cuando todos aciertan o se acaba el tiempo. Al final verán la galería."
         ],
         "reglas": [
-          "Cada persona dibuja una vez. Quien dibuja suma 3, 2 o 1 punto según el tramo de 20 segundos.",
-          "A los 20 y 40 segundos aparecen pistas. Pasar vale cero. Gana el mayor puntaje."
+          "Cada persona dibuja una vez. Hasta 6 jugadores, el primer acierto vale 5 puntos. Con 7 o más, vale el tamaño del grupo menos uno. Cada puesto siguiente vale un punto menos.",
+          "Cada acierto resta 5 s al reloj. Si quedan entre 5 y 10 s, baja a 5. Si quedan menos, sigue igual. Hay pistas cuando quedan 40 y 20 s.",
+          "El dibujante suma 3, 2 o 1 punto según en qué tramo de 20 s llegue el primer acierto. Puede pasar antes de que alguien acierte. Gana el mayor puntaje."
         ],
-        "online": "Los trazos se comparten al levantar el dedo. Adivinen en voz alta o por llamada."
+        "online": "Los trazos se comparten al levantar el dedo. El juego acepta respuestas sin tildes y distingue la ñ. Si la sala indica «Partida por voz», el dibujante marca el acierto."
       },
       "mesa": true,
       "min": 2,

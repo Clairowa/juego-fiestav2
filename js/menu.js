@@ -1,11 +1,11 @@
-import { frame, button, face } from "./studio.js?v=19.8.1";
-import { figure, modes } from "./figuras.js?v=19.8.1";
-import { cast, encode } from "./portrait.js?v=19.8.1";
+import { frame, button, face } from "./studio.js?v=19.9.0";
+import { figure, modes } from "./figuras.js?v=19.9.0";
+import { cast, encode } from "./portrait.js?v=19.9.0";
 // Menú y accesos compartidos. El catálogo se descarga solo al abrirlo.
-import { el, conSvg } from "./dom.js?v=19.8.1";
-import { ir, regresar } from "./navigation.js?v=19.8.1";
-import { entradaSala } from "./unirse.js?v=19.8.1";
-import { estado, salaGuardada } from "./state.js?v=19.8.1";
+import { el, conSvg } from "./dom.js?v=19.9.0";
+import { ir, regresar } from "./navigation.js?v=19.9.0";
+import { entradaSala } from "./unirse.js?v=19.9.0";
+import { estado, salaGuardada } from "./state.js?v=19.9.0";
 
 const ICONS = {
   pen: '<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/>',
@@ -306,6 +306,7 @@ export function pintarAjustes(app) {
   const zona = el("div", { class: "zona-conexion" });
   const audio = window.fiestaSound;
   const sonido = el("button", { type: "button", class: "sonido-control" });
+  const espera = el("button", { type:"button", class:"sonido-control", "aria-label":"Sonido de espera" });
   const muestra = el("button", { type: "button", class: "escuchar" }, "Probar efecto");
   const valor = el("output", { for: "volumen" });
   const volumen = el("input", {
@@ -320,9 +321,16 @@ export function pintarAjustes(app) {
     const activo = !!audio?.enabled();
     sonido.setAttribute("aria-pressed", String(activo));
     sonido.replaceChildren(icon(activo ? "sound-on" : "sound-off"), activo ? "Activado" : "Silenciado");
+    const fondo = !!audio?.ambiente();
+    espera.textContent = fondo ? "Activado" : "Desactivado";
+    espera.setAttribute("aria-pressed", String(fondo));
     volumen.disabled = muestra.disabled = !activo;
     valor.textContent = volumen.value + " %";
   }
+  espera.onclick = () => {
+    audio?.alternarAmbiente();
+    reflejar();
+  };
   sonido.onclick = () => {
     audio?.toggle();
     reflejar();
@@ -338,7 +346,7 @@ export function pintarAjustes(app) {
   reflejar();
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
   probar.addEventListener("click", () =>
-    import("./connection-status.js?v=19.8.1").then((m) => m.probarConexion(zona)),
+    import("./connection-status.js?v=19.9.0").then((m) => m.probarConexion(zona)),
   );
   app.append(
     el(
@@ -359,6 +367,8 @@ export function pintarAjustes(app) {
         el("label", { for: "volumen" }, "Volumen de efectos", valor),
         volumen,
         muestra,
+        el("div", { class:"ajuste-espera" }, el("strong", {}, "Sonido de espera"), espera),
+        el("p", {}, "Con el sonido activo, escucharás notas suaves mientras esperas tu turno."),
       ),
       el(
         "details",

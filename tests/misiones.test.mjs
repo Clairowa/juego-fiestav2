@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { destinatarios, publicarCarta } from "../js/misiones.js?v=19.8.1";
-import { cargarCartas, leer, repartir, planDePartida, repartoLocal } from "../js/sorteo.js?v=19.8.1";
+import { destinatarios, publicarCarta } from "../js/misiones.js?v=19.9.0";
+import { cargarCartas, leer, repartir, planDePartida, repartoLocal } from "../js/sorteo.js?v=19.9.0";
 const datos = JSON.parse(readFileSync("data/content/ruleta.json", "utf8"));
 test("Sin sorteo en la primera ronda y una sola carta en parejas", () => {
   assert.deepEqual(repartir(["a", "b"], 1), { a: {}, b: {} });

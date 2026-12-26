@@ -1,21 +1,21 @@
 // La preparación y la entrada a la sala se comparten con los juegos de mesa.
 // Las preguntas cargan su propia interfaz solo al confirmar la partida.
-import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=19.8.1";
-import { el } from "./dom.js?v=19.8.1";
-import { ir, alSalir, regresar } from "./navigation.js?v=19.8.1";
-import { estado, olvidarSala } from "./state.js?v=19.8.1";
-import { cargarModos } from "./catalog.js?v=19.8.1";
-import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=19.8.1";
-import { grupoLocal } from "./players.js?v=19.8.1";
-import { crearTransporteLocal } from "./transport-local.js?v=19.8.1";
-import { explicarError } from "./connection-status.js?v=19.8.1";
-import { avisoConsulta } from "./consulta.js?v=19.8.1";
-import * as E from "./game-engine.js?v=19.8.1";
+import { atajosRondas, cargarAjustes, opciones, selectorAjustes, confirmarGrupo } from "./ajustes-partida.js?v=19.9.0";
+import { el } from "./dom.js?v=19.9.0";
+import { ir, alSalir, regresar } from "./navigation.js?v=19.9.0";
+import { estado, olvidarSala } from "./state.js?v=19.9.0";
+import { cargarModos } from "./catalog.js?v=19.9.0";
+import { cargarContenido, mazoPartida, iniciarConMazo, capacidad } from "./content-manager.js?v=19.9.0";
+import { grupoLocal } from "./players.js?v=19.9.0";
+import { crearTransporteLocal } from "./transport-local.js?v=19.9.0";
+import { explicarError } from "./connection-status.js?v=19.9.0";
+import { avisoConsulta } from "./consulta.js?v=19.9.0";
+import * as E from "./game-engine.js?v=19.9.0";
 
 async function cargarJuego(modo) {
   const [{ default: juego }, { montar }] = await Promise.all([
-    import(`../${modo.modulo}?v=19.8.1`),
-    import("./partida-ui.js?v=19.8.1"),
+    import(`../${modo.modulo}?v=19.9.0`),
+    import("./partida-ui.js?v=19.9.0"),
   ]);
   return { juego, montar };
 }
@@ -46,7 +46,7 @@ export async function pintarPartidaAjustes(app, { modo: modoId, desdeGuia, desca
     }
     grupo = participantes.grupo;
     [todos, ajustes] = await Promise.all([cargarContenido(modo), cargarAjustes()]);
-    if(modo.mesa)return await (await import("./mesa-ui.js?v=19.8.1")).localMesa(app,modo,grupo,todos,ajustes,contexto,desdeGuia ? seleccion : null);
+    if(modo.mesa)return await (await import("./mesa-ui.js?v=19.9.0")).localMesa(app,modo,grupo,todos,ajustes,contexto,desdeGuia ? seleccion : null);
     utiles = mazoPartida(todos, { ...actual, jugadores: grupo.length, modalidad: "local" });
   } catch (err) { console.error("[Fiesta Party] Contenido:", err); caja.append(el("h1", {}, "No se pudo cargar el juego"), el("p", { role: "alert" }, err.message)); return; }
 
@@ -114,14 +114,14 @@ export async function pintarPartidaOnline(app, { codigo } = {}, contexto = { vig
   app.append(carga);
   try {
     let T, S;
-    try { [T, S] = await Promise.all([import("./transport-online.js?v=19.8.1"), import("./rooms.js?v=19.8.1")]); }
+    try { [T, S] = await Promise.all([import("./transport-online.js?v=19.9.0"), import("./rooms.js?v=19.9.0")]); }
     catch (err) { throw Object.assign(new Error("firebase"), { code: "no-carga-firebase", detail: err && err.message }); }
     const meta = await T.leerMeta(codigo);
     if (!contexto.vigente()) return;
     if (!meta) { carga.remove(); return tarjetaError(app, "La sala se cerró", "Ya no existe esa sala.", "Volver al menú", () => ir("menu")); }
     const modo = (await cargarModos()).find(m => m.id === meta.game);
     if (!modo) { carga.remove(); return tarjetaError(app, "Falta elegir el modo", "El anfitrión todavía no eligió a qué jugar.", "Volver a la sala", () => ir("lobby", { codigo })); }
-    if(modo.mesa)return await (await import("./mesa-online.js?v=19.8.1")).jugarMesa(app,codigo,modo,contexto,meta.created);
+    if(modo.mesa)return await (await import("./mesa-online.js?v=19.9.0")).jugarMesa(app,codigo,modo,contexto,meta.created);
     const [items, { juego, montar }] = await Promise.all([cargarContenido(modo), cargarJuego(modo)]);
     if (!contexto.vigente()) return;
     const transporte = await T.crearTransporteOnline(codigo, { items, juego });

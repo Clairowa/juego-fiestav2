@@ -1,8 +1,8 @@
 // Las mismas mascotas del catálogo, en tarjetas pequeñas para la mesa en línea.
-import { el, conSvg } from "./dom.js?v=19.8.1";
-import { gatito } from "./gatitos.js?v=19.8.1";
-import { avisoGrupo, maxGrupo } from "./portada.js?v=19.8.1";
-import { icon } from "./menu.js?v=19.8.1";
+import { el, conSvg } from "./dom.js?v=19.9.0";
+import { gatito } from "./gatitos.js?v=19.9.0";
+import { avisoGrupo, maxGrupo } from "./portada.js?v=19.9.0";
+import { icon } from "./menu.js?v=19.9.0";
 
 function cartel(m, n, accion, activo) {
   const exceso = n > maxGrupo(m);

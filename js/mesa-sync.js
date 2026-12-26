@@ -1,4 +1,4 @@
-import { pantalla } from "./mesa.js?v=19.8.1";
+import { pantalla } from "./mesa.js?v=19.9.0";
 
 // La base privada permite recuperar el mazo y los dibujos al cambiar de anfitrión.
 // Un trazo nuevo nunca necesita reenviar los cuadros de los turnos anteriores.
@@ -10,6 +10,9 @@ export function paquete(j, s, previo) {
       previo.motor?.includes('"galeria":')))) {
     cambios.base = JSON.stringify({ deck, ids, names, galeria });
   }
+  if (s.chat && (previo?.dibujo?.inicio !== s.chat.inicio || previo.dibujo.fin !== s.end))
+    cambios.dibujo = { inicio: s.chat.inicio, fin: s.end };
+  else if (!s.chat && previo?.dibujo) cambios.dibujo = null;
   if (previo?.turn !== ids[s.i]) cambios.turn = ids[s.i];
   if (previo?.pedido) cambios.pedido = null;
   if (previo?.errores) cambios.errores = null;

@@ -159,3 +159,41 @@ test("Consulta de 5 s: veto anónimo, participación única y cierre solo sin ve
   await escribir("rooms/TEST/"+path+"/marcas/ana",null);
   assert.equal(await solicitar("ana",path+"/marcas/ana","PUT",true),401);
 });
+
+test("Dibujo acepta una respuesta por buzón, solo durante el turno y en privado", async () => {
+  await pedir(".settings/rules.json", {method:"PUT", body:readFileSync(new URL("./database.rules.json",import.meta.url))});
+  const inicio = Date.now()-10;
+  const jugador = {online:true,joinedAt:inicio};
+  await escribir("rooms/TEST", {
+    meta:{...meta,game:"dibuja-y-adivina",state:"question"},
+    players:{ana:jugador, leo:jugador, sol:jugador, noel:{...jugador,online:false}},
+    mesa:{turn:"ana",dibujo:{inicio,fin:inicio+60000}}
+  });
+  const respuesta = {inicio, at:{".sv":"timestamp"}, texto:"un barco"};
+  const ruta = "intentosDibujo";
+  const enviar = (uid, texto=respuesta) => solicitar(uid,ruta+"/"+uid,"PUT",texto);
+  assert.equal(await enviar("ana"),401);
+  assert.equal(await enviar("otro"),401);
+  assert.equal(await enviar("noel"),401);
+  assert.equal(await solicitar("sol",ruta+"/leo","PUT",respuesta),401);
+  for (const dato of [{inicio:0},{at:0},{texto:""},{texto:"x".repeat(41)},{puntos:5}]) {
+    assert.equal(await enviar("leo",{...respuesta,...dato}),401);
+  }
+  assert.equal(await enviar("leo"),200);
+  assert.equal(await enviar("sol"),200);
+  assert.equal(await enviar("leo"),401);
+  assert.equal(await solicitar("leo",ruta+"/sol"),401);
+  assert.equal(await solicitar("ana",ruta),200);
+  assert.equal(await solicitar("sol",ruta+"/leo","DELETE"),401);
+  assert.equal(await solicitar("ana",ruta+"/leo","DELETE"),200);
+  assert.equal(await solicitar("leo","mesa/dibujo/fin","PUT",inicio+999999),401);
+  await escribir("rooms/TEST/mesa/dibujo/fin",inicio);
+  assert.equal(await enviar("leo"),401);
+  await escribir("rooms/TEST/mesa/dibujo/fin",inicio+60000);
+  await escribir("rooms/TEST/meta/game","cuanto-me-conoces");
+  assert.equal(await enviar("leo"),401);
+  await escribir("rooms/TEST/meta/game","dibuja-y-adivina");
+  await escribir("rooms/TEST/meta/state","lobby");
+  assert.equal(await enviar("leo"),401);
+  assert.equal(await solicitar("ana",ruta,"DELETE"),200);
+});

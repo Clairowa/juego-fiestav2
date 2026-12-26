@@ -29,10 +29,21 @@ Si pierdes conexión durante una votación, puedes volver y responder mientras s
 | ¿Cuánto me conoces? | 2–15 | Preguntas (2–15) o ¿De quién es? (3–15). Adivina una elección o la autoría de una respuesta. Pasar es voluntario. |
 | Palabra prohibida | 4–14 | Dos turnos de 45 segundos por equipo con cinco prohibidas y dos pases. Quien explica registra los aciertos y las infracciones. |
 | Charadas | 2–15 | Actúa sin hablar durante 30, 60 o 90 segundos. Un punto por acierto. Desde cuatro personas se puede jugar en dos equipos con el mismo número de turnos. |
-| Dibuja y adivina | 2–15 | Elige una de tres palabras. El grupo adivina por voz y quien dibuja marca el acierto. Cada 20 segundos aparece una pista y el premio baja de 3 a 2 y luego a 1. Máximo 80 trazos por dibujo. |
+| Dibuja y adivina | 2–15 | Elige una de tres palabras y dibújala sin letras ni números. Los demás escriben en el chat y el juego valida las respuestas. Máximo 80 trazos por dibujo. |
 | ¿Quién soy? | 2–15 | Una identidad por persona, al azar o escrita por otra. Tienes 60 segundos para adivinar con preguntas de sí o no. Un acierto vale un punto. |
 
-El impostor, Bomba de palabras, Palabra prohibida, Charadas y ¿Quién soy? se juegan en un solo celular. ¿Cuánto me conoces? y Dibuja y adivina son exclusivos en línea. Para habilitarlos incorpora el bloque `mesa` de `firebase/database.rules.json` dentro de `rooms/$code`. El lobby comprueba el permiso. El anfitrión coordina el estado completo y es de confianza. Cada invitado solo lee su pantalla. El relevo del anfitrión transfiere también esa responsabilidad. Si falta alguien en un turno privado, puede volver a la misma sala desde su navegador. Se conserva el turno. El reloj de los juegos cronometrados sigue corriendo.
+### Puntos y tiempo de Dibuja y adivina
+
+- Cada jugador dibuja una vez. El resto puede enviar varios intentos. Se ignoran mayúsculas, tildes, artículos iniciales y signos de puntuación. La ñ y la n son distintas.
+- El chat muestra los cinco últimos intentos. Si aciertas, los demás ven tu nombre y tus puntos. Solo puedes puntuar una vez por dibujo.
+- El primer acierto vale 5 puntos en grupos de hasta 6 personas. En grupos más grandes vale el número de jugadores menos uno. Cada puesto siguiente vale un punto menos. Con 8 jugadores los premios van de 7 a 1. Cuenta el orden de llegada al servidor.
+- El dibujante recibe un único premio por el primer acierto. Son 3 puntos antes de los 20 s, 2 antes de los 40 s y 1 después. Puede pasar sin puntos antes del primer acierto.
+- El reloj empieza en 60 s y pierde 5 s por acierto. Si quedan entre 5 y 10 s, baja a 5. Si quedan menos, sigue igual. Aparecen pistas a los 40 y 20 s restantes. El turno acaba al acertar todos o al agotarse el tiempo.
+- En salas con reglas anteriores aparece «Partida por voz». Allí el dibujante marca el primer acierto del grupo y solo él puntúa.
+
+### Modalidades y salas
+
+El impostor, Bomba de palabras, Palabra prohibida, Charadas y ¿Quién soy? se juegan en un solo celular. ¿Cuánto me conoces? y Dibuja y adivina son exclusivos en línea. Para habilitarlos incorpora los bloques `mesa` e `intentosDibujo` de `firebase/database.rules.json` dentro de `rooms/$code`. El lobby comprueba el permiso. El anfitrión coordina el estado completo y es de confianza. Cada invitado solo lee su pantalla. El relevo del anfitrión transfiere también esa responsabilidad. Si falta alguien en un turno privado, puede volver a la misma sala desde su navegador. Se conserva el turno. El reloj de los juegos cronometrados sigue corriendo.
 
 En **Preguntas**, todos protagonizan una vez. Cada acierto suma un punto. Si el protagonista pasa, nadie puntúa. En línea elige en su dispositivo y confirma la revelación tras las predicciones. Si recarga antes de revelar, pasa esa pregunta.
 
@@ -65,7 +76,7 @@ Los niveles se juegan por separado. En Verdad o reto, cada nivel tiene 90 verdad
 - Los eventos dependen de los resultados, las rachas y las coincidencias en los doce juegos. No se repiten y pueden no aparecer. Fiesta Cards sortea sus sorpresas al final a partir del descarte y los recuentos públicos.
 - En Yo nunca nunca y A o B, con cuatro o más personas, puede aparecer una encuesta para revelar nombres. Solo se muestran si todos aceptan, incluida la persona implicada. Hay cinco segundos en línea y cinco por persona en un solo celular. Dejar pasar el tiempo protege el secreto. En un solo celular también puedes tocar **Omitir encuesta** mientras votas para cerrarla sin revelar nombres.
 
-- El botón de sonido del inicio activa efectos de cartas, votos, resultados y cuenta atrás. En **Ajustes** puedes probar un efecto y ajustar su volumen. El dispositivo recuerda el nivel aunque silencies el juego.
+- El botón de sonido del inicio activa efectos de cartas, votos, resultados y cuenta atrás. En **Ajustes** puedes probar un efecto y ajustar su volumen. El dispositivo recuerda el nivel aunque silencies el juego. Puedes apagar **Sonido de espera** por separado para conservar solo los efectos.
 - En los cuatro juegos de preguntas con al menos dos rondas hay un 40 % de probabilidad de activar Juego sucio para la partida completa. Si se activa, la primera carta llega en la ronda 2 o 3. Con dos rondas llega en la segunda y con una no hay cartas. Una ronda de Verdad o reto incluye un turno por participante. Hay dos destinatarios desde seis personas y uno en grupos más pequeños. El reparto alterna jugadores hasta dar una oportunidad a todos.
 - Guarda la carta o elige a otro jugador y confirma para usarla una vez. Las cartas comunes (60 %), épicas (30 %) y legendarias (10 %) duran hasta dos, tres y cuatro rondas incluida la actual. El grupo ve los retratos y la consigna en una pausa. Se puede pasar sin penalización. Los acuerdos son sociales y no modifican votos ni puntos. En `data/content/ruleta.json`, `retos` contiene las cartas y `poderes` los beneficios de eventos. Fiesta Cards queda aparte.
 - En un solo celular, el buzón muestra una pantalla de entrega antes de cada mensaje. Si vuelves a la partida con Atrás y Adelante, se conservan el reparto y las cartas jugadas. Una revancha empieza con un reparto nuevo.

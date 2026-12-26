@@ -1,29 +1,29 @@
 // El perfil y el menú se abren sin descargar los juegos ni Firebase.
-import { el } from "./dom.js?v=19.8.1";
-import { normalizar } from "./characters.js?v=19.8.1";
-import { cargarPerfil, guardarPerfil, estado } from "./state.js?v=19.8.1";
-import { registrar, ir, regresar } from "./navigation.js?v=19.8.1";
-import { studio as pintarPerfil } from "./studio.js?v=19.8.1";
-import { pintarMenu, pintarPronto, pintarAjustes } from "./menu.js?v=19.8.1";
+import { el } from "./dom.js?v=19.9.0";
+import { normalizar } from "./characters.js?v=19.9.0";
+import { cargarPerfil, guardarPerfil, estado } from "./state.js?v=19.9.0";
+import { registrar, ir, regresar } from "./navigation.js?v=19.9.0";
+import { studio as pintarPerfil } from "./studio.js?v=19.9.0";
+import { pintarMenu, pintarPronto, pintarAjustes } from "./menu.js?v=19.9.0";
 
 registrar("perfil", pintarPerfil);
 registrar("menu", pintarMenu);
-const pintarGuiaModos = perezosa("./guia-modos.js?v=19.8.1", "pintarGuiaModos", { css: ["css/guia.css?v=19.8.1","css/catalogo.css?v=19.8.1"] });
-const pintarCatalogo = perezosa("./catalogo-ui.js?v=19.8.1", "pintarCatalogo", { css:"css/catalogo.css?v=19.8.1" });
+const pintarGuiaModos = perezosa("./guia-modos.js?v=19.9.0", "pintarGuiaModos", { css: ["css/guia.css?v=19.9.0","css/catalogo.css?v=19.9.0"] });
+const pintarCatalogo = perezosa("./catalogo-ui.js?v=19.9.0", "pintarCatalogo", { css:"css/catalogo.css?v=19.9.0" });
 registrar("catalogo", (app, datos, contexto) => datos.consulta ? pintarGuiaModos(app, datos, contexto) : pintarCatalogo(app, datos, contexto));
 registrar("pronto", pintarPronto);
 registrar("ajustes", pintarAjustes);
-registrar("local-jugadores", perezosa("./local-ui.js?v=19.8.1", "pintarLocalJugadores"));
-registrar("local-partida", perezosa("./local-ui.js?v=19.8.1", "pintarLocalPartida"));
-const partidaCSS = "css/partida.css?v=19.8.1";
-const pintarNoche = perezosa("./noche.js?v=19.8.1", "pintarNocheLocal", {css:partidaCSS});
+registrar("local-jugadores", perezosa("./local-ui.js?v=19.9.0", "pintarLocalJugadores"));
+registrar("local-partida", perezosa("./local-ui.js?v=19.9.0", "pintarLocalPartida"));
+const partidaCSS = "css/partida.css?v=19.9.0";
+const pintarNoche = perezosa("./noche.js?v=19.9.0", "pintarNocheLocal", {css:partidaCSS});
 registrar("noche-local", (app, datos, contexto) => pintarNoche(app, {
   volver: () => regresar("catalogo", { modalidad:"local", origen:"menu" })
 }, contexto));
-const estilosPartida = ["css/vivos.css?v=19.8.1", partidaCSS];
-registrar("partida-ajustes", perezosa("./partida.js?v=19.8.1", "pintarPartidaAjustes", {css:estilosPartida}));
-registrar("partida-local", perezosa("./partida.js?v=19.8.1", "pintarPartidaLocal", {css:estilosPartida}));
-registrar("partida", perezosa("./partida.js?v=19.8.1", "pintarPartidaOnline", {css:estilosPartida}));
+const estilosPartida = ["css/vivos.css?v=19.9.0", partidaCSS];
+registrar("partida-ajustes", perezosa("./partida.js?v=19.9.0", "pintarPartidaAjustes", {css:estilosPartida}));
+registrar("partida-local", perezosa("./partida.js?v=19.9.0", "pintarPartidaLocal", {css:estilosPartida}));
+registrar("partida", perezosa("./partida.js?v=19.9.0", "pintarPartidaOnline", {css:estilosPartida}));
 
 // Las reglas específicas de partida completan el tema. Los demás estilos lo preceden.
 const estilos = new Map();
@@ -72,9 +72,9 @@ function perezosa(ruta, funcion, { css, firebase = false } = {}) {
     return modulo[funcion](app, datos, contexto);
   };
 }
-registrar("fiesta-cards", perezosa("./cards-ui.js?v=19.8.1", "pintarCards", { firebase: true, css:["css/cards.css?v=19.8.1",...estilosPartida] }));
-registrar("lobby", perezosa("./lobby.js?v=19.8.1", "pintarLobby", { firebase: true, css:["css/catalogo.css?v=19.8.1","css/vivos.css?v=19.8.1"] }));
-registrar("sala-nueva", perezosa("./lobby.js?v=19.8.1", "pintarSalaNueva", { firebase: true }));
+registrar("fiesta-cards", perezosa("./cards-ui.js?v=19.9.0", "pintarCards", { firebase: true, css:["css/cards.css?v=19.9.0",...estilosPartida] }));
+registrar("lobby", perezosa("./lobby.js?v=19.9.0", "pintarLobby", { firebase: true, css:["css/catalogo.css?v=19.9.0","css/vivos.css?v=19.9.0"] }));
+registrar("sala-nueva", perezosa("./lobby.js?v=19.9.0", "pintarSalaNueva", { firebase: true }));
 
 // Enlace de invitación: ?sala=ABCD
 const enlaceSala = new URLSearchParams(location.search).get("sala");

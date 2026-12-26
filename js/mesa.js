@@ -1,5 +1,5 @@
-import { eventoMesa } from "./eventos-mesa.js?v=19.8.1";
-import { barajar, elegirOrden } from "./content-manager.js?v=19.8.1";
+import { eventoMesa } from "./eventos-mesa.js?v=19.9.0";
+import { barajar, elegirOrden } from "./content-manager.js?v=19.9.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -17,6 +17,7 @@ export function crear(modo, names, items, online, opciones = {}) {
     names,
     ...(opciones.eventos ? { eventos: opciones.eventos } : {}),
     online,
+    ...(online && modo.id === "dibuja-y-adivina" && opciones.escrito !== false ? { escrito:true } : {}),
     i: 0,
     phase: "inicio",
     ...(modo.id === "bomba-de-palabras" && opciones.consignas === false ? { consignas: false } : {}),
@@ -44,6 +45,7 @@ export function pantalla(j, s, yo = s.i) {
     privado: !!v.privado,
     clock: v.clock,
     duracion: v.duracion, trazos: v.trazos, pistas: v.pistas, galeria: v.galeria,
+    chat: v.chat, reparto: v.reparto,
     dinamica: v.dinamica,
     efecto: v.efecto,
     letra: v.letra,

@@ -616,3 +616,4 @@ html:has(.entrada-sala[open]) { overflow:hidden }
   .entrada-sala[open] { animation:subirEntrada .21s ease-out }
   @keyframes subirEntrada { from { transform:translateY(100%) } }
 }
+.ajuste-espera { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:19px }

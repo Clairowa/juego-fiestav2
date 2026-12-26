@@ -32,7 +32,7 @@ En **Cómo se juega** puedes buscar un juego o un evento y consultar los benefic
 | ¿Cuánto me conoces? | 2–15 | En Preguntas, predigan la elección de cada protagonista. En ¿De quién es? (3–15), adivinen la autoría de cada respuesta. Un punto por acierto y otro para el autor si despista a la mayoría de los demás. Pasar es opcional. |
 | Palabra prohibida | 4–14 | Dos equipos alternan dos turnos de 45 s cada uno. Expliquen sin decir la palabra, sus derivados ni los cinco términos prohibidos. Una infracción anula la carta. Hay dos pases por turno y un punto por acierto. Gana el equipo con más puntos. |
 | Charadas | 2–15 | Actúen por turnos sin hablar. Cada acierto suma un punto individual o para el equipo. |
-| Dibuja y adivina | 2–15 | Elijan una palabra y dibujen en 60 s. El dibujante gana de 1 a 3 puntos según la rapidez del grupo. |
+| Dibuja y adivina | 2–15 | Dibuja en 60 s. El grupo responde por chat. Los primeros en acertar suman más y cada acierto acorta el turno. El dibujante gana de 1 a 3 puntos por el primer acierto. |
 | ¿Quién soy? | 2–15 | Descubre tu identidad con preguntas de sí o no en 60 s. Cada acierto vale un punto. |
 
 ## Elijan el tono de la partida
@@ -62,7 +62,8 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.8.1
+## Novedades de la versión 19.9.0
 
-- Con **Unirme** escribes el código sin salir de Inicio o Jugar. Si cierras la ventana, conservas la portada, el filtro y la posición del catálogo.
-- En **¿Qué jugamos?** los siete juegos en línea tienen portadas compactas con sus gatitos. Toda la sala ve el juego elegido y el anfitrión puede cambiarlo.
+- **Dibuja y adivina** valida tus respuestas, reparte puntos por orden de acierto y acorta el reloj. El chat requiere las [reglas actualizadas de Firebase](firebase/README.md).
+- Seis juegos explican sus variantes con tarjetas ilustradas antes de empezar.
+- El **sonido de espera** acompaña las pausas. Puedes apagarlo en Ajustes y conservar los demás efectos.

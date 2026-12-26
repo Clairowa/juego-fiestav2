@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=19.8.1";
+import { el } from "./dom.js?v=19.9.0";
 
 // Una coordenada por carácter. Un gesto cabe en un pedido de mesa (80 caracteres).
 const escala="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
@@ -150,4 +150,55 @@ export function lienzo(padre,v,enviar) {
     if(w.rev!==v.rev && ocupado){ cola.shift(); ocupado=false; }
     v=w; dibujar(); procesar();
   }};
+}
+
+// El formulario permanece montado al recibir un trazo, un acierto o un reloj más corto.
+export function chatDibujo(padre, inicial, enviar) {
+  const chat = el("section", {class:"chat-dibujo", "aria-label":"Respuestas del grupo"});
+  const estado = el("strong"), premio = el("b");
+  const lista = el("ol", {role:"log", "aria-label":"Últimos intentos", "aria-live":"polite"});
+  const aviso = el("small", {role:"status"});
+  const entrada = el("input", {maxlength:40, autocomplete:"off", autocapitalize:"off", spellcheck:"false",
+    enterkeyhint:"send", placeholder:"Escribe tu respuesta", "aria-label":"Tu respuesta"});
+  const boton = el("button",{type:"submit", "aria-label":"Enviar respuesta"},"Enviar");
+  const form = el("form",{},entrada,boton);
+  chat.append(el("header",{},estado,premio), lista);
+  if (!inicial.actor) chat.append(form, aviso);
+  padre.append(chat);
+  let anterior, mensajes, ocupado = false;
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const texto = entrada.value.trim();
+    if (!texto || ocupado || form.hidden) return;
+    ocupado = boton.disabled = true;
+    entrada.value = "";
+    entrada.focus({preventScroll:true});
+    aviso.textContent = "";
+    try {
+      await enviar(inicial.chat.inicio, "adivinar", texto);
+    } catch {
+      if (!entrada.value) entrada.value = texto;
+      aviso.textContent = "No llegó tu respuesta. Vuelve a intentarlo.";
+    } finally {
+      ocupado = boton.disabled = false;
+    }
+  };
+  function actualizar({chat: actual}) {
+    if (anterior && actual.aciertos.length > anterior.aciertos.length)
+      window.fiestaSound?.play("acierto");
+    anterior = actual;
+    const cantidad = actual.aciertos.length;
+    estado.textContent = actual.mio ? "¡Acertaste! +" + actual.mio : "Aciertos · " + cantidad + " de " + actual.total;
+    premio.textContent = actual.mio ? cantidad + " de " + actual.total : "Siguiente +" + actual.siguiente;
+    form.hidden = !!actual.mio;
+    if (actual.mio) aviso.textContent = "Ya sumaste. Guarda el secreto.";
+    const clave = JSON.stringify(actual.mensajes);
+    if (mensajes === clave) return;
+    mensajes = clave;
+    lista.replaceChildren(...actual.mensajes.map(m => el("li", {class:m.puntos ? "acertado" : ""},
+      el("strong",{},m.nombre), m.puntos ? "¡Acertó! +" + m.puntos : m.texto)));
+    lista.scrollTop = lista.scrollHeight;
+  }
+  actualizar(inicial);
+  return actualizar;
 }

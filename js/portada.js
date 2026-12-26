@@ -1,4 +1,4 @@
-import { conSvg } from "./dom.js?v=19.8.1";
+import { conSvg } from "./dom.js?v=19.9.0";
 
 export const arte = m => conSvg("span",{class:"cat-arte","aria-hidden":"true"},m.ilustracion);
 export const maxGrupo = m => m.max ?? (m.id === "fiesta-cards" ? 8 : 15);

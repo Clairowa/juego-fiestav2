@@ -1,5 +1,6 @@
 // Pequeños motivos originales. El audio se desbloquea con un gesto del usuario.
 (() => {
+  let enEspera = false, ambiente = true, pulso, paso = 0;
   let enabled = false,
     volumen = 100,
     ctx,
@@ -7,6 +8,7 @@
     last = 0;
   try {
     enabled = localStorage.getItem("fiesta-pocket-sound") === "1";
+    ambiente = localStorage.getItem("fiesta-espera") !== "0";
     const valor = Number(localStorage.getItem("fiesta-volumen"));
     if (Number.isInteger(valor) && valor >= 5 && valor <= 100) volumen = valor;
   } catch {}
@@ -51,12 +53,21 @@
         bus.connect(ctx.destination);
       }
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      programarEspera();
     } catch {}
   }
   // Un único búfer de ruido para papel, percusión y explosiones.
   let ruido;
   const activos = new Set();
-  function parar() {
+  const notasEspera = new Set();
+  function pararEspera() {
+    if (pulso !== undefined) clearTimeout(pulso);
+    pulso = undefined;
+    for (const fuente of notasEspera) { try { fuente.stop(); } catch {} }
+    notasEspera.clear();
+  }
+  function silenciar() {
+    pararEspera();
     for (const fuente of activos) { try { fuente.stop(); } catch {} }
     activos.clear();
   }
@@ -66,7 +77,7 @@
     g.gain.linearRampToValueAtTime(volumen,t+ataque);
     g.gain.exponentialRampToValueAtTime(.0001,t+duracion);
     salida.connect(g).connect(bus);
-    fuente.onended = () => activos.delete(fuente);
+    fuente.onended = () => { activos.delete(fuente); notasEspera.delete(fuente); };
     activos.add(fuente);
     fuente.start(t);
     fuente.stop(t+duracion+.01);
@@ -77,6 +88,7 @@
     o.frequency.setValueAtTime(desde,t);
     o.frequency.exponentialRampToValueAtTime(hasta,t+duracion*.7);
     emitir(o,o,t,duracion,volumen);
+    return o;
   }
   function roce(t, hz, fin, duracion, volumen=.12) {
     if (!ruido) {
@@ -139,11 +151,46 @@
       });
     } catch { /* El audio es opcional incluso en navegadores con soporte parcial. */ }
   }
-  document.addEventListener("visibilitychange",()=>{ if(document.hidden) parar(); });
+  // Frases cortas con silencios, independientes del tiempo restante de la partida.
+  const frases = [[392,494,659,587], [330,392,494,440], [294,440,587,494], [330,494,440,392]];
+  function frase() {
+    if (!bus || ctx.state !== "running" || !enabled || !ambiente || document.hidden) return;
+    const notas = frases[paso++ % frases.length];
+    const t = ctx.currentTime;
+    try {
+      for (const [i, d] of [0,.32,.48,.96].entries()) {
+        const hz = notas[i];
+        notasEspera.add(nota(t+d,hz,hz,.37,.038,"sine"));
+        notasEspera.add(nota(t+d,hz*2,hz*2,.11,.009));
+      }
+      notasEspera.add(nota(t+.64,190,98,.15,.035,"sine"));
+    } catch { /* el audio es opcional */ }
+  }
+  function programarEspera() {
+    if (pulso !== undefined || !enEspera || !enabled || !ambiente || !bus || document.hidden) return;
+    pulso = setTimeout(function tocar() {
+      frase();
+      pulso = setTimeout(tocar, 5120);
+    }, 2600);
+  }
+  function esperar(activo) {
+    enEspera = !!activo;
+    if (enEspera) programarEspera();
+    else pararEspera();
+  }
+  function parar() { enEspera = false; silenciar(); }
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) silenciar(); else programarEspera(); });
   window.addEventListener("pagehide",parar);
   window.fiestaSound = {
     enabled: () => enabled,
-    play, parar,
+    play, parar, esperar,
+    ambiente: () => ambiente,
+    alternarAmbiente() {
+      ambiente = !ambiente;
+      try { localStorage.setItem("fiesta-espera", ambiente ? "1" : "0"); } catch {}
+      if (!ambiente) pararEspera();
+      else { preparar(); frase(); }
+    },
     volumen: () => volumen,
     ajustar(valor) {
       if (!Number.isFinite(valor)) return;
@@ -152,7 +199,7 @@
       try { localStorage.setItem("fiesta-volumen", String(volumen)); } catch {}
     },
     toggle() {
-      parar();
+      silenciar();
       enabled = !enabled;
       try {
         localStorage.setItem("fiesta-pocket-sound", enabled ? "1" : "0");

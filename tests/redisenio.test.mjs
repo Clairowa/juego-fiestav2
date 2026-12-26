@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { normalizarCodigo, codigoAzar } from "../js/codigo-sala.js?v=19.8.1";
-import { filtrarGuia, avisoGrupo } from "../js/portada.js?v=19.8.1";
-import { podio } from "../js/resumen.js?v=19.8.1";
-import { crear, mover, pantalla } from "../js/mesa.js?v=19.8.1";
-import bomba from "../games/bomba-de-palabras.js?v=19.8.1";
+import { normalizarCodigo, codigoAzar } from "../js/codigo-sala.js?v=19.9.0";
+import { filtrarGuia, avisoGrupo } from "../js/portada.js?v=19.9.0";
+import { podio } from "../js/resumen.js?v=19.9.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=19.9.0";
+import bomba from "../games/bomba-de-palabras.js?v=19.9.0";
 const {modos}=JSON.parse(readFileSync("data/games.json","utf8"));
 test("Búsqueda de la guía tolera tildes y respeta filtros",()=>{
   assert.equal(filtrarGuia(modos,"Express","QUIEN SOY")[0].id,"quien-soy");
@@ -44,4 +44,25 @@ test("Bomba conserva el tiempo oculto y registra solo pases válidos",()=>{
     if(s.phase==="prepara") paso(0);
   }
   assert.deepEqual(pantalla(bomba,s).momentos,["3 rondas · 1 pase","Pase más rápido · Ana (1.5 s)","Primera explosión · Paz"]);
+});
+
+test("Todas las variantes disponibles conservan el orden del motor y ofrecen una explicación", async () => {
+  const { variantes } = await import("../js/variantes.js?v=19.9.0");
+  for (const id of ["el-impostor","bomba-de-palabras","palabra-prohibida","charadas","quien-soy","cuanto-me-conoces"]) {
+    const j = (await import("../games/"+id+".js?v=19.9.0")).default;
+    for (const n of [2,6]) {
+      const s = {names:Array(n).fill("A"),i:0,phase:"inicio",deck:[{}],orden:n>=3?[0,1,2]:null};
+      const v = pantalla(j,s);
+      const info = variantes(id,v);
+      assert.ok(info, id);
+      for(const label of v.buttons) assert.ok(info.grupo[label][1].length > 12,label);
+      assert.equal(variantes(id,pantalla(j,s,1)),undefined);
+      if (id==="charadas") {
+        const duracion = pantalla(j,{...s,phase:"duracion"});
+        assert.deepEqual(duracion.buttons,["30 s","60 s","90 s"]);
+        assert.ok(variantes(id,duracion));
+      }
+      if (id==="el-impostor") assert.equal(!!info.ayuda,n<6);
+    }
+  }
 });

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sonidoMesa } from "../js/mesa-efectos.js?v=19.8.1";
-import { sonidoCartas } from "../js/cards-protocol.js?v=19.8.1";
+import { sonidoMesa } from "../js/mesa-efectos.js?v=19.9.0";
+import { sonidoCartas } from "../js/cards-protocol.js?v=19.9.0";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
@@ -83,4 +83,56 @@ test("El volumen persiste, respeta el silencio y funciona sin almacenamiento",()
   privado.ajustar(25);
   privado.ajustar(NaN);
   assert.equal(privado.volumen(),25);
+});
+
+test("La espera tiene un solo reloj, pausa al ocultar y respeta su ajuste independiente",()=>{
+  const pendientes = new Map(), eventos = {}, activas = new Set(), guardar = new Map();
+  let numero = 0;
+  const parametro = {setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}};
+  const window = {addEventListener(){}, AudioContext:class {
+    currentTime=1;
+    state="running";
+    createGain(){return {gain:parametro, connect(){}};}
+    createOscillator(){return {frequency:parametro,connect(d){return d},start(){activas.add(this)},stop(t){if(!t) activas.delete(this)}};}
+  }};
+  const document = {addEventListener(k,fn){eventos[k]=fn;}};
+  const localStorage={getItem:k=>guardar.get(k),setItem:(k,v)=>guardar.set(k,v)};
+  runInNewContext(readFileSync(new URL("../js/pocket-sound.js",import.meta.url),"utf8"),{
+    window, document, localStorage, setTimeout(fn,ms){pendientes.set(++numero,{fn,ms});return numero;},
+    clearTimeout(id){pendientes.delete(id);}
+  });
+  const s=window.fiestaSound;
+  s.esperar(true);
+  assert.equal(pendientes.size,0);
+  s.toggle();
+  s.esperar(true);
+  s.esperar(true);
+  assert.equal(pendientes.size,1);
+  const tarea=pendientes.get(1);
+  assert.equal(tarea.ms,2600);
+  pendientes.clear();
+  const antes=activas.size;
+  tarea.fn();
+  assert.ok(activas.size>antes);
+  assert.equal(pendientes.size,1);
+  s.esperar(false);
+  assert.equal(pendientes.size,0);
+  assert.equal(activas.size,antes);
+  s.esperar(true);
+  document.hidden=true;
+  eventos.visibilitychange();
+  assert.equal(pendientes.size,0);
+  assert.equal(activas.size,0);
+  document.hidden=false;
+  eventos.visibilitychange();
+  assert.equal(pendientes.size,1);
+  s.alternarAmbiente();
+  assert.equal(guardar.get("fiesta-espera"),"0");
+  assert.equal(s.enabled(),true);
+  assert.equal(pendientes.size,0);
+  s.alternarAmbiente();
+  assert.ok(activas.size);
+  s.parar();
+  assert.equal(pendientes.size,0);
+  assert.equal(activas.size,0);
 });

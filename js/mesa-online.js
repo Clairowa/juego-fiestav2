@@ -1,26 +1,27 @@
-import { prepararEventos } from "./eventos-mesa.js?v=19.8.1";
+import { prepararEventos } from "./eventos-mesa.js?v=19.9.0";
 import {
   ref,
   set,
   get,
   update,
+  serverTimestamp,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=19.8.1";
-import { alarma } from "./ciclo.js?v=19.8.1";
-import { paquete, lectorMesa } from "./mesa-sync.js?v=19.8.1";
-import { observarDesfase } from "./reloj-sala.js?v=19.8.1";
-import { crear, mover, cartasMostradas } from "./mesa.js?v=19.8.1";
-import { interfaz } from "./mesa-ui.js?v=19.8.1";
-import { registrarOrden } from "./content-manager.js?v=19.8.1";
-import { ir } from "./navigation.js?v=19.8.1";
-import { observarSala, vigilarRelevo } from "./rooms.js?v=19.8.1";
-import { desdeSala } from "./characters.js?v=19.8.1";
-import { el } from "./dom.js?v=19.8.1";
+import { getDb, getUid } from "./firebase.js?v=19.9.0";
+import { alarma } from "./ciclo.js?v=19.9.0";
+import { paquete, lectorMesa } from "./mesa-sync.js?v=19.9.0";
+import { observarDesfase } from "./reloj-sala.js?v=19.9.0";
+import { crear, mover, cartasMostradas } from "./mesa.js?v=19.9.0";
+import { interfaz } from "./mesa-ui.js?v=19.9.0";
+import { registrarOrden } from "./content-manager.js?v=19.9.0";
+import { ir } from "./navigation.js?v=19.9.0";
+import { observarSala, vigilarRelevo } from "./rooms.js?v=19.9.0";
+import { desdeSala } from "./characters.js?v=19.9.0";
+import { el } from "./dom.js?v=19.9.0";
 
 const ruta = (c, p) => ref(getDb(), "rooms/" + c + "/" + p);
 const cargar = async (m) =>
-  (await import("../" + m.modulo + "?v=19.8.1")).default;
+  (await import("../" + m.modulo + "?v=19.9.0")).default;
 export async function iniciarMesa(codigo, modo, est, items, opciones) {
   if (!modo.modalidades.includes("online")) throw Error("Este juego es solo para un celular.");
   const j = await cargar(modo);
@@ -30,12 +31,18 @@ export async function iniciarMesa(codigo, modo, est, items, opciones) {
       (a, b) =>
         Number(b.uid === est.meta.host) - Number(a.uid === est.meta.host),
     );
+  // Con reglas anteriores conservamos la partida por voz hasta que se publiquen.
+  let escrito = false;
+  if (j.intentos) {
+    try { await get(ruta(codigo, "intentosDibujo")); escrito = true; }
+    catch (e) { if (!/permission[_ ]denied/i.test(e.code || e.message)) throw e; }
+  }
   const s = crear(
     modo,
     grupo.map((x) => x.name),
     items,
     true,
-    { ...opciones, eventos: await prepararEventos(modo) },
+    { ...opciones, escrito, eventos: await prepararEventos(modo) },
   );
   s.inicioPartida = Date.now();
   s.ids = grupo.map((x) => x.uid);
@@ -50,6 +57,7 @@ export async function iniciarMesa(codigo, modo, est, items, opciones) {
     throw Error("Cambió la sala");
   await update(ruta(codigo, ""), {
     mesa: paquete(j, s),
+    ...(escrito ? { intentosDibujo: null } : {}),
     meta: { ...meta, state: "question" },
   });
 }
@@ -65,6 +73,7 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
     estado,
     ultimo,
     terminando = false;
+  let dejarIntentos, pendientes, enviando = false;
   const aviso = el("p", { role: "status" });
   const error = () => {
     aviso.textContent =
@@ -82,6 +91,18 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
     contexto,
     false,
     async (rev, a, t) => {
+      if (a === "adivinar") {
+        if (!activo || ultimo?.actor || !ultimo?.chat || ultimo.chat.inicio !== rev || ahora() >= ultimo.clock)
+          throw Error("Turno cerrado");
+        enviando = true;
+        try {
+          await set(ruta(codigo, "intentosDibujo/" + uid), {inicio:rev, texto:t, at:serverTimestamp()});
+        } finally {
+          enviando = false;
+          if (host) procesar();
+        }
+        return;
+      }
       if (rev !== ultimo?.rev || !ultimo.actor) return;
       const fase = ultimo.fase;
       const accion = reserva ? reserva.preparar(ultimo, a, t) : { a, t };
@@ -96,7 +117,7 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
       terminando = true;
       reloj.parar();
       try {
-        await update(ruta(codigo, ""), { "meta/state": "lobby", mesa: null });
+        await update(ruta(codigo, ""), { "meta/state": "lobby", mesa: null, ...(dejarIntentos ? {intentosDibujo:null} : {}) });
       } catch {
         terminando = false;
         procesar();
@@ -115,20 +136,29 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
       !activo ||
       !host ||
       !estado?.motor ||
-      esperando ||
+      esperando || enviando ||
       terminando ||
       desfase === undefined
     )
       return;
     const s = leer(estado);
+    if (s.escrito && !dejarIntentos) {
+      dejarIntentos = onValue(ruta(codigo, "intentosDibujo"), snap => {
+        pendientes = snap.val() || {};
+        queueMicrotask(procesar);
+      }, error);
+    }
+    if (s.escrito && !pendientes) return;
+    const entradas = Object.keys(pendientes || {});
     const { pedido } = estado;
     const ahoraMs = ahora();
-    if (!pedido && !(s.end && s.end <= ahoraMs)) {
+    if (!entradas.length && !pedido && !(s.end && s.end <= ahoraMs)) {
       if (s.end) reloj.hasta(s.end, procesar);
       return;
     }
     const vigente = pedido?.rev === s.rev;
-    let next = mover(
+    // Cada persona tiene su propio buzón. Los trazos no invalidan mensajes simultáneos.
+    let next = entradas.length ? j.intentos(s, pendientes, ahoraMs) : mover(
       j,
       s,
       s.i,
@@ -137,12 +167,23 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
       vigente ? pedido.t : "",
       ahoraMs,
     );
+    // Un acierto puede invalidar un pase que ya iba en camino. Confirma su
+    // revisión para que la cola de trazos siga avanzando en ese dispositivo.
+    if (!next && vigente && s.chat) next = { ...s, rev: s.rev + 1 };
     const err = typeof next === "string" ? next : null;
     if (err) next = { ...s, rev: s.rev + 1 };
     const lote = next ? paquete(j, next, estado) : { pedido: null };
     if (err) lote.errores = { [s.ids[s.i]]: err };
+    const cambios = {};
+    if (entradas.length && next.phase === "dibujar") {
+      delete lote.pedido;
+      for (const id of entradas) cambios["intentosDibujo/" + id] = null;
+    } else if (entradas.length || (s.chat && next && !next.chat)) {
+      cambios.intentosDibujo = null;
+    }
+    for (const [clave, valor] of Object.entries(lote)) cambios["mesa/" + clave] = valor;
     esperando = true;
-    update(ruta(codigo, "mesa"), lote).then(
+    update(ruta(codigo, ""), cambios).then(
       () => {
         esperando = false;
         if (next && !err) registrarOrden(cartasMostradas(j,s,next));
@@ -175,6 +216,8 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
         reloj.parar();
         host = est.esAnfitrion;
         dejarMotor?.();
+        dejarIntentos?.();
+        dejarIntentos = pendientes = undefined;
         estado = null;
         if (host)
           dejarMotor = onValue(
@@ -206,6 +249,7 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
     (snap) => {
       if (!activo || !snap.val()) return;
       ultimo = JSON.parse(snap.val());
+      if (ultimo.chat) ultimo.chat.mio = ultimo.chat.aciertos.find(x => x.uid === uid)?.puntos;
       ver({... (reserva ? reserva.mostrar(ultimo) : ultimo), anfitrion:host});
     },
     error,
@@ -227,6 +271,7 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
     vistas();
     errores();
     dejarMotor?.();
+    dejarIntentos?.();
     relevo.detener();
   });
 }
