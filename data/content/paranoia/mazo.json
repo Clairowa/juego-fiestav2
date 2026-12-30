@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "par-1-001",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Con quién te subirías a una combi sin saber a dónde va?",
+      "active": true
+    },
+    {
+      "id": "par-1-002",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Quién conoce el origen de un apodo tuyo que ya nadie usa?",
+      "active": true
+    },
+    {
+      "id": "par-1-003",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿A quién le confiarías las llaves de tu casa durante un viaje?",
+      "active": true
+    },
+    {
+      "id": "par-1-004",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿A quién llamarías para rescatar una cena que se te quemó?",
+      "active": true
+    },
+    {
+      "id": "par-1-005",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Con quién te daría risa incluso en un minuto de silencio?",
+      "active": true
+    },
+    {
+      "id": "par-1-006",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿A quién reconocerías solo por su manera de tocar la puerta?",
+      "active": true
+    },
+    {
+      "id": "par-1-007",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Quién te ha hecho cambiar de opinión con una sola frase?",
+      "active": true
+    },
+    {
+      "id": "par-1-008",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Con quién intentarías ganar un concurso de baile sin ensayar?",
+      "active": true
+    },
+    {
+      "id": "par-1-009",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿A quién elegirías para negociar con el dueño de un local a punto de cerrar?",
+      "active": true
+    },
+    {
+      "id": "par-1-010",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Quién sabría conseguirte un regalo con diez soles?",
+      "active": true
+    },
+    {
+      "id": "par-1-011",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿A quién llevarías a un almuerzo familiar para distraer a tus tíos?",
+      "active": true
+    },
+    {
+      "id": "par-1-012",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Con quién grabarías un audio para escucharlo dentro de diez años?",
+      "active": true
+    },
+    {
+      "id": "par-1-013",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "text": "¿Con quién repetirías un día entero de cuando se conocieron?",
+      "active": true
+    },
+    {
+      "id": "par-1-014",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "text": "¿Quién ha visto tu peor corte de pelo y se quedó a tu lado?",
+      "active": true
+    },
+    {
+      "id": "par-1-015",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "text": "¿Con quién tienes una deuda pendiente que no se paga por Yape?",
+      "active": true
+    },
+    {
+      "id": "par-1-016",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "text": "¿Quién se acuerda de los detalles pequeños que te alegran?",
+      "active": true
+    },
+    {
+      "id": "par-1-017",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "text": "¿A quién le encargarías elegir el lugar de tu cita ideal?",
+      "active": true
+    },
+    {
+      "id": "par-1-018",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "text": "¿Quién detectaría que necesitas un abrazo sin que digas nada?",
+      "active": true
+    },
+    {
+      "id": "par-1-019",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "text": "¿A quién invitarías a improvisar un dúo de karaoke?",
+      "active": true
+    },
+    {
+      "id": "par-1-020",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "text": "¿Con quién montarías un puesto de anticuchos a la salida del tono?",
+      "active": true
+    },
+    {
+      "id": "par-1-021",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "text": "¿De quién te gustaría escuchar la historia de su primer concierto?",
+      "active": true
+    },
+    {
+      "id": "par-2-001",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿A quién le pedirías que te quite el celular antes de mandar cierto mensaje?",
+      "active": true
+    },
+    {
+      "id": "par-2-002",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Con quién fingirías una relación para salir de un apuro?",
+      "active": true
+    },
+    {
+      "id": "par-2-003",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Quién te intimidaba un poco cuando se conocieron?",
+      "active": true
+    },
+    {
+      "id": "par-2-004",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿A quién le confiarías una cita doble sorpresa?",
+      "active": true
+    },
+    {
+      "id": "par-2-005",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Quién te ganaría una discusión enseñando una sola captura?",
+      "active": true
+    },
+    {
+      "id": "par-2-006",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿A quién le darías acceso a tus borradores por cinco minutos?",
+      "active": true
+    },
+    {
+      "id": "par-2-007",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Quién te haría dudar si te dijera «tengo que contarte algo de anoche»?",
+      "active": true
+    },
+    {
+      "id": "par-2-008",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Con quién te quedarías hablando mientras todos buscan el taxi?",
+      "active": true
+    },
+    {
+      "id": "par-2-009",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Quién nota antes que tú cuando te estás ilusionando?",
+      "active": true
+    },
+    {
+      "id": "par-2-010",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿A quién te gustaría preguntarle qué pensó realmente la primera vez que te vio?",
+      "active": true
+    },
+    {
+      "id": "par-2-011",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Con quién sería un error divertido compartir departamento?",
+      "active": true
+    },
+    {
+      "id": "par-2-012",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿A quién elegirías para que te presente a su amistad más guapa?",
+      "active": true
+    },
+    {
+      "id": "par-2-013",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "text": "¿Quién te debe la versión completa de una salida en la que desapareció?",
+      "active": true
+    },
+    {
+      "id": "par-2-014",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "text": "¿Con quién tienes un pacto de silencio que sigue vigente?",
+      "active": true
+    },
+    {
+      "id": "par-2-015",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "text": "¿Quién sabe exactamente por qué dejaste de ir a cierto lugar?",
+      "active": true
+    },
+    {
+      "id": "par-2-016",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "text": "¿A quién le mandarías una canción con una indirecta clarísima?",
+      "active": true
+    },
+    {
+      "id": "par-2-017",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "text": "¿Quién te haría sonrojar con un cumplido en público?",
+      "active": true
+    },
+    {
+      "id": "par-2-018",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "text": "¿Con quién tendrías una cita sin decirle a nadie que era una cita?",
+      "active": true
+    },
+    {
+      "id": "par-2-019",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "text": "¿Con quién bailarías pegadito si empezara tu canción favorita?",
+      "active": true
+    },
+    {
+      "id": "par-2-020",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "text": "¿Quién te convencería de quedarte cuando ya pediste el carro?",
+      "active": true
+    },
+    {
+      "id": "par-2-021",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "text": "¿A quién le pedirías una coartada para escapar de una cita aburrida?",
+      "active": true
+    }
+  ]
+}

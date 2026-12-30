@@ -2,7 +2,7 @@
 
 # Fiesta Party
 
-Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la misma mesa o entrar a una sala desde distintos lugares.
+Quince juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la misma mesa o entrar a una sala desde distintos lugares.
 
 **[Jugar en el navegador](https://clairowa.github.io/juego-fiestav2/)** · [Reglas detalladas](docs/juegos.md) · [Historial de cambios](CHANGELOG.md)
 
@@ -14,11 +14,11 @@ Doce juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mism
 
 En **Cómo se juega** puedes buscar un juego o un evento y consultar los beneficios. También puedes abrir la guía con el libro del catálogo.
 
-## Los doce juegos
+## Los quince juegos
 
 - **Un solo celular** · El impostor, Bomba de palabras, Palabra prohibida, Charadas y ¿Quién soy?
 - **En línea** · Fiesta Cards, ¿Cuánto me conoces? y Dibuja y adivina.
-- **Ambas modalidades** · ¿Quién es más probable?, Yo nunca nunca, Verdad o reto y A o B.
+- **Ambas modalidades** · ¿Quién es más probable?, Yo nunca nunca, Verdad o reto, A o B, El sospechoso, Paranoia y Fiesta Casino.
 
 | Juego | Personas | Cómo se juega y cómo termina |
 |---|---:|---|
@@ -34,16 +34,19 @@ En **Cómo se juega** puedes buscar un juego o un evento y consultar los benefic
 | Charadas | 2–15 | Actúen por turnos sin hablar. Cada acierto suma un punto individual o para el equipo. |
 | Dibuja y adivina | 2–15 | Dibuja en 60 s. El grupo responde por chat. Los primeros en acertar suman más y cada acierto acorta el turno. El dibujante gana de 1 a 3 puntos por el primer acierto. |
 | ¿Quién soy? | 2–15 | Descubre tu identidad con preguntas de sí o no en 60 s. Cada acierto vale un punto. |
+| El sospechoso | 4–15 | Los testigos dan pistas. Los detectives, incluido el sospechoso, intentan identificarlo. Sumen aciertos por caso y cierren cuando quieran. |
+| Paranoia | 3–15 | Elige a alguien en secreto. Cara revela la pregunta, sello la oculta. Una vuelta, un comodín por persona y sin puntos. |
+| Fiesta Casino | 2–8 | Empieza con 1 000 fichas ficticias. Elige las mesas o juega las cinco en orden. Gana el saldo más alto. |
 
 ## Elijan el tono de la partida
 
-Los cuatro juegos de preguntas reúnen **1950 cartas** repartidas entre **Amigos**, **Pareja** y **Fiesta**. Cada nivel tiene cartas propias, incluidas las verdades y los retos. **Normal** es el nivel inicial. **Picante** y **+18** se eligen por separado. El nivel **+18** requiere que todos sean adultos y estén de acuerdo. Beber siempre es opcional.
+Los cuatro juegos de preguntas originales reúnen **1950 cartas** repartidas entre **Amigos**, **Pareja** y **Fiesta**. Cada nivel tiene cartas propias, incluidas las verdades y los retos. **Normal** es el nivel inicial. **Picante** y **+18** se eligen por separado. El nivel **+18** requiere que todos sean adultos y estén de acuerdo. Beber siempre es opcional.
 
 ## Qué puede pasar entre rondas
 
 - En los cuatro juegos de preguntas puede aparecer **Juego sucio** desde la segunda ronda. Guarda tu carta o elige a alguien para una pregunta, un reto o un brindis opcional. Siempre se puede pasar.
 - Si más de la mitad del grupo coincide en una reacción en ocho segundos, aparece una animación colectiva. Al terminar se entregan premios.
-- Los eventos dependen de los resultados, las rachas y las coincidencias en los doce juegos. No se repiten y pueden no aparecer. En Fiesta Cards, Picante y Con alcohol (+18) ofrecen un dado opcional al perder y, a veces, una excusa improvisada.
+- Los eventos dependen de los resultados, las rachas y las coincidencias en los doce juegos originales. No se repiten y pueden no aparecer. En Fiesta Cards, Picante y Con alcohol (+18) ofrecen un dado opcional al perder y, a veces, una excusa improvisada.
 - En Yo nunca nunca y A o B, con cuatro o más personas, puede aparecer una encuesta para revelar nombres. Solo se muestran si todos aceptan, incluida la persona implicada. Hay cinco segundos en línea y cinco por persona en un solo celular. Dejar pasar el tiempo protege el secreto.
 - En ¿Quién es más probable?, **¡Defiéndete!** ofrece 20 segundos para explicar el resultado cuando hay una sola persona ganadora en una ronda habilitada.
 
@@ -62,8 +65,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 19.9.0
+## Novedades de la versión 20.0.0
 
-- **Dibuja y adivina** valida tus respuestas, reparte puntos por orden de acierto y acorta el reloj. El chat requiere las [reglas actualizadas de Firebase](firebase/README.md).
-- Seis juegos explican sus variantes con tarjetas ilustradas antes de empezar.
-- El **sonido de espera** acompaña las pausas. Puedes apagarlo en Ajustes y conservar los demás efectos.
+- **El sospechoso** llega con pistas de tus amigos, un testimonio falso opcional y 20 segundos de defensa.
+- En **Paranoia**, una moneda decide si el grupo conoce la pregunta. Añade las tuyas en Sin filtro.
+- **Fiesta Casino** reúne cinco mesas con fichas ficticias en Campeonato y Mesa libre.
+- Los tres se juegan en un celular o en línea. Tras 30 segundos de desconexión la partida puede seguir.

@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "par-3-001",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿Con quién hablarías sin roche de una fantasía que nunca has contado?",
+      "active": true
+    },
+    {
+      "id": "par-3-002",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿A quién confiarías la historia de tu beso más desastroso?",
+      "active": true
+    },
+    {
+      "id": "par-3-003",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿Con quién tendrías una conversación sincera sobre deseo y límites?",
+      "active": true
+    },
+    {
+      "id": "par-3-004",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿Quién elegiría la peor canción posible para un momento íntimo?",
+      "active": true
+    },
+    {
+      "id": "par-3-005",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿Con quién te daría curiosidad leer un relato erótico a dos voces?",
+      "active": true
+    },
+    {
+      "id": "par-3-006",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿A quién pedirías consejo si te atrae alguien con quien trabajas?",
+      "active": true
+    },
+    {
+      "id": "par-3-007",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿Con quién te atreverías a hablar de una inseguridad en la intimidad?",
+      "active": true
+    },
+    {
+      "id": "par-3-008",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿A quién le contarías que soñaste algo subido de tono con alguien inesperado?",
+      "active": true
+    },
+    {
+      "id": "par-3-009",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿Con quién compartirías una escapada romántica sin publicar una sola foto?",
+      "active": true
+    },
+    {
+      "id": "par-3-010",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿Quién te daría la mejor respuesta a un mensaje atrevido?",
+      "active": true
+    },
+    {
+      "id": "par-3-011",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿Con quién tendrías más química en una escena de película romántica?",
+      "active": true
+    },
+    {
+      "id": "par-3-012",
+      "game": "paranoia",
+      "type": "question",
+      "category": "todas",
+      "intensity": 3,
+      "text": "¿A quién le pedirías que te ayude a elegir un regalo íntimo para tu pareja?",
+      "active": true
+    },
+    {
+      "id": "par-3-013",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "text": "¿Quién escucharía sin juzgar la historia de una noche que acabó en pura conversación?",
+      "active": true
+    },
+    {
+      "id": "par-3-014",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "text": "¿Con quién compararías las peores excusas que te han dado después de una cita?",
+      "active": true
+    },
+    {
+      "id": "par-3-015",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "text": "¿A quién confesarías que te gusta alguien del círculo cercano?",
+      "active": true
+    },
+    {
+      "id": "par-3-016",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "text": "¿Con quién probarías una noche de masajes si ambos quisieran?",
+      "active": true
+    },
+    {
+      "id": "par-3-017",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "text": "¿A quién le preguntarías qué gesto le parece más sensual que un beso?",
+      "active": true
+    },
+    {
+      "id": "par-3-018",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "text": "¿Con quién te atreverías a decir exactamente qué te gusta en la cama?",
+      "active": true
+    },
+    {
+      "id": "par-3-019",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "text": "¿Con quién jugarías a seducirse sin decir una sola palabra?",
+      "active": true
+    },
+    {
+      "id": "par-3-020",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "text": "¿A quién invitarías a un baile privado si el interés fuera mutuo?",
+      "active": true
+    },
+    {
+      "id": "par-3-021",
+      "game": "paranoia",
+      "type": "question",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "text": "¿A quién le pedirías que te presente a alguien para una aventura de verano?",
+      "active": true
+    }
+  ]
+}

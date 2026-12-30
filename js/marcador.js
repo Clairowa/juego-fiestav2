@@ -1,6 +1,6 @@
-import { el, conSvg } from "./dom.js?v=19.9.0";
-import { expresion, modes, gestoPuntos } from "./figuras.js?v=19.9.0";
-import { svg } from "./characters.js?v=19.9.0";
+import { el, conSvg } from "./dom.js?v=20.0.0";
+import { expresion, modes, gestoPuntos } from "./figuras.js?v=20.0.0";
+import { svg } from "./characters.js?v=20.0.0";
 
 // La cara cambia solo en la copia de presentación. Los accesorios se conservan.
 export function retrato(personaje, nombre, gesto="", clase="rostro-mini") {
@@ -153,7 +153,7 @@ export function marcador(v, personajes, local) {
           "span",
           { class: "puntaje" },
           String(valor),
-          el("small", {}, valor === 1 ? "pt" : "pts"),
+          el("small", {}, v.panel.unidad || (valor === 1 ? "pt" : "pts")),
         ),
       );
     fila.dataset.indice=i;

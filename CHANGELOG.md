@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 20.0.0 — Tres juegos para la misma sala
+- **El sospechoso** llega con pistas de tus amigos, un testimonio falso opcional y 20 segundos de defensa.
+- En **Paranoia**, una moneda decide si el grupo conoce la pregunta. Añade las tuyas en Sin filtro.
+- **Fiesta Casino** reúne cinco mesas con fichas ficticias en Campeonato y Mesa libre.
+- Los tres se juegan en un celular o en línea. Tras 30 segundos de desconexión la partida puede seguir.
+
 ## 19.9.0 — Adivina en el chat
 - **Dibuja y adivina** valida tus respuestas, reparte puntos por orden de acierto y acorta el reloj. El chat requiere las [reglas actualizadas de Firebase](firebase/README.md).
 - Seis juegos explican sus variantes con tarjetas ilustradas antes de empezar.

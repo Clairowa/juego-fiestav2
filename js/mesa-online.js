@@ -1,4 +1,4 @@
-import { prepararEventos } from "./eventos-mesa.js?v=19.9.0";
+import { prepararEventos } from "./eventos-mesa.js?v=20.0.0";
 import {
   ref,
   set,
@@ -7,21 +7,21 @@ import {
   serverTimestamp,
   onValue,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getDb, getUid } from "./firebase.js?v=19.9.0";
-import { alarma } from "./ciclo.js?v=19.9.0";
-import { paquete, lectorMesa } from "./mesa-sync.js?v=19.9.0";
-import { observarDesfase } from "./reloj-sala.js?v=19.9.0";
-import { crear, mover, cartasMostradas } from "./mesa.js?v=19.9.0";
-import { interfaz } from "./mesa-ui.js?v=19.9.0";
-import { registrarOrden } from "./content-manager.js?v=19.9.0";
-import { ir } from "./navigation.js?v=19.9.0";
-import { observarSala, vigilarRelevo } from "./rooms.js?v=19.9.0";
-import { desdeSala } from "./characters.js?v=19.9.0";
-import { el } from "./dom.js?v=19.9.0";
+import { getDb, getUid } from "./firebase.js?v=20.0.0";
+import { alarma } from "./ciclo.js?v=20.0.0";
+import { paquete, lectorMesa } from "./mesa-sync.js?v=20.0.0";
+import { observarDesfase } from "./reloj-sala.js?v=20.0.0";
+import { crear, mover, suplir, cartasMostradas } from "./mesa.js?v=20.0.0";
+import { interfaz } from "./mesa-ui.js?v=20.0.0";
+import { registrarOrden } from "./content-manager.js?v=20.0.0";
+import { ir } from "./navigation.js?v=20.0.0";
+import { observarSala, detenerPresencia, vigilarRelevo } from "./rooms.js?v=20.0.0";
+import { desdeSala } from "./characters.js?v=20.0.0";
+import { el } from "./dom.js?v=20.0.0";
 
 const ruta = (c, p) => ref(getDb(), "rooms/" + c + "/" + p);
 const cargar = async (m) =>
-  (await import("../" + m.modulo + "?v=19.9.0")).default;
+  (await import("../" + m.modulo + "?v=20.0.0")).default;
 export async function iniciarMesa(codigo, modo, est, items, opciones) {
   if (!modo.modalidades.includes("online")) throw Error("Este juego es solo para un celular.");
   const j = await cargar(modo);
@@ -73,6 +73,8 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
     estado,
     ultimo,
     terminando = false;
+  const ausencias = new Map();
+  let participantes;
   let dejarIntentos, pendientes, enviando = false;
   const aviso = el("p", { role: "status" });
   const error = () => {
@@ -117,7 +119,11 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
       terminando = true;
       reloj.parar();
       try {
-        await update(ruta(codigo, ""), { "meta/state": "lobby", mesa: null, ...(dejarIntentos ? {intentosDibujo:null} : {}) });
+        await update(ruta(codigo, ""), {
+          "meta/state": "lobby", mesa: null,
+          ...(modo.id==="paranoia" && ultimo?.adultos ? {"meta/intensity":1} : {}),
+          ...(dejarIntentos ? {intentosDibujo:null} : {})
+        });
       } catch {
         terminando = false;
         procesar();
@@ -152,13 +158,18 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
     const entradas = Object.keys(pendientes || {});
     const { pedido } = estado;
     const ahoraMs = ahora();
-    if (!entradas.length && !pedido && !(s.end && s.end <= ahoraMs)) {
-      if (s.end) reloj.hasta(s.end, procesar);
+    const turno = s.ids[s.i];
+    if (participantes && !participantes.has(turno) && !ausencias.has(turno)) ausencias.set(turno,ahoraMs);
+    const desconexion = ausencias.get(turno);
+    const limite = s.end || (desconexion != null && s.phase!=="fin" ? desconexion+30000 : 0);
+    if (!entradas.length && !pedido && !(limite && limite <= ahoraMs)) {
+      if (limite) reloj.hasta(limite, procesar);
       return;
     }
     const vigente = pedido?.rev === s.rev;
     // Cada persona tiene su propio buzón. Los trazos no invalidan mensajes simultáneos.
-    let next = entradas.length ? j.intentos(s, pendientes, ahoraMs) : mover(
+    let next = !pedido && !s.end && desconexion != null ? suplir(j,s,uid,ahoraMs)
+      : entradas.length ? j.intentos(s, pendientes, ahoraMs) : mover(
       j,
       s,
       s.i,
@@ -212,6 +223,14 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
         return;
       }
       relevo.revisar(est);
+      if (j.ausencia) {
+        participantes = new Set(est.jugadores.map(x=>x.uid));
+        for (const jugador of est.jugadores) {
+          if (jugador.online || jugador.uid===uid) ausencias.delete(jugador.uid);
+          else if (!ausencias.has(jugador.uid)) ausencias.set(jugador.uid,jugador.offlineSince ?? ahora());
+        }
+        if (host && est.esAnfitrion) procesar();
+      }
       if (est.esAnfitrion !== host) {
         reloj.parar();
         host = est.esAnfitrion;
@@ -240,6 +259,7 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
       aviso.textContent = ausentes.length
         ? "Sin conexión · " + ausentes.map((x) => x.name).join(", ")
         : "";
+      if (j.ausencia && ausentes.length) aviso.textContent += " · Se pasa su turno tras 30 s sin conexión.";
       if (ultimo?.fin) ver({...ultimo,anfitrion:host});
     },
     alSalir: () => ir("menu"),
@@ -273,5 +293,11 @@ export async function jugarMesa(app, codigo, modo, contexto, creada) {
     dejarMotor?.();
     dejarIntentos?.();
     relevo.detener();
+    if (j.ausencia && !terminando) {
+      // Mantener la plaza para reingresar incluso al volver con Atrás.
+      detenerPresencia({cancelar:false});
+      update(ruta(codigo,"players/"+uid), {online:false, offlineSince:serverTimestamp()})
+        .catch(()=>set(ruta(codigo,"players/"+uid+"/online"),false)).catch(()=>{});
+    }
   });
 }

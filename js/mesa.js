@@ -1,5 +1,5 @@
-import { eventoMesa } from "./eventos-mesa.js?v=19.9.0";
-import { barajar, elegirOrden } from "./content-manager.js?v=19.9.0";
+import { eventoMesa } from "./eventos-mesa.js?v=20.0.0";
+import { barajar, elegirOrden } from "./content-manager.js?v=20.0.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -12,7 +12,7 @@ export const limpia = (t) =>
 export function crear(modo, names, items, online, opciones = {}) {
   if (names.length < modo.min || names.length > modo.max)
     throw Error("Se necesitan " + modo.guia.jugadores + " jugadores.");
-  if (!items.length) throw Error("No hay cartas disponibles");
+  if (!items.length && !modo.sinMazo) throw Error("No hay cartas disponibles");
   return {
     names,
     ...(opciones.eventos ? { eventos: opciones.eventos } : {}),
@@ -37,6 +37,7 @@ export function pantalla(j, s, yo = s.i) {
     turn: v.ocultarTurno ? null : s.i,
     name: v.ocultarTurno ? "Respuesta anónima" : s.names[s.i],
     fin: s.phase === "fin",
+    ...(s.online && s.deck?.[0]?.intensity===3 ? {adultos:true} : {}),
     ...(s.phase==="fin" && s.inicioPartida ? {inicioPartida:s.inicioPartida} : {}),
     title: visible ? v.title : v.ocultarTurno ? "¿De quién es?" : v.tituloPublico ?? "Turno privado",
     note: visible ? v.note : v.publico,
@@ -45,6 +46,8 @@ export function pantalla(j, s, yo = s.i) {
     privado: !!v.privado,
     clock: v.clock,
     duracion: v.duracion, trazos: v.trazos, pistas: v.pistas, galeria: v.galeria,
+    escena: visible ? v.escena : undefined,
+    participantes:s.phase==="fin" && !v.panel ? s.names : undefined,
     chat: v.chat, reparto: v.reparto,
     dinamica: v.dinamica,
     efecto: v.efecto,
@@ -64,14 +67,28 @@ export function cartasMostradas(j, antes, s) {
   if (j.ofrecidas) return j.ofrecidas(antes,s);
   return !antes.rev || antes.pos !== s.pos ? [s.deck[s.pos % s.deck.length]] : [];
 }
-export function mover(j, s, yo, rev, a, t = "", now = Date.now()) {
-  if (yo !== s.i || rev !== s.rev || s.phase === "fin") return;
+function copiarTurno(s) {
   // Las cartas y la lista de participantes son constantes en una partida.
   const { deck, names, ids, galeria, ...dinamico } = s;
   const next = { ...structuredClone(dinamico), deck, names };
   if (ids) next.ids = ids;
   // Cada cuadro terminado es inmutable. Solo cambia la lista al cerrar un turno.
   if (galeria) next.galeria = galeria.slice();
+  return next;
+}
+
+// Solo el anfitrión invoca esta ruta. Un pedido de cliente no puede saltar turnos.
+export function suplir(j,s,uid,ahora) {
+  const anfitrion=s.ids.indexOf(uid);
+  if (!j.ausencia || anfitrion<0 || anfitrion===s.i || s.end || s.phase==="fin") return;
+  const next=copiarTurno(s);
+  j.ausencia(next,anfitrion,ahora);
+  next.rev++;
+  return next;
+}
+export function mover(j, s, yo, rev, a, t = "", now = Date.now()) {
+  if (yo !== s.i || rev !== s.rev || s.phase === "fin") return;
+  const next=copiarTurno(s);
   if (s.end && now >= s.end) j.tiempo(next);
   else {
     if (!Number.isInteger(a) || typeof t !== "string") return;

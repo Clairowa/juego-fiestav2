@@ -31,6 +31,17 @@ Si pierdes conexión durante una votación, puedes volver y responder mientras s
 | Charadas | 2–15 | Actúa sin hablar durante 30, 60 o 90 segundos. Un punto por acierto. Desde cuatro personas se puede jugar en dos equipos con el mismo número de turnos. |
 | Dibuja y adivina | 2–15 | Elige una de tres palabras y dibújala sin letras ni números. Los demás escriben en el chat y el juego valida las respuestas. Máximo 80 trazos por dibujo. |
 | ¿Quién soy? | 2–15 | Una identidad por persona, al azar o escrita por otra. Tienes 60 segundos para adivinar con preguntas de sí o no. Un acierto vale un punto. |
+| El sospechoso | 4–15 | Los testigos dan pistas. Los detectives, incluido el sospechoso, intentan identificarlo. Sumen aciertos por caso y cierren cuando quieran. |
+| Paranoia | 3–15 | Elige a alguien en secreto. Cara revela la pregunta, sello la oculta. Una vuelta, un comodín por persona y sin puntos. |
+| Fiesta Casino | 2–8 | Empieza con 1 000 fichas ficticias. Elige las mesas o juega las cinco en orden. Gana el saldo más alto. |
+
+### El sospechoso, Paranoia y Fiesta Casino
+
+Los tres admiten un celular y salas en línea. En local, entreguen el teléfono antes de pulsar **Ver en privado**. En línea el anfitrión coordina el motor privado y cada invitado recibe su vista mediante el bloque existente `mesa`. Tras 30 segundos de desconexión se omiten decisiones pendientes, se planta una mano de blackjack ya repartida o el anfitrión recibe el control de una pantalla común. Una tirada iniciada sigue su reloj. No se hacen apuestas nuevas por nadie.
+
+- **El sospechoso** reparte entre dos y cuatro testigos. Los demás investigan sin saber si son el sospechoso. En Clásico las pistas son libres. En Expediente cada testigo recibe un tema de Normal o Picante. En Falso testimonio uno inventa una pista o pasa. Los detectives suman un punto por identificar al sospechoso (se permite el autovoto) y otro por identificar la pista falsa o acertar que se omitió. Se sortean hasta dos preguntas para la defensa opcional en voz alta. El sospechoso suma un punto por autor que reconoce. Las pistas son anónimas hasta esa fase. Si nadie declara, se cierra sin puntos.
+- **Paranoia** permite pasar en lugar de elegir o lanzar. El comodín repite antes de mostrar el texto, con segundo resultado definitivo. Sin filtro mezcla el buzón con el mazo seleccionado. Pueden sobrar preguntas. El grupo es responsable del nivel de las que redacta. Solo se comparte el recuento final. El mazo +18 requiere aceptación y está separado de Picante.
+- **Fiesta Casino** usa fichas sin compras ni canje. El campeonato recorre ruleta europea, blackjack simplificado, dados mentirosos, tragamonedas y Todo o nada. En libre se puede repetir mesa. Quien llega a cero recibe 50 al abrir otra mesa. En ruleta, rojo y negro devuelven el doble y cero devuelve 36 veces. En blackjack se paga a la par y la banca se planta con 17. En dados, aumenta la cantidad de dados de una cara o desafía al anterior por 50 fichas. En tragamonedas, dos símbolos iguales devuelven el doble y tres devuelven diez veces. En la última mesa, sol o luna duplica o pierde el saldo completo. También puedes conservarlo.
 
 ### Puntos y tiempo de Dibuja y adivina
 
@@ -73,7 +84,7 @@ Los niveles se juegan por separado. En Verdad o reto, cada nivel tiene 90 verdad
 
 ## Dinámicas opcionales
 - En Modos de juego → Eventos y beneficios puedes consultar las sorpresas por juego, las cartas de Juego sucio y los beneficios.
-- Los eventos dependen de los resultados, las rachas y las coincidencias en los doce juegos. No se repiten y pueden no aparecer. Fiesta Cards sortea sus sorpresas al final a partir del descarte y los recuentos públicos.
+- Los eventos dependen de los resultados, las rachas y las coincidencias en los doce juegos originales. No se repiten y pueden no aparecer. Fiesta Cards sortea sus sorpresas al final a partir del descarte y los recuentos públicos.
 - En Yo nunca nunca y A o B, con cuatro o más personas, puede aparecer una encuesta para revelar nombres. Solo se muestran si todos aceptan, incluida la persona implicada. Hay cinco segundos en línea y cinco por persona en un solo celular. Dejar pasar el tiempo protege el secreto. En un solo celular también puedes tocar **Omitir encuesta** mientras votas para cerrarla sin revelar nombres.
 
 - El botón de sonido del inicio activa efectos de cartas, votos, resultados y cuenta atrás. En **Ajustes** puedes probar un efecto y ajustar su volumen. El dispositivo recuerda el nivel aunque silencies el juego. Puedes apagar **Sonido de espera** por separado para conservar solo los efectos.

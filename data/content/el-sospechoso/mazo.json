@@ -1,0 +1,323 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "exp-1-001",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Repite una frase que diga tanto que ya es del grupo.",
+      "active": true
+    },
+    {
+      "id": "exp-1-002",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Describe cómo avisa que va a llegar tarde.",
+      "active": true
+    },
+    {
+      "id": "exp-1-003",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Recuerda qué pediría sin mirar la carta.",
+      "active": true
+    },
+    {
+      "id": "exp-1-004",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Ponle título de película a una salida que protagonizó.",
+      "active": true
+    },
+    {
+      "id": "exp-1-005",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Imita con palabras cómo contesta una llamada.",
+      "active": true
+    },
+    {
+      "id": "exp-1-006",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Cuenta una vez que salvó un plan que iba mal.",
+      "active": true
+    },
+    {
+      "id": "exp-1-007",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Qué objeto deja olvidado en todas partes?",
+      "active": true
+    },
+    {
+      "id": "exp-1-008",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Describe su gesto cuando algo le da roche.",
+      "active": true
+    },
+    {
+      "id": "exp-1-009",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Di qué canción le cambia la cara.",
+      "active": true
+    },
+    {
+      "id": "exp-1-010",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Qué hace en una foto de grupo?",
+      "active": true
+    },
+    {
+      "id": "exp-1-011",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿Qué cosa consigue gratis aunque nadie se lo pida?",
+      "active": true
+    },
+    {
+      "id": "exp-1-012",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Recuerda una confusión suya que terminó en apodo. Omite el apodo.",
+      "active": true
+    },
+    {
+      "id": "exp-1-013",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "¿En qué se le va la plata sin darse cuenta?",
+      "active": true
+    },
+    {
+      "id": "exp-1-014",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 1,
+      "text": "Describe el tipo de meme que manda de madrugada.",
+      "active": true
+    },
+    {
+      "id": "exp-1-015",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "text": "¿Qué papel tuvo en la primera salida del grupo?",
+      "active": true
+    },
+    {
+      "id": "exp-1-016",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "text": "Describe un detalle que tiene cuando alguien le importa.",
+      "active": true
+    },
+    {
+      "id": "exp-1-017",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "text": "¿Cómo rompe el hielo cuando llega a una reunión?",
+      "active": true
+    },
+    {
+      "id": "exp-2-001",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "Describe cómo disimula cuando llega alguien que le gusta.",
+      "active": true
+    },
+    {
+      "id": "exp-2-002",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "Cuenta una excusa suya que nadie se creyó.",
+      "active": true
+    },
+    {
+      "id": "exp-2-003",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Qué promesa hace siempre después de una mala idea?",
+      "active": true
+    },
+    {
+      "id": "exp-2-004",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "Recuerda una vez que se hizo el valiente y se arrepintió.",
+      "active": true
+    },
+    {
+      "id": "exp-2-005",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "Describe cómo investiga un chisme sin preguntar directamente.",
+      "active": true
+    },
+    {
+      "id": "exp-2-006",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Qué consejo da con mucha seguridad y jamás aplica?",
+      "active": true
+    },
+    {
+      "id": "exp-2-007",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Qué hace para salir de una conversación incómoda?",
+      "active": true
+    },
+    {
+      "id": "exp-2-008",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "Escribe el titular del último papelón que contó en público.",
+      "active": true
+    },
+    {
+      "id": "exp-2-009",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Qué cosa juró que jamás volvería a hacer?",
+      "active": true
+    },
+    {
+      "id": "exp-2-010",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Cómo intenta llamar la atención sin que se note?",
+      "active": true
+    },
+    {
+      "id": "exp-2-011",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "Cuenta una vez que el plan B le salió peor que el A.",
+      "active": true
+    },
+    {
+      "id": "exp-2-012",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "Describe una indirecta tan obvia que dio risa.",
+      "active": true
+    },
+    {
+      "id": "exp-2-013",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Qué tema lo convierte en abogado del diablo?",
+      "active": true
+    },
+    {
+      "id": "exp-2-014",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": "todas",
+      "intensity": 2,
+      "text": "¿Qué le delata cuando intenta mentir en broma?",
+      "active": true
+    },
+    {
+      "id": "exp-2-015",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "text": "Recuerda una vez que pidió ayuda para responder un chat.",
+      "active": true
+    },
+    {
+      "id": "exp-2-016",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "text": "¿Cómo se le nota que espera que le escriban primero?",
+      "active": true
+    },
+    {
+      "id": "exp-2-017",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "text": "¿Qué hace cuando se entera de que llegó alguien que quería evitar?",
+      "active": true
+    }
+  ]
+}

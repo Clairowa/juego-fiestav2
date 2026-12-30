@@ -1,10 +1,10 @@
 import {readFileSync} from 'node:fs';
-import {validar} from '../js/content-schema.js?v=19.9.0';
+import {validar} from '../js/content-schema.js?v=20.0.0';
 const read = path => JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
 const {modos}=read('data/games.json');
 let total=0;
 const errors=[];
-for(const modo of modos.filter(m=>m.estado==='disponible'&&m.id!=='fiesta-cards')){
+for(const modo of modos.filter(m=>m.estado==='disponible'&&m.id!=='fiesta-cards'&&!m.sinMazo)){
   if(!modo.contenido?.length)errors.push('Sin contenido: '+modo.id);
   const ids=new Set();
   for(const file of modo.contenido||[]){

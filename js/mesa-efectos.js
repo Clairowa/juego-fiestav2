@@ -1,7 +1,7 @@
 // Presentación de la mesa. Comparar dos vistas evita repetir los efectos al
 // reconectar, al enviar una pista o al volver a mostrar una carta privada.
-import { el } from "./dom.js?v=19.9.0";
-import { celebrar } from "./marcador.js?v=19.9.0";
+import { el } from "./dom.js?v=20.0.0";
+import { celebrar } from "./marcador.js?v=20.0.0";
 
 export function transicion(antes, v) {
   if (!antes || antes === v) return "";
@@ -160,6 +160,9 @@ export function sonidoMesa(antes,v) {
     if (v.fase === "dibujar" || v.fase === "describe") return null;
   }
   return ({
+    declarar:"secreto", evidencia:"carta", acusar:"voto", captura:"alarma", veredicto:"revelar",
+    buzon:"secreto", elegir:"secreto", lanzar:"suspenso", girar:"moneda", decidir:"resultado", destino:"revelar",
+    color:"clic", mentir:"secreto", suerte:"dado", caja:"resultado", veintiuno:"carta", manoFinal:"resultado",
     rol:"secreto", debate:"suspenso", empate:"suspenso", voto:"voto",
     bomba:"alarma", secreto:"secreto", predice:"voto", revela:"revelar",
     autoria:"revelar", describe:"tabu", actuar:"escena", dibujar:"lapiz",

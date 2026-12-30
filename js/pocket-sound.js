@@ -125,6 +125,14 @@
     suspenso(t) { [0,.19,.34,.45].forEach(d=>nota(t+d,205,98,.14,.105)); },
     revelar(t) { efectos.suspenso(t); sonidos.resultado.forEach((n,i)=>nota(t+.55+i*.06,n,n,.34)); },
     clic(t) { roce(t,3300,1200,.045); nota(t,1260,710,.062); },
+    moneda(t) {
+      roce(t,1700,7600,.17,.055);
+      nota(t,1650,2320,.23,.06);
+      for (const d of [.43,.85,1.22,1.54,1.8,2.04,2.24,2.4,2.52,2.6]) {
+        roce(t+d,5900,3400,.05,.035);
+        nota(t+d,1330,1160,.07,.04);
+      }
+    },
     dado(t) {
       [0,.07,.15,.25,.38,.54,.74,.99,1.3].forEach((d,i)=>{
         roce(t+d,2800,850,.07);

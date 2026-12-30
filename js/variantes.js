@@ -1,8 +1,32 @@
 // El orden y la disponibilidad los decide el motor. Las tarjetas solo explican cada acción.
-import { el, conSvg } from "./dom.js?v=19.9.0";
-import { gatito } from "./gatitos.js?v=19.9.0";
+import { el, conSvg } from "./dom.js?v=20.0.0";
+import { gatito } from "./gatitos.js?v=20.0.0";
 
 const grupos = {
+  "el-sospechoso":{
+    titulo:"Abre un caso", pista:"Los testigos conocen el nombre. Los detectives investigan y uno es el sospechoso sin saberlo.",
+    "Clásico":["lupa","Cuenta algo que lo delate. Un voto acertado vale 1 punto."],
+    "Expediente":["capas","Cada testigo recibe un tema para recordar una anécdota."],
+    "Falso testimonio":["?","Un testigo inventa una pista. Descubre cuál y suma 1 más."]
+  },
+  paranoia:{
+    titulo:"¿Cara o sello?", pista:"Elige a alguien en secreto. Si saca cara, todos leerán la pregunta. Un comodín para repetir por persona.",
+    "Clásico":["capas","Una pregunta del mazo por persona. Puedes pasar."],
+    "Sin filtro":["texto","Mezcla preguntas del grupo con el mazo. Escribir es opcional."]
+  },
+  "fiesta-casino":{
+    titulo:"¡A la mesa!", pista:"1 000 fichas ficticias por persona. Gana el mayor saldo. Sin dinero real.",
+    "Campeonato":["estrella","Recorran las cinco mesas. Si quedas a cero, vuelves con 50 fichas."],
+    "Mesa libre":["cruce","Elige a qué jugar en cada ronda y cuándo ir al podio."]
+  },
+  libre:{
+    titulo:"Elige el juego", pista:"Conservan el saldo al cambiar de mesa. Quien quede a cero vuelve con 50 fichas.",
+    "Ruleta":["reloj","Rojo, negro o cero. Una tirada para todos."],
+    "Blackjack":["capas","Pide cartas o plántate. Gana a la banca sin pasarte de 21."],
+    "Dados mentirosos":["?","Mira tu dado. Sube la cantidad o acusa al anterior. Hay 50 fichas en juego."],
+    "Tragamonedas":["estrella","Tres símbolos iguales devuelven 10 veces tus fichas."],
+    "Todo o nada":["rayo","Duplica tu saldo con sol o luna. También puedes plantarte."]
+  },
   "el-impostor": {
     titulo:"¿Quién sabe la palabra?", pista:"Den una pista por persona. Voten si quieren otra vuelta.",
     "Clásico":["lupa","Alguien no sabe la palabra y tendrá que improvisar."],
@@ -58,8 +82,8 @@ const dibujos = {
 };
 
 export function variantes(id, v) {
-  if (!v.actor || !["inicio","duracion"].includes(v.fase)) return;
-  const grupo = grupos[v.fase === "duracion" ? "duracion" : id];
+  if (!v.actor || !["inicio","duracion","libre"].includes(v.fase)) return;
+  const grupo = grupos[v.fase === "inicio" ? id : v.fase];
   if (!grupo || !v.buttons.every(label => grupo[label])) return;
   let ayuda = "";
   if (id === "el-impostor" && !v.buttons.includes("Doble impostor")) ayuda = "Doble impostor se habilita desde 6 jugadores.";

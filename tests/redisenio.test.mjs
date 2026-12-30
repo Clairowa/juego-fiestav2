@@ -1,15 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { normalizarCodigo, codigoAzar } from "../js/codigo-sala.js?v=19.9.0";
-import { filtrarGuia, avisoGrupo } from "../js/portada.js?v=19.9.0";
-import { podio } from "../js/resumen.js?v=19.9.0";
-import { crear, mover, pantalla } from "../js/mesa.js?v=19.9.0";
-import bomba from "../games/bomba-de-palabras.js?v=19.9.0";
+import { normalizarCodigo, codigoAzar } from "../js/codigo-sala.js?v=20.0.0";
+import { filtrarGuia, avisoGrupo } from "../js/portada.js?v=20.0.0";
+import { podio } from "../js/resumen.js?v=20.0.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=20.0.0";
+import bomba from "../games/bomba-de-palabras.js?v=20.0.0";
 const {modos}=JSON.parse(readFileSync("data/games.json","utf8"));
 test("Búsqueda de la guía tolera tildes y respeta filtros",()=>{
   assert.equal(filtrarGuia(modos,"Express","QUIEN SOY")[0].id,"quien-soy");
-  assert.equal(filtrarGuia(modos,"Todos","").length,12);
+  assert.equal(filtrarGuia(modos,"Todos","").length,15);
   assert.deepEqual(filtrarGuia(modos,"Cartas","charadas"),[]);
 });
 test("Unirme acepta letras pegadas y comparte el alfabeto de Crear sala", () => {
@@ -47,9 +47,9 @@ test("Bomba conserva el tiempo oculto y registra solo pases válidos",()=>{
 });
 
 test("Todas las variantes disponibles conservan el orden del motor y ofrecen una explicación", async () => {
-  const { variantes } = await import("../js/variantes.js?v=19.9.0");
-  for (const id of ["el-impostor","bomba-de-palabras","palabra-prohibida","charadas","quien-soy","cuanto-me-conoces"]) {
-    const j = (await import("../games/"+id+".js?v=19.9.0")).default;
+  const { variantes } = await import("../js/variantes.js?v=20.0.0");
+  for (const id of ["el-impostor","bomba-de-palabras","palabra-prohibida","charadas","quien-soy","cuanto-me-conoces","el-sospechoso","paranoia","fiesta-casino"]) {
+    const j = (await import("../games/"+id+".js?v=20.0.0")).default;
     for (const n of [2,6]) {
       const s = {names:Array(n).fill("A"),i:0,phase:"inicio",deck:[{}],orden:n>=3?[0,1,2]:null};
       const v = pantalla(j,s);

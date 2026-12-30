@@ -506,6 +506,126 @@
       "min": 2,
       "max": 15,
       "ilustracion": "<svg viewBox=\"0 0 120 90\" focusable=\"false\" aria-hidden=\"true\" fill=\"none\" stroke=\"var(--ink)\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2.8\"><g transform=\"rotate(-9 60 45)\"><rect x=\"28\" y=\"6\" width=\"66\" height=\"78\" rx=\"10\" fill=\"#fdf0d9\" stroke-width=\"4\"/><text x=\"61\" y=\"68\" font-family=\"PartyTitle\" fill=\"#ff6856\" font-size=\"66\" stroke-width=\"4\" text-anchor=\"middle\">?</text></g><path stroke-width=\"5\" d=\"M10 32l6 4m86 7 10-5M8 52l9-2\"/></svg>"
+    },
+    {
+      "id": "el-sospechoso",
+      "nombre": "El sospechoso",
+      "etiquetas": [
+        "Deducción"
+      ],
+      "descripcion": "Pistas de tus amigos. ¿Serás tú?",
+      "color": "#79B8FF",
+      "estado": "disponible",
+      "modalidades": [
+        "online",
+        "local"
+      ],
+      "modulo": "games/el-sospechoso.js",
+      "estilo": "turnos",
+      "mesa": true,
+      "min": 4,
+      "max": 15,
+      "contenido": [
+        "mazo.json"
+      ],
+      "guia": {
+        "jugadores": "4–15",
+        "tiempo": "20 s de defensa",
+        "objetivo": "Descubre a quién delatan las pistas. ¡Podrías ser tú!",
+        "pasos": [
+          "De dos a cuatro testigos conocen la identidad. Cada uno escribe una pista sin nombres o pasa.",
+          "El resto son detectives, incluido el sospechoso sin saberlo. Pueden dejar preguntas para la defensa.",
+          "Lean las pistas anónimas y voten en secreto. Tras la revelación, el sospechoso puede defenderse y adivinar quién escribió cada pista."
+        ],
+        "reglas": [
+          "Clásico admite recuerdos libres. Expediente da un tema a cada testigo. En Falso testimonio un testigo inventa una pista o pasa.",
+          "Cada detective suma 1 por identificar al sospechoso y 1 por detectar una pista falsa. Puedes votarte. Los testigos no votan.",
+          "El sospechoso suma 1 por cada autor que reconoce. Sus nombres se revelan después de adivinar. Sin pistas se cierra el caso sin puntos.",
+          "Jueguen tantos casos como quieran. Gana la mayor puntuación. Eviten secretos ajenos y datos íntimos."
+        ],
+        "local": "Pasen el teléfono en orden, incluso al votar. Lean las pruebas en grupo.",
+        "online": "Cada persona ve su turno en privado. La defensa es en voz alta o por llamada."
+      },
+      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"><path fill=\"var(--sun)\" d=\"M12 22Q12 15 20 15H46L56 24H106V76H12Z\"/><path fill=\"var(--papel-local)\" d=\"M21 30H96V68H21Z\"/><path d=\"M30 39H51M30 49H41\"/><path stroke-width=\"11\" d=\"M83 57L104 80\"/><circle fill=\"var(--celeste-local)\" cx=\"70\" cy=\"42\" r=\"23\"/><path d=\"M57 40Q60 30 69 30\" stroke=\"var(--papel-local)\"/></svg>"
+    },
+    {
+      "id": "paranoia",
+      "nombre": "Paranoia",
+      "etiquetas": [
+        "Secretos"
+      ],
+      "descripcion": "Un nombre, una moneda y un secreto",
+      "color": "#FF99BE",
+      "estado": "disponible",
+      "modalidades": [
+        "online",
+        "local"
+      ],
+      "modulo": "games/paranoia.js",
+      "estilo": "turnos",
+      "mesa": true,
+      "min": 3,
+      "max": 15,
+      "contenido": [
+        "mazo.json",
+        "adultos.json"
+      ],
+      "guia": {
+        "jugadores": "3–15",
+        "tiempo": "Una vuelta",
+        "objetivo": "Responde en secreto con un nombre. La moneda decide si se descubre la pregunta.",
+        "pasos": [
+          "Lee la pregunta en privado y elige a otra persona o pasa. Todos ven el nombre.",
+          "La persona elegida lanza la moneda o pasa sin revelar. Cara publica la pregunta. Sello la oculta.",
+          "Antes de revelar se puede repetir una vez por persona y partida. La segunda tirada manda."
+        ],
+        "reglas": [
+          "En Sin filtro cada persona puede añadir una pregunta al buzón. Se mezclan con el mazo y no te toca tu propia pregunta. Pueden sobrar preguntas.",
+          "Sin puntos ni obligación de explicar la elección. Respeten el nivel del grupo. +18 requiere el acuerdo de todos los adultos."
+        ],
+        "local": "Lee sin que te vean. Muestra el nombre y entrega el teléfono a la persona elegida.",
+        "online": "Cada jugador recibe su pregunta en su pantalla. Toda la sala ve la misma moneda."
+      },
+      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"><ellipse fill=\"var(--red)\" cx=\"60\" cy=\"49\" rx=\"33\" ry=\"34\"/><circle fill=\"var(--sun)\" cx=\"60\" cy=\"40\" r=\"33\"/><circle stroke-dasharray=\"3 6\" cx=\"60\" cy=\"40\" r=\"26\"/><path d=\"M51 34C51 20 76 21 68 36L60 43V46M60 55V56M12 27L18 31M104 22L100 29M15 55H8M104 48L113 50\" stroke-width=\"5\"/></svg>"
+    },
+    {
+      "id": "fiesta-casino",
+      "nombre": "Fiesta Casino",
+      "etiquetas": [
+        "Casino"
+      ],
+      "descripcion": "Cinco mesas, una corona",
+      "color": "#44D6AE",
+      "estado": "disponible",
+      "modalidades": [
+        "online",
+        "local"
+      ],
+      "modulo": "games/fiesta-casino.js",
+      "estilo": "turnos",
+      "mesa": true,
+      "min": 2,
+      "max": 8,
+      "sinMazo": true,
+      "guia": {
+        "jugadores": "2–8",
+        "tiempo": "Libre o 5 mesas",
+        "objetivo": "Termina con más fichas. Empiezan con 1 000. Son ficticias, sin compras ni canje.",
+        "pasos": [
+          "En Campeonato jueguen las cinco mesas en orden. En Mesa libre elijan cada juego y cuándo terminar.",
+          "Jueguen por turnos. Revisen el saldo tras cada mesa. Si alguien queda en cero recibe 50 al abrir la siguiente.",
+          "Gana el mayor saldo final. Si hay empate se comparte el puesto."
+        ],
+        "reglas": [
+          "Ruleta europea del 0 al 36. Rojo y negro devuelven el doble, cero devuelve 36 veces.",
+          "Blackjack simplificado. Una mano por persona contra una banca nueva. As vale 1 u 11, figuras 10. Banca pide hasta 17. Empate devuelve la apuesta.",
+          "Dados mentirosos. Un dado secreto por persona. Canta una cantidad y cara. El siguiente sube la cantidad o acusa. Si hay al menos los dados anunciados, gana quien los cantó. El perdedor le da 50 fichas.",
+          "Tragamonedas. Pareja devuelve el doble, trío diez veces. En Todo o nada elige sol o luna para doblar o perder tu saldo, o plántate."
+        ],
+        "local": "Compartan la pantalla salvo al mirar los dados.",
+        "online": "La sala comparte las tiradas y resultados. Solo ves tu propio dado."
+      },
+      "ilustracion": "<svg viewBox=\"0 0 120 90\" aria-hidden=\"true\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\" fill=\"none\"><circle cx=\"45\" cy=\"46\" r=\"35\" fill=\"var(--red)\"/><circle cx=\"45\" cy=\"46\" r=\"28\" stroke=\"var(--papel-local)\" stroke-width=\"9\" stroke-dasharray=\"11 11\"/><circle cx=\"45\" cy=\"46\" r=\"22\" fill=\"var(--sun)\"/><path fill=\"var(--ink)\" d=\"M45 31L57 46L45 60L33 46Z\"/><g transform=\"rotate(14 85 55)\"><rect x=\"63\" y=\"35\" width=\"43\" height=\"43\" rx=\"8\" fill=\"var(--papel-local)\"/><path stroke-width=\"7\" d=\"M74 46h.1M95 46h.1M84 56h.1M74 67h.1M95 67h.1\"/></g></svg>"
     }
   ]
 }

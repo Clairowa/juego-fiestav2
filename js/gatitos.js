@@ -525,7 +525,30 @@ function quien() {
     paw(97, 170, 13, 0.85)
   );
 }
+// Expediente, moneda y mesa verde. Las tres mascotas usan el mismo retrato base.
+function detenido() {
+  return tee(azul) + head(104,85,-5,.91,brow+wide(68,110,6)+wide(138,110,5)+nose+oval(103,142,7,9))+
+    tear(169,88,14) + lines(24,47,-20,.8)+
+    at(104,171,-4,1,box(-76,-29,152,61,8,tinta)+mark(0,-6,17,"SE BUSCA",crema)+
+      mark(0,20,26,"N.º 001",sol)) + paw(32,169,23,.89) + paw(176,162,-24,.9);
+}
+function moneda() {
+  return tee(uva)+head(88,104,-11,.9,wide(65,106,6,-6)+wide(136,106,6,-6)+nose+smirk)+
+    at(167,42,20,1,oval(0,5,33,33,oro,4)+oval(0,0,33,33,sol,4)+oval(0,0,25,25,sol,2)+
+      mark(0,15,43,"?",tinta),"twinkle")+flash(122,19)+flash(193,91)+paw(158,150,23,1.13)+paw(43,188,0);
+}
+function banca() {
+  return tee(tinta)+head(102,87,4,.91,joy(65,108)+joy(139,108)+nose+smirk)+
+    at(104,35,4,1,box(-44,-31,88,42,6,tinta)+box(-46,-9,92,13,3,rojo)+box(-63,3,126,9,4,tinta))+
+    path("M81 143L107 154L132 143V173L107 162L81 173Z",rojo)+oval(106,158,8,8,sol,3)+
+    box(4,180,202,35,12,aqua)+paw(47,170,-5)+
+    at(152,163,-17,1,box(-23,-23,46,46,8,crema)+dot(0,0,6)+oval(-12,-12,4,4)+oval(12,12,4,4))+
+    flash(31,30,1,sol)+flash(189,54,.8,sol);
+}
 const reparto = new Map([
+  ["el-sospechoso", detenido],
+  ["paranoia", moneda],
+  ["fiesta-casino", banca],
   ["quien-es-mas-probable", rey],
   ["yo-nunca-nunca", angel],
   ["verdad-o-reto", diablo],

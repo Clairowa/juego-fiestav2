@@ -1,7 +1,7 @@
-import { recibirIntentos, premioIntento } from "./adivinar.js?v=19.9.0";
-import { eventoMesa } from "../js/eventos-mesa.js?v=19.9.0";
-import { lienzo, chatDibujo } from "../js/lienzo.js?v=19.9.0";
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=19.9.0";
+import { recibirIntentos, premioIntento } from "./adivinar.js?v=20.0.0";
+import { eventoMesa } from "../js/eventos-mesa.js?v=20.0.0";
+import { lienzo, chatDibujo } from "../js/lienzo.js?v=20.0.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=20.0.0";
 
 function vista(s) {
   switch(s.phase) {

@@ -1,13 +1,13 @@
-import { progreso, transicion } from "../js/mesa-efectos.js?v=19.9.0";
+import { progreso, transicion } from "../js/mesa-efectos.js?v=20.0.0";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=19.9.0";
-import { filtrar, validar } from "../js/content-manager.js?v=19.9.0";
-import imp from "../games/el-impostor.js?v=19.9.0";
-import bomba from "../games/bomba-de-palabras.js?v=19.9.0";
-import conoce from "../games/cuanto-me-conoces.js?v=19.9.0";
-import tabu from "../games/palabra-prohibida.js?v=19.9.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=20.0.0";
+import { filtrar, validar } from "../js/content-manager.js?v=20.0.0";
+import imp from "../games/el-impostor.js?v=20.0.0";
+import bomba from "../games/bomba-de-palabras.js?v=20.0.0";
+import conoce from "../games/cuanto-me-conoces.js?v=20.0.0";
+import tabu from "../games/palabra-prohibida.js?v=20.0.0";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));
@@ -36,8 +36,13 @@ function nuevo(j, n, online = true) {
 const paso = (j, s, a = 0, t = "", now = 0) =>
   mover(j, s, s.i, s.rev, a, t, now);
 test("Rangos de jugadores y suficientes cartas en cada filtro", () => {
-  assert.equal(modos.length, 7);
+  assert.equal(modos.length, 10);
   for (const m of modos) {
+    if (m.sinMazo) {
+      assert.equal(m.id,"fiesta-casino");
+      for (const n of [m.min-1,m.max+1]) assert.throws(()=>crear(m,Array(n),[],false));
+      continue;
+    }
     const d = leer("content/" + m.id + "/mazo").items;
     for (const categoria of ["pareja", "amigos", "fiesta"])
       for (const intensidad of [1, 2]) {
