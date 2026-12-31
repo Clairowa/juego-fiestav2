@@ -65,9 +65,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 20.0.0
+## Novedades de la versión 20.1.0
 
-- **El sospechoso** llega con pistas de tus amigos, un testimonio falso opcional y 20 segundos de defensa.
-- En **Paranoia**, una moneda decide si el grupo conoce la pregunta. Añade las tuyas en Sin filtro.
-- **Fiesta Casino** reúne cinco mesas con fichas ficticias en Campeonato y Mesa libre.
-- Los tres se juegan en un celular o en línea. Tras 30 segundos de desconexión la partida puede seguir.
+- **El sospechoso** explica cada rol, destaca la pista falsa al cerrar la votación y revela a los autores con sus avatares.
+- **Paranoia** muestra quién eligió a quién. La moneda y el sobre indican si se revela o se guarda la pregunta.
+- **Fiesta Casino** muestra tu dado, el saldo, los posibles pagos y la jugada de cada persona con animaciones propias de cada mesa.
+- Los tres juegos incluyen una guía con ejemplos y el paso actual. Los turnos privados de dos pasos se abren una sola vez.

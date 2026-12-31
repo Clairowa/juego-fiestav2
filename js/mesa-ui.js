@@ -1,21 +1,22 @@
-import { variantes, selectorVariantes } from "./variantes.js?v=20.0.0";
-import { resumenNoche } from "./noche.js?v=20.0.0";
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=20.0.0";
-import { podioVivo } from "./podio.js?v=20.0.0";
-import { compartir, podio } from "./resumen.js?v=20.0.0";
-import { cargarEventos } from "./dinamica.js?v=20.0.0";
-import { prepararEventos } from "./eventos-mesa.js?v=20.0.0";
-import { insignia, cartelEvento } from "./insignias.js?v=20.0.0";
-import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=20.0.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=20.0.0";
-import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=20.0.0";
-import { el, conSvg } from "./dom.js?v=20.0.0";
-import { svg } from "./characters.js?v=20.0.0";
-import { ir, regresar } from "./navigation.js?v=20.0.0";
-import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=20.0.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=20.0.0";
-import { decorarEscena } from "./escena.js?v=20.0.0";
-import { avisoAdultos, confirmarGrupo, opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=20.0.0";
+import { variantes, selectorVariantes } from "./variantes.js?v=20.1.0";
+import { resumenNoche } from "./noche.js?v=20.1.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=20.1.0";
+import { podioVivo } from "./podio.js?v=20.1.0";
+import { compartir, podio } from "./resumen.js?v=20.1.0";
+import { cargarEventos } from "./dinamica.js?v=20.1.0";
+import { prepararEventos } from "./eventos-mesa.js?v=20.1.0";
+import { insignia, cartelEvento } from "./insignias.js?v=20.1.0";
+import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=20.1.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=20.1.0";
+import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=20.1.0";
+import { el, conSvg } from "./dom.js?v=20.1.0";
+import { svg } from "./characters.js?v=20.1.0";
+import { ir, regresar } from "./navigation.js?v=20.1.0";
+import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=20.1.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=20.1.0";
+import { guiaMesa, continuarPrivado, relevo, paraPublico } from "./guia-mesa.js?v=20.1.0";
+import { decorarEscena } from "./escena.js?v=20.1.0";
+import { avisoAdultos, confirmarGrupo, opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=20.1.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -126,7 +127,7 @@ export function interfaz(
       actual?.fase !== v.fase ||
       actual?.turn !== v.turn
     ) {
-      abierto = !!v.clock && !document.hidden;
+      abierto = !document.hidden && (!!v.clock || (abierto && continuarPrivado(actual,v)));
       window.scrollTo(0, 0);
       const sonido = sonidoMesa(actual,v);
       if (sonido) window.fiestaSound?.play(sonido);
@@ -196,6 +197,7 @@ export function interfaz(
     const pulsar = async (a) => {
       if (ocupado || actual !== v) return;
       if (!a && campo && v.fase !== "escribe" && !campo.value.trim()) {
+        if (guia) aviso.textContent = "Escribe algo o toca «"+v.buttons[1]+"».";
         campo.focus();
         return;
       }
@@ -210,6 +212,8 @@ export function interfaz(
       }
     };
     box.replaceChildren(top);
+    const guia = guiaMesa(modo.id,v);
+    if (guia) box.append(guia);
     const opcionesInicio = variantes(modo.id, v);
     if (opcionesInicio) {
       selectorVariantes(box, modo, v, opcionesInicio, pulsar);
@@ -238,7 +242,7 @@ export function interfaz(
             conSvg("div", {class:cambioTurno ? "wave" : ""}, figure(face, gesto))),
         );
       box.append(
-        el("p", {}, "Que nadie más mire la pantalla."),
+        el("p", {}, (guia && relevo(v.fase)) || "Que nadie más mire la pantalla."),
         boton("Ver en privado", () => {
           abierto = true;
           render(v, true);
@@ -246,10 +250,11 @@ export function interfaz(
       );
       return;
     }
+    const lectura = guia ? paraPublico(v) : v;
     const tarjeta = el(
       "section",
       { class: "mesa-carta" },
-      el("h1", {}, v.title),
+      el("h1", {}, lectura.title),
     );
     const resultado = desenlace(v);
     if (resultado) tarjeta.dataset.resultado = resultado;
@@ -326,7 +331,7 @@ export function interfaz(
       const [pregunta, ...ayuda] = v.note.split("\n");
       tarjeta.append(el("p", {}, pregunta));
       if (ayuda.length) tarjeta.append(el("small", {}, ayuda.join(" ")));
-    } else if (v.note) tarjeta.append(el("p", {}, v.note));
+    } else if (lectura.note) tarjeta.append(el("p", {}, lectura.note));
     if (v.evento) cargarEventos().then(datos => {
       const e = datos[v.evento];
       if (!contexto.vigente() || !tarjeta.isConnected) return;
@@ -369,8 +374,15 @@ export function interfaz(
       };
       box.append(campo);
     }
-    if (!v.actor && !v.fin && v.turn !== null && v.fase !== "dibujar")
-      box.append(el("p", {}, "Esperando a " + v.name + "…"));
+    if (!v.actor && !v.fin && v.turn !== null && v.fase !== "dibujar" && !(guia && ["girar","suerte"].includes(v.fase))) {
+      const mensaje = guia && ({
+        declarar:"está leyendo su rol", acusar:"está revisando las pistas", detectar:"está revisando las pistas",
+        elegir:"está leyendo en secreto", lanzar:"decide si lanza la moneda",
+        autor:"está buscando al autor", fichas:"está eligiendo su apuesta", mentir:"está mirando su dado",
+        cantidad:"está preparando su jugada", veintiuno:"está jugando contra la banca"
+      })[v.fase];
+      if (mensaje || lectura === v) box.append(el("p", {}, mensaje ? v.name+" "+mensaje+"…" : "Esperando a " + v.name + "…"));
+    }
     v.buttons?.forEach((label,a)=>{
       if (!label) return;
       if (v.fase === "dibujar") {
@@ -446,7 +458,7 @@ export async function localMesa(
   contexto,
   seleccion,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=20.0.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=20.1.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

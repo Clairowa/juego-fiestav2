@@ -1,9 +1,9 @@
-import { insignia } from "./insignias.js?v=20.0.0";
+import { insignia } from "./insignias.js?v=20.1.0";
 // Solo se descarga al abrir la guía. Los textos y poderes vienen de los mazos reales.
-import { el, conSvg } from "./dom.js?v=20.0.0";
+import { el, conSvg } from "./dom.js?v=20.1.0";
 
-import { cargarEventos } from "./dinamica.js?v=20.0.0";
-import { cargarCartas, rarezas } from "./sorteo.js?v=20.0.0";
+import { cargarEventos } from "./dinamica.js?v=20.1.0";
+import { cargarCartas, rarezas } from "./sorteo.js?v=20.1.0";
 
 const ficha = (titulo, texto, tipo = titulo) => el("div", { class: "guia-modalidad" }, insignia(tipo),
   el("strong", {}, titulo), el("p", {}, texto));

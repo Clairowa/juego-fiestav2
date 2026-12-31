@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {crear, mover, pantalla, cartasMostradas, suplir} from "../js/mesa.js?v=20.0.0";
-import {paquete, lectorMesa} from "../js/mesa-sync.js?v=20.0.0";
-import {filtrar, validar} from "../js/content-manager.js?v=20.0.0";
-import sospechoso from "../games/el-sospechoso.js?v=20.0.0";
-import paranoia from "../games/paranoia.js?v=20.0.0";
-import casino,{valor, pago21, premio, color} from "../games/fiesta-casino.js?v=20.0.0";
+import {continuarPrivado,pasosMesa,paraPublico} from "../js/guia-mesa.js?v=20.1.0";
+import {crear, mover, pantalla, cartasMostradas, suplir} from "../js/mesa.js?v=20.1.0";
+import {paquete, lectorMesa} from "../js/mesa-sync.js?v=20.1.0";
+import {filtrar, validar} from "../js/content-manager.js?v=20.1.0";
+import sospechoso from "../games/el-sospechoso.js?v=20.1.0";
+import paranoia from "../games/paranoia.js?v=20.1.0";
+import casino,{valor, pago21, premio, color} from "../games/fiesta-casino.js?v=20.1.0";
 
 const leer=r=>JSON.parse(readFileSync("data/"+r,"utf8"));
 const modos=leer("games.json").modos;
@@ -179,4 +180,73 @@ test("Al desconectar se omite la apuesta y se puede transferir el control de la 
   const p=paso(paranoia,partida(paranoia));
   assert.equal(suplir(paranoia,p,p.ids[1],1000).turno,1);
   assert.equal(suplir(paranoia,p,p.ids[0],1000),undefined);
+});
+
+test("Las ayudas del caso no delatan el rol y el segundo voto solo sigue abierto para la misma persona",()=>{
+  let s=paso(sospechoso,partida(sospechoso),2);
+  const ayuda=pasosMesa("el-sospechoso",pantalla(sospechoso,s));
+  while (s.phase==="declarar") {
+    assert.deepEqual(pasosMesa("el-sospechoso",pantalla(sospechoso,s)),ayuda);
+    s=paso(sospechoso,s,0,"Deja las llaves en la mesa");
+  }
+  while (s.phase==="evidencia") s=paso(sospechoso,s);
+  while (s.phase==="acusar") {
+    const v=pantalla(sospechoso,s);
+    s=paso(sospechoso,s);
+    const w=pantalla(sospechoso,s);
+    assert.equal(w.fase,"detectar");
+    assert.ok(continuarPrivado(v,w));
+    assert.ok(!continuarPrivado(v,{...w,rev:w.rev+2}));
+    assert.ok(!continuarPrivado(v,{...w,actor:false}));
+    assert.ok(!continuarPrivado(v,{...w,turn:99}));
+    s=paso(sospechoso,s);
+    assert.ok(!continuarPrivado(w,pantalla(sospechoso,s)));
+  }
+  assert.equal(pantalla(sospechoso,s).escena.falsa,s.pistas.findIndex(p=>p.autor===s.falso));
+  assert.equal(pasosMesa("el-impostor",pantalla(sospechoso,s)),undefined);
+});
+test("Paranoia indica quién eligió y quién lanza sin mostrar la pregunta antes del resultado",()=>{
+  const s=paso(paranoia,partida(paranoia));
+  const pregunta=pantalla(paranoia,s).title;
+  const lanzar=paso(paranoia,s,2);
+  const girar=paso(paranoia,lanzar);
+  const decidir=paso(paranoia,girar,-1,"",girar.end);
+  for (const estado of [lanzar,girar,decidir]) {
+    const vista=paraPublico(pantalla(paranoia,estado,1));
+    assert.equal(vista.escena.nombre,"J0");
+    assert.equal(vista.name,"J2");
+    assert.ok(!JSON.stringify([vista,pasosMesa("paranoia",vista)]).includes(pregunta));
+  }
+  for (const cara of [true,false]) {
+    const v=pantalla(paranoia,{...decidir,cara});
+    assert.equal(v.buttons[0],cara?"Mostrar la pregunta":"Guardar el secreto");
+    assert.equal(v.escena.lado,cara?"Cara":"Sello");
+  }
+});
+test("Casino presenta el dato real del dado solo en la vista de su dueño",()=>{
+  const s=paso(casino,paso(casino,partida(casino),1),2);
+  const v=pantalla(casino,s);
+  assert.equal(v.escena.dado,s.dados[s.i]);
+  assert.equal(pantalla(casino,s,(s.i+1)%4).escena,undefined);
+  const cantidad=paso(casino,s,4);
+  const w=pantalla(casino,cantidad);
+  assert.ok(continuarPrivado(v,w));
+  assert.ok(continuarPrivado(w,pantalla(casino,paso(casino,cantidad,4))));
+  assert.ok(!continuarPrivado(w,pantalla(casino,paso(casino,cantidad))));
+  assert.ok(pasosMesa("fiesta-casino",w).ejemplo.includes("dados"));
+});
+test("La ruleta anticipa el retorno total y solo muestra el número al resolver",()=>{
+  let s=paso(casino,partida(casino,2));
+  for (const monto of [50,200]) {
+    s=paso(casino,s,monto===50?0:2);
+    const v=pantalla(casino,s);
+    assert.deepEqual(v.escena.pagos,[monto*2,monto*2,monto*36]);
+    assert.ok(!paraPublico({...v,actor:false}).title.includes("tus"));
+    s=paso(casino,s,0);
+  }
+  assert.equal(pantalla(casino,s).escena.numero,undefined);
+  s=paso(casino,s,-1,"",s.end);
+  const v=pantalla(casino,s);
+  assert.equal(v.title,v.escena.numero+" · "+["Rojo","Negro","Cero"][color(v.escena.numero)]);
+  assert.equal(v.escena.balances[0].cambio,color(v.escena.numero)===0?50:-50);
 });

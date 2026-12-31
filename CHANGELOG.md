@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 20.1.0 — ¿Qué hago en mi turno?
+- **El sospechoso** explica cada rol, destaca la pista falsa al cerrar la votación y revela a los autores con sus avatares.
+- **Paranoia** muestra quién eligió a quién. La moneda y el sobre indican si se revela o se guarda la pregunta.
+- **Fiesta Casino** muestra tu dado, el saldo, los posibles pagos y la jugada de cada persona con animaciones propias de cada mesa.
+- Los tres juegos incluyen una guía con ejemplos y el paso actual. Los turnos privados de dos pasos se abren una sola vez.
+
 ## 20.0.0 — Tres juegos para la misma sala
 - **El sospechoso** llega con pistas de tus amigos, un testimonio falso opcional y 20 segundos de defensa.
 - En **Paranoia**, una moneda decide si el grupo conoce la pregunta. Añade las tuyas en Sin filtro.

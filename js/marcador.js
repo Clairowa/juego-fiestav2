@@ -1,6 +1,6 @@
-import { el, conSvg } from "./dom.js?v=20.0.0";
-import { expresion, modes, gestoPuntos } from "./figuras.js?v=20.0.0";
-import { svg } from "./characters.js?v=20.0.0";
+import { el, conSvg } from "./dom.js?v=20.1.0";
+import { expresion, modes, gestoPuntos } from "./figuras.js?v=20.1.0";
+import { svg } from "./characters.js?v=20.1.0";
 
 // La cara cambia solo en la copia de presentación. Los accesorios se conservan.
 export function retrato(personaje, nombre, gesto="", clase="rostro-mini") {

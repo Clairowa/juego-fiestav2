@@ -1,5 +1,5 @@
-import { azar } from "../js/mesa.js?v=20.0.0";
-import { barajar } from "../js/content-manager.js?v=20.0.0";
+import { azar } from "../js/mesa.js?v=20.1.0";
+import { barajar } from "../js/content-manager.js?v=20.1.0";
 
 export const mesas=["Ruleta","Blackjack","Dados mentirosos","Tragamonedas","Todo o nada"];
 const fichas=[50,100,200];
@@ -7,6 +7,7 @@ const frutas=["★","♥","7","♦","♣"];
 const palos=["♠","♥","♣","♦"];
 const rangos=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 const sectores=["Rojo","Negro","Cero"];
+const retornos=[2,2,36];
 const baraja=()=>barajar(palos.flatMap(p=>rangos.map(r=>r+p)));
 export function valor(mano) {
   let total=0, ases=0;
@@ -35,7 +36,8 @@ function cambio(s,i,diferencia) {
   s.delta[i]+=diferencia;
 }
 const firmado = n=>n>0?"+"+n:String(n);
-const saldo = s=>s.names[s.i]+" · "+s.saldos[s.i]+" fichas";
+const progreso = s=>((s.i-s.primero+s.names.length)%s.names.length+1)+" de "+s.names.length;
+const cuentaDados = (n,cara)=>n+(n===1?" dado":" dados")+" con el "+cara;
 const tabla = s=>({tipo:"puntos",valores:s.saldos,unidad:"fichas"});
 const rotar = s=>(s.i+1)%s.names.length;
 const limites = s=>fichas.filter(f=>f<=s.saldos[s.i]);
@@ -85,7 +87,9 @@ function cerrarMano(s) {
   const ganancia=pago21(s.mano,s.banca)*s.apuestas[s.i];
   cambio(s,s.i,ganancia);
   s.filas[s.i]=valor(s.mano)+" vs. "+valor(s.banca);
-  s.resultado=(ganancia>0?"¡Ganaste! ":ganancia?"Pierdes ":"Empate · ")+firmado(ganancia);
+  s.resultado=(ganancia>0?"¡Gana "+s.names[s.i]+"!":ganancia?"Gana la banca":"Empate");
+  s.motivo=valor(s.mano)>21 ? "La mano supera 21." : valor(s.banca)>21 ? "La banca se pasó de 21." :
+    !ganancia?"Se devuelve la apuesta.":"Gana la mano más cercana a 21.";
   s.phase="manoFinal";
   delete s.mazo;
 }
@@ -100,10 +104,11 @@ function tiempo(s) {
   delete s.end;
   if (s.mesa===0) {
     const n=azar(37), ganador=color(n);
+    s.numero=n;
     s.resultado=n+" · "+sectores[ganador];
     s.jugadas.forEach((sector,i)=>{
       if (!s.apuestas[i]) return;
-      cambio(s,i,s.apuestas[i]*(sector!==ganador?-1:ganador===2?35:1));
+      cambio(s,i,s.apuestas[i]*(sector!==ganador?-1:retornos[ganador]-1));
       s.filas[i]=sectores[sector]+" × "+s.apuestas[i];
     });
   } else if (s.mesa===2) {
@@ -113,7 +118,7 @@ function tiempo(s) {
     cambio(s,gana,50);
     cambio(s,gana===autor?s.i:autor,-50);
     s.resultado=s.names[gana]+" gana el duelo";
-    s.duelo="Se cantó "+cantidad+" × "+cara+" · había "+reales;
+    s.duelo=s.names[autor]+" dijo que había al menos "+cuentaDados(cantidad,cara)+". "+s.names[s.i]+" dudó. Había "+reales+".";
     s.filas=s.dados.map(d=>"Dado · "+d);
     delete s.dados;
   } else if (s.mesa===3) {
@@ -135,40 +140,47 @@ function tiempo(s) {
   }
   cobrar(s);
 }
-const apuesta = s=>s.anuncio ? s.names[s.anuncio.autor]+" dice que hay al menos "+s.anuncio.cantidad+
-  " dados con el "+s.anuncio.cara+"." : "Hay un dado por persona. Apuesta cuántos muestran la misma cara.";
+const apuesta = s=>s.anuncio ? s.names[s.anuncio.autor]+" dice que hay al menos "+cuentaDados(s.anuncio.cantidad,s.anuncio.cara)+"." :
+  "Cada persona tiene un dado secreto. Hay "+s.names.length+" dados en total.";
 function vista(s) {
   const escena={tipo:"casino", sello:sello(s), mesa:s.mesa};
+  const turno=()=>({...escena,saldo:s.saldos[s.i],paso:progreso(s)});
   const mano=s.phase==="manoFinal";
   switch(s.phase) {
-    case "inicio":return {title:"Fiesta Casino",note:"1 000 fichas de juego por persona.",buttons:["Campeonato","Mesa libre"]};
-    case "libre":return {title:"Elige una mesa",buttons:mesas};
+    case "inicio":return {title:"Fiesta Casino",note:"Cada persona empieza con 1 000 fichas ficticias. Gana el mayor saldo.",buttons:["Campeonato","Mesa libre"]};
+    case "libre":return {title:"Mesa libre",note:"La persona a cargo elige el próximo juego. Conservan sus fichas.",buttons:mesas};
     case "fichas":
-      if (s.mesa===4) return {title:"¿Duplicas o te plantas?",note:"Arriesga tu saldo entero al sol o la luna, o conserva tus fichas.",
-        escena:{...escena,filas:[saldo(s)]},buttons:["Sol ☀","Luna ☾","Me planto"]};
-      return {title:"Elige tus fichas", escena:{...escena,filas:[saldo(s)]},
-        note:["Un giro para todos. Elige después un color.",
+      if (s.mesa===4) return {title:"¿Arriesgas todo?",note:"Si aciertas, duplicas tu saldo. Si fallas, quedas en cero. Puedes conservarlo.",
+        escena:turno(),buttons:["Sol","Luna","Conservar mis fichas"]};
+      return {title:"¿Cuánto apuestas?", escena:turno(),
+        note:["Elige un monto y luego rojo, negro o cero. Una sola tirada para todos.",
           "Supera a la banca sin pasarte de 21. La banca pide hasta 17.", "",
-          "Pareja duplica. Trío devuelve diez veces tu apuesta."][s.mesa],
+          "Dos símbolos iguales devuelven el doble y tres, diez veces. Si salen distintos, pierdes lo apostado."][s.mesa],
         buttons:limites(s).map(n=>n+" fichas")};
-    case "color":return {title:"¿Dónde van tus "+s.apuestas[s.i]+" fichas?",escena,
-      note:"Rojo o negro pagan el doble. El cero devuelve 36 veces lo apostado.",buttons:[...sectores,"Cambiar monto"]};
+    case "color":return {title:"¿Dónde van tus "+s.apuestas[s.i]+" fichas?",escena:{...escena,monto:s.apuestas[s.i],pagos:retornos.map(x=>x*s.apuestas[s.i])},
+      note:"Elige dónde caerá la bola. Si aciertas, recibes el monto indicado.",buttons:[...sectores,"Cambiar monto"]};
     case "veintiuno":case "manoFinal":
-      return {title:mano?s.resultado:"Tienes "+valor(s.mano),note:"En juego · "+s.apuestas[s.i]+" fichas",
-        escena:{...escena,cartas:[mano?s.banca:[s.banca[0],"?"],s.mano],
-          rotulos:["Banca"+(mano?" · "+valor(s.banca):""),"Tu mano · "+valor(s.mano)]},
-        buttons:mano?["Continuar"]:["Pedir","Plantarse"]};
+      return {title:mano?s.resultado:s.names[s.i]+" tiene "+valor(s.mano),
+        note:mano?s.motivo+" "+s.names[s.i]+" · "+firmado(s.delta[s.i])+" fichas.":
+          "Pedir suma otra carta. Si te plantas, juega la banca. No pases de 21.",
+        escena:{...escena,monto:s.apuestas[s.i],cartas:[mano?s.banca:[s.banca[0],"?"],s.mano],
+          rotulos:["Banca"+(mano?" · "+valor(s.banca):""),s.names[s.i]+" · "+valor(s.mano)]},
+        buttons:mano?[rotar(s)===s.primero?"Ver saldos":"Repartir a "+s.names[rotar(s)]]:["Pedir carta","Plantarse"]};
     case "mentir":case "cantidad": {
       const cuenta=s.phase==="cantidad";
       const max=s.anuncio?.cantidad===s.names.length;
-      return {privado:true, title:"Tu dado · "+s.dados[s.i],tituloPublico:"Dados mentirosos",
-        publico:apuesta(s), escena, note:apuesta(s)+(cuenta?" Sube la cantidad.":" Elige la cara o acusa. El duelo vale 50 fichas."),
-        buttons:cuenta ? [...Array.from({length:s.names.length},(_,i)=>i<(s.anuncio?.cantidad||0)?null:(i+1)+" × "+s.cara),"Volver"]
+      return {privado:true, title:cuenta?"¿Cuántos muestran el "+s.cara+"?":max?"¡A comprobarlo!":"Elige un número",tituloPublico:"Dados mentirosos",
+        publico:apuesta(s)+" Gana 50 fichas quien tenga razón.",
+        escena:{...escena,dado:s.dados[s.i],declaracion:apuesta(s)},
+        note:cuenta?"Cuenta también los dados ajenos. Puedes mentir.":max?"Ya no se puede subir la cantidad. Destapa los dados para comprobarlo.":
+          s.anuncio?"Sube la cantidad eligiendo cualquier número o acusa de mentira. Se juegan 50 fichas.":
+          "Puedes mentir. Elige una cara y luego di cuántos dados de la mesa crees que la muestran.",
+        buttons:cuenta ? [...Array.from({length:s.names.length},(_,i)=>i<(s.anuncio?.cantidad||0)?null:cuentaDados(i+1,s.cara)),"Volver"]
           : [...(max?[]:Array.from({length:6},(_,i)=>"Cara "+(i+1))), ...(s.anuncio?["¡Mentira!"]:[])]};
     }
     case "suerte":return {title:["¡Gira la rueda!","","¡A mostrar los dados!","Giran los rodillos","¿Sol o luna?"][s.mesa],
       escena:{...escena,giro:true},buttons:[]};
-    case "caja":return {title:s.resultado,escena:{...escena,balances:resumen(s),detalle:s.mesa===2?s.duelo:s.resultado},
+    case "caja":return {title:s.resultado,escena:{...escena,balances:resumen(s),numero:s.mesa===0?s.numero:undefined,detalle:s.mesa===2?s.duelo:s.resultado},
       note:s.saldos.includes(0) && !(s.torneo && s.ronda===5)?"Quien quedó en cero recibe 50 fichas al abrir la próxima mesa.":"",
       buttons:s.torneo?[s.ronda===5?"Ver podio":"Siguiente · "+mesas[s.ronda]]:["Otra mesa","Ver podio"]};
     case "fin":return {title:"Cierre del casino",panel:tabla(s),note:"Saldo final en fichas ficticias."};

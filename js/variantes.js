@@ -1,22 +1,22 @@
 // El orden y la disponibilidad los decide el motor. Las tarjetas solo explican cada acción.
-import { el, conSvg } from "./dom.js?v=20.0.0";
-import { gatito } from "./gatitos.js?v=20.0.0";
+import { el, conSvg } from "./dom.js?v=20.1.0";
+import { gatito } from "./gatitos.js?v=20.1.0";
 
 const grupos = {
   "el-sospechoso":{
-    titulo:"Abre un caso", pista:"Los testigos conocen el nombre. Los detectives investigan y uno es el sospechoso sin saberlo.",
-    "Clásico":["lupa","Cuenta algo que lo delate. Un voto acertado vale 1 punto."],
+    titulo:"Abre un caso", pista:"Los testigos describen a alguien. Los detectives votan. Uno de ellos es el sospechoso y no lo sabe.",
+    "Clásico":["lupa","Los testigos escriben pistas reales sin decir el nombre."],
     "Expediente":["capas","Cada testigo recibe un tema para recordar una anécdota."],
     "Falso testimonio":["?","Un testigo inventa una pista. Descubre cuál y suma 1 más."]
   },
   paranoia:{
-    titulo:"¿Cara o sello?", pista:"Elige a alguien en secreto. Si saca cara, todos leerán la pregunta. Un comodín para repetir por persona.",
+    titulo:"¿Cara o sello?", pista:"Lee en secreto y señala a alguien. Esa persona lanza la moneda. Cara revela la pregunta y sello la oculta.",
     "Clásico":["capas","Una pregunta del mazo por persona. Puedes pasar."],
     "Sin filtro":["texto","Mezcla preguntas del grupo con el mazo. Escribir es opcional."]
   },
   "fiesta-casino":{
     titulo:"¡A la mesa!", pista:"1 000 fichas ficticias por persona. Gana el mayor saldo. Sin dinero real.",
-    "Campeonato":["estrella","Recorran las cinco mesas. Si quedas a cero, vuelves con 50 fichas."],
+    "Campeonato":["estrella","Jueguen las cinco mesas en orden. Conserven el saldo entre juegos."],
     "Mesa libre":["cruce","Elige a qué jugar en cada ronda y cuándo ir al podio."]
   },
   libre:{
