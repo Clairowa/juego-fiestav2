@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 20.3.0 — Estrena personaje
+- El vestidor suma **84 piezas** y **28 tonos**. Elige entre 12 peinados nuevos, 12 animales, 14 estampados y más opciones de ojos, bocas, lentes y accesorios.
+- En **Cara** puedes añadir pecas, barba, argollas y otros detalles. Las reacciones los conservan y tu expresión vuelve al terminar el gesto.
+- Toca **✦ Nuevos** para ver las novedades de cada pestaña. Los polos se ven completos en sus miniaturas.
+- Los perfiles guardados conservan su aspecto. El grupo de ejemplo y los invitados locales también estrenan combinaciones.
+
 ## 20.2.0 — Más historias para la mesa
 - Llegan **608 cartas nuevas** a 11 juegos. La selección reconoce más temas para espaciar las preguntas parecidas.
 - Los cuatro clásicos tienen ayuda durante la partida y nuevas animaciones al elegir, votar y revelar resultados.

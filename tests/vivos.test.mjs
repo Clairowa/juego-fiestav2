@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {cast,decode,encode} from "../js/portrait.js";
+import {cast,invitados,decode,encode} from "../js/portrait.js";
 import {figure,expresion,modes,ganadores,gestoMesa,gestoCartas,gestoPuntos} from "../js/figuras.js";
 
 test("Cada gesto conserva el vestidor sin modificar el perfil",()=>{
-  for(const modelo of cast){
+  for(const modelo of [...cast,...invitados]){
     const perfil=encode(modelo);
     const original=decode(perfil);
     modes.forEach(([, ,eye,mouth],k)=>{

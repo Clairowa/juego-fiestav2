@@ -1,20 +1,20 @@
-import { recordarVistas } from "./content-manager.js?v=20.2.0";
-import { resumenNoche, cifrasClasicas } from "./noche.js?v=20.2.0";
-import { gatito } from "./gatitos.js?v=20.2.0";
-import { figure } from "./figuras.js?v=20.2.0";
-import { podioVivo } from "./podio.js?v=20.2.0";
-import { compartir } from "./resumen.js?v=20.2.0";
-import { cargarCartas, rarezas } from "./sorteo.js?v=20.2.0";
-import { consultar } from "./consulta.js?v=20.2.0";
-import { insignia, cartelEvento } from "./insignias.js?v=20.2.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=20.2.0";
-import { celebrar, retrato } from "./marcador.js?v=20.2.0";
-import {crearMisiones} from "./misiones.js?v=20.2.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=20.2.0";
-import { el, conSvg } from "./dom.js?v=20.2.0";
-import { ir, alSalir } from "./navigation.js?v=20.2.0";
-import { barraSocial } from "./social.js?v=20.2.0";
-import * as E from "./game-engine.js?v=20.2.0";
+import { recordarVistas } from "./content-manager.js?v=20.3.0";
+import { resumenNoche, cifrasClasicas } from "./noche.js?v=20.3.0";
+import { gatito } from "./gatitos.js?v=20.3.0";
+import { figure } from "./figuras.js?v=20.3.0";
+import { podioVivo } from "./podio.js?v=20.3.0";
+import { compartir } from "./resumen.js?v=20.3.0";
+import { cargarCartas, rarezas } from "./sorteo.js?v=20.3.0";
+import { consultar } from "./consulta.js?v=20.3.0";
+import { insignia, cartelEvento } from "./insignias.js?v=20.3.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=20.3.0";
+import { celebrar, retrato } from "./marcador.js?v=20.3.0";
+import {crearMisiones} from "./misiones.js?v=20.3.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=20.3.0";
+import { el, conSvg } from "./dom.js?v=20.3.0";
+import { ir, alSalir } from "./navigation.js?v=20.3.0";
+import { barraSocial } from "./social.js?v=20.3.0";
+import * as E from "./game-engine.js?v=20.3.0";
 
 // Símbolos idénticos al elegir y al voltear la carta.
 function insigniaTurno(verdad) {

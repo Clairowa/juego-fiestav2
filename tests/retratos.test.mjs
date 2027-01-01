@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cast, encode, decode, limits, alAzar, estilosDisponibles, peinados } from "../js/portrait.js?v=20.2.0";
+import { cast, invitados, encode, decode, limits, alAzar, estilosDisponibles, peinados, portrait, polo, primerosNuevos } from "../js/portrait.js?v=20.3.0";
 import {
   normalizar,
   paraSala,
   desdeSala,
   svg,
-} from "../js/characters.js?v=20.2.0";
+} from "../js/characters.js?v=20.3.0";
 test("Piezas de retrato conservadas en el perfil y la sala", () => {
   for (const base of cast)
     for (const [k, n] of Object.entries(limits))
@@ -34,7 +34,7 @@ test("Rechaza índices fuera de rango y texto arbitrario", () => {
     assert.equal(decode({ cuerpo: "retrato1", color }), null);
 });
 
-import { personajeAlAzar } from "../js/local-game.js?v=20.2.0";
+import { personajeAlAzar } from "../js/local-game.js?v=20.3.0";
 test("Los perfiles antiguos y las salas usan el mismo retrato moderno", () => {
   const viejo = {cuerpo:"gato",color:"naranja",objeto:null};
   assert.equal(decode(normalizar(viejo)).pet,1);
@@ -91,6 +91,62 @@ test("Los cosméticos conservan los códigos anteriores y caben en el perfil y l
     const sala=paraSala(encode(nuevo));
     assert.equal(sala.color.length,12);
     assert.deepEqual(decode(desdeSala(sala)),nuevo);
-    assert.equal(decode({...sala,color:"0e"+sala.color.slice(2)}),null);
+    assert.equal(decode({...sala,color:"0"+limits.style.toString(36)+sala.color.slice(2)}),null);
   }
+});
+
+test("Los detalles de cara se combinan con cualquier perfil y se quitan sin perder piezas",()=>{
+  const originales=["100000010660","012221100515","111112201323","023330330030","122223020242","001114102151"];
+  assert.deepEqual(cast.map(o=>encode(o).color),originales);
+  for (const color of originales) {
+    const codigo={cuerpo:"retrato1",color};
+    const base=decode(codigo);
+    assert.equal(base.detail,0);
+    const dibujos=new Set();
+    for(let detail=0;detail<limits.detail;detail++){
+      const sel=encode({...base,detail});
+      const recibido=desdeSala(paraSala(sel));
+      assert.equal(recibido.color.length,detail?13:12);
+      assert.equal(recibido.cuerpo,detail?"retrato2":"retrato1");
+      assert.deepEqual(decode(recibido),{...base,detail});
+      assert.deepEqual(encode({...decode(recibido),detail:0}),codigo);
+      dibujos.add(svg(recibido));
+    }
+    assert.equal(dibujos.size,limits.detail);
+  }
+});
+
+test("Un código alterado no puede reutilizar otra versión ni salirse del catálogo",()=>{
+  const base=encode(cast[1]).color;
+  for (const color of [base,base+"0",base+"a0",base+"z",base+"<",base.toUpperCase()+"A"])
+    assert.equal(decode({cuerpo:"retrato2",color}),null);
+  const maximo=Object.fromEntries(Object.entries(limits).map(([k,n])=>[k,n-1]));
+  const sel=encode(maximo);
+  assert.deepEqual(decode(paraSala(sel)),maximo);
+  for(const [k,n] of Object.entries(limits)) {
+    assert.ok(n<=36);
+    assert.equal(decode(encode({...maximo,[k]:n})),null,k);
+  }
+});
+
+test("Cada pieza del vestidor dibuja una variante propia en la figura y en el retrato",()=>{
+  for(const pet of [0,1]){
+    const base={...cast[1],pet};
+    for(const k of ["style","eye","mouth","detail","hat","lens","print"]){
+      const bustos=new Set(), figuras=new Set();
+      assert.ok(limits[k]>primerosNuevos[k]);
+      for(let i=0;i<limits[k];i++){
+        const o={...base,[k]:i};
+        const {head,design}=portrait(o,true);
+        assert.doesNotMatch(head+design,/undefined|NaN|<script/i);
+        if(k==="print") assert.ok(polo(o).includes(design));
+        bustos.add(svg(encode(o)));
+        figuras.add(head+design);
+      }
+      assert.equal(bustos.size,limits[k],k);
+      assert.equal(figuras.size,limits[k],k);
+    }
+  }
+  assert.equal(new Set([...cast,...invitados].map(o=>svg(encode(o)))).size,cast.length+invitados.length);
+  for(const base of invitados) assert.deepEqual(decode(paraSala(encode(base))),base);
 });

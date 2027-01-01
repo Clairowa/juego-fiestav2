@@ -1,11 +1,11 @@
-import { frame, button, face } from "./studio.js?v=20.2.0";
-import { figure, modes } from "./figuras.js?v=20.2.0";
-import { cast, encode } from "./portrait.js?v=20.2.0";
+import { frame, button, face } from "./studio.js?v=20.3.0";
+import { figure, modes } from "./figuras.js?v=20.3.0";
+import { invitados, encode } from "./portrait.js?v=20.3.0";
 // Menú y accesos compartidos. El catálogo se descarga solo al abrirlo.
-import { el, conSvg } from "./dom.js?v=20.2.0";
-import { ir, regresar } from "./navigation.js?v=20.2.0";
-import { entradaSala } from "./unirse.js?v=20.2.0";
-import { estado, salaGuardada } from "./state.js?v=20.2.0";
+import { el, conSvg } from "./dom.js?v=20.3.0";
+import { ir, regresar } from "./navigation.js?v=20.3.0";
+import { entradaSala } from "./unirse.js?v=20.3.0";
+import { estado, salaGuardada } from "./state.js?v=20.3.0";
 
 const ICONS = {
   pen: '<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/>',
@@ -73,11 +73,11 @@ export function controlesRapidos(contexto) {
 
 // La vista previa comparte los retratos con la sala. Cada gesto sustituye al anterior.
 function escenario(perfil, contexto) {
-  const otros = [2, 3, 1, 4, 5].map((i) => encode(cast[i])).filter((p) => p.color !== perfil.personaje.color);
+  const otros = invitados.slice(0,3).map(encode).filter((p) => p.color !== perfil.personaje.color);
   const elenco = [otros[0], otros[1], perfil.personaje];
   const tiempos = new Map();
   const fila = el("div", { class: "group" });
-  const reposo = (i) => conSvg("span", {}, figure(elenco[i], i === 1 ? 0 : 1));
+  const reposo = (i) => conSvg("span", {}, figure(elenco[i]));
   const actores = elenco.map((_, i) => {
     const propio = i === 2;
     const b = button("", () => reaccion(i, Math.floor(Math.random() * 3)), propio ? "principal" : "invitado");
@@ -346,7 +346,7 @@ export function pintarAjustes(app) {
   reflejar();
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
   probar.addEventListener("click", () =>
-    import("./connection-status.js?v=20.2.0").then((m) => m.probarConexion(zona)),
+    import("./connection-status.js?v=20.3.0").then((m) => m.probarConexion(zona)),
   );
   app.append(
     el(

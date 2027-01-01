@@ -8,7 +8,7 @@ Quince juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mi
 
 ## Cómo empezar
 
-1. Elige un nombre y personaliza tu personaje en el vestidor. En el inicio, toca tu nombre para editarlo o un personaje para que reaccione.
+1. Elige un nombre y personaliza tu personaje en el vestidor. En el inicio, toca tu nombre para volver al vestidor. En **Cara** puedes agregar un detalle que se mantiene al reaccionar. Pulsa **Ver al grupo** para probar el conjunto antes de guardar.
 2. Pulsa **Jugar**. Desliza las portadas o toca un juego en la cuadrícula. Los filtros **Un celular** y **En línea** muestran los juegos compatibles. Puedes guardar favoritos en cada ficha. Al final de la lista encontrarás **Sorpréndeme**, **Favoritos**, **Express** y los filtros por categoría.
 3. En **Un solo celular**, agrega a los demás y pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en Inicio o Jugar y escriben el código en la ventana que aparece.
 
@@ -65,9 +65,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 20.2.0
+## Novedades de la versión 20.3.0
 
-- Llegan **608 cartas nuevas** a 11 juegos. La selección reconoce más temas para espaciar las preguntas parecidas.
-- Los cuatro clásicos tienen ayuda durante la partida y nuevas animaciones al elegir, votar y revelar resultados.
-- Las pistas de **El impostor**, las vidas de **Bomba**, las rachas de **Charadas** y los pases de **Palabra prohibida** se ven en la mesa. Los aciertos y las identidades se revelan con los personajes del grupo.
-- **Fiesta Cards** muestra quién bloqueó a quién, cuánto se acumuló y a quién le toca robar.
+- El vestidor suma **84 piezas** y **28 tonos**. Elige entre 12 peinados nuevos, 12 animales, 14 estampados y más opciones de ojos, bocas, lentes y accesorios.
+- En **Cara** puedes añadir pecas, barba, argollas y otros detalles. Las reacciones los conservan y tu expresión vuelve al terminar el gesto.
+- Toca **✦ Nuevos** para ver las novedades de cada pestaña. Los polos se ven completos en sus miniaturas.
+- Los perfiles guardados conservan su aspecto. El grupo de ejemplo y los invitados locales también estrenan combinaciones.

@@ -1,4 +1,4 @@
-import {encode, decode, portrait, cast} from "./portrait.js?v=20.2.0";
+import {encode, decode, portrait, cast} from "./portrait.js?v=20.3.0";
 
 // Los clientes antiguos aún pueden enviar piezas clásicas. El mismo conjunto
 // siempre produce el mismo retrato en el perfil, la lista local y las salas.
@@ -26,7 +26,7 @@ const escapar = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&
 const dibujos = new Map();
 const MAX_DIBUJOS = 48;
 export function svg(sel, titulo = "Personaje") {
-  const actual = sel?.cuerpo === "retrato1" && typeof sel.color === "string";
+  const actual = typeof sel?.color === "string" && (sel.cuerpo === "retrato1" && sel.color.length === 12 || sel.cuerpo === "retrato2" && sel.color.length === 13);
   let dibujo = actual && dibujos.get(sel.color);
   if (!dibujo) {
     const piezas = decode(sel) || decode(desdeSala(sel));

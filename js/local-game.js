@@ -1,10 +1,11 @@
 // Modalidad de un solo celular (Etapa 5): lista de jugadores, personajes al azar y turnos.
 // Es lógica pura: no toca pantallas ni Firebase, así el motor de juegos (Etapa 6) la puede usar en las dos modalidades.
-import {cast,encode} from "./portrait.js?v=20.2.0";
-import { normalizar } from "./characters.js?v=20.2.0";
-import { MIN_JUGADORES, MAX_JUGADORES, limpiarNombre, nombreUnico, grupoLocal } from "./players.js?v=20.2.0";
+import {cast,invitados,encode,decode,alAzar} from "./portrait.js?v=20.3.0";
+import { normalizar } from "./characters.js?v=20.3.0";
+import { MIN_JUGADORES, MAX_JUGADORES, limpiarNombre, nombreUnico, grupoLocal } from "./players.js?v=20.3.0";
 
 export { MIN_JUGADORES, MAX_JUGADORES };
+const modelos = [...cast,...invitados].map(encode);
 const CAMPOS = ["cuerpo", "color", "ropa", "sombrero", "cara", "objeto"];
 const firma = sel => CAMPOS.map(k => (sel && sel[k]) || "").join("|");
 let contador = 0;
@@ -12,18 +13,11 @@ let contador = 0;
 /* ---------- jugadores ---------- */
 export const crearJugador = (nombre, personaje) => ({ id: `j${++contador}`, nombre, personaje });
 
-// Los personajes listos se reparten primero (sin repetir); si ya se usaron todos, se mezclan piezas al azar.
+// Hay más modelos que plazas en una partida. Se asignan sin repetir.
 export function personajeAlAzar(usados = [], azar = Math.random) {
   const ocupados = new Set(usados.map(firma));
-  // Cada combinación tiene un fondo distinto para cada retrato base.
-  for (let variante = 0; variante < 8; variante++) {
-    const libres = cast.map(d => encode({...d, bg:(d.bg + variante) % 8,
-      print:(d.print + variante) % 6, shirt:(d.shirt + variante) % 8}))
-      .filter(s => !ocupados.has(firma(s)));
-    if (libres.length) return libres[Math.floor(azar()*libres.length)];
-  }
-  return encode(cast[0]);
-
+  const libres = modelos.filter(s => !ocupados.has(firma(s)));
+  return {...(libres[Math.floor(azar()*libres.length)] ?? modelos[0])};
 }
 
 export function agregarJugador(lista, nombreTxt, azar = Math.random) {
@@ -36,8 +30,15 @@ export function agregarJugador(lista, nombreTxt, azar = Math.random) {
 }
 export const quitarJugador = (lista, id) => lista.filter(j => j.id !== id);
 // El personaje nuevo siempre es distinto al que tenía y a los de los demás.
-export const cambiarPersonaje = (lista, id, azar = Math.random) =>
-  lista.map(j => j.id === id ? { ...j, personaje: personajeAlAzar(lista.map(x => x.personaje), azar) } : j);
+export function cambiarPersonaje(lista,id,azar=Math.random) {
+  if (!lista.some(j=>j.id===id)) return lista;
+  const usados=lista.map(x=>x.personaje);
+  // Al renovar un look se pueden usar todas las piezas, incluso con 15 personas.
+  const base=modelos[Math.floor(azar()*modelos.length)];
+  const propuesta=encode(alAzar(decode(base),azar));
+  const personaje=usados.some(s=>firma(s)===firma(propuesta)) ? personajeAlAzar(usados,azar) : propuesta;
+  return lista.map(j => j.id===id ? {...j,personaje} : j);
+}
 // Solo se intercambian los lugares de quienes juegan.
 export function mezclarLista(lista, azar = Math.random, descansan = []) {
   const { grupo: r } = grupoLocal(lista, descansan);

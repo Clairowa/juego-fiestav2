@@ -1,6 +1,6 @@
 // Solo utiliza la fase pública. El relevo nunca indica si se recibió una pista,
 // quién conoce el nombre ni qué pregunta o dado se va a ver.
-import { el } from "./dom.js?v=20.2.0";
+import { el } from "./dom.js?v=20.3.0";
 
 const caso = [
   ["Roles", "Los testigos ven el nombre y dejan pistas. Los detectives no lo ven. Uno de ellos es el sospechoso sin saberlo.", "declarar"],

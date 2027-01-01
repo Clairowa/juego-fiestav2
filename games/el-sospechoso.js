@@ -1,4 +1,4 @@
-import { barajar } from "../js/content-manager.js?v=20.2.0";
+import { barajar } from "../js/content-manager.js?v=20.3.0";
 
 // Ni el orden del teléfono ni las vistas públicas distinguen a los testigos.
 const variantes = ["Clásico", "Expediente", "Falso testimonio"];

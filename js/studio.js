@@ -1,15 +1,16 @@
-import { figure } from "./figuras.js?v=20.2.0";
-import { el, conSvg } from "./dom.js?v=20.2.0";
+import { pelo, animales, ojos, bocas, rasgos, lentes, extras, estampas } from "./cosmeticos.js?v=20.3.0";
+import { figure } from "./figuras.js?v=20.3.0";
+import { el, conSvg } from "./dom.js?v=20.3.0";
 import {
   estado,
   guardarPerfil,
   guardarListaLocal,
   cargarListaLocal,
-} from "./state.js?v=20.2.0";
-import { ir, regresar } from "./navigation.js?v=20.2.0";
-import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=20.2.0";
-import { svg, normalizar, igual } from "./characters.js?v=20.2.0";
-import { alAzar, estiloActual, estilosDisponibles, limits, cast, palettes, encode, decode } from "./portrait.js?v=20.2.0";
+} from "./state.js?v=20.3.0";
+import { ir, regresar } from "./navigation.js?v=20.3.0";
+import { MAX_NOMBRE, limpiarNombre } from "./players.js?v=20.3.0";
+import { svg, normalizar, igual } from "./characters.js?v=20.3.0";
+import { alAzar, estiloActual, estilosDisponibles, limits, cast, invitados, palettes, encode, decode, polo, primerosNuevos } from "./portrait.js?v=20.3.0";
 export function frame(app, ctx) {
   app.classList.add("paper");
   ctx.alSalir(() => app.classList.remove("paper"));
@@ -17,7 +18,7 @@ export function frame(app, ctx) {
     root = host.attachShadow({ mode: "open" }),
     panel = el("section");
   root.append(
-    el("link", { rel: "stylesheet", href: "css/studio.css?v=20.2.0" }),
+    el("link", { rel: "stylesheet", href: "css/studio.css?v=20.3.0" }),
     panel,
   );
   app.append(host);
@@ -30,13 +31,37 @@ export function button(label, fn, cls = "") {
 }
 export const face = (sel, size) =>
   conSvg("span", { class: "face", style: "--size:" + size + "px" }, svg(sel));
-const designs = ["Liso", "Rayas", "Estrella", "Rayo", "Deportivo", "Capucha", "Corazón", "Banda", "Sonrisa", "Blanquirroja", "Saturno", "Arcade", "Diamante", "Fútbol"];
+const nuevos = fichas => fichas.map(([nombre])=>nombre);
+const nombres = {
+  print:["Liso","Rayas","Estrella","Rayo","Deportivo","Capucha","Corazón","Banda","Sonrisa","Blanquirroja","Saturno","Arcade","Diamante","Fútbol",...nuevos(estampas)],
+  eye:["Clásicos","Guiño","Felices","Sospecha","Sorpresa","Corazones","Estrellas","Apretados","Tiernos",...nuevos(ojos)],
+  mouth:["Sonrisa","Risa","Gatito","Pícara","Asombro","Seriedad","Alegre","Lengua","Puchero",...nuevos(bocas)],
+  detail:["Sin detalle",...nuevos(rasgos)],
+  lens:["Sin lentes","Redondos","De sol","Rosa","Mariposa","Visor","Corazones","Retro","Monóculo",...nuevos(lentes)],
+  hat:["Sin accesorio","Cumpleaños","Corona","Gorra","Lazo","Audífonos","Gorro","Cuernitos","Boina","Chistera","Cinta","Halo","Casco",...nuevos(extras)],
+  animal:["Gato","Conejo","Oso","Perro","Panda","Koala","Ratón","Rana","Mapache","Venado","Ajolote","León","Vaquita","Murciélago",...nuevos(animales)],
+  style:["Mechón","Lacio","Rizos","Flequillo","Moñitos","Corto","Puntas","Raya al medio","Ondas","Tupé","Cresta","Coletas","Melena","Moño alto",...nuevos(pelo)],
+  bg:["Coral","Turquesa","Rosa","Azul","Lima","Sol","Lila","Naranja","Cielo","Chicle","Esmeralda","Cereza","Violeta","Marfil","Grafito","Menta"]
+};
+function miniatura(d,key,i) {
+  const o={...d,[key]:i};
+  if(key==="print") return conSvg("span",{class:"face camiseta"},polo(o));
+  // La miniatura permite comparar cortes y expresiones incluso si llevas visor.
+  if(key==="style") o.hat=0;
+  if(["style","eye","mouth","detail"].includes(key)) o.lens=0;
+  const cara=face(encode(o),58);
+  const recorte={eye:"20 23 80 80",mouth:"31 50 58 58",detail:"16 24 88 88",lens:"17 21 86 86"}[key];
+  if(recorte) cara.querySelector("svg").setAttribute("viewBox",recorte);
+  return cara;
+}
+
 export function studio(app, datos, ctx) {
   const panel = frame(app, ctx),
     old = estado.perfil,
     legacy = normalizar(old?.personaje);
   let d = decode(legacy) || cast[0],
     key = "style",
+    soloNuevos = false,
     history = [];
   const name = el("input", {
     maxlength: MAX_NOMBRE,
@@ -106,12 +131,16 @@ export function studio(app, datos, ctx) {
   const ver=button("Ver al grupo",mostrarGrupo,"ver-grupo");
   const tabs=el("div",{class:"piezas",role:"group","aria-label":"Personalizar"});
   const tira=el("div",{class:"tira",role:"group"});
+  const nombrePieza=el("strong",{"aria-live":"polite"});
+  const filtro=button("✦ Nuevos",()=>{soloNuevos=!soloNuevos; catalogo();},"filtro-piezas");
+  const seleccion=el("div",{class:"seleccion-pieza"},nombrePieza,filtro);
+  const bandeja=el("div",{class:"bandeja"},seleccion,tira);
   area.append(barra,centro,izquierda,derecha,ver);
   function mostrarEditor(){
     grupo=false;
     if(datos.volver) barra.prepend(volver);
     barra.insertBefore(undo,azar);
-    panel.replaceChildren(area,tabs,tira,guardar);
+    panel.replaceChildren(area,tabs,bandeja,guardar);
     render();
   }
   function mostrarGrupo(){
@@ -119,7 +148,7 @@ export function studio(app, datos, ctx) {
     abierto="";
     const lista=(estado.local?.jugadores ?? cargarListaLocal() ?? []).filter(j=>
       j && normalizar(j.personaje) && !(legacy && j.nombre===old.nombre && igual(j.personaje,legacy)));
-    const ejemplos=["Ana","Beto","Caro","Diego","Eli"].map((nombre,i)=>({nombre,personaje:encode(cast[i+1])}));
+    const ejemplos=["Ana","Beto","Caro","Diego","Eli"].map((nombre,i)=>({nombre,personaje:encode(invitados[i])}));
     const personas=[{nombre:limpiarNombre(name.value),personaje:encode(d)},...(lista.length?lista:ejemplos)];
     const muestra=el("div",{class:"muestra"});
     personas.forEach(({nombre,personaje},i)=>muestra.append(el("div",{},
@@ -178,6 +207,7 @@ export function studio(app, datos, ctx) {
   function render(efecto=""){
     undo.disabled=!history.length;
     if(grupo) return mostrarGrupo();
+    if(efecto && d[key]<primerosNuevos[key]) soloNuevos=false;
     cambiarTipo.textContent=d.pet?"Animal ⇄":"Persona ⇄";
     const codigo = encode(d);
     if(modelo.dataset.codigo !== codigo.color){
@@ -189,38 +219,55 @@ export function studio(app, datos, ctx) {
     }
     area.style.setProperty("--fondo-avatar",palettes.bg[d.bg]);
     laterales();
-    const labels={style:d.pet?"Tipo":"Pelo",eye:"Ojos",mouth:"Boca",lens:"Lentes",hat:"Extras",print:"Polo",bg:"Fondo"};
-    tabs.replaceChildren();
-    for(const [k,label] of Object.entries(labels)){
-      const b=button(label,()=>{key=k;abierto="";render();},key===k?"y":"");
-      b.setAttribute("aria-pressed",key===k);
-      tabs.append(b);
-    }
-    const anterior=tira.scrollLeft;
-    tira.replaceChildren();
-    tira.ariaLabel=labels[key];
-    const opciones=key==="style"?estilosDisponibles(d):Array.from({length:limits[key]},(_,i)=>i);
-    const nombres={
-        print:designs,
-        lens:["Sin lentes","Redondos","De sol","Rosa","Mariposa","Visor","Corazones","Retro","Monóculo"],
-        hat:["Sin accesorio","Cumpleaños","Corona","Gorra","Lazo","Audífonos","Gorro","Cuernitos","Boina","Chistera","Cinta","Halo","Casco"],
-        style:d.pet?["Gato","Conejo","Oso","Perro","Panda","Koala","Ratón","Rana","Mapache","Venado","Ajolote","León","Vaquita","Murciélago"]:
-          ["Mechón","Lacio","Rizos","Flequillo","Moñitos","Corto","Puntas","Raya al medio","Ondas","Tupé","Cresta","Coletas","Melena","Moño alto"]
-      };
-    for(const i of opciones){
-      const o={...d,...(key==="style"?{hat:0,lens:0}:key==="eye"?{lens:0}:{}),[key]:i};
-      const b=button(face(encode(o),58),()=>change({[key]:i}),d[key]===i?"y pick":"");
-      if(key==="print"){
-        const mini=b.querySelector("svg");
-        mini.setAttribute("viewBox","27 76 66 66");
-        mini.style.background=palettes.bg[d.bg];
+    catalogo();
+  }
+  let claveTira="";
+  function catalogo(){
+    const labels={style:d.pet?"Tipo":"Pelo",eye:"Ojos",mouth:"Boca",detail:"Cara",lens:"Lentes",hat:"Extras",print:"Polo",bg:"Fondo"};
+    if(tabs.dataset.tipo!==String(d.pet)){
+      tabs.dataset.tipo=d.pet;
+      tabs.replaceChildren();
+      for(const [k,label] of Object.entries(labels)){
+        const b=button(label,()=>{key=k;abierto="";laterales();catalogo();});
+        b.dataset.pieza=k;
+        tabs.append(b);
       }
-      b.title=b.ariaLabel=nombres[key]?.[i] || labels[key]+" "+(i+1);
-      b.setAttribute("aria-pressed",d[key]===i);
-      tira.append(b);
     }
-    const elegido=tira.children[opciones.indexOf(d[key])];
-    tira.scrollLeft=Math.min(elegido.offsetLeft-4,Math.max(anterior,elegido.offsetLeft+elegido.offsetWidth-tira.clientWidth+6));
+    for(const b of tabs.children){
+      const activa=b.dataset.pieza===key;
+      b.classList.toggle("y",activa);
+      b.setAttribute("aria-pressed",activa);
+    }
+    const lista=nombres[key==="style" && d.pet?"animal":key];
+    nombrePieza.textContent=lista[d[key]];
+    filtro.textContent=soloNuevos?"Ver todo":"✦ Nuevos";
+    filtro.setAttribute("aria-pressed",soloNuevos);
+    const indices=key==="style"?estilosDisponibles(d):Array.from({length:limits[key]},(_,i)=>i);
+    const opciones=soloNuevos ? indices.filter(i=>i>=primerosNuevos[key]) : indices;
+    // Al tocar una miniatura las otras siguen iguales. Conservar el foco y
+    // la posición del carrusel mientras el usuario se prueba la colección.
+    const clave=[key,soloNuevos,key==="style"?estiloActual(d.style):"",encode({...d,[key]:0}).color].join("/");
+    if(clave!==claveTira){
+      claveTira=clave;
+      tira.ariaLabel=labels[key];
+      tira.replaceChildren(...opciones.map(i=>{
+        const b=button(miniatura(d,key,i),()=>change({[key]:i}));
+        b.title=b.ariaLabel=lista[i];
+        return b;
+      }));
+      tira.scrollLeft=0;
+    }
+    const indice=opciones.indexOf(d[key]);
+    for(const [i,b] of [...tira.children].entries()){
+      b.classList.toggle("y",i===indice);
+      b.classList.toggle("pick",i===indice);
+      b.setAttribute("aria-pressed",i===indice);
+    }
+    const b=tira.children[indice];
+    if(b){
+      const min=b.offsetLeft+b.offsetWidth-tira.clientWidth+6;
+      tira.scrollLeft=Math.min(b.offsetLeft-4,Math.max(tira.scrollLeft,min));
+    }
   }
   mostrarEditor();
 }
