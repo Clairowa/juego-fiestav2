@@ -1,5 +1,5 @@
-import { jugable, colores } from "../games/fiesta-cards.js?v=20.1.0";
-export { nueva, aplicar, retirar, GAME } from "../games/fiesta-cards.js?v=20.1.0";
+import { jugable, colores } from "../games/fiesta-cards.js?v=20.2.0";
+export { nueva, aplicar, retirar, GAME } from "../games/fiesta-cards.js?v=20.2.0";
 export const encode = JSON.stringify,
   decode = (v) => (v?.body ? JSON.parse(v.body) : null);
 
@@ -47,4 +47,28 @@ export function guiaMano(p, me, cartas) {
     p.top.valor === "bloqueo" ? "Bloqueo · salta a una persona" :
     "Combina con " + colores[p.top.color] + " o con " + p.top.valor;
   return { turno, opciones, puedeRobar, accion, pista };
+}
+
+// Se deriva del descarte y los conteos públicos, nunca de una mano ajena.
+export function jugadaVisible(previa, p) {
+  if (!previa || previa.match!==p.match || previa.seq+1!==p.seq || p.phase!=="play" ||
+      previa.people.length!==p.people.length) return;
+  const i=previa.turn, n=p.people.length;
+  const autor=p.people[i].name;
+  if (previa.top.id===p.top.id) {
+    const robo=p.counts[i]-previa.counts[i];
+    if (robo>0) return {tipo:"robo",indice:i,marca:"+"+robo,
+      texto:autor+" robó "+robo+(p.turn===i?" y sigue jugando":"")};
+  } else if (p.debt) {
+    return {tipo:"ataque",indice:p.turn,marca:"+"+p.debt,
+      texto:autor+" lanzó "+p.top.valor+" · "+p.people[p.turn].name+" recibe +"+p.debt};
+  } else if (p.top.valor==="bloqueo") {
+    const k=(i+previa.direction+n)%n;
+    return {tipo:"bloqueo",indice:k,marca:"⊘",texto:autor+" bloqueó a "+p.people[k].name};
+  } else if (p.top.valor==="giro") {
+    return {tipo:"giro",indice:p.turn,marca:p.direction===1?"↻":"↺",
+      texto:autor+(n===2?" giró y repite turno":" cambió el sentido")};
+  } else if (p.counts[i]===1) {
+    return {tipo:"ultima",indice:i,marca:"1",texto:"¡A "+autor+" le queda una carta!"};
+  }
 }

@@ -40,7 +40,7 @@ En **Cómo se juega** puedes buscar un juego o un evento y consultar los benefic
 
 ## Elijan el tono de la partida
 
-Los cuatro juegos de preguntas originales reúnen **1950 cartas** repartidas entre **Amigos**, **Pareja** y **Fiesta**. Cada nivel tiene cartas propias, incluidas las verdades y los retos. **Normal** es el nivel inicial. **Picante** y **+18** se eligen por separado. El nivel **+18** requiere que todos sean adultos y estén de acuerdo. Beber siempre es opcional.
+Los cuatro juegos de preguntas originales reúnen **2250 cartas** repartidas entre **Amigos**, **Pareja** y **Fiesta**. Cada nivel tiene cartas propias, incluidas las verdades y los retos. **Normal** es el nivel inicial. **Picante** y **+18** se eligen por separado. El nivel **+18** requiere que todos sean adultos y estén de acuerdo. Beber siempre es opcional.
 
 ## Qué puede pasar entre rondas
 
@@ -65,9 +65,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 20.1.0
+## Novedades de la versión 20.2.0
 
-- **El sospechoso** explica cada rol, destaca la pista falsa al cerrar la votación y revela a los autores con sus avatares.
-- **Paranoia** muestra quién eligió a quién. La moneda y el sobre indican si se revela o se guarda la pregunta.
-- **Fiesta Casino** muestra tu dado, el saldo, los posibles pagos y la jugada de cada persona con animaciones propias de cada mesa.
-- Los tres juegos incluyen una guía con ejemplos y el paso actual. Los turnos privados de dos pasos se abren una sola vez.
+- Llegan **608 cartas nuevas** a 11 juegos. La selección reconoce más temas para espaciar las preguntas parecidas.
+- Los cuatro clásicos tienen ayuda durante la partida y nuevas animaciones al elegir, votar y revelar resultados.
+- Las pistas de **El impostor**, las vidas de **Bomba**, las rachas de **Charadas** y los pases de **Palabra prohibida** se ven en la mesa. Los aciertos y las identidades se revelan con los personajes del grupo.
+- **Fiesta Cards** muestra quién bloqueó a quién, cuánto se acumuló y a quién le toca robar.

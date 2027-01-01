@@ -5760,6 +5760,582 @@
         "Hacer la presentación más exagerada posible",
         "Inventar una excusa para dejarles espacio"
       ]
+    },
+    {
+      "id": "fp21-choice-1-001",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué archivo perdido del grupo abrirías por una tarde?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "Fotos que nadie llegó a tomar",
+        "Conversaciones que todos olvidamos"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-002",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué negocio pondrías con tu mejor amigo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio",
+      "opciones": [
+        "Excursiones sorpresa",
+        "Restaurante de un solo plato"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-003",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué castigo aceptarías por llegar último?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Narrar la tarde como partido",
+        "Salir en todas las fotos con pose de estatua"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-004",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Se libera un sábado entero, ¿qué hacen?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Ruta de mercados con diez soles",
+        "Torneo casero con trofeo hecho a mano"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-005",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué elegirías para una banda de amigos?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica",
+      "opciones": [
+        "Tocar fatal y llenar estadios",
+        "Tocar increíble en reuniones pequeñas"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-006",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué tarea te quedarías en una casa compartida?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa",
+      "opciones": [
+        "Despertar a todo el mundo",
+        "Resolver qué hacer de comer"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-007",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué tradición empezarías este domingo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Desayuno en un barrio distinto",
+        "Cocinar juntos algo que no sabemos pronunciar"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-008",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué detalle te alegraría una semana difícil?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "cariño",
+      "opciones": [
+        "Que me esperen a la salida",
+        "Que me quiten una tarea de encima"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-009",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué construirían juntos con un patio vacío?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad",
+      "opciones": [
+        "Un cine al aire libre",
+        "Un huerto con cama para la siesta"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-010",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué habilidad de pareja presumirías?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Adivinar los pedidos sin mirar",
+        "Armar muebles sin discutir"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-011",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué guardarías en una cápsula del tiempo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "El perfume de nuestro primer viaje",
+        "Una nota sobre cómo nos vemos hoy"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-012",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué ventana preferirías compartir?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "La de un tren por la sierra",
+        "La de una casa frente al mar"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-013",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te daría más confianza para abrir la pista?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "baile",
+      "opciones": [
+        "Una coreografía de cinco pasos",
+        "Una pareja que baile peor que yo"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-014",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué premio repartirías en la puerta?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "Poder cambiar la música una vez",
+        "Poder elegir el menú de madrugada"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-015",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué invitarías a hacer a una mesa de desconocidos?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio",
+      "opciones": [
+        "Inventar una historia palabra por palabra",
+        "Armar el mejor avión de papel"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-016",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué llevarías a una fiesta de sombreros?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Una olla con luces",
+        "Un nido con pájaro de juguete"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-017",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué carrito contratarías para la salida?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "Churros calientes",
+        "Pan con chicharrón"
+      ]
+    },
+    {
+      "id": "fp21-choice-1-018",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te daría ganas de volver a la próxima reunión?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "personalidad",
+      "opciones": [
+        "Hacer una amistad inesperada",
+        "Aprender algo que jamás había probado"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-019",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué preferirías que puntúen tus amigos?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "Mis excusas para cancelar",
+        "Mis intentos de ligar"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-020",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué recuerdo dejarías que recreen delante de ti?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Mi peor rabieta",
+        "La vez que me creí famoso"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-021",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué puesto aceptarías en el tribunal del grupo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chismes",
+      "opciones": [
+        "Defender lo indefendible",
+        "Ser quien presenta las pruebas"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-022",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué pondrías en tu placa conmemorativa?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Su último «ya llego» fue sincero",
+        "Debía una ronda y se nos adelantó"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-023",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué privilegio le darías al amigo que nunca se decide?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Elegir mi próxima foto de perfil",
+        "Preparar mi maleta sin decirme el destino"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-024",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué dato te gustaría conocer del grupo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones",
+      "opciones": [
+        "Quién cambió más de opinión sobre mí",
+        "Quién recuerda exactamente cómo nos conocimos"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-025",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué señal atrevida te gusta más en una cena?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Una nota debajo del plato",
+        "Que propongan irnos antes del postre"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-026",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué preferirías acordar desde la primera semana?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "limites",
+      "opciones": [
+        "Cuánto espacio necesita cada uno",
+        "Qué bromas se quedan entre dos"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-027",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué metida de pata superarías antes?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Decir un apodo cursi en una reunión",
+        "Mandar un corazón al chat del trabajo"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-028",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te daría más curiosidad de tu primera impresión?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "La versión que contó en casa",
+        "La nota mental que se puso al despedirse"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-029",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Con qué te costaría más mantener la concentración?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Que me hablen bajito al oído",
+        "Una mirada larga desde la otra punta"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-030",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué pequeña venganza sería más graciosa si te ganan haciendo trampa?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Cambiar todos los apodos por «árbitro»",
+        "Pedir la revancha con público y relator"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-031",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te atreverías a hacer para recuperar tu casaca del escenario?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Fingir que soy el telonero",
+        "Dedicarle un discurso de amor a la casaca"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-032",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué momento te daría más roche repetir en cámara lenta?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile",
+      "opciones": [
+        "Mi entrada a la pista",
+        "Mi intento de irme sin despedirme"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-033",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿A quién le darías tu última ficha de karaoke?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "A quien intenta impresionarme",
+        "A quien ya me hizo reír tres veces"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-034",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué dejarías que revele el anfitrión sobre ti?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "El motivo real por el que vine",
+        "Lo primero que pregunté al llegar"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-035",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué titular prefieres para el día después?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Hallan sano y salvo al que fue por hielo",
+        "Confirman la muerte del presupuesto mensual"
+      ]
+    },
+    {
+      "id": "fp21-choice-2-036",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué reto aceptarías para entrar a la zona VIP?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "ingenio",
+      "opciones": [
+        "Improvisar una contraseña rimada",
+        "Imitar al organizador ante el organizador"
+      ]
     }
   ]
 }

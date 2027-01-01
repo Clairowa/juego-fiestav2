@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {capacidad, elegirParejas, mazoPartida, validar} from "../js/content-manager.js?v=20.1.0";
-import {opciones, confirmarGrupo} from "../js/ajustes-partida.js?v=20.1.0";
+import {capacidad, elegirParejas, mazoPartida, validar} from "../js/content-manager.js?v=20.2.0";
+import {opciones, confirmarGrupo} from "../js/ajustes-partida.js?v=20.2.0";
 
 const leer = ruta => JSON.parse(readFileSync(new URL("../data/" + ruta, import.meta.url), "utf8"));
 const modo = leer("games.json").modos.find(m => m.id === "verdad-o-reto");
@@ -18,13 +18,13 @@ test("Se conservan los 90 retos originales y los 45 retos de adultos", () => {
   }
 });
 
-test("Cada combinación ofrece 30 pares de verdad y reto del nivel elegido sin repetir", () => {
+test("Cada combinación ofrece 36 pares de verdad y reto del nivel elegido sin repetir", () => {
   for (const modalidad of ["local", "online"]) for (const categoria of ["amigos","pareja","fiesta"]) {
     for (const intensidad of [1,2,3]) for (const jugadores of [2,15]) {
       const mazo = mazoPartida(items, {modalidad,categoria,intensidad,jugadores});
-      assert.equal(capacidad(mazo), 30);
-      const orden = elegirParejas(mazo, 30);
-      assert.equal(new Set(orden.map(i => i.id)).size, 60);
+      assert.equal(capacidad(mazo), 36);
+      const orden = elegirParejas(mazo, 36);
+      assert.equal(new Set(orden.map(i => i.id)).size, 72);
       orden.forEach((i, k) => {
         assert.ok(i.category.includes(categoria));
         assert.equal(i.type, k % 2 ? "dare" : "truth");

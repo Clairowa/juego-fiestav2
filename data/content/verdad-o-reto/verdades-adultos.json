@@ -1080,6 +1080,222 @@
       "text": "¿Qué gesto inesperadamente tierno te haría reconsiderar una aventura de una sola noche?",
       "active": true,
       "tema": "cariño"
+    },
+    {
+      "id": "fp21-truth-3-001",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué consejo sobre sexo te habría gustado escuchar antes de sentir presión por tener experiencia?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp21-truth-3-002",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué amistad confundiste alguna vez con atracción y qué te hizo darte cuenta?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-truth-3-003",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué enterraste primero después de una ruptura, el orgullo o los planes que ya habías pagado?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-truth-3-004",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué pregunta de salud sexual te daría menos roche hacer por escrito?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-truth-3-005",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué parte de tu vida amorosa adornabas para parecer más interesante?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp21-truth-3-006",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué hiciste al descubrir que llevabas rato respondiendo a un doble sentido sin entenderlo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-truth-3-007",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué gesto fuera de la cama te resulta más sensual de lo que esperabas?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-truth-3-008",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué te gustaría que te pregunten antes de pasar de los besos a algo más?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp21-truth-3-009",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué haría que pudieras decir «esto no me gusta» sin sentir culpa?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-truth-3-010",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué idea sobre la primera vez cambió más con los años?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-truth-3-011",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué te gustaría que ocurra después de un momento íntimo para sentirte en confianza?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-truth-3-012",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué tema íntimo te resulta más fácil tratar con humor que con una conversación seria?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "fp21-truth-3-013",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué tan lejos has ido por coincidir con alguien sin admitir que querías verlo?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-truth-3-014",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué parte de una cita preferirías que cuente el taxista y cuál jamás?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-truth-3-015",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué mito sobre el sexo te sorprendió descubrir que era falso?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-truth-3-016",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué detalle puede hacer que alguien que no te atraía te parezca irresistible por una noche?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-truth-3-017",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué decisión de madrugada no habrías tomado con el estómago lleno y ocho horas de sueño?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-truth-3-018",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué señal te basta para terminar una cita aunque haya mucha química?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
     }
   ]
 }

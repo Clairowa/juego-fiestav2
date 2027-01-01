@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { elegirOrden, iniciarConMazo, recordarVistas, registrarOrden } from "../js/content-manager.js?v=20.1.0";
-import { perfilCarta } from "../js/ritmo.js?v=20.1.0";
-import { pausaParaLogro } from "../js/misiones.js?v=20.1.0";
+import { elegirOrden, iniciarConMazo, recordarVistas, registrarOrden } from "../js/content-manager.js?v=20.2.0";
+import { perfilCarta } from "../js/ritmo.js?v=20.2.0";
+import { pausaParaLogro } from "../js/misiones.js?v=20.2.0";
 
 const carta = (id, tema, text, game="ritmo") => ({id, game, type:"question", tema, text});
 test("La situación se reconoce también en las opciones aunque cambien tema y palabras", () => {
@@ -56,4 +56,16 @@ test("Los logros esperan a una pausa libre de votaciones, defensa, dado y sorpre
   assert.equal(pausaParaLogro({...f,dado:1}),false);
   assert.equal(pausaParaLogro(f),true);
   assert.equal(pausaParaLogro({...f,fase:"final",dado:3}),true);
+});
+
+test("Las predicciones y las consignas separan fotos, mascotas y excusas con distintas palabras", () => {
+  const pregunta = (text, opciones) => ({game:"cuanto-me-conoces",type:opciones?"personal":"consigna",text,opciones});
+  const parejas = [
+    [pregunta("De viaje",["Pido una foto","Leo"]), pregunta("Mi peor selfi")],
+    [pregunta("Una mascota"), pregunta("Un perro")],
+    [pregunta("Mi mejor coartada"), pregunta("La excusa de siempre")]
+  ];
+  for (const [a,b] of parejas) assert.ok(perfilCarta(a).contexto & perfilCarta(b).contexto);
+  assert.equal(perfilCarta(parejas[0][1]).contexto & perfilCarta(parejas[2][0]).contexto, 0);
+  assert.equal(perfilCarta({...parejas[0][1],game:"el-sospechoso"}), null);
 });

@@ -1,19 +1,29 @@
-import { recordarVistas } from "./content-manager.js?v=20.1.0";
-import { resumenNoche, cifrasClasicas } from "./noche.js?v=20.1.0";
-import { figure } from "./figuras.js?v=20.1.0";
-import { podioVivo } from "./podio.js?v=20.1.0";
-import { compartir } from "./resumen.js?v=20.1.0";
-import { cargarCartas, rarezas } from "./sorteo.js?v=20.1.0";
-import { consultar } from "./consulta.js?v=20.1.0";
-import { insignia, cartelEvento } from "./insignias.js?v=20.1.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=20.1.0";
-import { celebrar, retrato } from "./marcador.js?v=20.1.0";
-import {crearMisiones} from "./misiones.js?v=20.1.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=20.1.0";
-import { el, conSvg } from "./dom.js?v=20.1.0";
-import { ir, alSalir } from "./navigation.js?v=20.1.0";
-import { barraSocial } from "./social.js?v=20.1.0";
-import * as E from "./game-engine.js?v=20.1.0";
+import { recordarVistas } from "./content-manager.js?v=20.2.0";
+import { resumenNoche, cifrasClasicas } from "./noche.js?v=20.2.0";
+import { gatito } from "./gatitos.js?v=20.2.0";
+import { figure } from "./figuras.js?v=20.2.0";
+import { podioVivo } from "./podio.js?v=20.2.0";
+import { compartir } from "./resumen.js?v=20.2.0";
+import { cargarCartas, rarezas } from "./sorteo.js?v=20.2.0";
+import { consultar } from "./consulta.js?v=20.2.0";
+import { insignia, cartelEvento } from "./insignias.js?v=20.2.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=20.2.0";
+import { celebrar, retrato } from "./marcador.js?v=20.2.0";
+import {crearMisiones} from "./misiones.js?v=20.2.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=20.2.0";
+import { el, conSvg } from "./dom.js?v=20.2.0";
+import { ir, alSalir } from "./navigation.js?v=20.2.0";
+import { barraSocial } from "./social.js?v=20.2.0";
+import * as E from "./game-engine.js?v=20.2.0";
+
+// Símbolos idénticos al elegir y al voltear la carta.
+function insigniaTurno(verdad) {
+  const icono=verdad
+    ? '<path d="M9 34Q30 4 55 34Q32 60 9 34Z" fill="var(--blanco)"/><circle cx="32" cy="33" r="10" fill="var(--celeste-local)"/><circle cx="32" cy="33" r="4"/><path d="M32 7V12M14 12L18 17M50 12L46 17"/>'
+    : '<path d="M32 4L11 37H28L23 59L54 24H37L43 4Z" fill="var(--sun)"/><path d="M9 12L12 17M52 49L56 54M52 38L60 37"/>';
+  return conSvg("span",{class:"insignia-turno","aria-hidden":"true"},
+    '<svg viewBox="0 0 64 64" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="var(--ink)">'+icono+'</svg>');
+}
 
 // Decorativo: el nombre ya aparece escrito al lado, así que el lector de pantalla no lo repite.
 const avatar = (j,gesto=-1) => retrato(j.personaje,j.name,gesto,"mini-av");
@@ -50,7 +60,21 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     avisoT = setTimeout(() => aviso.remove(), 3000);
   }
 
-  const cabecera = f => el("div", { class: "barra-turno" }, el("span", { class: "chip suave" }, E.rondaActual(f.q, f.total, turnos ? (f.grupo || f.jugadores.length) : 1)), el("span", { class: "chip pronto" }, modo.nombre));
+  function cabecera(f) {
+    const ronda=E.rondaActual(f.q, f.total, turnos ? (f.grupo || f.jugadores.length) : 1);
+    const ayuda=el("button",{class:"chip pronto ayuda-ronda",type:"button","aria-expanded":"false",
+      "aria-label":"Cómo jugar a "+modo.nombre},modo.nombre,el("b",{"aria-hidden":"true"},"?"));
+    const barra=el("div",{class:"barra-turno"},el("span",{class:"chip suave"},ronda),ayuda);
+    ayuda.onclick=()=>{
+      const anterior=caja.querySelector(".regla-ronda");
+      ayuda.setAttribute("aria-expanded",String(!anterior));
+      if (anterior) return anterior.remove();
+      const regla=modo.guia[online?"online":"local"];
+      barra.after(el("aside",{class:"regla-ronda"},conSvg("div",{"aria-hidden":"true"},gatito(modo.id)),
+        el("div",{},el("strong",{},modo.guia.objetivo),el("p",{},regla))));
+    };
+    return barra;
+  }
   const botonAccion = (texto, clase, fn) => {
     const b = el("button", { type: "button", class: "btn " + clase }, texto);
     b.addEventListener("click", async () => {
@@ -152,7 +176,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
         partes.push(opciones, confirmar);
       }
     } else {
-      partes.push(el("p", {}, "Entre todos, marca a quienes SÍ lo hicieron. Si nadie lo hizo, no marques a nadie."));
+      partes.push(el("p", {}, "Marca a quienes sí lo hicieron. Si nadie lo hizo, confirma sin marcar."));
       const rejilla = el("div", { class: "objetivos", role: "group", "aria-label": "Personas que sí lo hicieron" });
       const cuentaSi=el("p",{"aria-live":"polite"},seleccion.length+" de "+f.jugadores.length+" personas");
       for (const j of f.jugadores) {
@@ -205,7 +229,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       : r.si + " de " + r.total + (r.si === 1 ? " lo hizo" : " lo hicieron");
     const marcas = el("div", {class:"marcas-grupo", "aria-hidden":"true"});
     for (const [n, tipo] of [[r.si,"si"], [r.no,"no"], [r.sinRespuesta,"sin-voto"]]) {
-      for (let i=0; i<n; i++) marcas.append(el("i", {class:tipo, style:"--i:"+marcas.childElementCount}));
+      for (let i=0; i<n; i++) marcas.append(el("i", {class:tipo, style:"--i:"+marcas.childElementCount},tipo==="si"?"✓":tipo==="no"?"×":"–"));
     }
     const partes = [cabecera(f), frase(f.item.text),
       el("p",{class:"confesion-total",role:"status"},titulo), marcas, resumenConfesion(r)];
@@ -349,7 +373,10 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     const partes = [cabecera(f), el("h1", { class:"pregunta-texto" }, f.item.text),
       el("p", { class:"ab-mayoria", role:"status", "data-opcion":r.mayoria }, mensajeAB(r)), resumenAB(f.item, r),
       el("p", { class:"ab-conteo" }, r.total + (r.total === 1 ? " voto · " : " votos · ") + r.sinRespuesta + " sin respuesta"),
-      el("p", {}, r.total ? "¿Por qué eligieron esa opción? Comenten si quieren." : "Pueden pasar a la siguiente pregunta.")];
+      el("p", {}, !r.total ? "Pueden pasar a la siguiente pregunta." :
+        r.mayoria==="empate" ? "¡Dos bandos! ¿Quién defiende cada opción en una frase?" :
+        !r.a || !r.b ? "¿Qué tendría que cambiar para elegir la otra opción?" :
+        "¿Qué argumento podría hacerte cambiar de bando?")];
     if (r.total) partes.splice(3,0,el("div",{class:"reparto-ab","aria-hidden":"true"},
       ...[r.porcentajeA,r.porcentajeB].map((n,i)=>el("span",{style:"flex:"+n}, n>=25 ? (i?"B":"A")+" · "+n+"%" : ""))));
     if (f.esAnfitrion) {
@@ -534,7 +561,8 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     if(r.ganadores.length){
       const winners=f.jugadores.filter(j=>r.ganadores.includes(j.id));
       const titulo = winners.length > 1 ? "¡EMPATE!" : online && r.max === f.jugadores.length ? "¡UNÁNIME!" : "¡EL MÁS PROBABLE!";
-      partes.splice(1,0,el("div",{class:"winner",role:"status"},el("strong",{},titulo),el("section",{class:"coronados vivo"},...winners.map((j,i)=>
+      partes.splice(1,0,el("div",{class:"winner",role:"status"},el("strong",{},titulo),
+        ...(online?[el("small",{class:"votos-ganador"},r.max+(r.max===1?" voto":" votos")+(winners.length>1?" por persona":""))]:[]),el("section",{class:"coronados vivo"},...winners.map((j,i)=>
         el("div",{class:"win",style:"--i:"+i},conSvg("div",{},figure(j.personaje,5,true)),el("span",{},j.name))))));
     }
     if (f.esAnfitrion) {
@@ -608,7 +636,14 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
     } else if (!escogio) {
       partes.push(el("p", {}, puede ? "Elige una carta. Puedes pasar sin penalización." : "Esperando la elección…"));
       if (puede) {
-        const elegir = (tipo, texto, clase) => botonAccion(texto, clase, async () => { await transporte.responder(tipo, f.q); if (online && tipo === "pass") await transporte.revelar(f.q); });
+        const elegir = (tipo, texto, clase) => {
+          const b=botonAccion(texto, clase, async () => {
+            await transporte.responder(tipo, f.q);
+            if (online && tipo === "pass") await transporte.revelar(f.q);
+          });
+          if (tipo !== "pass") b.prepend(insigniaTurno(tipo==="truth"));
+          return b;
+        };
         partes.push(el("div", {class:"cartas-eleccion"}, elegir("truth","Verdad","play carta-verdad"), elegir("dare","Reto","play carta-reto")), elegir("pass","Pasar turno","sec"));
       }
       if (online && f.esAnfitrion && !puede) partes.push(botonAccion("Saltar turno", "sec", () => transporte.revelar(f.q)));
@@ -616,10 +651,10 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       if (f.item) {
         const verdad = f.item.type === "truth";
         partes.push(el("div", {class:"desafio " + (verdad ? "verdad" : "reto")},
-          el("span", {"aria-hidden":"true"}, verdad ? "V" : "R"),
+          insigniaTurno(verdad),
           el("strong", {}, verdad ? "Verdad" : "Reto"),
           el("h2", {}, f.item.text),
-          el("small", {}, "Para " + (j?.name || "quien juega"))));
+          el("small", {}, "Para " + (j?.name || "quien juega") + " · Puedes pasar")));
       } else partes.push(el("h2", {}, "Turno pasado"));
       if (puede || f.esAnfitrion) partes.push(botonAccion(f.item ? "Terminar turno" : "Continuar", "play", () => transporte.revelar(f.q)));
     }

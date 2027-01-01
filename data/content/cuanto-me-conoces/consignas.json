@@ -360,6 +360,96 @@
       "active": true,
       "category": "todas",
       "intensity": 2
+    },
+    {
+      "id": "fp21-consigna-1-001",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El apodo que le puse a un objeto de casa.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-1-002",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un olor que me devuelve a un paseo del colegio.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-1-003",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La compra más rara que hice con mi primera propina.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-1-004",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Algo que aprendí de una persona de este grupo.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-1-005",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La regla más absurda que había en mi casa.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-2-006",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una frase que practiqué para una cita y jamás me atreví a decir.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-2-007",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La mentira que conté para salir antes de una reunión.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-2-008",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un favor que acepté por quedar bien y luego lamenté.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-2-009",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La vez que me hice pasar por experto y casi me descubren.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true
+    },
+    {
+      "id": "fp21-consigna-2-010",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El peor consejo que di mientras intentaba hacer de cupido.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true
     }
   ]
 }

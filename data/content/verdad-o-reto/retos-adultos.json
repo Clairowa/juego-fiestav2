@@ -1080,6 +1080,222 @@
       "text": "Improvisa la portada de una revista de chismes sobre una escapada de dos personajes inventados. Omite sus nombres.",
       "active": true,
       "tema": "secretos"
+    },
+    {
+      "id": "fp21-dare-3-001",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Lee la autopsia de una relación ficticia que murió por exceso de «vemos qué pasa».",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-dare-3-002",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz un anuncio de preservativos con voz de narrador de fútbol en tiempo extra.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-dare-3-003",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Improvisa una nota de voz a tu yo de hace cinco años sobre el peor lugar para buscar amor. No la grabes.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-dare-3-004",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Explica en clave cómo rescatar a alguien de una cita fallida usando el menú de un chifa.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp21-dare-3-005",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Vende una máquina que distingue entre tensión sexual y ganas de discutir. Haz una demostración imaginaria.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-dare-3-006",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Actúa la cara que pondrías si tu familia te pregunta qué significa un mensaje de doble sentido.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-dare-3-007",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Lee un pedido de delivery como si fuera una invitación a una noche de pasión.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-dare-3-008",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa una contraseña discreta para decir «quiero estar a solas contigo» en una cena de gala.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-dare-3-009",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Ensaya cómo pedirías un beso con seguridad y cómo responderías con elegancia a un «hoy no».",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp21-dare-3-010",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Improvisa un diálogo entre una cama ruidosa y el vecino del piso de abajo.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-dare-3-011",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Describe una cita sensual en tres escenas sin usar «beso», «cama» ni «vino».",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-dare-3-012",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Prepara con mímica un desayuno para dos después de una noche de película. Algo sale terriblemente mal.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-dare-3-013",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa dos formas de dar tu número sin dar un solo dígito real. Que el grupo elija la más efectiva.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-dare-3-014",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Da un discurso de despedida a la soltería de alguien que solo consiguió una segunda cita.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-dare-3-015",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Interpreta al recepcionista de un hotel que reconoce a un huésped y se esfuerza demasiado por disimular.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-dare-3-016",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Explica cómo mantener la tensión romántica cuando el parlante empieza a leer las notificaciones.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-dare-3-017",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Anuncia un perfume llamado «Fue un error» y describe sus efectos secundarios al amanecer.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp21-dare-3-018",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz de presentador y de concursante en una final de «¿Amor, deseo o ganas de no volver solo?».",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
     }
   ]
 }

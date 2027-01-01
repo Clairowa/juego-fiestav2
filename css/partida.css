@@ -2575,3 +2575,181 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   .mesa-fiesta .escena-fp {padding:9px}
   .mesa .acciones-escena .btn {min-height:44px}
 }
+
+/* Las explicaciones se abren dentro de la ronda sin superponer botones. */
+.partida .ayuda-ronda {cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center}
+.ayuda-ronda b {
+  background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:50%;
+  font:16px/18px var(--title);width:22px;flex:none
+}
+.regla-ronda {
+  display:flex;gap:8px;align-items:center;text-align:left;font:750 15px/1.3 PartyBody,sans-serif;
+  margin-block:12px;padding:9px 12px;border:var(--edge);border-radius:16px;box-shadow:var(--lift);
+  background:color-mix(in srgb,var(--mesa) 18%,var(--panel))
+}
+.regla-ronda svg {width:clamp(60px,19vw,86px);display:block}
+.partida .regla-ronda p {margin:6px 0 0;font-size:15px}
+.partida .regla-ronda strong {font-weight:950}
+#app .partida .cartas-eleccion .btn::before {content:none}
+#app .partida .cartas-eleccion .btn {
+  position:relative;gap:6px;aspect-ratio:auto;min-height:clamp(116px,19dvh,166px);
+  border-radius:18px;border:var(--edge);box-shadow:0 4px var(--linea);color:var(--ink)
+}
+#app .partida .cartas-eleccion .carta-verdad {background:var(--mint);rotate:-3deg}
+#app .partida .cartas-eleccion .carta-reto {background:var(--red);rotate:3deg}
+.cartas-eleccion .insignia-turno {
+  display:grid;place-items:center;border:2px solid var(--ink);width:clamp(58px,10dvh,82px);
+  aspect-ratio:1;background:var(--cream);border-radius:50%;box-shadow:0 3px var(--ink)
+}
+.insignia-turno svg {width:80%;display:block}
+.cartas-eleccion .btn:after {content:"✦";position:absolute;top:8px;right:10px;font-size:22px}
+.partida .winner {position:relative;overflow:hidden;isolation:isolate}
+.partida .winner::before,.partida .winner::after {
+  content:"✦";font:40px/1 var(--title);position:absolute;left:7%;top:17%;color:var(--cream);
+  text-shadow:2px 2px var(--ink);pointer-events:none;z-index:-1
+}
+.partida .winner::after {left:auto;right:7%;top:36%;font-size:27px}
+.partida .votos-ganador {font:900 15px PartyBody,sans-serif}
+#app .marcas-grupo i {
+  display:grid;place-items:center;flex:1 1 0;max-width:37px;min-width:0;color:var(--ink);
+  font:clamp(14px,4vw,21px)/1 var(--title);height:31px;box-shadow:0 3px var(--linea)
+}
+#app .marcas-grupo .sin-voto {color:var(--suave)}
+.partida .confesion-resumen .confesion-dato {border-top:6px solid var(--mint)}
+.partida .confesion-resumen .confesion-dato:nth-child(2) {border-color:var(--pink)}
+.partida .confesion-resumen .confesion-dato:nth-child(3) {border-color:var(--marco)}
+.partida .reparto-ab {isolation:isolate;background:var(--panel)}
+.partida .reparto-ab span {overflow:hidden}
+.partida .reparto-ab span[style="flex:0"] {display:none}
+
+/* Turnos de los juegos de mesa. La pista no contiene el rol ni la clave. */
+.entrada-elenco,.pista-persona,.retrato-identidad {
+  display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 10px
+}
+.entrada-elenco>div {flex:0 0 clamp(70px,22vw,100px)}
+.entrada-elenco svg,.pista-persona svg,.retrato-identidad svg,.aciertos-mesa svg {display:block;width:100%;height:auto}
+.sello-turno {
+  display:inline-block;color:var(--ink);background:var(--mesa);
+  border:var(--edge);padding:6px 11px;border-radius:14px;box-shadow:0 3px var(--linea);
+  font:18px/1.05 var(--title);text-wrap:balance
+}
+.entrada-elenco .sello-turno {rotate:3deg;max-width:55%}
+.pista-persona {
+  border:var(--edge);border-radius:20px;box-shadow:var(--lift);background:var(--sun);
+  color:var(--ink);margin:15px auto;padding:9px;text-align:left;overflow-wrap:anywhere
+}
+.pista-persona .rostro-mini,.retrato-identidad .rostro-mini {flex:0 0 84px}
+.pista-persona small {font:900 13px PartyBody,sans-serif;letter-spacing:.06em}
+.pista-persona strong {display:block;font:clamp(23px,7vw,34px)/1.1 var(--title)}
+.salud-bomba {display:block;font-size:21px;color:var(--red);letter-spacing:3px;-webkit-text-stroke:1px var(--ink)}
+.chispero {display:none}
+.toma-accion,.serie-mimo,.pases-equipo,.aciertos-mesa {
+  display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap
+}
+.toma-accion {margin:4px auto 7px;pointer-events:none}
+.claqueta svg {display:block;width:42px;filter:drop-shadow(0 1px 0 var(--cream)) drop-shadow(0 -1px 0 var(--cream))}
+.serie-mimo {border:var(--edge);background:var(--cream);color:var(--marco);padding:3px 9px;border-radius:22px}
+.serie-mimo i {font:22px/1 sans-serif;-webkit-text-stroke:1.5px var(--ink);color:var(--blanco)}
+.serie-mimo i.llena {color:var(--sun)}
+.pases-equipo {font:16px var(--title);margin:7px auto 2px}
+.pases-equipo i {
+  font:16px/20px sans-serif;width:29px;border-radius:5px;border:var(--edge);
+  color:var(--suave);background:var(--panel);opacity:.48
+}
+.pases-equipo i.disponible {background:var(--sun);color:var(--ink);opacity:1}
+.aciertos-mesa {margin:0 auto 15px}
+.aciertos-mesa>div {width:78px}
+.aciertos-mesa>span {display:block;position:relative;width:46px}
+.aciertos-mesa b {
+  position:absolute;bottom:-5px;right:-4px;background:var(--sun);color:var(--ink);border:var(--edge);
+  padding:1px 4px;border-radius:10px;font:14px var(--title)
+}
+.retrato-identidad {flex-direction:column;gap:0}
+.retrato-identidad .rostro-mini {width:84px}
+.retrato-identidad strong {rotate:-3deg;margin-top:-7px}
+.mesa[data-fase="identidad"] .mesa-carta[data-resultado="acierto"] .sello-turno {background:var(--mint)}
+.mesa[data-fase="cuadro"] .mesa-carta .sello-turno {margin-bottom:8px}
+.mesa .lapices-elige .btn {display:flex;align-items:center;text-align:left;gap:10px;justify-content:start}
+.lapices-elige b::before {content:attr(data-numero)}
+.lapices-elige b {
+  font:19px/30px var(--title);text-align:center;width:34px;flex:none;
+  background:var(--mesa);color:var(--ink);border:var(--edge);border-radius:9px
+}
+.lapices-elige .btn:nth-child(2) b {background:var(--pink)}
+.lapices-elige .btn:last-child b {background:var(--sun)}
+.chat-dibujo {position:relative}
+.puntos-trazo {display:none}
+@media (max-height:670px) {
+  .entrada-elenco>div {flex-basis:62px}
+  .entrada-elenco {margin-bottom:4px}
+  .claqueta svg {width:32px}
+  .toma-accion {margin:2px}
+  .pases-equipo {margin-block:3px}
+  .partida .cartas-eleccion {margin-block:10px}
+}
+@media (orientation:landscape) and (max-height:530px) {
+  .toma-accion,.mesa[data-fase="preguntar"] .personaje-incognito {display:none}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .regla-ronda,.entrada-elenco>div {animation:fp-entrada .36s cubic-bezier(.15,.8,.22,1.18) both}
+  .entrada-elenco .sello-turno,.pista-persona .rostro-mini {animation:fp-golpe .38s .12s backwards}
+  .partida.entrada-ronda .cartas-eleccion .carta-verdad {animation:fp-izquierda .36s ease-out backwards}
+  .partida.entrada-ronda .cartas-eleccion .carta-reto {animation:fp-derecha .36s .06s ease-out backwards}
+  .entrada-ronda .insignia-turno svg {animation:fp-golpe .35s .24s backwards}
+  .partida.entrada-ronda .desafio {animation:fp-vuelta .38s ease-out backwards}
+  .partida.entrada-ronda .winner::before,.partida.entrada-ronda .winner::after {animation:fp-destello .6s ease-in-out 3 alternate}
+  .partida.entrada-ronda .winner::after {animation-delay:.2s}
+  .partida.entrada-ronda .winner .win span {animation:fp-golpe .33s calc(.1s + var(--i) * 40ms) backwards}
+  .partida.entrada-ronda .marcas-grupo i {animation:fp-vuelta .32s calc(var(--i) * 45ms) backwards}
+  .partida.entrada-ronda .confesion-total {animation:fp-golpe .37s ease-out}
+  #app .partida.entrada-ronda .ab-cartas .ab-a {animation:fp-izquierda .33s ease-out}
+  #app .partida.entrada-ronda .ab-cartas .ab-b {animation:fp-derecha .33s ease-out}
+  #app .partida.entrada-ronda .ab-cartas::after {animation:fp-golpe .33s .23s backwards}
+  .partida .ab-voto[aria-pressed=true],.partida .ajustes-opciones [aria-pressed=true] {animation:fp-eleccion .27s ease-out}
+  .partida.entrada-ronda .ab-result.elegida .ab-porcentaje {animation:fp-eleccion .4s .27s ease-out}
+  .mesa .rol-secreto.visible strong {animation:fp-vuelta .26s ease-out}
+  .mesa .rol-secreto:not(.visible) {animation:none}
+  .mesa[data-juego="el-impostor"] .elegir-persona {animation:fp-entrada .22s ease-out}
+  .mesa[data-juego="el-impostor"] .elegir-persona:nth-child(even) {animation-delay:.06s;animation-fill-mode:backwards}
+  .mecha {position:relative}
+  .chispero {display:block;position:absolute;top:22%;left:60%;pointer-events:none}
+  .chispero i {
+    position:absolute;height:12px;width:5px;background:var(--sun);border-radius:4px;rotate:calc(var(--i) * 60deg);
+    border:1px solid var(--ink);animation:fp-chispa .68s calc(var(--i) * -103ms) ease-out infinite
+  }
+  .chispero i:nth-child(even) {background:var(--red);animation-duration:.89s}
+  .mesa[data-fase="bomba"] .salud-bomba {animation:fp-eleccion .32s ease-in-out}
+  .claqueta g {transform-origin:4px 18px;animation:fp-toma .47s ease-out}
+  .serie-mimo .llena {animation:fp-golpe .28s backwards}
+  .serie-mimo .llena:nth-child(2) {animation-delay:.07s}
+  .serie-mimo .llena:nth-child(3) {animation-delay:.14s}
+  .mesa-carta[data-gesto="acierto"] .racha-express {animation:fp-golpe .27s ease-out}
+  .mesa-carta[data-gesto="pase"] h1 {animation:fp-derecha .22s ease-out}
+  .pases-equipo i:not(.disponible) {animation:fp-salida .3s ease-out}
+  .aciertos-mesa>span {animation:fp-vuelta .32s calc(.1s + var(--i) * 70ms) backwards}
+  .aciertos-mesa b {animation:fp-golpe .32s calc(.24s + var(--i) * 70ms) backwards}
+  .mesa[data-fase="preguntar"] .personaje-incognito {animation:fp-eleccion .46s ease-out}
+  .retrato-identidad .rostro-mini {animation:fp-vuelta .38s ease-out}
+  .retrato-identidad strong {animation:fp-golpe .31s .27s backwards}
+  .lapices-elige b {animation:fp-entrada .29s backwards}
+  .lapices-elige .btn:nth-child(2) b {animation-delay:.07s}
+  .lapices-elige .btn:last-child b {animation-delay:.14s}
+  .mesa[data-fase="cuadro"] .sello-turno {animation:fp-golpe .36s backwards}
+  .puntos-trazo {
+    display:block;position:absolute;z-index:1;inset:0 10% auto auto;pointer-events:none;
+    background:var(--sun);color:var(--ink);border:var(--edge);border-radius:20px;
+    box-shadow:var(--lift);padding:4px 10px;font:24px var(--title);animation:fp-puntos .8s both
+  }
+  @keyframes fp-entrada {from {opacity:.2;transform:translateY(10px) rotate(-10deg)}}
+  @keyframes fp-izquierda {from {opacity:.15;transform:translateX(-16px) rotate(-5deg)}}
+  @keyframes fp-derecha {from {opacity:.15;transform:translateX(16px) rotate(5deg)}}
+  @keyframes fp-eleccion {40%{transform:scale(1.06) rotate(-3deg)}70%{transform:rotate(2deg)}}
+  @keyframes fp-vuelta {from{opacity:0;transform:perspective(450px) rotateY(-80deg)} 75%{transform:perspective(450px) rotateY(6deg)}}
+  @keyframes fp-golpe {from{opacity:.1;transform:scale(.4) rotate(-12deg)} 65%{transform:scale(1.08) rotate(4deg)}}
+  @keyframes fp-destello {to{transform:rotate(55deg) scale(.5);opacity:.45}}
+  @keyframes fp-chispa {from{transform:translateY(-12px) scale(.5)} to{transform:translateY(-40px);opacity:0}}
+  @keyframes fp-toma {from{transform:rotate(-22deg)} 43%{transform:rotate(10deg)} 68%{transform:rotate(-5deg)}}
+  @keyframes fp-salida {50%{transform:translateX(4px) rotate(9deg);opacity:.2}}
+  @keyframes fp-puntos {0%{opacity:0;transform:scale(.4)} 32%{transform:translateY(-8px) rotate(-8deg)} 65%{opacity:1} to{opacity:0;transform:translateY(-43px)}}
+}

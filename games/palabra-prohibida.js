@@ -1,4 +1,4 @@
-import { limpia } from "../js/mesa.js?v=20.1.0";
+import { limpia } from "../js/mesa.js?v=20.2.0";
 function turno(s) {
   return s.teams[s.round % 2][
     Math.floor(s.round / 2) % s.teams[s.round % 2].length
@@ -45,7 +45,11 @@ export function vista(s) {
       title: "Equipo " + team + " · " + s.tipo,
       panel,
       dinamica: dinamica(s),
-      note: "Solo quien explica debe mirar la carta.",
+      note: s.names[s.i]+" explica. Solo esa persona mira el celular. "+({
+        "Mímica":"Usa gestos, sin hablar.",
+        "Preguntas":"Da las pistas en forma de pregunta.",
+        "Una palabra":"Una sola palabra de pista por carta."
+      }[s.tipo] || "No digas la palabra, sus derivados ni los cinco términos de la tarjeta."),
       buttons: ["Empezar 45 s"],
     };
   const c = s.deck[s.pos % s.deck.length],
@@ -57,10 +61,10 @@ export function vista(s) {
     title: c.text,
     panel,
     prohibidas: c.evitar,
-    note: publico + "\nPases restantes · " + (2 - s.passes),
+    note: publico,
     publico,
     clock: s.end,
-    efecto: { carta: s.pos, accion: s.accion },
+    efecto: { carta: s.pos, accion: s.accion, pases: 2-s.passes },
     campo: escrito ? "Pista escrita (opcional)" : null,
     buttons: [
       ...(escrito ? ["Enviar pista"] : []),

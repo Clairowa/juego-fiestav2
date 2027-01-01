@@ -2160,6 +2160,438 @@
       "text": "Anuncia la desaparición de tu sentido común. La última vez que lo vieron estabas por pedir un número.",
       "active": true,
       "tema": "humor negro"
+    },
+    {
+      "id": "fp21-dare-1-001",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Da el reporte del clima del grupo. Incluye una zona con alta probabilidad de siesta.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-dare-1-002",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Convence al grupo de que un objeto cercano merece su propio feriado.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp21-dare-1-003",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Revive en cámara lenta el instante más emocionante de una salida juntos. Que adivinen cuál fue.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp21-dare-1-004",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz un ritmo de cuatro golpes y dirige al grupo como si fuera una orquesta de cajones.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp21-dare-1-005",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Abre una subasta de la última papa de la mesa. Acepta pagos en favores imaginarios.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp21-dare-1-006",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Explica tu rutina de la mañana como tutorial para alguien que acaba de aterrizar en la Tierra.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp21-dare-1-007",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Describe un gesto que te gusta de la otra persona sin nombrarlo. Dale dos intentos para adivinar.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-dare-1-008",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Diseña una cita con diez soles y defiende cada gasto.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp21-dare-1-009",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz un retrato en el aire de quien tú elijas. Explica el detalle que más cuidaste.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp21-dare-1-010",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Interpreta las dos voces de una pareja que discute sobre qué lado del sillón es el mejor.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-dare-1-011",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Cuenta un bonito recuerdo en cinco palabras. Deja que la otra persona agregue cinco más.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp21-dare-1-012",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Presenta un objeto cotidiano como el invento que salvará toda convivencia.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp21-dare-1-013",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inaugura esta reunión como si acabaras de cortar la cinta de un estadio.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp21-dare-1-014",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa una mascota para la fiesta y muestra cómo celebra cuando anota un gol.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp21-dare-1-015",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Describe un pan con mantequilla como plato de degustación en tres tiempos.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp21-dare-1-016",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Da una clase de etiqueta sobre cómo llevarse una porción de torta para la casa.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-dare-1-017",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa un paso de baile que se pueda hacer sentado y ponle nombre.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "fp21-dare-1-018",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Presenta tres datos sobre ti como si fueran pistas de un concurso. Uno debe ser inventado.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "fp21-dare-2-019",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz el velorio de una plata que prestaste y ya diste por perdida. Sin delatar al deudor.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-dare-2-020",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Relata un chisme inventado en diez segundos. Todas las personas involucradas son muebles.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chismes"
+    },
+    {
+      "id": "fp21-dare-2-021",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Defiende tu peor costumbre como abogado en su primer juicio.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-dare-2-022",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Representa sin hablar cómo disimulas cuando metes la pata. El grupo le pone título a la escena.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-dare-2-023",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz una llamada imaginaria a soporte técnico para devolver una decisión de anoche.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp21-dare-2-024",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Da una clase exprés de cómo coquetear con cero presupuesto y demasiada confianza.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-dare-2-025",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Invita a salir a alguien usando tres palabras que te proponga el grupo.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-dare-2-026",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Actúa tu reacción si alguien te responde «gracias» después de tu gran declaración.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-dare-2-027",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Improvisa una reseña de una cita ficticia con cinco estrellas en comida y cero en conversación.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp21-dare-2-028",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Dobla la voz de tu conciencia mientras te arreglas para impresionar «a nadie».",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-dare-2-029",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Deja un mensaje imaginario a tu ex para reclamar la custodia de una playlist. No lo envíes.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "ex"
+    },
+    {
+      "id": "fp21-dare-2-030",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Vende tu mejor cualidad romántica como si fuera la última oferta de la madrugada.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-dare-2-031",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Baila diez segundos como si estuvieras intentando acercarte a alguien sin soltar un plato lleno.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "fp21-dare-2-032",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Lee el comunicado oficial por la desaparición de tus ganas de madrugar mañana.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-dare-2-033",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Pide permiso para volver a entrar a una fiesta de la que saliste haciendo una escena.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-dare-2-034",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Cuenta un secreto ficticio de esta fiesta como si estuvieras en un programa de investigación.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp21-dare-2-035",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Intenta conquistar a una cámara de seguridad imaginaria que solo entiende gestos.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-dare-2-036",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz tres brindis de una línea. Uno sincero, otro despechado y el último como si acabaras de ganar un juicio.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta"
     }
   ]
 }

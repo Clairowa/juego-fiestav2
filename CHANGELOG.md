@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 20.2.0 — Más historias para la mesa
+- Llegan **608 cartas nuevas** a 11 juegos. La selección reconoce más temas para espaciar las preguntas parecidas.
+- Los cuatro clásicos tienen ayuda durante la partida y nuevas animaciones al elegir, votar y revelar resultados.
+- Las pistas de **El impostor**, las vidas de **Bomba**, las rachas de **Charadas** y los pases de **Palabra prohibida** se ven en la mesa. Los aciertos y las identidades se revelan con los personajes del grupo.
+- **Fiesta Cards** muestra quién bloqueó a quién, cuánto se acumuló y a quién le toca robar.
+
 ## 20.1.0 — ¿Qué hago en mi turno?
 - **El sospechoso** explica cada rol, destaca la pista falsa al cerrar la votación y revela a los autores con sus avatares.
 - **Paranoia** muestra quién eligió a quién. La moneda y el sobre indican si se revela o se guarda la pregunta.

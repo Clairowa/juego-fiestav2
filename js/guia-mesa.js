@@ -1,6 +1,6 @@
 // Solo utiliza la fase pública. El relevo nunca indica si se recibió una pista,
 // quién conoce el nombre ni qué pregunta o dado se va a ver.
-import { el } from "./dom.js?v=20.1.0";
+import { el } from "./dom.js?v=20.2.0";
 
 const caso = [
   ["Roles", "Los testigos ven el nombre y dejan pistas. Los detectives no lo ven. Uno de ellos es el sospechoso sin saberlo.", "declarar"],
@@ -27,15 +27,39 @@ const mesas = [
   "Si aciertas sol o luna duplicas tu saldo. Si fallas, pierdes todo. Puedes conservar tus fichas sin apostar."
 ];
 const rutas = {"el-sospechoso":caso, paranoia:secreto, "fiesta-casino":casino};
-export function pasosMesa(id, v) {
-  const pasos=rutas[id];
-  if (!pasos || v.fin) return;
+// La primera explicación se toma de la guía del catálogo. El marcador de
+// pasos desaparece durante los turnos con reloj y nunca anticipa la bomba.
+const etapas = {
+  "el-impostor":[["Roles","rol"],["Pistas","pista","extra"],["Voto","debate","voto","empate"],["Final","adivina"]],
+  "bomba-de-palabras":[["Categoría","prepara"],["Pase","bomba"],["Vidas","rescate"],["Final"]],
+  "cuanto-me-conoces":[["Predicción","secreto","predice","confirma"],["Escritura","escribe"],["Voto","publica","adivina"],["Puntos","revela","autoria"]],
+  "palabra-prohibida":[["Equipos","listo"],["Carta"],["Pistas","describe"],["Cambio"]],
+  charadas:[["Grupo"],["Turno","listo","duracion"],["Puntos","actuar"]],
+  "dibuja-y-adivina":[["Palabra","listo","elegir"],["Dibujo","dibujar"],["Aciertos","cuadro"],["Galería"]],
+  "quien-soy":[["Identidad","escribir","listo"],["Preguntas","preguntar"],["Resultado","identidad"]]
+};
+export function pasosMesa(id, v, guia) {
+  if (v.fin) return;
+  let pasos=rutas[id];
+  if (!pasos) {
+    if (!etapas[id] || !guia?.pasos || v.clock || v.fase==="bomba") return;
+    pasos=etapas[id].map(([titulo,...fases],i)=>[titulo,guia.pasos[i],...fases]);
+    if (id==="cuanto-me-conoces" && v.fase!=="inicio") {
+      pasos = ["escribe","publica","adivina","autoria"].includes(v.fase) ?
+        pasos.slice(1) : [
+          ["Secreto","El protagonista elige una respuesta en privado.","secreto"],
+          ["Predicciones","El resto predice su elección. Pueden pasar.","predice"],
+          ["Puntos","El protagonista revela la respuesta. Cada acierto suma un punto.","confirma","revela"]
+        ];
+    }
+    if (id==="dibuja-y-adivina") pasos[2][1]="Si hay chat, escribe tu respuesta. Acertar antes da más puntos. Si juegan por voz, avisen al dibujante.";
+  }
   const indice=pasos.findIndex(p=>p.slice(2).includes(v.fase));
   const mesa=v.escena?.mesa ?? (["mentir","cantidad"].includes(v.fase)?2:null);
   return {pasos,indice,ejemplo:mesas[mesa]};
 }
-export function guiaMesa(id, v) {
-  const ruta=pasosMesa(id,v);
+export function guiaMesa(id, v, guia) {
+  const ruta=pasosMesa(id,v,guia);
   if (!ruta) return;
   const {pasos,indice,ejemplo}=ruta;
   const boton=el("summary",{"aria-label":indice<0?"Cómo jugar":"Cómo jugar. Paso actual: "+pasos[indice][0]},el("b",{"aria-hidden":"true"},"?"),"Cómo jugar");
@@ -49,7 +73,10 @@ export function guiaMesa(id, v) {
     el("li",{"aria-current":i===indice?"step":null},el("strong",{},titulo+". "),texto))));
   return ayuda;
 }
-export function relevo(fase) {
+export function relevo(fase,id) {
+  if(id==="dibuja-y-adivina" && fase==="elegir") return "Escoge a solas una de las tres palabras. Al tocarla empieza el reloj.";
+  if(id==="el-impostor" && fase==="voto") return "Vota sin mostrar tu elección. Tu nombre no aparece entre las opciones.";
+  if(id==="cuanto-me-conoces" && fase==="predice") return "Intenta adivinar la respuesta del protagonista. Cada acierto vale un punto.";
   return ({
     declarar:"Descubre tu rol sin que nadie mire. No lo digas en voz alta.",
     acusar:"Sigue las instrucciones en privado sin revelar tu rol.",

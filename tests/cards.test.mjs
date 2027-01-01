@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {nueva, aplicar, retirar, jugable, mazo, finalCards} from "../games/fiesta-cards.js?v=20.1.0";
-import {vistas, decode, manoActual} from "../js/cards-protocol.js?v=20.1.0";
+import {nueva, aplicar, retirar, jugable, mazo, finalCards} from "../games/fiesta-cards.js?v=20.2.0";
+import {vistas, decode, manoActual, jugadaVisible} from "../js/cards-protocol.js?v=20.2.0";
 const datos=JSON.parse(readFileSync(new URL("../data/content/fiesta-cards/mazo.json",import.meta.url)));
 const gente=Array.from({length:9},(_,i)=>({uid:"u"+i,name:"J"+i,character:null}));
 const partida=(n=3)=>nueva(gente.slice(0,n),0,"test",datos);
@@ -152,7 +152,7 @@ test("La tirada se conserva al reconectar y la excusa es ocasional",()=>{
   assert.equal(extras.size,2);
 });
 
-import { guiaMano } from "../js/cards-protocol.js?v=20.1.0";
+import { guiaMano } from "../js/cards-protocol.js?v=20.2.0";
 test("La ayuda de la mano distingue combinar, acumular y robar sin enseñar la mano rival",()=>{
   const p={turn:0,people:[{name:"Leo"},{name:"Ana"}],top:{color:1,valor:"2"}};
   const cartas=[{id:3,color:1,valor:"4"},{id:4,color:0,valor:"+5"}];
@@ -165,4 +165,21 @@ test("La ayuda de la mano distingue combinar, acumular y robar sin enseñar la m
   assert.match(guiaMano(p,0,cartas.slice(0,1)).accion,/robar 7/);
   assert.equal(guiaMano(p,1,cartas).opciones.size,0);
   assert.equal(guiaMano(p,1,cartas).puedeRobar,false);
+});
+
+test("Las señales del tapete identifican al afectado incluso al invertir y acumular",()=>{
+  const publica=m=>decode(vistas(m).public);
+  const inicio=partida();
+  inicio.state.top.color=0;
+  const giro=enviar(inicio,"giro"), salto=enviar(giro,"bloqueo");
+  assert.equal(jugadaVisible(publica(inicio),publica(giro)).marca,"↺");
+  assert.deepEqual(jugadaVisible(publica(giro),publica(salto)),
+    {tipo:"bloqueo",indice:1,marca:"⊘",texto:"J2 bloqueó a J1"});
+  const ataque=enviar(salto,"+4"), pila=enviar(ataque,"+5"), robo=enviar(pila);
+  assert.deepEqual(jugadaVisible(publica(ataque),publica(pila)),
+    {tipo:"ataque",indice:1,marca:"+9",texto:"J2 lanzó +5 · J1 recibe +9"});
+  assert.equal(jugadaVisible(publica(pila),publica(robo)).texto,"J1 robó 9");
+  // Una foto repetida, otra partida o un salto de revisiones no reproducen una jugada.
+  for(const antes of [null,publica(robo),publica(ataque),{...publica(pila),match:"otra"}])
+    assert.equal(jugadaVisible(antes,publica(robo)),undefined);
 });

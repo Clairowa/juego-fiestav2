@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import juego, { reservaPrivada } from "../games/cuanto-me-conoces.js?v=20.1.0";
-import { crear, mover, pantalla } from "../js/mesa.js?v=20.1.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=20.1.0";
-import { filtrar, validar } from "../js/content-manager.js?v=20.1.0";
+import juego, { reservaPrivada } from "../games/cuanto-me-conoces.js?v=20.2.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=20.2.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=20.2.0";
+import { filtrar, validar } from "../js/content-manager.js?v=20.2.0";
 
 const leer = path => JSON.parse(readFileSync(new URL("../data/" + path, import.meta.url)));
 const modo = leer("games.json").modos.find(m => m.id === "cuanto-me-conoces");
@@ -18,14 +18,14 @@ const iniciar = (n = 3, online = false) => {
 const paso = (s, a = 0, t = "") => mover(juego, s, s.i, s.rev, a, t);
 const vista = (s, i) => pantalla(juego, s, i);
 
-test("Conoces: 100 preguntas, 40 consignas y ambos niveles sin mezclar", () => {
+test("Conoces: 120 preguntas, 50 consignas y ambos niveles sin mezclar", () => {
   assert.deepEqual(validar({ version: 1, items: banco }, modo.id), []);
-  assert.equal(new Set(banco.map(c => c.text)).size, 140);
+  assert.equal(new Set(banco.map(c => c.text)).size, 170);
   for (const nivel of [1, 2]) {
     const cartas = banco.filter(c => c.intensity === nivel);
-    assert.equal(cartas.filter(c => c.type === "personal").length, 50);
+    assert.equal(cartas.filter(c => c.type === "personal").length, 60);
     const consignas = cartas.filter(c => c.type === "consigna");
-    assert.equal(consignas.length, 20);
+    assert.equal(consignas.length, 25);
     assert.ok(validar({ version: 1, items: [{ ...consignas[0], personas: true }] }, modo.id).length);
   }
   assert.deepEqual(vista(iniciar(2)).buttons, ["Preguntas"]);

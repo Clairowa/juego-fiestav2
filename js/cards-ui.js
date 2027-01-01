@@ -1,23 +1,23 @@
-import { resumenNoche } from "./noche.js?v=20.1.0";
-import { podioVivo } from "./podio.js?v=20.1.0";
-import { compartir } from "./resumen.js?v=20.1.0";
-import { barraSocial } from "./social.js?v=20.1.0";
-import { gestoCartas } from "./figuras.js?v=20.1.0";
-import { retrato } from "./marcador.js?v=20.1.0";
-import { el } from "./dom.js?v=20.1.0";
-import { desdeSala } from "./characters.js?v=20.1.0";
-import { ir } from "./navigation.js?v=20.1.0";
-import { olvidarSala } from "./state.js?v=20.1.0";
-import * as S from "./rooms.js?v=20.1.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=20.1.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=20.1.0";
+import { resumenNoche } from "./noche.js?v=20.2.0";
+import { podioVivo } from "./podio.js?v=20.2.0";
+import { compartir } from "./resumen.js?v=20.2.0";
+import { barraSocial } from "./social.js?v=20.2.0";
+import { gestoCartas } from "./figuras.js?v=20.2.0";
+import { retrato } from "./marcador.js?v=20.2.0";
+import { el } from "./dom.js?v=20.2.0";
+import { desdeSala } from "./characters.js?v=20.2.0";
+import { ir } from "./navigation.js?v=20.2.0";
+import { olvidarSala } from "./state.js?v=20.2.0";
+import * as S from "./rooms.js?v=20.2.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=20.2.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=20.2.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
-import { alarma } from "./ciclo.js?v=20.1.0";
-import { sonidoCartas, guiaMano } from "./cards-protocol.js?v=20.1.0";
-import { resultadoShot } from "./shot.js?v=20.1.0";
-import { cargarEventos, eventoCartas } from "./dinamica.js?v=20.1.0";
-import { cartelEvento } from "./insignias.js?v=20.1.0";
-import { colores, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=20.1.0";
+import { alarma } from "./ciclo.js?v=20.2.0";
+import { sonidoCartas, guiaMano, jugadaVisible } from "./cards-protocol.js?v=20.2.0";
+import { resultadoShot } from "./shot.js?v=20.2.0";
+import { cargarEventos, eventoCartas } from "./dinamica.js?v=20.2.0";
+import { cartelEvento } from "./insignias.js?v=20.2.0";
+import { colores, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=20.2.0";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -82,6 +82,7 @@ export function pintarCards(app, { codigo }, ctx) {
   }
   const asientos = node("div","asientos");
   const mensaje = node("small","");
+  mensaje.setAttribute("aria-live","polite");
   const robar = btn("Robar", () => enviar(view.p,"draw"),"mazofp");
   const mesa = node("div","fc-tapete",mensaje,robar);
   const estado = node("strong","fc-estado");
@@ -174,6 +175,7 @@ export function pintarCards(app, { codigo }, ctx) {
       if (anterior?.people[i]?.uid !== j.uid || (puesto.firstChild.dataset.animo || "") !== gesto || nueva)
         puesto.firstChild.replaceWith(retrato(desdeSala(j.character),j.name,gesto,"fc-avatar"));
       puesto.children[1].textContent = i === me ? "Tú" : j.name;
+      puesto.classList.remove("fc-recibe");
       puesto.classList.toggle("activo",i===p.turn);
       puesto.classList.toggle("ultima",p.counts[i]===1);
       if (seguida && p.counts[i] > anterior.counts[i])
@@ -191,6 +193,19 @@ export function pintarCards(app, { codigo }, ctx) {
     ayuda.textContent = pista;
     mensaje.textContent = (p.direction===1 ? "↻  " : "↺  ") +
       (p.debt ? "Robo acumulado +" + p.debt : p.message);
+    const jugada=seguida && jugadaVisible(anterior,p);
+    mesa.querySelector(".fc-impacto")?.remove();
+    if (jugada) {
+      const {indice,marca,tipo,texto}=jugada;
+      // Al explicar la jugada, conserva también los avisos del motor.
+      mensaje.textContent=texto+(p.message.match(/( · (?:mazo|tiempo) agotado)+$/)?.[0] || "");
+      const impacto=node("b","fc-impacto",marca);
+      impacto.dataset.tipo=tipo;
+      impacto.setAttribute("aria-hidden","true");
+      impacto.onanimationend=impacto.onanimationcancel=()=>impacto.remove();
+      mesa.append(impacto);
+      asientos.children[indice].classList.add("fc-recibe");
+    }
     if (nueva || anterior.top.id !== p.top.id) {
       mesa.querySelector(".fc-card")?.remove();
       const descarte = carta(p.top);

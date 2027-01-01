@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { maxVueltas, rondaActual } from "../js/game-engine.js?v=20.1.0";
-import { elegirParejas, mazoPartida, capacidad } from "../js/content-manager.js?v=20.1.0";
-import { crearTransporteLocal } from "../js/transport-local.js?v=20.1.0";
-import juego from "../games/verdad-o-reto.js?v=20.1.0";
-import probable from "../games/quien-es-mas-probable.js?v=20.1.0";
+import { maxVueltas, rondaActual } from "../js/game-engine.js?v=20.2.0";
+import { elegirParejas, mazoPartida, capacidad } from "../js/content-manager.js?v=20.2.0";
+import { crearTransporteLocal } from "../js/transport-local.js?v=20.2.0";
+import juego from "../games/verdad-o-reto.js?v=20.2.0";
+import probable from "../games/quien-es-mas-probable.js?v=20.2.0";
 
 const leer = (ruta) =>
   JSON.parse(readFileSync(new URL("../data/" + ruta, import.meta.url)));
@@ -20,10 +20,10 @@ const cartas = mazoPartida(banco, { intensidad: 1, categoria: "amigos" });
 
 test("Los cuatro juegos mantienen cartas distintas por nivel, grupo y modalidad", () => {
   const cantidades = {
-    "quien-es-mas-probable": [60, 60, 40],
-    "yo-nunca-nunca": [50, 60, 40],
-    "verdad-o-reto": [60, 60, 60],
-    "a-o-b": [60, 60, 40],
+    "quien-es-mas-probable": [66, 66, 46],
+    "yo-nunca-nunca": [66, 66, 46],
+    "verdad-o-reto": [72, 72, 72],
+    "a-o-b": [66, 66, 46],
   };
   const { modos } = leer("games.json");
   for (const [id, porNivel] of Object.entries(cantidades)) {

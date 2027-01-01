@@ -1440,6 +1440,222 @@
       "text": "Yo nunca nunca he llegado al brunch sin dormir y he pedido que nadie me pregunte por qué.",
       "active": true,
       "tema": "intimidad"
+    },
+    {
+      "id": "fp21-statement-3-001",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he recibido consejos de cama de la persona más reservada del grupo.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-statement-3-002",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he ido a comprar preservativos por encargo y vuelto con la marca equivocada.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-statement-3-003",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he imaginado cómo sería una cita con una amistad después de verla arreglada para una boda.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-statement-3-004",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que explicar una compra íntima porque compartimos el pedido para ahorrar envío.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-statement-3-005",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he ayudado a un amigo a recuperar ropa que dejó en casa de un ligue.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp21-statement-3-006",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he brindado por el fin de un casi algo que duró menos que el duelo.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-statement-3-007",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he interrumpido un momento íntimo porque me dio un calambre.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-statement-3-008",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he preparado un ambiente romántico y pasado la noche hablando de todo menos de sexo.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-statement-3-009",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido que bajemos el ritmo y sentido alivio al escuchar que la otra persona pensaba igual.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp21-statement-3-010",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he olvidado quitar la etiqueta a la ropa interior que estrenaba para una cita.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-statement-3-011",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pensado en quedarme a dormir solo por cómo me abrazaron.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-statement-3-012",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he sentido curiosidad por probar una fantasía y luego preferido dejarla en mi imaginación.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-statement-3-013",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he encontrado una llave de hotel en mi bolsillo al día siguiente de salir.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-statement-3-014",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he cambiado mi ruta de regreso porque alguien que me gustaba iba para el otro lado.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-statement-3-015",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he escuchado a alguien describir su última aventura y reconocido el departamento.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp21-statement-3-016",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que bajar la voz al notar que acababan de apagar la música en plena conversación sobre sexo.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-statement-3-017",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he fingido ser parte de una despedida de soltero para salir en la foto.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-statement-3-018",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he querido que acabara la fiesta para averiguar si esa química seguía a solas.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import * as anonimo from "./de-quien-es.js?v=20.1.0";
+import * as anonimo from "./de-quien-es.js?v=20.2.0";
 
 function opciones(s) {
   return s.deck[s.pos].personas ? s.names : s.deck[s.pos].opciones;
@@ -36,7 +36,7 @@ export function vista(s) {
       return {
         title:
           s.names[s.protagonista ?? s.pos] +
-          (s.pass ? " pasó" : " eligió " + opciones(s)[s.answer]),
+          (s.pass ? " pasó" : " eligió «" + opciones(s)[s.answer] + "»"),
         panel: {
           tipo: "puntos",
           valores: s.points,

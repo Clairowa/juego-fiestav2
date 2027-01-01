@@ -4626,6 +4626,444 @@
       "text": "¿Quién se iría del tono con un club de fans sin enterarse?",
       "active": true,
       "tema": "personalidad"
+    },
+    {
+      "id": "fp21-question-1-001",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién podría reconstruir una salida de hace años solo por las zapatillas que llevaba ese día?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp21-question-1-002",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién abriría una olla para ver qué hay y terminaría cocinando para todos?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp21-question-1-003",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Qué dos personas tendrían un podcast de casos sin resolver sobre objetos perdidos del grupo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad",
+      "votos": 2
+    },
+    {
+      "id": "fp21-question-1-004",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién discutiría con el GPS y acabaría pidiéndole perdón?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-question-1-005",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién carga algo rarísimo que justo hoy necesitábamos?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp21-question-1-006",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿A qué tres mandarías a rescatar una pelota sin despertar al dueño de la casa?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio",
+      "votos": 3
+    },
+    {
+      "id": "fp21-question-1-007",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién le pondría nombre a cada planta y se molestaría si las confundes?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp21-question-1-008",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién convertiría acompañarte al banco en un paseo de medio día?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp21-question-1-009",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién reconocería que tuviste un día pesado por cómo dejas las llaves?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-question-1-010",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién compraría dos pasajes sin revisar si esa semana trabaja?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "fp21-question-1-011",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién te regalaría una caja con pistas que al final lleva a otra caja?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp21-question-1-012",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién empezaría una guerra de almohadas y pediría tregua a los diez segundos?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-question-1-013",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién armaría un concurso de talentos en la cola para el baño?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp21-question-1-014",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién le haría segunda voz a alguien que acaba de conocer?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp21-question-1-015",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién improvisaría una cabina de fotos con una sábana?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp21-question-1-016",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes acabarían organizando una excursión para el domingo sin saber sus apellidos?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes",
+      "votos": 2
+    },
+    {
+      "id": "fp21-question-1-017",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién llegaría con una torta porque escuchó mal de qué era la reunión?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp21-question-1-018",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se despediría del perro antes que de quien puso la casa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "fp21-question-2-019",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién trataría de abrir la puerta de un taxi y descubriría que era un carro particular?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-question-2-020",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién diría «yo no voy a opinar» y luego sacaría una línea de tiempo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp21-question-2-021",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pediría que en su velorio repartan las cosas que nunca le devolvieron?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-question-2-022",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes ensayarían una presentación natural para conocer a alguien y la harían idéntica?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo",
+      "votos": 2
+    },
+    {
+      "id": "fp21-question-2-023",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién negociaría su parte de la cuenta según los minutos que estuvo en el local?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "fp21-question-2-024",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién dejaría de defender a su amigo a mitad del relato al enterarse del final?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-question-2-025",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién diría «mi amor» por costumbre justo cuando aún no lo han hecho oficial?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-question-2-026",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pediría consejos de pareja y solo enseñaría su mitad de la conversación?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "fp21-question-2-027",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién dejaría un cargador en casa ajena para tener motivo de volver?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp21-question-2-028",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién sospecharía del nombre de una red wifi por lo cariñoso que suena?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "celos"
+    },
+    {
+      "id": "fp21-question-2-029",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién respondería «a ti» cuando le preguntan qué quiere pedir?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-question-2-030",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién investigaría el menú antes de la cita para pronunciar bien el pedido?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp21-question-2-031",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién dedicaría un brindis a los novios en un cumpleaños?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-question-2-032",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes empezarían bailando por molestar y terminarían pidiendo otra lenta?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile",
+      "votos": 2
+    },
+    {
+      "id": "fp21-question-2-033",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién soltaría un «ustedes dos otra vez» sin saber que era secreto?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-question-2-034",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién cobraría entrada para el funeral de su dignidad al día siguiente?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-question-2-035",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién le pediría a alguien que le enseñe un juego que domina desde hace años?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-question-2-036",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes se inventarían una banda para entrar al camerino y acabarían dando entrevista?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "ingenio",
+      "votos": 3
     }
   ]
 }

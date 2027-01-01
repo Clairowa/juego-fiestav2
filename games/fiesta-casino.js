@@ -1,5 +1,5 @@
-import { azar } from "../js/mesa.js?v=20.1.0";
-import { barajar } from "../js/content-manager.js?v=20.1.0";
+import { azar } from "../js/mesa.js?v=20.2.0";
+import { barajar } from "../js/content-manager.js?v=20.2.0";
 
 export const mesas=["Ruleta","Blackjack","Dados mentirosos","Tragamonedas","Todo o nada"];
 const fichas=[50,100,200];

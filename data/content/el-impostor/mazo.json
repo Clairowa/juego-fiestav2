@@ -712,6 +712,506 @@
       ],
       "intensity": 2,
       "par": "Concierto"
+    },
+    {
+      "id": "fp21-clave-1-001",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Chifa",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Pollería"
+    },
+    {
+      "id": "fp21-clave-1-002",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Ceviche",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Tiradito"
+    },
+    {
+      "id": "fp21-clave-1-003",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Combi",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Microbús"
+    },
+    {
+      "id": "fp21-clave-1-004",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Huaca",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Pirámide"
+    },
+    {
+      "id": "fp21-clave-1-005",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Emoliente",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Infusión"
+    },
+    {
+      "id": "fp21-clave-1-006",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Arroz con leche",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Mazamorra"
+    },
+    {
+      "id": "fp21-clave-1-007",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Mercado",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Feria"
+    },
+    {
+      "id": "fp21-clave-1-008",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Cajón",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Tambor"
+    },
+    {
+      "id": "fp21-clave-1-009",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Llama",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Alpaca"
+    },
+    {
+      "id": "fp21-clave-1-010",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Tamal",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Humita"
+    },
+    {
+      "id": "fp21-clave-1-011",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Peluquería",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Barbería"
+    },
+    {
+      "id": "fp21-clave-1-012",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Pasaporte",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "DNI"
+    },
+    {
+      "id": "fp21-clave-1-013",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Linterna",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Vela"
+    },
+    {
+      "id": "fp21-clave-1-014",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Patineta",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Bicicleta"
+    },
+    {
+      "id": "fp21-clave-1-015",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Helicóptero",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Dron"
+    },
+    {
+      "id": "fp21-clave-1-016",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Carpa",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Cabaña"
+    },
+    {
+      "id": "fp21-clave-1-017",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Cascada",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Rápido"
+    },
+    {
+      "id": "fp21-clave-1-018",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Zoológico",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Acuario"
+    },
+    {
+      "id": "fp21-clave-1-019",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Orquesta",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Banda"
+    },
+    {
+      "id": "fp21-clave-1-020",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Micrófono",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Megáfono"
+    },
+    {
+      "id": "fp21-clave-1-021",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Ajedrez",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Damas"
+    },
+    {
+      "id": "fp21-clave-1-022",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Arena",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Tierra"
+    },
+    {
+      "id": "fp21-clave-1-023",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Pincel",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Plumón"
+    },
+    {
+      "id": "fp21-clave-1-024",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Estadio",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Coliseo"
+    },
+    {
+      "id": "fp21-clave-1-025",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Bufanda",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "par": "Chalina"
+    },
+    {
+      "id": "fp21-clave-2-026",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Ampay",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Sospecha"
+    },
+    {
+      "id": "fp21-clave-2-027",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Cumplido",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Piropo"
+    },
+    {
+      "id": "fp21-clave-2-028",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Dedicatoria",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Poema"
+    },
+    {
+      "id": "fp21-clave-2-029",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Ramo",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Bombones"
+    },
+    {
+      "id": "fp21-clave-2-030",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Camarín",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Vestidor"
+    },
+    {
+      "id": "fp21-clave-2-031",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Galantería",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Cortesía"
+    },
+    {
+      "id": "fp21-clave-2-032",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Reencuentro",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Reunión"
+    },
+    {
+      "id": "fp21-clave-2-033",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Cosquillas",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Caricia"
+    },
+    {
+      "id": "fp21-clave-2-034",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Desfile",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Pasarela"
+    },
+    {
+      "id": "fp21-clave-2-035",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Fogata",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Chimenea"
+    },
+    {
+      "id": "fp21-clave-2-036",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Luna de miel",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Aniversario"
+    },
+    {
+      "id": "fp21-clave-2-037",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Brindis",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Discurso"
+    },
+    {
+      "id": "fp21-clave-2-038",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Admirador",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Pretendiente"
+    },
+    {
+      "id": "fp21-clave-2-039",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Bromista",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Cómplice"
+    },
+    {
+      "id": "fp21-clave-2-040",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Madrugada",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Amanecer"
+    },
+    {
+      "id": "fp21-clave-2-041",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Apuesta",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Desafío"
+    },
+    {
+      "id": "fp21-clave-2-042",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Bochorno",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Nervios"
+    },
+    {
+      "id": "fp21-clave-2-043",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Disfraz",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Uniforme"
+    },
+    {
+      "id": "fp21-clave-2-044",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Alias",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Usuario"
+    },
+    {
+      "id": "fp21-clave-2-045",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Cena",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Desayuno"
+    },
+    {
+      "id": "fp21-clave-2-046",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Pantallazo",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Grabación"
+    },
+    {
+      "id": "fp21-clave-2-047",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Concierto",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "After"
+    },
+    {
+      "id": "fp21-clave-2-048",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Noviazgo",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Compromiso"
+    },
+    {
+      "id": "fp21-clave-2-049",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Duelo",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Revancha"
+    },
+    {
+      "id": "fp21-clave-2-050",
+      "game": "el-impostor",
+      "type": "clave",
+      "text": "Propina",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "par": "Vuelto"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { barajar } from "../js/content-manager.js?v=20.1.0";
+import { barajar } from "../js/content-manager.js?v=20.2.0";
 
 const cantidad = (n,singular,plural) => n+" "+(n===1?singular:plural);
 const carta = s => s.deck[s.pos%s.deck.length];

@@ -1,4 +1,4 @@
-import { el } from "./dom.js?v=20.1.0";
+import { el } from "./dom.js?v=20.2.0";
 
 // Una coordenada por carácter. Un gesto cabe en un pedido de mesa (80 caracteres).
 const escala="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
@@ -184,8 +184,14 @@ export function chatDibujo(padre, inicial, enviar) {
     }
   };
   function actualizar({chat: actual}) {
-    if (anterior && actual.aciertos.length > anterior.aciertos.length)
+    if (anterior && actual.aciertos.length > anterior.aciertos.length) {
       window.fiestaSound?.play("acierto");
+      const ultimo=actual.aciertos.at(-1);
+      const sello=el("span",{class:"puntos-trazo","aria-hidden":"true"},"+"+ultimo.puntos);
+      chat.querySelector(".puntos-trazo")?.remove();
+      chat.append(sello);
+      sello.onanimationend=sello.onanimationcancel=()=>sello.remove();
+    }
     anterior = actual;
     const cantidad = actual.aciertos.length;
     estado.textContent = actual.mio ? "¡Acertaste! +" + actual.mio : "Aciertos · " + cantidad + " de " + actual.total;

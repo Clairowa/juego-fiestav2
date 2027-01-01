@@ -2,9 +2,9 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { perfilCarta, ritmo } from "./ritmo.js?v=20.1.0";
-import { validar } from "./content-schema.js?v=20.1.0";
-export { validar } from "./content-schema.js?v=20.1.0";
+import { perfilCarta, ritmo } from "./ritmo.js?v=20.2.0";
+import { validar } from "./content-schema.js?v=20.2.0";
+export { validar } from "./content-schema.js?v=20.2.0";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {

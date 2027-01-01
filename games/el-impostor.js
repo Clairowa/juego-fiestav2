@@ -1,4 +1,4 @@
-import { limpia, azar } from "../js/mesa.js?v=20.1.0";
+import { limpia, azar } from "../js/mesa.js?v=20.2.0";
 function candidatos(s) {
   return s.pool.filter((i) => i !== s.i);
 }
@@ -47,7 +47,8 @@ export function vista(s) {
     case "pista":
       return {
         title: "Pistas · vuelta " + s.lap,
-        note: clues || "Da una pista sin decir la palabra.",
+        efecto:{numero:s.count+1,total:n.length},
+        note: clues || "Di una pista en voz alta. Evita la palabra secreta.",
         campo: s.online ? "Escribe tu pista" : null,
         buttons: [s.online ? "Enviar pista" : "Ya di mi pista"],
       };
@@ -55,6 +56,7 @@ export function vista(s) {
       return {
         privado: true,
         title: "¿Otra vuelta de pistas?",
+        note: "Solo hay una vuelta extra si más de la mitad la pide.",
         buttons: ["Sí, otra vuelta", "Ir al debate"],
       };
     case "debate":
@@ -67,7 +69,8 @@ export function vista(s) {
       return {
         title: s.tie ? "Desempate" : "¿Quién es el impostor?",
         privado: true,
-        note: "Voto secreto · sin autovoto",
+        note: s.tie ? "Elige solo entre quienes empataron. Otro empate salva al impostor." : "Vota en secreto. No puedes elegirte.",
+        efecto:{candidatos:candidatos(s)},
         buttons: candidatos(s).map((k) => n[k]),
       };
     case "empate":

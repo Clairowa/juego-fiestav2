@@ -1920,6 +1920,294 @@
         "Cómo una apuesta terminó en un romance",
         "Cómo un ligue fallido me dio una gran amistad"
       ]
+    },
+    {
+      "id": "fp21-choice-3-001",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué duda consultarías en una sobremesa de confianza?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Cómo hablar de sexo sin cortar el ambiente",
+        "Cómo decir que quiero algo serio"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-002",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué favor pedirías antes de ir a una cita con alguien nuevo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites",
+      "opciones": [
+        "Un mensaje para ver si todo va bien",
+        "Una llamada de salida a una hora pactada"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-003",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué etapa de tu vida contarías sin dar nombres?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones",
+      "opciones": [
+        "Cuando confundí deseo con amor",
+        "Cuando juré que iba a cambiar mis gustos"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-004",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué pondrías en el altar de tus malas decisiones?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Los recibos de una escapada fallida",
+        "El perfume de una época cuestionable"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-005",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te parecería más raro descubrir en una mudanza compartida?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "Un manual de seducción con apuntes",
+        "Una colección de recuerdos de hoteles"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-006",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué consejo de tus amigos te atreverías a seguir?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Invitar a salir a alguien de mi círculo",
+        "Aceptar una cita con alguien fuera de mi tipo"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-007",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te haría sentir más a gusto al hablar de una fantasía?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Escribirla y luego conversar",
+        "Contarla durante una caminata"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-008",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué prefieres al volver a verse después de un mes?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Una cena para alargar la tensión",
+        "Un beso largo en la puerta"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-009",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te parece más útil antes de probar algo íntimo nuevo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites",
+      "opciones": [
+        "Pactar una señal de pausa",
+        "Hablar de lo que a cada uno le da curiosidad"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-010",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué plan te atrae más para una mañana sin compromisos?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "cariño",
+      "opciones": [
+        "Masajes por turnos",
+        "Desayuno larguísimo en pijama"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-011",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué arruinaría antes tu intento de seducción?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Que el parlante anuncie batería baja",
+        "Que la cama cruja como puerta embrujada"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-012",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué regla elegirías para una noche de reencuentro?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Solo se vale empezar con preguntas",
+        "Cada uno planea media cita en secreto"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-013",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué aceptarías si la química es mutua pero mañana hay que madrugar?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Un último baile y despedida",
+        "Un desayuno juntos a primera hora"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-014",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué tema te animarías a debatir en una mesa de adultos?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Sexo sin enamorarse",
+        "Enamorarse sin verse en persona"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-015",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué historia preferirías contar en un brindis?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "El intento de seducción que acabó en urgencias",
+        "El romance que duró menos que la cola del baño"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-016",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué harías si tu cita llega acompañada de su mejor amigo?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Llamar al mío y armar un plan doble",
+        "Pedir cinco minutos a solas para aclararlo"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-017",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te costaría más explicar al volver a casa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Un saco tres tallas más grande",
+        "Una reserva para dos en otra ciudad"
+      ]
+    },
+    {
+      "id": "fp21-choice-3-018",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué preferirías descubrir al final de la fiesta?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "Quién quería mi número desde el inicio",
+        "Quién intentó juntarme con la persona equivocada"
+      ]
     }
   ]
 }

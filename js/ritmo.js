@@ -1,5 +1,5 @@
 // Heurística local para las preguntas. No se envía a la sala ni modifica las cartas.
-const preguntas = new Set(["question", "statement", "truth", "dare", "choice"]);
+const preguntas = new Set(["question", "statement", "truth", "dare", "choice", "personal", "consigna"]);
 const normalizar = texto => texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const suaves = new Set(["humor", "comida", "musica", "viajes", "creatividad", "ingenio",
   "baile", "planes", "costumbres", "casa", "vida diaria", "tecnologia", "recuerdos"]);
@@ -8,7 +8,18 @@ const intensos = new Set(["secretos", "confesiones", "intimidad", "humor negro",
 
 // Dos cartas pueden llevar temas distintos y referirse a la misma situación.
 // Se permiten varias coincidencias, también en las dos respuestas de A o B.
+// Cada motivo ocupa un bit de la máscara de contexto (hasta 32).
 const motivos = [
+  /\b(escuel|colegio|recreo|cuaderno|infancia|promocion|profesor|examen)/,
+  /\b(foto|selfi|retrat|camara|video)/,
+  /\b(mudanza|conviv|depa(rta)?\b|mueble|piso compartido)/,
+  /\b(sorpresa|cumpleano|torta|regalo|regalar)/,
+  /\b(apodo|sobrenombre|nombre falso|alias)/,
+  /\b(deport|partido|gol\b|futbol|campeon|estadio|penal\b)/,
+  /\b(anillo|novios|boda|matrimonio|casamiento|recien casados)/,
+  /\b(papelon|verguenza|bochorno|roche\b|meter la pata|meti la pata)/,
+  /\b(mentir|menti\b|excusa|pretexto|coartada)/,
+  /\b(mascota|perro|gato\b|adoptar|animal)/,
   /\b(celos|toxic|peleas?\b|discut|llevar\w* (mal|peor)|menos se llevar|peor pareja)/,
   /\b(ex\b|volver con|relacion pasada|reconcili)/,
   /\b(infiel|infidel|engana|cuernos|doble vida)/,
@@ -33,7 +44,7 @@ const motivos = [
 const cache = new WeakMap();
 
 export function perfilCarta(carta) {
-  if (!preguntas.has(carta.type)) return null;
+  if (!preguntas.has(carta.type) || (carta.type === "consigna" && carta.game !== "cuanto-me-conoces")) return null;
   if (cache.has(carta)) return cache.get(carta);
   const tema = normalizar(carta.tema || "");
   const texto = normalizar([carta.text, ...(carta.opciones || [])].join(" "));

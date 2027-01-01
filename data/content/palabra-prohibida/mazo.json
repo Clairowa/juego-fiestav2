@@ -3612,6 +3612,438 @@
         "amor",
         "semana"
       ]
+    },
+    {
+      "id": "fp21-tabu-1-001",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Butifarra",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "jamón",
+        "pan",
+        "cebolla",
+        "sánguche",
+        "cerdo"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-002",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Colectivo",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "auto",
+        "pasajeros",
+        "ruta",
+        "paradero",
+        "chofer"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-003",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hacer hora",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "esperar",
+        "tiempo",
+        "matar",
+        "reloj",
+        "rato"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-004",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Quinceañero",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "vals",
+        "cumpleaños",
+        "vestido",
+        "fiesta",
+        "quince"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-005",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Kermés",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "colegio",
+        "feria",
+        "juegos",
+        "tómbola",
+        "recaudar"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-006",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Islas Ballestas",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Paracas",
+        "lobos",
+        "mar",
+        "lancha",
+        "aves"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-007",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Waffle",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "miel",
+        "cuadros",
+        "desayuno",
+        "masa",
+        "dulce"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-008",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Timbre",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "puerta",
+        "sonar",
+        "visita",
+        "casa",
+        "botón"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-009",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Meter la pata",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "error",
+        "equivocarse",
+        "pie",
+        "problema",
+        "animal"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-010",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Bola de espejos",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "techo",
+        "brillar",
+        "discoteca",
+        "girar",
+        "luces"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-011",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Sacapuntas",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "lápiz",
+        "tajar",
+        "madera",
+        "filo",
+        "viruta"
+      ]
+    },
+    {
+      "id": "fp21-tabu-1-012",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Acuario",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "lugares",
+      "region": "general",
+      "evitar": [
+        "peces",
+        "agua",
+        "vidrio",
+        "mar",
+        "tanque"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-013",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Combinado de carretilla",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "ceviche",
+        "chanfainita",
+        "papa",
+        "tallarín",
+        "calle"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-014",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Vuelto en caramelos",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "monedas",
+        "bodega",
+        "dulces",
+        "sencillo",
+        "pagar"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-015",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Estar en la luna de Paita",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "distraído",
+        "Piura",
+        "espacio",
+        "pensando",
+        "atención"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-016",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Yunza",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "árbol",
+        "carnaval",
+        "cortar",
+        "hacha",
+        "regalos"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-017",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Jalar por faltas",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "asistencia",
+        "curso",
+        "perder",
+        "clase",
+        "inasistencia"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-018",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Parque del Amor",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Miraflores",
+        "beso",
+        "pareja",
+        "malecón",
+        "estatua"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-019",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Postre para dos",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "cuchara",
+        "dulce",
+        "compartir",
+        "cena",
+        "porción"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-020",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Modo avión",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "celular",
+        "señal",
+        "vuelo",
+        "llamadas",
+        "desconectar"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-021",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Dar el brazo a torcer",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "ceder",
+        "opinión",
+        "razón",
+        "aceptar",
+        "doblar"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-022",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Lista de invitados",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "nombres",
+        "entrada",
+        "puerta",
+        "fiesta",
+        "pasar"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-023",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Renuncia silenciosa",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "trabajo",
+        "jefe",
+        "esfuerzo",
+        "mínimo",
+        "empleo"
+      ]
+    },
+    {
+      "id": "fp21-tabu-2-024",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hotel de paso",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "lugares",
+      "region": "general",
+      "evitar": [
+        "habitación",
+        "pareja",
+        "horas",
+        "cama",
+        "alojamiento"
+      ]
     }
   ]
 }

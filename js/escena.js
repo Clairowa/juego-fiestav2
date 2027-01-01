@@ -1,7 +1,8 @@
+import { gatito } from "./gatitos.js?v=20.2.0";
 // Elementos públicos o de la vista privada ya filtrada. Los nombres y las
 // declaraciones se insertan como texto, nunca dentro de un SVG.
-import { el, conSvg } from "./dom.js?v=20.1.0";
-import { retrato } from "./marcador.js?v=20.1.0";
+import { el, conSvg } from "./dom.js?v=20.2.0";
+import { retrato } from "./marcador.js?v=20.2.0";
 
 // La silueta es siempre la misma, incluso cuando el sospechoso usa un avatar animal.
 function persecucion() {
@@ -164,4 +165,83 @@ export function decorarEscena(tarjeta,acciones,v,personajes,local) {
   }
   acciones.classList.add("acciones-escena");
   if (e.personas || acciones.children.length>=3) acciones.classList.add("pares-escena");
+}
+
+// Cada animación vive dentro de su tarjeta y desaparece con ella. En los
+// turnos secretos solo trabajamos con la vista ya abierta en este equipo.
+const presentaciones = {
+  charadas:"¡Sin hablar!", "quien-soy":"Pantalla al grupo", "dibuja-y-adivina":"Sin letras ni números",
+  "palabra-prohibida":"Solo mira quien explica"
+};
+function claqueta(racha) {
+  const marca=conSvg("span",{class:"claqueta","aria-hidden":"true"},
+    '<svg viewBox="0 0 58 50" fill="var(--ink)" stroke="var(--ink)" stroke-linejoin="round" stroke-width="3">'+
+    '<path d="M4 18H54V46H4Z"/><g><path d="M4 18L2 10L50 1L52 9Z"/>'+
+    '<path stroke="var(--cream)" d="M11 9L18 14M24 7L31 12M37 4L44 9"/></g>'+
+    '<path stroke="var(--cream)" d="M12 26H46M12 35H32"/></svg>');
+  return el("div",{class:"toma-accion"},marca,
+    el("span",{class:"serie-mimo","aria-label":"Racha de "+racha},
+      ...[1,2,3].map(i=>el("i",{"aria-hidden":"true",class:i<=racha?"llena":""},"★"))));
+}
+export function ambientarMesa(modo,tarjeta,acciones,v,personajes,local) {
+  const {id}=modo;
+  const foto=(i,nombre,gesto)=>retrato(personajes?.[local?i:nombre],nombre,gesto);
+  const titulo=tarjeta.querySelector("h1");
+  const sello=(texto,tipo="")=>el("strong",{class:"sello-turno "+tipo},texto);
+  if(v.fase==="listo" && presentaciones[id]) {
+    tarjeta.prepend(el("div",{class:"entrada-elenco"},
+      conSvg("div",{"aria-hidden":"true"},gatito(id)),sello(presentaciones[id])));
+  }
+  if(id==="el-impostor") {
+    if(v.fase==="pista") {
+      const {numero,total}=v.efecto;
+      titulo.after(el("div",{class:"pista-persona"},foto(v.turn,v.name,"sus"),
+        el("div",{},el("small",{},"PISTA "+numero+" DE "+total),el("strong",{},v.name))));
+    }
+    if(v.fase==="voto" && v.actor) {
+      acciones.classList.add("acciones-escena","pares-escena");
+      for(const [i,b] of [...acciones.children].entries()) {
+        b.className="btn sec elegir-persona";
+        b.prepend(foto(v.efecto.candidatos[i],b.textContent,"sus"));
+      }
+    }
+  }
+  if (id==="bomba-de-palabras" && v.fase==="bomba") {
+    const vidas=v.panel.valores[v.turn];
+    tarjeta.querySelector(".pase-actual small").replaceChildren(
+      el("span",{class:"salud-bomba","aria-label":vidas+(vidas===1?" vida":" vidas")},"♥".repeat(vidas)));
+    const mecha=tarjeta.querySelector(".mecha");
+    if(mecha) mecha.append(el("span",{class:"chispero","aria-hidden":"true"},
+      ...Array.from({length:6},(_,i)=>el("i",{style:"--i:"+i}))));
+  }
+  if (v.fase==="actuar" && v.actor) titulo.before(claqueta(v.efecto.racha));
+  if (v.fase==="describe" && v.prohibidas) {
+    const n=v.efecto.pases;
+    tarjeta.querySelector(".vetos").after(el("div",{class:"pases-equipo"},
+      el("span",{},n===0?"Sin pases":n===1?"Queda 1 pase":"Quedan 2 pases"),
+      ...[1,2].map(i=>el("i",{"aria-hidden":"true",class:n>=i?"disponible":""},"➜"))));
+  }
+  if(id==="cuanto-me-conoces" && ["revela","autoria"].includes(v.fase)) {
+    const aciertos=v.panel.aciertos;
+    const grupo=el("div",{class:"aciertos-mesa"});
+    if(aciertos.length) {
+      grupo.append(sello(aciertos.length===1?"Suma un punto":"Suman un punto"));
+      for(const [i,nombre] of aciertos.entries()) {
+        const k=v.panel.nombres.indexOf(nombre);
+        grupo.append(el("span",{style:"--i:"+i,"aria-label":nombre+" +1"},foto(k,nombre,"win"),el("b",{},"+1")));
+      }
+    } else grupo.append(conSvg("div",{"aria-hidden":"true"},gatito(id)));
+    tarjeta.prepend(grupo);
+  }
+  if(v.fase==="identidad") {
+    tarjeta.prepend(el("div",{class:"retrato-identidad"},foto(v.turn,v.name,v.efecto.puntos?"win":"shock"),
+      sello(v.efecto.puntos?"¡Adivinaste!":"Tu identidad")));
+  }
+  if(id==="dibuja-y-adivina" && v.fase==="elegir" && v.actor) {
+    acciones.classList.add("lapices-elige");
+    for (const [i,b] of [...acciones.children].entries()) {
+      b.prepend(el("b",{"aria-hidden":"true","data-numero":i+1}));
+    }
+  }
+  if (v.fase==="cuadro") titulo.before(sello("Dibujo de "+v.name));
 }

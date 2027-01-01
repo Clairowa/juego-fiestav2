@@ -3960,6 +3960,798 @@
       "text": "Yo nunca nunca he hecho como que no conocía a alguien para que nadie pregunte de dónde.",
       "active": true,
       "tema": "secretos"
+    },
+    {
+      "id": "fp21-statement-1-001",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he guardado una entrada de un plan al que casi no fui.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp21-statement-1-002",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he abierto una lata de galletas y encontrado un costurero.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp21-statement-1-003",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he repartido la comida midiendo las porciones a ojo y reservado la más grande para mí.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp21-statement-1-004",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he intentado ampliar una foto impresa con los dedos.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "tecnologia"
+    },
+    {
+      "id": "fp21-statement-1-005",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he buscado mi asiento en el cine con la linterna y alumbrado a media sala.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-statement-1-006",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he llegado a casa de un amigo y terminado ayudando en una mudanza.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp21-statement-1-007",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he reparado algo con cinta y presumido que quedó como nuevo.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp21-statement-1-008",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he viajado de pie por no querer despertar a quien dormía en mi asiento.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "fp21-statement-1-009",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he intentado repetir un truco del colegio y descubierto que ya no me sale.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp21-statement-1-010",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he dicho «salud» al escuchar un estornudo en la televisión.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp21-statement-1-011",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he reconocido la voz de un amigo entre todo el ruido de un estadio.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp21-statement-1-012",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he adivinado qué había de almuerzo por el olor desde la escalera.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp21-statement-1-013",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he anotado una idea de negocio del grupo en una servilleta.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp21-statement-1-014",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he hecho una cola sin saber para qué era.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "vida diaria"
+    },
+    {
+      "id": "fp21-statement-1-015",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he festejado un gol viendo una repetición.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-statement-1-016",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he ido por una silla y vuelto jugando con la mascota.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp21-statement-1-017",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he calentado el lado frío de la cama para otra persona.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-statement-1-018",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he empezado a decir una palabra que antes me daba risa escucharle a alguien.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp21-statement-1-019",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he inventado una fecha especial para salir entre semana.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp21-statement-1-020",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he aprendido a hacer algo para enseñárselo a quien me gustaba.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp21-statement-1-021",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he apuntado una canción al vuelo para buscarla juntos después.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp21-statement-1-022",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he cortado un postre por la mitad y cedido la parte con más chocolate.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp21-statement-1-023",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he armado un mueble entre dos y descubierto al final que sobraba una tabla.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp21-statement-1-024",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he hecho una lista de lugares según qué tan cómodas eran sus bancas.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp21-statement-1-025",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he reconocido a alguien de lejos por su forma de caminar.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-statement-1-026",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he cambiado de vereda para que a la otra persona no le dé el sol.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "fp21-statement-1-027",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he inventado un saludo que solo hacemos entre dos.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp21-statement-1-028",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he aceptado ver el primer capítulo de una serie y acabado más enganchado que quien la eligió.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "personalidad"
+    },
+    {
+      "id": "fp21-statement-1-029",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he guardado un dibujo improvisado como si fuera una obra de arte.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp21-statement-1-030",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he contado una historia tan mal que la otra persona tuvo que empezar de cero.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-statement-1-031",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he seguido despidiéndome por la ventana hasta perder de vista el carro.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp21-statement-1-032",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido dos platos distintos pensando desde el inicio en intercambiarlos.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp21-statement-1-033",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he aplaudido porque todos aplaudieron sin saber qué celebrábamos.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp21-statement-1-034",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he descubierto que podía bailar algo solo al verme en un video.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "fp21-statement-1-035",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he hecho una corona con el envoltorio del regalo.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp21-statement-1-036",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he ido de acompañante y sido la última persona en irse.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp21-statement-1-037",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he armado un sánguche con lo que quedó de los piqueos.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp21-statement-1-038",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pensado que se acabó la canción y gritado en la pausa.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp21-statement-1-039",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he traído vasos de mi casa porque no confiaba en los de plástico.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp21-statement-1-040",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he soplado una vela por reflejo en una torta ajena.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-statement-1-041",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he ayudado a recibir a la gente sin ser de la casa.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "vida diaria"
+    },
+    {
+      "id": "fp21-statement-1-042",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he reconocido a alguien por un disfraz que usó hace años.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp21-statement-1-043",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he participado en una rifa y regalado el premio esa misma noche.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp21-statement-1-044",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he acompañado a comprar hielo y vuelto con una invitación a otro plan.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp21-statement-1-045",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido prestado un cargador y terminado en una ronda de intercambio de cables.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "tecnologia"
+    },
+    {
+      "id": "fp21-statement-1-046",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he llegado en bicicleta a una reunión elegante.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "fp21-statement-1-047",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he puesto nombres a los equipos más largos que las reglas del juego.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp21-statement-1-048",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he entrado a una foto panorámica por ambos extremos.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-statement-2-049",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he practicado mi propia reacción de sorpresa antes de una fiesta que ya conocía.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-statement-2-050",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he dicho «cuenta desde el principio» solo para confirmar si cambiaban la versión.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chismes"
+    },
+    {
+      "id": "fp21-statement-2-051",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he hecho cuentas de qué amigo sobreviviría menos en una película de terror.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-statement-2-052",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he cobrado una deuda en comida antes de que se olviden de ella.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "fp21-statement-2-053",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he usado la anécdota de un amigo como si me hubiera pasado a mí.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-statement-2-054",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he ido a alentar a un equipo sin saber cómo iba el partido porque me gustaba alguien de la banca.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-statement-2-055",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que preguntar si ya éramos algo después de que nos presentaron como pareja.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-statement-2-056",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he sentido más competencia con una consola que con otra persona.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "celos"
+    },
+    {
+      "id": "fp21-statement-2-057",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he elegido el asiento de una cita según dónde se veía mejor mi perfil.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp21-statement-2-058",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he ensayado cómo presentaría a alguien a mi familia sin haber tenido una segunda salida.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-statement-2-059",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he mantenido una sorpresa tan bien que la otra persona pensó que olvidé la fecha.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp21-statement-2-060",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido ayuda con algo que ya había resuelto solo para seguir conversando.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-statement-2-061",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he perdido a mi pareja de baile en una vuelta y seguido con otra persona.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "fp21-statement-2-062",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he confundido el baño con un cuarto y pedido perdón a un montón de casacas.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-statement-2-063",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he descubierto durante un juego que dos personas presentes ya se conocían demasiado.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chismes"
+    },
+    {
+      "id": "fp21-statement-2-064",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido al DJ que cambie de canción sin darme cuenta de que era música en vivo.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-statement-2-065",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he llevado mi vaso vacío por toda la fiesta para tener excusa de volver a la cocina.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-statement-2-066",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he defendido una regla inventada porque estaba a punto de perder.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones"
     }
   ]
 }

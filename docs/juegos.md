@@ -68,19 +68,19 @@ En Palabra prohibida, quien configura la partida puede combinar seis temas con M
 
 En El impostor se dan pistas en voz alta. En Palabra prohibida solo quien explica ve la carta. En Bomba de palabras el grupo juzga si la respuesta encaja y verifica que no se repita. Los nuevos mazos se editan en `data/content/<id>/mazo.json` y usan Normal o Picante por separado.
 
-Los cuatro juegos de preguntas tienen **1950 cartas activas**. Cada columna se reparte por igual entre Amigos, Pareja y Fiesta antes de filtrar por número de jugadores. El juego da prioridad a las cartas nuevas y procura alternar temas.
+Los cuatro juegos de preguntas tienen **2250 cartas activas**. Cada columna se reparte por igual entre Amigos, Pareja y Fiesta antes de filtrar por número de jugadores. El juego da prioridad a las cartas nuevas y procura alternar temas.
 
 En partidas de tres o más preguntas, el orden favorece un comienzo ligero y un cierre más atrevido dentro de la intensidad elegida. El juego compara temas y expresiones frecuentes, también en las opciones de A o B. Puede haber coincidencias si quedan pocas cartas. El celular que prepara el mazo recuerda los identificadores vistos. En Verdad o reto la opción que no se eligió sigue disponible para otra partida.
 
 | Juego | Normal | Picante | +18 | Total |
 |---|---:|---:|---:|---:|
-| ¿Quién es más probable? | 180 | 180 | 120 | 480 |
-| Yo nunca nunca | 150 | 180 | 120 | 450 |
-| Verdad o reto | 180 | 180 | 180 | 540 |
-| A o B | 180 | 180 | 120 | 480 |
-| Total | 690 | 720 | 540 | 1950 |
+| ¿Quién es más probable? | 198 | 198 | 138 | 534 |
+| Yo nunca nunca | 198 | 198 | 138 | 534 |
+| Verdad o reto | 216 | 216 | 216 | 648 |
+| A o B | 198 | 198 | 138 | 534 |
+| Total | 810 | 810 | 630 | 2250 |
 
-Los niveles se juegan por separado. En Verdad o reto, cada nivel tiene 90 verdades y 90 retos. El nivel +18 es opcional. En local, quien maneja el teléfono confirma la edad y el acuerdo del grupo. En línea, el anfitrión confirma el acuerdo antes de iniciar y cada dispositivo acepta antes de ver cartas. La sala no espera una votación unánime. Es una declaración voluntaria y los JSON de GitHub Pages son públicos. Al volver al lobby desde +18 se restablece Normal.
+Los niveles se juegan por separado. En Verdad o reto, cada nivel tiene 108 verdades y 108 retos. El nivel +18 es opcional. En local, quien maneja el teléfono confirma la edad y el acuerdo del grupo. En línea, el anfitrión confirma el acuerdo antes de iniciar y cada dispositivo acepta antes de ver cartas. La sala no espera una votación unánime. Es una declaración voluntaria y los JSON de GitHub Pages son públicos. Al volver al lobby desde +18 se restablece Normal.
 
 ## Dinámicas opcionales
 - En Modos de juego → Eventos y beneficios puedes consultar las sorpresas por juego, las cartas de Juego sucio y los beneficios.

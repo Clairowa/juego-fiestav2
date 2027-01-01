@@ -1360,6 +1360,270 @@
         "Mi primer look de fiesta",
         "Mi etapa de frases profundas"
       ]
+    },
+    {
+      "id": "fp21-personal-1-001",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué hago si se corta la luz en plena reunión?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "opciones": [
+        "Busco velas",
+        "Organizo historias de terror",
+        "Reviso si pagué el recibo"
+      ]
+    },
+    {
+      "id": "fp21-personal-1-002",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué compraría con los últimos cinco soles del paseo?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "opciones": [
+        "Agua helada",
+        "Un recuerdo feísimo",
+        "Algo para el camino"
+      ]
+    },
+    {
+      "id": "fp21-personal-1-003",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿En qué gastaría una tarde libre en el centro?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "opciones": [
+        "Galerías escondidas",
+        "Una ruta de postres",
+        "Fotos de edificios"
+      ]
+    },
+    {
+      "id": "fp21-personal-1-004",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué defendería aunque el grupo se burle?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "opciones": [
+        "Mi fondo de pantalla",
+        "Mi forma de comer pizza",
+        "Mi canción para limpiar"
+      ]
+    },
+    {
+      "id": "fp21-personal-1-005",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me llevaría del desayuno de un hotel para después?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "opciones": [
+        "El pancito",
+        "La fruta",
+        "Las bolsitas de té"
+      ]
+    },
+    {
+      "id": "fp21-personal-1-006",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién del grupo confiaría un huevo crudo en una mochila llena?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "personas": true
+    },
+    {
+      "id": "fp21-personal-1-007",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué premio me haría competir en una kermés?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "opciones": [
+        "Un peluche gigante",
+        "Un vale para el chifa",
+        "Una revancha contra mi rival"
+      ]
+    },
+    {
+      "id": "fp21-personal-1-008",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué excusa usaría para adoptar otro animal?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "opciones": [
+        "Me siguió hasta casa",
+        "Necesito compañía",
+        "Ya le puse nombre"
+      ]
+    },
+    {
+      "id": "fp21-personal-1-009",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría al encontrar una caja con mis cuadernos del colegio?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "opciones": [
+        "Leer las dedicatorias",
+        "Revisar mis dibujos",
+        "Reciclar todo"
+      ]
+    },
+    {
+      "id": "fp21-personal-1-010",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Quién sería mi mejor copiloto en un viaje sin señal?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "personas": true
+    },
+    {
+      "id": "fp21-personal-2-011",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría si mi cita pide probar mi plato antes de que lo pruebe yo?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "opciones": [
+        "Le cedo el primer bocado",
+        "Negocio un intercambio",
+        "Protejo el plato"
+      ]
+    },
+    {
+      "id": "fp21-personal-2-012",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me delataría si intento guardar un chisme?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "opciones": [
+        "Una risita",
+        "Cambiar de tema",
+        "Preguntar quién más lo sabe"
+      ]
+    },
+    {
+      "id": "fp21-personal-2-013",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién pediría que me rescate con una llamada de emergencia inventada?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "personas": true
+    },
+    {
+      "id": "fp21-personal-2-014",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Cómo reaccionaría si me dedican una canción en público?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "opciones": [
+        "Canto a dúo",
+        "Me escondo tras el menú",
+        "Grabo el momento"
+      ]
+    },
+    {
+      "id": "fp21-personal-2-015",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué parte de una foto de fiesta revisaría antes de subirla?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "opciones": [
+        "Mi expresión",
+        "Quién aparece detrás",
+        "La hora que marca el reloj"
+      ]
+    },
+    {
+      "id": "fp21-personal-2-016",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Dónde buscaría dignidad después de perder una apuesta?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "opciones": [
+        "En el baño",
+        "En la pista de baile",
+        "En el primer taxi"
+      ]
+    },
+    {
+      "id": "fp21-personal-2-017",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué haría si alguien me dice «soñé contigo»?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "opciones": [
+        "Pido detalles",
+        "Le digo que yo también",
+        "Pregunto cuánto cobro por aparecer"
+      ]
+    },
+    {
+      "id": "fp21-personal-2-018",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Quién sería capaz de sacarme una confesión con una sola mirada?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "personas": true
+    },
+    {
+      "id": "fp21-personal-2-019",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué me ofendería más de un regalo reciclado?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "opciones": [
+        "Que tenga otro nombre",
+        "Que yo lo regalé primero",
+        "Que me pidan el envoltorio"
+      ]
+    },
+    {
+      "id": "fp21-personal-2-020",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Con qué me podrían convencer de quedarme una hora más?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "opciones": [
+        "Con un secreto pendiente",
+        "Con mi canción",
+        "Con compañía para el regreso"
+      ]
     }
   ]
 }

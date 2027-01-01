@@ -1,13 +1,14 @@
-import { progreso, transicion } from "../js/mesa-efectos.js?v=20.1.0";
+import { pasosMesa } from "../js/guia-mesa.js?v=20.2.0";
+import { progreso, transicion } from "../js/mesa-efectos.js?v=20.2.0";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { crear, mover, pantalla } from "../js/mesa.js?v=20.1.0";
-import { filtrar, validar } from "../js/content-manager.js?v=20.1.0";
-import imp from "../games/el-impostor.js?v=20.1.0";
-import bomba from "../games/bomba-de-palabras.js?v=20.1.0";
-import conoce from "../games/cuanto-me-conoces.js?v=20.1.0";
-import tabu from "../games/palabra-prohibida.js?v=20.1.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=20.2.0";
+import { filtrar, validar } from "../js/content-manager.js?v=20.2.0";
+import imp from "../games/el-impostor.js?v=20.2.0";
+import bomba from "../games/bomba-de-palabras.js?v=20.2.0";
+import conoce from "../games/cuanto-me-conoces.js?v=20.2.0";
+import tabu from "../games/palabra-prohibida.js?v=20.2.0";
 
 const leer = (f) =>
   JSON.parse(readFileSync(new URL("../data/" + f + ".json", import.meta.url)));
@@ -177,12 +178,12 @@ test("Marcadores públicos sin filtrar las cartas, el rol o las predicciones", (
 
 test("Palabra prohibida: región, intensidad y temas se combinan sin mezclar mazos", () => {
   const { items } = leer("content/palabra-prohibida/mazo");
-  assert.equal(items.length, 200);
-  assert.equal(new Set(items.map(i => i.text.toLowerCase())).size, 200);
+  assert.equal(items.length, 224);
+  assert.equal(new Set(items.map(i => i.text.toLowerCase())).size, 224);
   const temas = ["comida", "diario", "jerga", "fiesta", "estudio", "lugares"];
   for (const region of ["general", "pe"]) {
     for (const intensidad of [1, 2]) {
-      assert.equal(items.filter(i => i.region === region && i.intensity === intensidad).length, 50);
+      assert.equal(items.filter(i => i.region === region && i.intensity === intensidad).length, 56);
       for (const categoria of ["amigos", "fiesta", "pareja"]) {
         for (const modalidad of ["online", "local"]) {
           const base = { categoria, modalidad, intensidad, jugadores: 4 };
@@ -246,9 +247,9 @@ test("Cada variante ofrece retos equilibrados antes del reloj y una misión solo
   }
 });
 
-test("Bomba: 150 categorías únicas con sabor peruano y nombres en ambas intensidades", () => {
+test("Bomba: 180 categorías únicas con sabor peruano y nombres en ambas intensidades", () => {
   const { items } = leer("content/bomba-de-palabras/mazo");
-  assert.equal(items.length, 150);
+  assert.equal(items.length, 180);
   assert.equal(new Set(items.map(x => x.text)).size, items.length);
   for (const intensidad of [1, 2]) {
     for (const categoria of ["amigos", "pareja", "fiesta"]) {
@@ -339,7 +340,7 @@ test("Tabú distingue pista, nueva carta y equipo sin enviar palabras en el efec
   for (const [a, accion] of [[1, "acierto"], [2, "anular"], [3, "pasar"]]) {
     const otra = pantalla(tabu, paso(tabu, pista, a), 1);
     assert.equal(transicion(v, otra), accion);
-    assert.deepEqual(otra.efecto, { carta: s.pos + 1, accion });
+    assert.deepEqual(otra.efecto, { carta: s.pos + 1, accion, pases: accion==="pasar" ? 1 : 2 });
     assert.equal(otra.clock, v.clock);
   }
   assert.equal(transicion(v, pantalla(tabu, paso(tabu, s, 1, "", s.end))), "equipo");
@@ -390,5 +391,48 @@ test("El avatar de la predicción corresponde al protagonista y solo llega al ac
       assert.equal(espera.note, undefined);
       assert.deepEqual(espera.buttons, []);
     }
+  }
+});
+
+test("Las ayudas de mesa distinguen las dos variantes de predicción y dejan libres los turnos cronometrados", () => {
+  for (const {id,guia} of modos.filter(m=>!["el-sospechoso","paranoia","fiesta-casino"].includes(m.id))) {
+    const ruta=pasosMesa(id,{fase:"inicio"},guia);
+    assert.ok(ruta.pasos.every(([titulo,texto])=>titulo && texto),id);
+    assert.equal(pasosMesa(id,{clock:1234},guia),undefined);
+    assert.equal(pasosMesa(id,{fin:true},guia),undefined);
+    if (id==="bomba-de-palabras") assert.equal(pasosMesa(id,{fase:"bomba"},guia),undefined);
+    if (id==="cuanto-me-conoces") {
+      for (const [fase,actual] of [["predice","Predicciones"],["escribe","Escritura"],["autoria","Puntos"]]) {
+        const {pasos,indice}=pasosMesa(id,{fase},guia);
+        assert.equal(pasos[indice][0],actual);
+      }
+    }
+  }
+});
+
+test("El impostor anuncia la pista actual y excluye el autovoto también de los retratos", () => {
+  let s=paso(imp,nuevo(imp,4,false));
+  for(let i=0;i<4;i++) s=paso(imp,s);
+  for(let numero=1;numero<=4;numero++) {
+    assert.deepEqual(pantalla(imp,s).efecto,{numero,total:4});
+    s=paso(imp,s);
+  }
+  for(let i=0;i<4;i++) s=paso(imp,s,1);
+  s=paso(imp,s);
+  for(let i=0;i<4;i++) {
+    const v=pantalla(imp,s);
+    assert.deepEqual(v.efecto.candidatos.map(k=>s.names[k]),v.buttons);
+    assert.ok(!v.efecto.candidatos.includes(i));
+    s=paso(imp,s);
+  }
+});
+
+test("Mazos para representar, descubrir y dibujar sin claves repetidas entre niveles", () => {
+  for (const [id,minimo] of [["charadas",60],["quien-soy",60],["el-impostor",60],["dibuja-y-adivina",75]]) {
+    const cartas=leer("content/"+id+"/mazo").items.filter(c=>c.active);
+    const clave=t=>t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
+    for (const nivel of [1,2]) assert.ok(cartas.filter(c=>c.intensity===nivel).length>=minimo,id);
+    assert.equal(new Set(cartas.map(c=>clave(c.text))).size,cartas.length,id);
+    if(id==="el-impostor") for (const c of cartas) assert.notEqual(clave(c.text),clave(c.par));
   }
 });

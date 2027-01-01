@@ -1442,6 +1442,224 @@
       "text": "¿Quién pediría el último baile a quien le dijo que jamás saldría con alguien de una fiesta?",
       "active": true,
       "tema": "coqueteo"
+    },
+    {
+      "id": "fp21-question-3-001",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién preguntaría por preservativos en la farmacia y saldría con una clase de educación sexual?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-question-3-002",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién propondría una palabra clave para que rescaten a cualquiera de una mala cita?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp21-question-3-003",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién anunciaría que se queda en casa y aparecería al fondo de una foto en un hotel?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-question-3-004",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién declararía muerto su romance antes de que le devuelvan la ropa?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-question-3-005",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién reconocería a su antiguo ligue en una foto solo por el tatuaje?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-question-3-006",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes reservarían un fin de semana de lujo con el primer sueldo y vivirían a punta de arroz después?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "planes",
+      "votos": 2
+    },
+    {
+      "id": "fp21-question-3-007",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pausaría un momento de pasión para comprobar si se escucha desde el pasillo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp21-question-3-008",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién propondría fingir que son desconocidos en un bar y se saldría del personaje enseguida?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-question-3-009",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién escondería la ropa interior al llegar visitas y olvidaría dónde quedó?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp21-question-3-010",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se quedaría a preparar el desayuno después de decir que era algo de una noche?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "cariño"
+    },
+    {
+      "id": "fp21-question-3-011",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién tendría una caja en el clóset que exigiría abrir a solas antes de mudarse?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp21-question-3-012",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién convertiría una conversación sobre exclusividad en una negociación de contrato?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp21-question-3-013",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién intentaría averiguar si una mirada fue una invitación y acabaría preguntándolo a todo el bar?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp21-question-3-014",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién guardaría su número en el celular de alguien bajo el nombre «Mala decisión»?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp21-question-3-015",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién admitiría durante una cena que ya salió con dos personas de la mesa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp21-question-3-016",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes fingirían ser recién casados para que les mejoren la habitación?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo",
+      "votos": 2
+    },
+    {
+      "id": "fp21-question-3-017",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pondría fecha y hora al entierro de su soltería tras un solo beso?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp21-question-3-018",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién interrumpiría una conversación subida de tono para explicar que las paredes son de drywall?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
     }
   ]
 }

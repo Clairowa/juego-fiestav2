@@ -1,22 +1,22 @@
-import { variantes, selectorVariantes } from "./variantes.js?v=20.1.0";
-import { resumenNoche } from "./noche.js?v=20.1.0";
-import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=20.1.0";
-import { podioVivo } from "./podio.js?v=20.1.0";
-import { compartir, podio } from "./resumen.js?v=20.1.0";
-import { cargarEventos } from "./dinamica.js?v=20.1.0";
-import { prepararEventos } from "./eventos-mesa.js?v=20.1.0";
-import { insignia, cartelEvento } from "./insignias.js?v=20.1.0";
-import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=20.1.0";
-import { cicloPartida, alarma } from "./ciclo.js?v=20.1.0";
-import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=20.1.0";
-import { el, conSvg } from "./dom.js?v=20.1.0";
-import { svg } from "./characters.js?v=20.1.0";
-import { ir, regresar } from "./navigation.js?v=20.1.0";
-import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=20.1.0";
-import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=20.1.0";
-import { guiaMesa, continuarPrivado, relevo, paraPublico } from "./guia-mesa.js?v=20.1.0";
-import { decorarEscena } from "./escena.js?v=20.1.0";
-import { avisoAdultos, confirmarGrupo, opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=20.1.0";
+import { variantes, selectorVariantes } from "./variantes.js?v=20.2.0";
+import { resumenNoche } from "./noche.js?v=20.2.0";
+import { expresion, figure, ganadores, gestoMesa, modes } from "./figuras.js?v=20.2.0";
+import { podioVivo } from "./podio.js?v=20.2.0";
+import { compartir, podio } from "./resumen.js?v=20.2.0";
+import { cargarEventos } from "./dinamica.js?v=20.2.0";
+import { prepararEventos } from "./eventos-mesa.js?v=20.2.0";
+import { insignia, cartelEvento } from "./insignias.js?v=20.2.0";
+import { desenlace, efectosMesa, mostrarTiempo, sonidoMesa } from "./mesa-efectos.js?v=20.2.0";
+import { cicloPartida, alarma } from "./ciclo.js?v=20.2.0";
+import { retrato, marcador, celebrar, actualizarTablero } from "./marcador.js?v=20.2.0";
+import { el, conSvg } from "./dom.js?v=20.2.0";
+import { svg } from "./characters.js?v=20.2.0";
+import { ir, regresar } from "./navigation.js?v=20.2.0";
+import { crear, mover, pantalla, cartasMostradas } from "./mesa.js?v=20.2.0";
+import { cargarMisiones, mazoPartida, registrarOrden } from "./content-manager.js?v=20.2.0";
+import { guiaMesa, continuarPrivado, relevo, paraPublico } from "./guia-mesa.js?v=20.2.0";
+import { ambientarMesa, decorarEscena } from "./escena.js?v=20.2.0";
+import { avisoAdultos, confirmarGrupo, opciones, resumenMazo, selectorAjustes } from "./ajustes-partida.js?v=20.2.0";
 
 function boton(label, fn, clase = "play") {
   const b = el("button", { class: "btn " + clase, type: "button" }, label);
@@ -197,7 +197,7 @@ export function interfaz(
     const pulsar = async (a) => {
       if (ocupado || actual !== v) return;
       if (!a && campo && v.fase !== "escribe" && !campo.value.trim()) {
-        if (guia) aviso.textContent = "Escribe algo o toca «"+v.buttons[1]+"».";
+        if (guia) aviso.textContent = v.buttons[1] ? "Escribe algo o toca «"+v.buttons[1]+"»." : "Escribe una respuesta para seguir.";
         campo.focus();
         return;
       }
@@ -212,7 +212,7 @@ export function interfaz(
       }
     };
     box.replaceChildren(top);
-    const guia = guiaMesa(modo.id,v);
+    const guia = guiaMesa(modo.id,v,modo.guia);
     if (guia) box.append(guia);
     const opcionesInicio = variantes(modo.id, v);
     if (opcionesInicio) {
@@ -242,7 +242,7 @@ export function interfaz(
             conSvg("div", {class:cambioTurno ? "wave" : ""}, figure(face, gesto))),
         );
       box.append(
-        el("p", {}, (guia && relevo(v.fase)) || "Que nadie más mire la pantalla."),
+        el("p", {}, (guia && relevo(v.fase,modo.id)) || "Que nadie más mire la pantalla."),
         boton("Ver en privado", () => {
           abierto = true;
           render(v, true);
@@ -280,7 +280,7 @@ export function interfaz(
       const name=v.panel.nombres[i];
       return {name,personaje:personajes?.[local?i:name]};
     })));
-    if (!v.escena && !mejores.length && modo.ilustracion && (!v.privado || !v.actor) && !v.clock)
+    if (!v.escena && !mejores.length && modo.ilustracion && !["listo","pista","revela","autoria","identidad","cuadro"].includes(v.fase) && (!v.privado || !v.actor) && !v.clock)
       tarjeta.prepend(
         conSvg(
           "div",
@@ -416,11 +416,12 @@ export function interfaz(
       else acciones.append(b);
     });
     if(v.actor && v.fase==="actuar") quitarGesto=juego.gestos(tarjeta,pulsar);
+    ambientarMesa(modo,tarjeta,acciones,v,personajes,local);
     if (v.escena) decorarEscena(tarjeta,acciones,v,personajes,local);
     box.append(acciones, aviso);
     if (tablero && (v.fase === "bomba" || v.clock)) {
       if((v.panel.nombres.length>5 || ["actuar","bomba"].includes(v.fase)) && !v.panel.equipos) {
-        const sencillo=v.panel.tipo==="vidas"?v.name+" · "+v.panel.valores[v.turn]+" vidas":
+        const sencillo=v.panel.tipo==="vidas"?v.name+" · "+v.panel.valores[v.turn]+(v.panel.valores[v.turn]===1?" vida":" vidas"):
           "Lidera "+v.panel.nombres[v.panel.valores.indexOf(Math.max(...v.panel.valores))];
         const resumen=v.panel.tipo!=="vidas" && v.panel.valores.filter(x=>x===Math.max(...v.panel.valores)).length>1?"Empate":sencillo;
         box.append(el("details",{class:"tabla-compacta"},el("summary",{},resumen+" · Ver marcador"),tablero));
@@ -458,7 +459,7 @@ export async function localMesa(
   contexto,
   seleccion,
 ) {
-  const j = (await import("../" + modo.modulo + "?v=20.1.0")).default;
+  const j = (await import("../" + modo.modulo + "?v=20.2.0")).default;
   if (!contexto.vigente()) return;
   const partidas = cicloPartida(contexto);
   const panel={};

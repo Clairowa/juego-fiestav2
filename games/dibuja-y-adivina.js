@@ -1,7 +1,7 @@
-import { recibirIntentos, premioIntento } from "./adivinar.js?v=20.1.0";
-import { eventoMesa } from "../js/eventos-mesa.js?v=20.1.0";
-import { lienzo, chatDibujo } from "../js/lienzo.js?v=20.1.0";
-import { empezar, avanzar, panel, final, carta } from "./express.js?v=20.1.0";
+import { recibirIntentos, premioIntento } from "./adivinar.js?v=20.2.0";
+import { eventoMesa } from "../js/eventos-mesa.js?v=20.2.0";
+import { lienzo, chatDibujo } from "../js/lienzo.js?v=20.2.0";
+import { empezar, avanzar, panel, final, carta } from "./express.js?v=20.2.0";
 
 function vista(s) {
   switch(s.phase) {
@@ -9,7 +9,7 @@ function vista(s) {
       ? "Escribe lo que ves. El primer acierto vale "+premioIntento(s.names.length,0)+" puntos. Cada puesto siguiente vale uno menos y cada acierto recorta 5 s. Dibuja sin letras ni números."
       : "Partida por voz. Adivinen en voz alta. Quien dibuja marca el acierto. Sin letras ni números.",buttons:["Jugar"]};
     case "listo": return {title:s.names[s.i]+" dibuja",panel:panel(s),note:"Elige una de tres palabras sin que te vean.",buttons:["Elegir palabra"]};
-    case "elegir": return {privado:true,title:"Elige en secreto",buttons:[0,1,2].map(i=>carta(s,i))};
+    case "elegir": return {privado:true,title:"Elige qué dibujar",note:"Toca una palabra para iniciar los 60 s. Dibuja sin letras ni números.",buttons:[0,1,2].map(i=>carta(s,i))};
     case "dibujar": {
       const palabra=carta(s,s.opcion);
       return {title:s.online ? palabra : "¡Adivinen!",privado:s.online,tituloPublico:"¿Qué está dibujando?",publico:s.chat ? undefined : "¡Adivinen en voz alta!",
