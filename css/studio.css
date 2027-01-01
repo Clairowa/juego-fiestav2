@@ -295,7 +295,7 @@ small:empty {
 .nombre input {width:100%;min-width:0;height:36px;padding:0;border:none;background:none;text-align:center;font:18px PartyTitle;cursor:text}
 .nombre input::placeholder {color:inherit;opacity:.8}
 .nombre span {font-size:21px}
-.ver-grupo {align-self:center;min-width:46%;font-size:18px;padding:9px;background:var(--mint);color:var(--sobre-color);border-radius:12px}
+.opciones-modelo button {align-self:center;min-width:46%;font-size:18px;padding:9px;background:var(--mint);color:var(--sobre-color);border-radius:12px}
 .lateral {position:absolute;top:calc(72px + env(safe-area-inset-top));display:grid;gap:9px;width:max-content}
 .izq {left:9px}
 .der {right:9px}
@@ -334,7 +334,7 @@ small:empty {
   .escenario {min-height:330px;padding-block:9px}
   .centro {min-height:200px}
   .modelo,.modelo:active {height:clamp(148px,calc(100dvh - 392px),245px)}
-  .ver-grupo {padding:6px}
+  .opciones-modelo button {padding:6px}
   .piezas button {height:37px}
   .lateral {top:62px}
   .colores .tono {height:clamp(27px,calc(10dvh - 30px),36px)}
@@ -372,7 +372,7 @@ small:empty {
  .vestidor p {margin:0}
  .vestidor {gap:6px}
  .centro {min-height:205px}
- .ver-grupo {padding:5px}
+ .opciones-modelo button {padding:5px}
  .modelo {height:155px}
  .nombre input {height:32px}
  .piezas {display:flex;flex-wrap:wrap}
@@ -408,4 +408,30 @@ small:empty {
    35%{opacity:1;transform:translateY(-8px) scale(1.2)}
    100%{opacity:0;transform:translateY(-30px) rotate(45deg) scale(.5)}
  }
+}
+
+.opciones-modelo,.pasa-pack:not([hidden]) {display:flex;justify-content:center;gap:8px}
+.opciones-modelo .estilos {background:var(--sun)}
+.piezas[data-tipo="especial"] {grid-template-columns:repeat(6,minmax(0,1fr))}
+.piezas[data-tipo="especial"] button {font-size:clamp(11px,3.25vw,15px);min-width:0;flex:1 0 auto}
+.pasa-pack button {font:23px/1 PartyTitle;padding:0;width:41px;height:33px;box-shadow:0 2px var(--linea)}
+.seleccion-pieza {min-height:33px}
+.seleccion-pieza strong {line-height:1.06}
+.tira:not([data-tipo=""]) button {width:clamp(77px,22vw,97px);height:68px;display:grid;justify-items:center;align-content:center;gap:2px}
+.tira:not([data-tipo=""]) span {width:39px;height:39px}
+.tira:not([data-tipo=""]) small {font:13px/1 PartyTitle;white-space:nowrap;color:inherit}
+.tira[data-tipo="pack"] button {display:flex;align-items:center;width:calc(50% - 5px);gap:5px}
+.tira[data-tipo="pack"] span {height:57px;flex:none;width:43px}
+.tira[data-tipo="pack"] small {font-size:16px;white-space:normal}
+.tira[data-tipo="suit"] button,.tira[data-tipo="entry"] button {width:106px}
+.tira[data-tipo="aura"] svg {overflow:hidden}
+.modelo:has(.ensayo)>span:first-child {visibility:hidden}
+.modelo .ensayo {position:absolute;inset:0;pointer-events:none}
+@media(max-width:355px),(max-height:650px){
+ .tira:not([data-tipo=""]) button {height:55px}
+ .tira:not([data-tipo=""]) span {height:31px}
+ .tira[data-tipo="pack"] span {height:44px}
+ .tira[data-tipo="pack"] small {font-size:14px}
+ .opciones-modelo button {font-size:16px;min-width:43%}
+ .seleccion-pieza .filtro-piezas {flex:none}
 }

@@ -1,4 +1,5 @@
-import { ink, path, oval, pair, pelo, animales, ojos, bocas, rasgos, lentes, extras, estampas } from "./cosmeticos.js?v=20.3.0";
+import { estilos, baseEstilo } from "./estilos.js?v=20.4.0";
+import { disfraces, ink, path, oval, pair, pelo, animales, ojos, bocas, rasgos, lentes, extras, estampas } from "./cosmeticos.js?v=20.4.0";
 
 export const colors = [
   "#ff604c",
@@ -35,6 +36,7 @@ const preset = (pet, style, hue, eye, mouth, hat, lens, shirt, bg) => ({
   bg,
   print: shirt % 6,
   detail: 0,
+  ...baseEstilo,
 });
 export const cast = [
   preset(1, 0, 0, 0, 0, 1, 0, 6, 6),
@@ -60,6 +62,12 @@ export const invitados = [
   {...cast[0],style:20,fur:5,hat:0,eye:12,shirt:13,print:17,bg:1}
 ];
 
+// Los ejemplos y los invitados nuevos muestran las opciones del vestidor.
+// Los perfiles que ya están guardados no se vuelven a sortear.
+export const grupoEjemplo=invitados.map((o,i)=>({
+  ...o,mood:i%5+1,entry:i%4+1,buddy:i%2?0:i%5+1,aura:i%2?i%4+1:0
+}));
+
 // Nunca se reordenan índices ya publicados. Un retrato sin detalle facial
 // conserva el formato original. Con detalle se añade un solo dígito en base 36.
 export const primerosNuevos = {style:14, eye:9, mouth:9, hat:13, lens:9, print:14, detail:1, bg:8};
@@ -78,8 +86,11 @@ export const limits = {
   print: primerosNuevos.print + estampas.length,
   detail: primerosNuevos.detail + rasgos.length
 };
+const anteriores = Object.keys(limits);
+const originales = anteriores.slice(0,-1);
+for (const [k,lista] of Object.entries(estilos)) limits[k]=lista.length;
 const campos = Object.keys(limits);
-const originales = campos.slice(0,-1);
+const adicionales = Object.keys(estilos);
 export const peinados = {
   Hombre: [0,2,5,6,8,9,10,14,16,18,20,22,24],
   Mujer: [1,3,4,7,11,12,13,15,17,19,21,23,25],
@@ -88,30 +99,38 @@ export const estiloActual = estilo => peinados.Mujer.includes(estilo) ? "Mujer" 
 export const estilosDisponibles = o => o.pet
   ? Array.from({length:primerosNuevos.style+animales.length},(_,i)=>i) : peinados[estiloActual(o.style)];
 export function alAzar(o,random=Math.random) {
-  const estilos=estilosDisponibles(o);
+  const cortes=estilosDisponibles(o);
   const pieza = k => {
-    if(k==="pet") return o.pet;
-    if(k==="style") return estilos[Math.floor(random()*estilos.length)];
+    if(k==="pet" || k==="mood" || k==="entry") return o[k];
+    if((k==="suit" && random()<.86) || (["buddy","aura"].includes(k) && random()<.5)) return 0;
+    if(k==="style") return cortes[Math.floor(random()*cortes.length)];
     // Dejar a veces el rostro despejado para lucir el corte y la expresión.
     if(["detail","hat","lens"].includes(k) && random()<.45) return 0;
     return Math.floor(random()*limits[k]);
   };
   return Object.fromEntries(campos.map(k=>[k,pieza(k)]));
 }
-export const encode = o => ({
-  cuerpo: o.detail ? "retrato2" : "retrato1",
-  color: (o.detail ? campos : originales).map(k=>o[k].toString(36)).join(""),
-});
+// Solo se escribe el sufijo si hay una pieza de estilo. Los tres formatos
+// conservan los primeros doce índices y caben en el mismo campo de la sala.
+const formatos = {retrato1:originales,retrato2:anteriores,retrato3:campos};
+export function encode(o) {
+  const cuerpo=adicionales.some(k=>o[k])?"retrato3":o.detail?"retrato2":"retrato1";
+  return {cuerpo,color:formatos[cuerpo].map(k=>(o[k]??0).toString(36)).join("")};
+}
+export function formatoValido(sel) {
+  return typeof sel?.cuerpo==="string" && Object.hasOwn(formatos,sel.cuerpo) &&
+    typeof sel.color==="string" && sel.color.length===formatos[sel.cuerpo].length;
+}
 export function decode(sel) {
-  const nuevo = sel?.cuerpo === "retrato2";
-  if ((!nuevo && sel?.cuerpo !== "retrato1") || typeof sel.color !== "string" ||
-      !(nuevo ? /^[0-9a-z]{12}[1-9a-z]$/ : /^[0-9a-z]{12}$/).test(sel.color)) return null;
-  const o = {detail:0};
+  if(!formatoValido(sel) || !/^[0-9a-z]+$/.test(sel.color)) return null;
+  const o = {detail:0,...baseEstilo};
   for (let i=0; i<sel.color.length; i++) {
     const k=campos[i], v=parseInt(sel.color[i],36);
     if (v>=limits[k]) return null;
     o[k]=v;
   }
+  if(sel.cuerpo==="retrato2" && !o.detail)return null;
+  if(sel.cuerpo==="retrato3" && !adicionales.some(k=>o[k]))return null;
   return o;
 }
 // Las piezas fijas se construyen una vez, también al recorrer las miniaturas.
@@ -190,7 +209,9 @@ export function portrait(o, piezas = false) {
     h = palettes.dye[o.dye];
   let behind = "",
     front = "";
-  if (s >= primerosNuevos.style) {
+  const traje=disfraces[o.suit]?.();
+  if(traje) behind=traje[1];
+  else if (s >= primerosNuevos.style) {
     const [fondo,rasgosEstilo] = (pet ? animales : pelo)[s-primerosNuevos.style][1](pet ? f : h,hat);
     behind = fondo + (pet ? "" : pair(oval(22,63,8,10,f,3)));
     front = rasgosEstilo;
@@ -274,9 +295,9 @@ export function portrait(o, piezas = false) {
     mouth === 1 ? "white" : [4,6,7].includes(mouth) ? "#fa7996" : "none",
     2.9,
   );
-  if (pet && s === 3)
+  if (!traje && pet && s === 3)
     front += pair(path("M23 39Q3 45 12 76Q20 87 29 45Z", "#955537"));
-  if (pet && s === 5) front += oval(60, 69, 7, 8, ink);
+  if (!traje && pet && s === 5) front += oval(60, 69, 7, 8, ink);
   let glasses = lens >= primerosNuevos.lens ? lentes[lens-primerosNuevos.lens][1]() : lens
     ? pair(
         lens === 1
@@ -292,8 +313,9 @@ export function portrait(o, piezas = false) {
   if(lens===6) glasses=pair(path("M42 73C7 54 36 44 42 56C51 42 72 57 42 73Z","#ff6592bb"))+path("M56 60H64");
   if(lens===7) glasses=pair(path("M24 54L55 51L53 68L31 69Z","#47e3d977")+path("M32 62L37 56","white",2))+path("M55 57H65");
   if(lens===8) glasses=oval(77,62,14,14,"#ffe46755",3)+path("M90 66Q98 82 85 90","none",2);
-  const cap = gorras[hat] ?? extras[hat-primerosNuevos.hat][1]();
-  const design = estampado(o.print);
+  const cap = traje?.[2] ?? gorras[hat] ?? extras[hat-primerosNuevos.hat][1]();
+  const design = traje?.[3] ?? estampado(o.print);
+  const tela = traje?.[0] ?? colors[o.shirt];
   const detalle = o.detail ? rasgos[o.detail-1][1](pet ? ink : h) : "";
   const head =
     path("M20 62C20 14 100 14 100 62C100 109 20 109 20 62Z", f, 3.3) +
@@ -308,8 +330,8 @@ export function portrait(o, piezas = false) {
     '<g class="gesto">' + lip + "</g>" +
     detalle +
     glasses +
-    cap ;
-  if (piezas) return {head:behind+head,design};
+    (cap ? '<g class="tocado">'+cap+"</g>" : "");
+  if (piezas) return {head:behind+head,design,tela};
   return (
     '<svg style="clip-path:circle(50%)" viewBox="0 0 120 120" stroke="' +
     ink +
@@ -317,7 +339,7 @@ export function portrait(o, piezas = false) {
     colors[o.bg] +
     '" stroke-width="2"/>' +
     behind +
-    path("M26 108Q32 90 60 90Q88 90 94 108Q60 131 26 108Z", colors[o.shirt]) +
+    path("M26 108Q32 90 60 90Q88 90 94 108Q60 131 26 108Z", tela) +
     design +
     path("M40 96Q60 110 80 96", "none", 2) +
     head +

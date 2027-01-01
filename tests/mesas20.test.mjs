@@ -1,13 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {continuarPrivado,pasosMesa,paraPublico} from "../js/guia-mesa.js?v=20.3.0";
-import {crear, mover, pantalla, cartasMostradas, suplir} from "../js/mesa.js?v=20.3.0";
-import {paquete, lectorMesa} from "../js/mesa-sync.js?v=20.3.0";
-import {filtrar, validar} from "../js/content-manager.js?v=20.3.0";
-import sospechoso from "../games/el-sospechoso.js?v=20.3.0";
-import paranoia from "../games/paranoia.js?v=20.3.0";
-import casino,{valor, pago21, premio, color} from "../games/fiesta-casino.js?v=20.3.0";
+import {continuarPrivado,pasosMesa,paraPublico} from "../js/guia-mesa.js?v=20.4.0";
+import {crear, mover, pantalla, cartasMostradas, suplir} from "../js/mesa.js?v=20.4.0";
+import {paquete, lectorMesa} from "../js/mesa-sync.js?v=20.4.0";
+import {filtrar, validar} from "../js/content-manager.js?v=20.4.0";
+import sospechoso from "../games/el-sospechoso.js?v=20.4.0";
+import paranoia from "../games/paranoia.js?v=20.4.0";
+import casino,{valor, pago21, premio, color} from "../games/fiesta-casino.js?v=20.4.0";
 
 const leer=r=>JSON.parse(readFileSync("data/"+r,"utf8"));
 const modos=leer("games.json").modos;

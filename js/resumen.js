@@ -1,5 +1,5 @@
-import { estado, cargarListaLocal } from "./state.js?v=20.3.0";
-import { el } from "./dom.js?v=20.3.0";
+import { estado, cargarListaLocal } from "./state.js?v=20.4.0";
+import { el } from "./dom.js?v=20.4.0";
 
 // La imagen solo recibe los rótulos finales elegidos para compartir.
 export function podio(panel) {
@@ -9,13 +9,27 @@ export function podio(panel) {
   return orden.slice(0,3).map(({nombre,p})=>(1+orden.findIndex(x=>x.p===p))+". "+nombre+" · "+p+(panel.unidad?" "+panel.unidad:p===1?" punto":" puntos"));
 }
 
+export function recuerdos(juego,titulo,filas,grupo) {
+  const resumen=compartir(juego,titulo,filas);
+  if(!grupo?.length)return resumen;
+  const foto=el("button",{type:"button",class:"btn sec foto-grupo"},"Foto del grupo");
+  foto.onclick=async()=>{
+    foto.disabled=true;
+    try {
+      const { fotoGrupal }=await import("./tarjeta-final.js?v=20.4.0");
+      if(foto.isConnected) await fotoGrupal(juego,grupo,foto);
+    } catch { foto.textContent="Reintentar foto"; }
+    finally {foto.disabled=false;}
+  };
+  return el("div",{class:"recuerdos"},foto,resumen);
+}
 export function compartir(juego,titulo,filas=[]) {
   const b=el("button",{type:"button",class:"btn sec compartir-final"},"Compartir resumen");
   b.onclick=async()=>{
     b.disabled=true;
     try {
-      const { tarjeta }=await import("./tarjeta-final.js?v=20.3.0");
-      if(b.isConnected) tarjeta(juego,titulo,filas.slice(0,3));
+      const { tarjeta }=await import("./tarjeta-final.js?v=20.4.0");
+      if(b.isConnected) tarjeta(juego,titulo,filas.slice(0,3),b);
     } catch { b.textContent="Reintentar resumen"; }
     finally { b.disabled=false; }
   };

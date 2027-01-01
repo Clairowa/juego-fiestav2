@@ -8,9 +8,11 @@ Quince juegos para reunir de 2 a 15 amigos. Pueden compartir un celular en la mi
 
 ## Cómo empezar
 
-1. Elige un nombre y personaliza tu personaje en el vestidor. En el inicio, toca tu nombre para volver al vestidor. En **Cara** puedes agregar un detalle que se mantiene al reaccionar. Pulsa **Ver al grupo** para probar el conjunto antes de guardar.
+1. Elige un nombre y personaliza tu personaje en el vestidor. En el inicio, toca tu nombre para volver al vestidor. En **✦ Estilos** puedes probar tu actitud, entrada, mascota, efecto y disfraz. **Colección** ofrece conjuntos y **Ver al grupo** muestra el resultado antes de guardar.
 2. Pulsa **Jugar**. Desliza las portadas o toca un juego en la cuadrícula. Los filtros **Un celular** y **En línea** muestran los juegos compatibles. Puedes guardar favoritos en cada ficha. Al final de la lista encontrarás **Sorpréndeme**, **Favoritos**, **Express** y los filtros por categoría.
 3. En **Un solo celular**, agrega a los demás y pasen el teléfono cuando aparezca un turno privado. En línea, alguien pulsa **Crear sala** y comparte el código de cuatro letras. Los demás pulsan **Unirme** en Inicio o Jugar y escriben el código en la ventana que aparece.
+
+En la sala, toca tu avatar para reaccionar y otro para ver su ficha. Al terminar una partida, **Foto del grupo** crea una imagen en tu dispositivo con los nombres y personajes. Revísala antes de compartirla.
 
 En **Cómo se juega** puedes buscar un juego o un evento y consultar los beneficios. También puedes abrir la guía con el libro del catálogo.
 
@@ -65,9 +67,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 20.3.0
+## Novedades de la versión 20.4.0
 
-- El vestidor suma **84 piezas** y **28 tonos**. Elige entre 12 peinados nuevos, 12 animales, 14 estampados y más opciones de ojos, bocas, lentes y accesorios.
-- En **Cara** puedes añadir pecas, barba, argollas y otros detalles. Las reacciones los conservan y tu expresión vuelve al terminar el gesto.
-- Toca **✦ Nuevos** para ver las novedades de cada pestaña. Los polos se ven completos en sus miniaturas.
-- Los perfiles guardados conservan su aspecto. El grupo de ejemplo y los invitados locales también estrenan combinaciones.
+- En **Mi personaje → Estilos** elige personalidad y entrada. Combina cinco mascotas, cuatro efectos, cuatro disfraces y 14 conjuntos de siete colecciones.
+- El vestidor estrena tres polos animados y cinco detalles de cara. En la sala, toca un personaje para ver su ficha, sus insignias y su entrada.
+- Los personajes reaccionan a los resultados y bailan en el podio. Guarda la **Foto del grupo** con los avatares y nombres, sin roles ni respuestas.
+- En salas de siete o más se detienen las animaciones de reposo. Se conservan el movimiento reducido y los perfiles anteriores.

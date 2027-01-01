@@ -1940,9 +1940,9 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   color:var(--sobre-color); font:25px var(--title);
 }
 .coronados { display:flex; flex-wrap:wrap; justify-content:center; gap:6px }
-.coronados .win { width:92px; overflow-wrap:anywhere; font:17px var(--title) }
-.coronados .win:not(:only-child) { width:70px }
-.coronados .win span { display:block; border:var(--edge); border-radius:16px; background:var(--cream); padding:1px 6px }
+.coronados :is(.win,.fear) { width:92px; overflow-wrap:anywhere; font:17px var(--title) }
+.coronados :is(.win,.fear):not(:only-child) { width:70px }
+.coronados :is(.win,.fear) span { display:block; border:var(--edge); border-radius:16px; background:var(--cream); padding:1px 6px }
 #app .partida:has(.winner) .pregunta-texto { border:2px dashed var(--linea); rotate:none; padding:10px; font-size:19px }
 #app .partida .fila-voto { background:var(--panel); border:var(--edge); padding:4px 8px; color:var(--texto); box-shadow:0 2px var(--linea) }
 #app .partida .fila-voto.ganador, #app .partida .defensa { background:var(--sun); color:var(--sobre-color); outline:none }
@@ -2123,13 +2123,13 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
 .partida .reparto-ab span { white-space:nowrap; transform-origin:left }
 .partida .reparto-ab span + span { transform-origin:right }
 .partida .winner:has(.win + .win) { background:var(--sun) }
-.partida:not(.entrada-ronda) .coronados :is(.win,.actor,.left,.right) { animation:none }
+.partida:not(.entrada-ronda) .coronados :is(.win,.fear,.actor,.left,.right) { animation:none }
 
 @media (prefers-reduced-motion:no-preference) {
   .entrada-ronda .desafio.reto { animation:flipIn .27s ease-out }
   .entrada-ronda .relevo .mini-av { animation:fp-jump .33s ease-out }
   .entrada-ronda .relevo strong { animation:liftIn .21s .08s backwards }
-  .entrada-ronda .coronados .win { animation-delay:min(.24s,calc(var(--i) * 60ms)) }
+  .entrada-ronda .coronados :is(.win,.fear) { animation-delay:min(.24s,calc(var(--i) * 60ms)) }
   .entrada-ronda .winner > strong, .entrada-ronda .ab-mayoria[data-opcion] { animation:stamp .24s .16s backwards }
   .entrada-ronda .reparto-ab span { animation:tally .32s ease-out }
   .entrada-ronda .ab-result.elegida .ab-letra { animation:stamp .25s .15s backwards }
@@ -2752,4 +2752,27 @@ dialog.vista-resumen { width:min(92vw,390px); background:var(--panel); color:var
   @keyframes fp-toma {from{transform:rotate(-22deg)} 43%{transform:rotate(10deg)} 68%{transform:rotate(-5deg)}}
   @keyframes fp-salida {50%{transform:translateX(4px) rotate(9deg);opacity:.2}}
   @keyframes fp-puntos {0%{opacity:0;transform:scale(.4)} 32%{transform:translateY(-8px) rotate(-8deg)} 65%{opacity:1} to{opacity:0;transform:translateY(-43px)}}
+}
+
+/* La foto se crea solo al tocar el botón. El podio usa posiciones públicas. */
+.recuerdos {display:flex;align-items:stretch;gap:8px;width:100%;margin:10px 0}
+#app .recuerdos .btn {flex:1 1 0;min-width:0;min-height:48px;padding:8px 4px;margin:0;font-size:clamp(14px,4vw,17px);line-height:1.1}
+#app .recuerdos .foto-grupo {background:var(--mint);color:var(--sobre-color)}
+#app .premios .premio-visual {grid-template-columns:auto 1fr;align-items:center;column-gap:12px;text-align:left;padding:10px;border:var(--edge);border-radius:14px}
+.premio-visual .insignia {grid-row:1 / 4;--tam:42px}
+.premio-visual b {font:18px/1.1 var(--title)}
+.premio-visual small {color:var(--suave)}
+.podio-vivo .win>.placa {background:var(--sun);color:var(--sobre-color);border-radius:10px;box-shadow:0 3px var(--linea)}
+.podio-vivo .win:only-child,.podio-vivo .win:has(+.fuga) {max-width:125px}
+.podio-vivo .fuga {width:min(32%,85px);position:relative;align-self:flex-end;text-align:center}
+.podio-vivo .fuga small {display:block;margin-top:5px;font:14px/1 var(--title)}
+.podio-vivo.multitud .win {flex:1 0 20%;max-width:72px;min-width:48px}
+.podio-vivo.multitud .placa {font-size:11px;padding:2px}
+@media(prefers-reduced-motion:no-preference){
+ .podio-vivo:not(.multitud) .win {animation:subir-podio .45s calc(var(--orden)*60ms) backwards}
+ .podio-vivo .fuga>div {animation:escaparse 2.15s .52s ease-in-out}
+ .premio-visual .insignia {animation:stamp .36s ease-out backwards}
+ .premio-visual:nth-child(3) .insignia {animation-delay:.13s}
+ @keyframes subir-podio {from{opacity:0;transform:translateY(12px) scale(.83)}65%{transform:translateY(-5px)}}
+ @keyframes escaparse {22%{transform:translateX(-5%) rotate(-7deg)}44%,63%{transform:translateX(21%) rotate(15deg)}50%{transform:translate(19%,-7%) rotate(10deg)}}
 }

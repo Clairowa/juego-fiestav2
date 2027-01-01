@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 20.4.0 — Personajes con actitud
+- En **Mi personaje → Estilos** elige personalidad y entrada. Combina cinco mascotas, cuatro efectos, cuatro disfraces y 14 conjuntos de siete colecciones.
+- El vestidor estrena tres polos animados y cinco detalles de cara. En la sala, toca un personaje para ver su ficha, sus insignias y su entrada.
+- Los personajes reaccionan a los resultados y bailan en el podio. Guarda la **Foto del grupo** con los avatares y nombres, sin roles ni respuestas.
+- En salas de siete o más se detienen las animaciones de reposo. Se conservan el movimiento reducido y los perfiles anteriores.
+
 ## 20.3.0 — Estrena personaje
 - El vestidor suma **84 piezas** y **28 tonos**. Elige entre 12 peinados nuevos, 12 animales, 14 estampados y más opciones de ojos, bocas, lentes y accesorios.
 - En **Cara** puedes añadir pecas, barba, argollas y otros detalles. Las reacciones los conservan y tu expresión vuelve al terminar el gesto.

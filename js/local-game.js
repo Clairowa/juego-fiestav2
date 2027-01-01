@@ -1,11 +1,11 @@
 // Modalidad de un solo celular (Etapa 5): lista de jugadores, personajes al azar y turnos.
 // Es lógica pura: no toca pantallas ni Firebase, así el motor de juegos (Etapa 6) la puede usar en las dos modalidades.
-import {cast,invitados,encode,decode,alAzar} from "./portrait.js?v=20.3.0";
-import { normalizar } from "./characters.js?v=20.3.0";
-import { MIN_JUGADORES, MAX_JUGADORES, limpiarNombre, nombreUnico, grupoLocal } from "./players.js?v=20.3.0";
+import {cast,grupoEjemplo,encode,decode,alAzar} from "./portrait.js?v=20.4.0";
+import { normalizar } from "./characters.js?v=20.4.0";
+import { MIN_JUGADORES, MAX_JUGADORES, limpiarNombre, nombreUnico, grupoLocal } from "./players.js?v=20.4.0";
 
 export { MIN_JUGADORES, MAX_JUGADORES };
-const modelos = [...cast,...invitados].map(encode);
+const modelos = [...cast,...grupoEjemplo].map(encode);
 const CAMPOS = ["cuerpo", "color", "ropa", "sombrero", "cara", "objeto"];
 const firma = sel => CAMPOS.map(k => (sel && sel[k]) || "").join("|");
 let contador = 0;

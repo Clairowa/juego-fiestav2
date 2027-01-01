@@ -110,7 +110,13 @@ export const rasgos = [
   ["Corazoncitos",()=>dos(p("M34 80Q19 68 30 69L34 72Q44 63 41 74Z",rosa,1.8))],
   ["Argollas",()=>dos(o(23,76,4.6,7,sol,2)+o(23,76,1.8,4,ink))],
   ["Pintura de guerra",()=>dos(p("M27 69L43 72L43 76L27 73ZM30 76L40 78L40 81L30 79Z",ink,0))],
-  ["Mariposa",()=>p("M82 74Q71 62 73 74L78 76Q74 84 83 78Q92 81 88 74Q97 63 82 74Z","#bf94ff",1.7)+o(82,75,1.6,3,ink)]
+  ["Mariposa",()=>p("M82 74Q71 62 73 74L78 76Q74 84 83 78Q92 81 88 74Q97 63 82 74Z","#bf94ff",1.7)+o(82,75,1.6,3,ink)],
+  ["Cicatriz",()=>p("M83 52L74 77M74 69L83 72M79 56L87 58", "none",2.3)],
+  ["Piercing",()=>o(65,72,3.4,3.8,sol,1.6)+o(64,71,1.1,1.1,"white")],
+  ["Delineado",()=>dos(p("M50 59Q42 49 30 56L25 51Q26 65 36 58Q43 55 50 59Z","#994acb",1.6)+p("M27 54L30 50","none",2))],
+  ["Tatuaje de luna",()=>p("M88 68Q78 74 88 80Q77 82 76 74Q77 66 88 68Z",ink,1)+chispa(90,73,3,sol)],
+  ["Brillos",()=>dos(p("M29 69L46 73L34 79Z","#fa78b7",0)+chispa(35,73,5,"white")+o(42,76,1.5,1.5,sol))]
+
 ];
 const puente=p("M55 60Q60 57 65 60");
 export const lentes = [
@@ -152,5 +158,67 @@ export const estampas = [
   ["OVNI",()=>p("M52 111L48 119H72L68 111Z",sol,1.7)+o(60,106,9,7,"#93efff",2)+o(60,110,16,4,"#ae92ff",2)+o(60,110,2,1.5,crema)+dos(o(51,110,2,1.5,crema))],
   ["Cordillera",()=>o(70,105,5,5,sol,1.7)+p("M39 111L54 99L64 109L69 105L81 112Q60 126 39 111Z","#35c9ae",2)+p("M47 106L54 99L61 106L54 104Z","white",0)],
   ["Melodía",()=>p("M53 115V103L68 100V111M53 107L68 104","none",3)+o(49,115,5,3.5,ink)+o(64,112,5,3.5,ink)+chispa(76,105,4,sol)],
-  ["Ajedrez",()=>p("M34 103H86V114H34Z","white",1.5)+dos(p("M34 103H41V109H47V114H41V109H34ZM47 103H54V109H60V114H54V109H47Z",ink,0))]
+  ["Ajedrez",()=>p("M34 103H86V114H34Z","white",1.5)+dos(p("M34 103H41V109H47V114H41V109H34ZM47 103H54V109H60V114H54V109H47Z",ink,0))],
+  ["Ecualizador",()=>p("M37 100H83V118H37Z",ink,1.4)+[rosa,sol,aqua,sol,rosa].map((c,i)=>
+    '<g class="pulso-polo pulso-'+i+'">'+p("M"+(42+i*8)+" 115v-"+[8,12,10,13,8][i]+"h5V115Z",c,0)+'</g>').join("")],
+  ["Ojo cósmico",()=>p("M40 109Q60 90 80 109Q60 128 40 109Z","white",2.2)+
+    '<g class="iris-polo">'+o(60,109,7,7,aqua,1.7)+o(60,109,4,4,ink)+o(62,107,1.6,1.6,"white")+'</g>'],
+  ["Disco",()=>o(60,109,11,11,ink,1.4)+o(60,109,5,5,rosa)+o(60,109,1.8,1.8,ink)+
+    '<g class="giro-polo">'+p("M52 108Q53 102 59 101 M61 117Q67 116 68 110","white",1.8)+'</g>'+chispa(75,102,5,sol)]
+
 ];
+
+// Capuchas, petos y color de las mangas. Las piezas de debajo se conservan.
+const gajo=p("M36 38L43 51L50 39M70 39L77 51L84 38","white",2);
+const casco=(color,extra="")=>o(60,54,50,47,color,3)+extra;
+const visera=color=>p("M20 50Q19 10 60 12Q101 10 100 50Q64 25 20 50Z",color);
+const oliva="#74d666",cobre="#da773a";
+export const disfraces=[
+  null,
+  ()=>[oliva, p("M21 28L12 9L38 16L47 0L65 12L82 0L88 17L108 15L97 37Z",sol)+casco(oliva),
+    gajo+visera(oliva)+dos(o(42,26,5,6,ink)+o(41,24,1.6,2,"white")+o(54,34,1.6,2,ink)),
+    o(60,111,18,10,crema,2)+p("M49 108H71M52 114H68","none",1.7)],
+  ()=>["#e2eef9",casco("white",o(60,55,45,41,"#445081",3)+dos(p("M16 45H7V68H16Z","#a5bdf9"))),
+    p("M23 35Q30 17 57 17M70 17Q85 19 92 28","none",3)+brillo("M20 43L23 39M95 32L97 36"),
+    p("M40 100H80V117H40Z","#494d84",2)+p("M44 104H59V113H44Z",aqua,1.6)+o(67,108,3,3,rojo)+o(75,108,2,2,sol)],
+  ()=>["#edeaff",p("M10 59Q10 8 60 8Q110 8 110 59L115 104L96 92L85 103L66 88L37 102L26 92L5 102Z","#edeaff",3),
+    visera("#edeaff")+dos(o(46,24,3.4,5,ink))+o(60,29,3,4,ink),
+    p("M28 99L34 119L42 113L50 121L61 113L73 122L81 113L90 117L92 98","#edeaff",2)],
+  ()=>[cobre,casco(cobre)+dos(p("M32 30Q7 55 9 27L5 21Q-3 13 5 12Q8 6 13 12L16 20Q34 6 32 30Z",cobre)+
+    p("M9 24L6 20Q-5 15 4 10Q9 4 14 12L16 19Z",crema,2)),
+    visera("#ffab4d")+p("M40 17Q32 4 49 7Q55 -7 64 6Q85 -1 78 17Z",rojo)+dos(o(42,27,3,4,ink))+p("M48 31L60 25L72 31L60 39Z",sol,2),
+    p("M38 100Q60 110 82 100L77 115Q60 125 43 115Z",rojo,2)+dos(p("M41 103L57 115M45 100L59 110","none",2))+chispa(60,112,6,sol)]
+];
+const ojosMini=dos(o(54,135,2.2,2.8,ink)+o(53.6,134,.7,.9,"white"));
+const mini=(color,orejas="",cara="")=>orejas+o(60,134,16,14,color,2.5)+ojosMini+cara;
+const amigos=[
+  ()=>"",
+  ()=>mini("#ffac50",dos(p("M45 131L45 115L58 123Z","#ffac50",2.4)),p("M55 140Q58 143 60 139Q62 143 65 140","none",1.6)+p("M58 122V127M63 122V126","none",1.7)),
+  ()=>mini(crema,"",dos(o(45,129,5,9,"#ae6043",2.1))+o(60,139,3,2,ink)+p("M57 142Q61 150 63 142Z",rosa,1.2)),
+  ()=>mini(sol,p("M55 121L50 114L60 118L66 113L65 121",sol,2),p("M55 139L60 136L65 139L60 143Z","#f86b33",1.5)),
+  ()=>mini("#ffacd1",dos(p("M47 139Q32 139 41 133Q29 123 43 127Q33 113 52 125Z",rojo,2)),p("M56 139Q60 143 64 139","none",1.6)),
+  ()=>p("M44 133Q44 118 60 118Q76 118 76 133L80 145L72 143L66 149L60 145L53 149L48 143L41 146Z","white",2.4)+ojosMini+o(60,140,2,2,ink)
+];
+export const mascota=i=>i?'<g transform="translate(42 0)"><g class="compa">'+amigos[i]()+'</g></g>':"";
+const destellos=[
+  null,
+  ()=>p("M0 -11C-1 -4 10 0 5 7Q0 12 -6 6Q-12 1 -6 -5L-5 0Z",rojo,2)+p("M0 0L3 7H-3Z",sol,0),
+  ()=>p("M0 8Q-14 -2 -6 -7Q-3 -9 0 -5Q5 -11 8 -5Q11 0 0 8Z",rosa,2),
+  ()=>p("M0 -10H8L2 -2H8L-5 11L-2 2H-8Z",sol,2),
+  i=>i%2?chispa(0,0,8,sol):p("M-6 -4L0 -7L6 3L0 6Z",i?rosa:aqua,2)
+];
+export function efecto(i) {
+  return !i?"":[[5,82],[111,25],[11,19],[109,101]].map(([x,y],j)=>
+    '<g transform="translate('+x+' '+y+')"><g class="destello d'+j+'">'+destellos[i](j)+'</g></g>').join("");
+}
+
+export function iconoEntrada(i) {
+  const trazos=[
+    p("M11 21V12Q11 8 15 10V18V6Q18 2 20 6V18V5Q23 2 25 6V18V9Q29 6 30 10V25Q28 39 15 34L5 23Q5 17 11 21Z",sol,2),
+    p("M7 23Q1 17 9 12Q11 4 18 8Q27 3 31 12Q42 17 33 23Z","white",2)+p("M14 17H26V25H31L20 36L9 25H14Z",aqua,2),
+    p("M7 29Q-2 20 9 15Q5 4 18 8Q24 1 30 11Q41 10 36 23Q38 35 25 31Q14 40 7 29Z","#cfafff",2)+p("M13 23Q8 17 16 16Q21 11 25 17Q28 24 20 23","none",2),
+    p("M12 26L21 9L29 14L27 20L37 24L35 31H9Z",rojo,2)+p("M4 12H13M1 17H11M4 22H8M25 18L29 22M11 27H34","none",2),
+    p("M20 36L2 15L10 6H30L38 15Z",rojo,2)+p("M22 9L11 21H18L16 30L29 15H21Z",sol,1.6)
+  ];
+  return '<svg viewBox="0 0 40 40" stroke="'+ink+'" stroke-linejoin="round" stroke-linecap="round">'+trazos[i]+'</svg>';
+}

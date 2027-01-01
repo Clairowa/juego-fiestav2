@@ -57,7 +57,7 @@
 .lobby .escena-sala { container-type:inline-size; }
 @container (max-width:342px){ .reparto.densa{grid-template-columns:repeat(4,minmax(0,1fr))} }
 @media(prefers-reduced-motion:no-preference){
-  .vivo .persona { animation:fp-pop .25s both; }
+  .vivo .persona { animation:fp-pop .25s backwards; }
   .vivo .win { animation:fp-pop .32s both; }
   .partida .objetivo[aria-pressed=true] .mini-av { animation:fp-jump .25s; }
   .mesa[data-fase] .marcador.continua .fila-mesa,.mesa[data-fase] .marcador.continua .bando {animation:none}
@@ -272,3 +272,34 @@ dialog.pase-edad {
     52% { opacity:1; transform:translateY(-8px) }
   }
 }
+
+dialog.ficha-amigo {
+  margin:auto;width:min(340px,92vw);max-height:90dvh;padding:14px;
+  background:var(--panel);color:var(--texto);text-align:center;
+  border:var(--edge);box-shadow:var(--lift);border-radius:24px;overflow:auto;
+}
+.ficha-amigo::backdrop {background:color-mix(in srgb,var(--linea) 70%,transparent)}
+.ficha-amigo header {display:flex;justify-content:space-between;align-items:center}
+.ficha-amigo header strong,.ficha-amigo .cerrar-ficha {
+  color:var(--sobre-color);background:var(--sun);border:var(--edge);border-radius:22px;
+  padding:6px 15px;font:18px/1 var(--title);box-shadow:0 2px var(--linea)
+}
+.ficha-amigo .cerrar-ficha {width:40px;height:40px;padding:0;font-size:28px;background:var(--mint)}
+.ficha-amigo .modelo-ficha,.ficha-amigo .sacar {
+  border:0;box-shadow:none;cursor:pointer;background:none;color:var(--texto);padding:0;
+}
+.ficha-amigo .modelo-ficha {display:block;width:min(48%,23dvh);margin:8px auto 0}
+.ficha-amigo .modelo-ficha span {display:block}
+.ficha-amigo h2 {font:30px/1.05 var(--title);margin:10px 0 4px;overflow-wrap:anywhere}
+.ficha-amigo p {color:var(--suave);margin:0}
+.ficha-amigo .sacar {color:var(--error);font:16px var(--title);min-height:42px}
+.ficha-amigo .btn {width:100%;margin-top:6px}
+.sellos-perfil {display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.sellos-perfil>span {display:flex;align-items:center;gap:4px;background:var(--bg);padding:4px 9px 4px 4px;border:var(--edge);border-radius:18px;font:14px var(--title)}
+.sellos-perfil .insignia {width:23px;height:23px;border-radius:50%;background:var(--placa);padding:2px;box-shadow:none;transform:none}
+.sala-viva:has(dialog[open]) .escena-sala * {animation-play-state:paused}
+@media(prefers-reduced-motion:no-preference){
+ .ficha-amigo[open] {animation:fp-pop .24s ease-out}
+}
+.pie-escena {display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:6px;text-align:left}
+.mi-ficha {flex:none;background:var(--sun);color:var(--sobre-color);font:16px var(--title);padding:9px 12px;border:var(--edge);box-shadow:0 2px var(--linea);border-radius:14px;cursor:pointer}

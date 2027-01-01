@@ -1,23 +1,23 @@
-import { resumenNoche } from "./noche.js?v=20.3.0";
-import { podioVivo } from "./podio.js?v=20.3.0";
-import { compartir } from "./resumen.js?v=20.3.0";
-import { barraSocial } from "./social.js?v=20.3.0";
-import { gestoCartas } from "./figuras.js?v=20.3.0";
-import { retrato } from "./marcador.js?v=20.3.0";
-import { el } from "./dom.js?v=20.3.0";
-import { desdeSala } from "./characters.js?v=20.3.0";
-import { ir } from "./navigation.js?v=20.3.0";
-import { olvidarSala } from "./state.js?v=20.3.0";
-import * as S from "./rooms.js?v=20.3.0";
-import { conectarCards, reiniciarCards } from "./cards-online.js?v=20.3.0";
-import { crearPantallaActiva } from "./wake-lock.js?v=20.3.0";
+import { resumenNoche } from "./noche.js?v=20.4.0";
+import { podioVivo } from "./podio.js?v=20.4.0";
+import { recuerdos } from "./resumen.js?v=20.4.0";
+import { barraSocial } from "./social.js?v=20.4.0";
+import { gestoCartas } from "./figuras.js?v=20.4.0";
+import { retrato } from "./marcador.js?v=20.4.0";
+import { el } from "./dom.js?v=20.4.0";
+import { desdeSala } from "./characters.js?v=20.4.0";
+import { ir } from "./navigation.js?v=20.4.0";
+import { olvidarSala } from "./state.js?v=20.4.0";
+import * as S from "./rooms.js?v=20.4.0";
+import { conectarCards, reiniciarCards } from "./cards-online.js?v=20.4.0";
+import { crearPantallaActiva } from "./wake-lock.js?v=20.4.0";
 const node = (tag, cls, ...kids) => el(tag, { class: cls }, ...kids);
-import { alarma } from "./ciclo.js?v=20.3.0";
-import { sonidoCartas, guiaMano, jugadaVisible } from "./cards-protocol.js?v=20.3.0";
-import { resultadoShot } from "./shot.js?v=20.3.0";
-import { cargarEventos, eventoCartas } from "./dinamica.js?v=20.3.0";
-import { cartelEvento } from "./insignias.js?v=20.3.0";
-import { colores, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=20.3.0";
+import { alarma } from "./ciclo.js?v=20.4.0";
+import { sonidoCartas, guiaMano, jugadaVisible } from "./cards-protocol.js?v=20.4.0";
+import { resultadoShot } from "./shot.js?v=20.4.0";
+import { cargarEventos, eventoCartas } from "./dinamica.js?v=20.4.0";
+import { cartelEvento } from "./insignias.js?v=20.4.0";
+import { colores, GAME, finalCards, ataques } from "../games/fiesta-cards.js?v=20.4.0";
 
 function carta(c, jugar) {
   const simbolo = {giro:"↻", bloqueo:"⊘"}[c.valor] || c.valor;
@@ -130,12 +130,15 @@ export function pintarCards(app, { codigo }, ctx) {
     if (fin) {
       const j = p.people[p.winner];
       const titulo = "¡Ganó " + j.name + "!";
+      // Solo escapa quien terminó en solitario con la mano más grande.
+      const maximo=Math.max(...p.counts), indice=p.counts.indexOf(maximo);
+      const ultimo=indice!==p.winner && indice===p.counts.lastIndexOf(maximo)?p.people[indice]:null;
       stage.replaceChildren(node("h1","",titulo),
-        podioVivo([{name:j.name,personaje:desdeSala(j.character)}]),
+        podioVivo([{name:j.name,personaje:desdeSala(j.character)}],ultimo?{name:ultimo.name,personaje:desdeSala(ultimo.character)}:null),
         node("p","","Última carta"),carta(p.top),
         resumenNoche({sala:codigo+"/"+room.meta.created,id:p.match,juego:GAME,
           grupo:p.people.map((j,i)=>({nombre:j.name,personaje:desdeSala(j.character),gano:i===p.winner}))}),
-        compartir("Fiesta Cards",titulo),
+        recuerdos("Fiesta Cards",titulo,[],p.people.map(j=>({name:j.name,personaje:desdeSala(j.character)}))),
         room.esAnfitrion ? btn("Volver a la sala",volver,"principal") : node("p","","Esperando al anfitrión…"));
       const ultima = stage.querySelector(".fc-card");
       if (seguida) ultima.classList.add("fc-cierre");

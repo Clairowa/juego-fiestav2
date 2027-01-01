@@ -1,6 +1,6 @@
 // El orden y la disponibilidad los decide el motor. Las tarjetas solo explican cada acción.
-import { el, conSvg } from "./dom.js?v=20.3.0";
-import { gatito } from "./gatitos.js?v=20.3.0";
+import { el, conSvg } from "./dom.js?v=20.4.0";
+import { gatito } from "./gatitos.js?v=20.4.0";
 
 const grupos = {
   "el-sospechoso":{

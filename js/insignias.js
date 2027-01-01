@@ -1,5 +1,5 @@
 // Dibujos locales. El título solo elige el diseño, nunca se inserta en el SVG.
-import { conSvg, el } from "./dom.js?v=20.3.0";
+import { conSvg, el } from "./dom.js?v=20.4.0";
 
 const dibujos = {
   serpiente: ["comun", '<path d="M10 33Q0 30 10 24L24 23Q30 22 24 18H15C1 15 7 3 20 4Q34 3 31 13L25 15Q40 26 26 31Z" fill="var(--sun)"/><path d="M19 10h1m7 0h1M14 29h8"/><path d="m12 15-6 3-3-2m3 2-1 3" stroke="var(--red)"/>'],
@@ -19,6 +19,10 @@ const dibujos = {
   equipo: ["comun", '<path d="M8 36V4m1 2q7-5 14 0t12-1v17q-6 5-13 0T9 22z" fill="var(--sun)"/><path d="m16 13 4 4 7-6" fill="none"/>'],
 };
 const porNombre = new Map([
+  ["Micrófono abierto","micro"], ["Mitad santos, mitad caos","halo"],
+  ["Archivo desclasificado","lupa"], ["Club de inocentes","halo"], ["Ni con árbitro","equipo"],
+  ["A contracorriente","rayo"], ["Mente colmena","equipo"], ["La funa de la noche","micro"],
+  ["Bajo sospecha","lupa"],
   ["La corona de la noche","corona"], ["El más funado","micro"],
   ["Sin miedo al ridículo","gesto"], ["Sobrevivió de milagro","bomba"],
   ["As de la mesa","gema"], ["Una sola mente","estrella"], ["País dividido","equipo"],
@@ -51,7 +55,10 @@ function elegir(titulo) {
   return "rayo";
 }
 export function insignia(titulo) {
-  const [color, trazos] = dibujos[elegir(titulo)];
+  return sello(elegir(titulo));
+}
+export function sello(tipo) {
+  const [color,trazos]=dibujos[tipo];
   return conSvg("span", {class:"insignia", "aria-hidden":"true", style:"--placa:var(--"+color+")"},
     '<svg viewBox="0 0 40 40" fill="var(--blanco)" stroke="var(--sobre-color)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">'+trazos+'</svg>');
 }

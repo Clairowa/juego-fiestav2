@@ -1,20 +1,20 @@
-import { recordarVistas } from "./content-manager.js?v=20.3.0";
-import { resumenNoche, cifrasClasicas } from "./noche.js?v=20.3.0";
-import { gatito } from "./gatitos.js?v=20.3.0";
-import { figure } from "./figuras.js?v=20.3.0";
-import { podioVivo } from "./podio.js?v=20.3.0";
-import { compartir } from "./resumen.js?v=20.3.0";
-import { cargarCartas, rarezas } from "./sorteo.js?v=20.3.0";
-import { consultar } from "./consulta.js?v=20.3.0";
-import { insignia, cartelEvento } from "./insignias.js?v=20.3.0";
-import { abrirShot, resultadoShot } from "./shot.js?v=20.3.0";
-import { celebrar, retrato } from "./marcador.js?v=20.3.0";
-import {crearMisiones} from "./misiones.js?v=20.3.0";
-import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=20.3.0";
-import { el, conSvg } from "./dom.js?v=20.3.0";
-import { ir, alSalir } from "./navigation.js?v=20.3.0";
-import { barraSocial } from "./social.js?v=20.3.0";
-import * as E from "./game-engine.js?v=20.3.0";
+import { recordarVistas } from "./content-manager.js?v=20.4.0";
+import { resumenNoche, cifrasClasicas } from "./noche.js?v=20.4.0";
+import { gatito } from "./gatitos.js?v=20.4.0";
+import { figure } from "./figuras.js?v=20.4.0";
+import { podioVivo, premioVisual } from "./podio.js?v=20.4.0";
+import { recuerdos } from "./resumen.js?v=20.4.0";
+import { cargarCartas, rarezas } from "./sorteo.js?v=20.4.0";
+import { consultar } from "./consulta.js?v=20.4.0";
+import { insignia, cartelEvento } from "./insignias.js?v=20.4.0";
+import { abrirShot, resultadoShot } from "./shot.js?v=20.4.0";
+import { celebrar, retrato } from "./marcador.js?v=20.4.0";
+import {crearMisiones} from "./misiones.js?v=20.4.0";
+import { premios, sorpresa, cargarEventos } from "./dinamica.js?v=20.4.0";
+import { el, conSvg } from "./dom.js?v=20.4.0";
+import { ir, alSalir } from "./navigation.js?v=20.4.0";
+import { barraSocial } from "./social.js?v=20.4.0";
+import * as E from "./game-engine.js?v=20.4.0";
 
 // Símbolos idénticos al elegir y al voltear la carta.
 function insigniaTurno(verdad) {
@@ -243,7 +243,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
   let tarjetaFinal;
   function fiestaFinal(f, titulo, cifras, grupo = f.jugadores, podio=[]) {
     const datos=cifras.map(([n,label])=>label+" · "+n);
-    tarjetaFinal=compartir(modo.nombre,titulo,podio.length?podio:datos);
+    tarjetaFinal=recuerdos(modo.nombre,titulo,podio.length?podio:datos,f.jugadores);
     const banner = el("header", {class:"cierre"},
       el("small", {}, modo.nombre),
       el("h1", {}, titulo),
@@ -523,7 +523,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
         const i = el("i");
         i.style.width = (fila.votos / max * 100) + "%";
         filas.append(el("li", { class:"fila-voto" + (gana ? " ganador" : "") },
-          avatar(j, gana ? 3 : fila.votos ? 2 : 1), el("strong", { class:"nombre" }, j.name),
+          avatar(j, fila.votos ? 3 : 1), el("strong", { class:"nombre" }, j.name),
           el("div", { class:"barra-voto" }, i), el("span", { class:"cuenta-votos" }, String(fila.votos))));
       }
     }
@@ -563,7 +563,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
       const titulo = winners.length > 1 ? "¡EMPATE!" : online && r.max === f.jugadores.length ? "¡UNÁNIME!" : "¡EL MÁS PROBABLE!";
       partes.splice(1,0,el("div",{class:"winner",role:"status"},el("strong",{},titulo),
         ...(online?[el("small",{class:"votos-ganador"},r.max+(r.max===1?" voto":" votos")+(winners.length>1?" por persona":""))]:[]),el("section",{class:"coronados vivo"},...winners.map((j,i)=>
-        el("div",{class:"win",style:"--i:"+i},conSvg("div",{},figure(j.personaje,5,true)),el("span",{},j.name))))));
+        el("div",{class:"fear",style:"--i:"+i},conSvg("div",{},figure(j.personaje,3,true)),el("span",{},j.name))))));
     }
     if (f.esAnfitrion) {
       partes.push(botonAccion(ultima ? "Ver resultados finales" : "Siguiente pregunta", "play", () => transporte.siguiente(f.q)));
@@ -705,7 +705,7 @@ export function montar({ app, transporte, juego, modo, acciones, contexto = { vi
         juego:modo.id, ...cifrasClasicas(juego,f)
       }),tarjetaFinal);
       if(lista.length) partes.splice(1,0,el("section",{class:"premios"},el("strong",{},"🏆 Premios de la partida"),
-        ...lista.map(([titulo,nombre,motivo])=>el("div",{},el("b",{},titulo),el("span",{},nombre),el("small",{},motivo)))));
+        ...lista.map(p=>premioVisual(...p))));
       return;
     }
     const evento = sorpresa(f, turnos, juego, catalogoRonda);

@@ -1,11 +1,11 @@
-import { frame, button, face } from "./studio.js?v=20.3.0";
-import { figure, modes } from "./figuras.js?v=20.3.0";
-import { invitados, encode } from "./portrait.js?v=20.3.0";
+import { frame, button, face } from "./studio.js?v=20.4.0";
+import { figure, modes, gestoPropio, actitud } from "./figuras.js?v=20.4.0";
+import { invitados, encode } from "./portrait.js?v=20.4.0";
 // Menú y accesos compartidos. El catálogo se descarga solo al abrirlo.
-import { el, conSvg } from "./dom.js?v=20.3.0";
-import { ir, regresar } from "./navigation.js?v=20.3.0";
-import { entradaSala } from "./unirse.js?v=20.3.0";
-import { estado, salaGuardada } from "./state.js?v=20.3.0";
+import { el, conSvg } from "./dom.js?v=20.4.0";
+import { ir, regresar } from "./navigation.js?v=20.4.0";
+import { entradaSala } from "./unirse.js?v=20.4.0";
+import { estado, salaGuardada } from "./state.js?v=20.4.0";
 
 const ICONS = {
   pen: '<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/>',
@@ -80,7 +80,7 @@ function escenario(perfil, contexto) {
   const reposo = (i) => conSvg("span", {}, figure(elenco[i]));
   const actores = elenco.map((_, i) => {
     const propio = i === 2;
-    const b = button("", () => reaccion(i, Math.floor(Math.random() * 3)), propio ? "principal" : "invitado");
+    const b = button("", () => reaccion(i, actitud(elenco[i]) ? gestoPropio(elenco[i]) : Math.floor(Math.random() * 3)), propio ? "principal" : "invitado");
     b.ariaLabel = propio ? "Hacer reaccionar a mi personaje" : "Animar personaje " + (i + 1);
     b.style.setProperty("--pausa", -i * 0.81 + "s");
     b.replaceChildren(reposo(i));
@@ -346,7 +346,7 @@ export function pintarAjustes(app) {
   reflejar();
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
   probar.addEventListener("click", () =>
-    import("./connection-status.js?v=20.3.0").then((m) => m.probarConexion(zona)),
+    import("./connection-status.js?v=20.4.0").then((m) => m.probarConexion(zona)),
   );
   app.append(
     el(
