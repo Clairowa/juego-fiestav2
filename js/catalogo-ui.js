@@ -1,11 +1,11 @@
-import { arte } from "./portada.js?v=20.4.0";
-import { gatito } from "./gatitos.js?v=20.4.0";
-import { el, conSvg } from "./dom.js?v=20.4.0";
-import { cargarModos, seleccionar } from "./catalog.js?v=20.4.0";
-import { ir, regresar } from "./navigation.js?v=20.4.0";
-import { entradaSala } from "./unirse.js?v=20.4.0";
-import { controlesRapidos, marca, icon, accesosSala, opcionesJuego } from "./menu.js?v=20.4.0";
-import { nocheLocal } from "./resumen.js?v=20.4.0";
+import { arte } from "./portada.js?v=20.5.0";
+import { gatito } from "./gatitos.js?v=20.5.0";
+import { el, conSvg } from "./dom.js?v=20.5.0";
+import { cargarModos, seleccionar } from "./catalog.js?v=20.5.0";
+import { ir, regresar } from "./navigation.js?v=20.5.0";
+import { entradaSala } from "./unirse.js?v=20.5.0";
+import { controlesRapidos, marca, icon, accesosSala, opcionesJuego } from "./menu.js?v=20.5.0";
+import { nocheLocal } from "./resumen.js?v=20.5.0";
 
 const clave = "fiesta-favoritos";
 const favoritos = new Set();

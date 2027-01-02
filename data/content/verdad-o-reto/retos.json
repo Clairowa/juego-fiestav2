@@ -2592,6 +2592,654 @@
       "intensity": 2,
       "active": true,
       "tema": "fiesta"
+    },
+    {
+      "id": "fp25-r-1a-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Cuenta una salida del grupo usando solo tres sonidos. Que adivinen cuál fue.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-r-1a-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Ponle nombre de restaurante al lugar donde más se juntan y anuncia el plato estrella.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp25-r-1a-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Dale una medalla imaginaria a alguien por una hazaña que solo este grupo valora.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-r-1a-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Una persona dice un objeto. Invéntale un uso para sobrevivir sin internet.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "improvisacion"
+    },
+    {
+      "id": "fp25-r-1a-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Narra un recuerdo del grupo como si fueras el único objeto que lo vio todo.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "memoria"
+    },
+    {
+      "id": "fp25-r-1a-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Narra la llegada de un amigo a clase como si entrara a una final olímpica.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-r-1a-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz una pregunta sobre ti con dos opciones. Revela la respuesta cuando el grupo apueste.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "juego"
+    },
+    {
+      "id": "fp25-r-1a-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa un saludo de tres movimientos y consigue que alguien lo repita al revés.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp25-r-1a-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz el sonido de un instrumento y deja que otro se sume hasta formar una banda de dos.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp25-r-1p-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Describe un plan perfecto para alguien de aquí usando exactamente siete palabras.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "detalles"
+    },
+    {
+      "id": "fp25-r-1p-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Piensa en una comida. Di una pista para que otra persona diga la misma que tú a la cuenta de tres.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "complicidad"
+    },
+    {
+      "id": "fp25-r-1p-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Imita dos maneras de pedir cinco minutos más de sueño. Elijan la más convincente.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "actuacion"
+    },
+    {
+      "id": "fp25-r-1p-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa un feriado para celebrar una pequeña costumbre de alguien del grupo.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp25-r-1p-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Di un cumplido que empiece por «cuando nadie se da cuenta, tú…».",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "afecto"
+    },
+    {
+      "id": "fp25-r-1p-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Ofrece una cita imaginaria de cero soles. La otra persona puede pedir un cambio.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp25-r-1p-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz de guía de museo y presenta un objeto cercano como reliquia de una historia de amor.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-r-1p-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Dibuja en el aire el lugar al que invitarías a alguien. Solo puedes responder sí o no.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "dibujo"
+    },
+    {
+      "id": "fp25-r-1p-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Describe un momento bonito como si fuera el pie de foto de una postal.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-r-1f-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Dale la bienvenida a la última persona que llegó como si desembarcara de otro planeta.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "improvisacion"
+    },
+    {
+      "id": "fp25-r-1f-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Marca cuatro golpes en la mesa. El grupo intenta copiarlos y tú cambias solo el último.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ritmo"
+    },
+    {
+      "id": "fp25-r-1f-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Demuestra una habilidad que aprendiste sin que nadie te la enseñara. Vale explicar el truco.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "talento"
+    },
+    {
+      "id": "fp25-r-1f-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Consigue que alguien diga el nombre de una fruta sin mencionar comida ni colores.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "fp25-r-1f-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz de estatua. La primera persona que te haga reír elige el título de la obra.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "fp25-r-1f-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa el pronóstico del clima para el interior de esta fiesta.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-r-1f-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Pide una salchipapa con la seriedad de quien solicita un préstamo al banco.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "voz"
+    },
+    {
+      "id": "fp25-r-1f-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Presenta dos objetos como finalistas de un concurso de belleza y elige al ganador.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "escena"
+    },
+    {
+      "id": "fp25-r-1f-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Di tres cosas que caben en tu bolsillo y arma con ellas el argumento de una película.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp25-r-2a-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Deja que te acusen de un delito absurdo. Defiéndete usando una anécdota real del grupo.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "complicidad"
+    },
+    {
+      "id": "fp25-r-2a-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Despídete de un táper que prestaste y nunca regresó. Incluye sus últimas palabras.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "drama"
+    },
+    {
+      "id": "fp25-r-2a-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Recrea cómo entras a una reunión donde no conoces a nadie y cómo sales dos horas después.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "actuacion"
+    },
+    {
+      "id": "fp25-r-2a-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Da una reseña de cinco estrellas de alguien de la mesa e incluye una queja ridícula.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-r-2a-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Dicta tu testamento repartiendo tres objetos que nadie en su sano juicio querría heredar.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-r-2a-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Cuenta tu último despiste como si hubiera sido una decisión estratégica. Prohibido reír.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-r-2a-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Reta a alguien a intercambiar excusas para no salir. Pierde la actuación quien diga «estoy cansado».",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "juego"
+    },
+    {
+      "id": "fp25-r-2a-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "El grupo te da una palabra elegante. Úsala para cobrar una deuda de cincuenta céntimos.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp25-r-2a-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Ofrece una disculpa pública por algo que haces mejor que todos los presentes.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-r-2p-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Elige una palabra que nada tenga de romántica y métela en una declaración inolvidable.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-r-2p-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Interpreta a una persona que quiere terminar una relación pero le falta un episodio de la serie compartida.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "drama"
+    },
+    {
+      "id": "fp25-r-2p-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Actúa una primera cita sin decir nada. El grupo debe descubrir en qué momento salió mal.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "tension"
+    },
+    {
+      "id": "fp25-r-2p-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Vende un curso de seducción que solo tenga un alumno y ya haya pedido reembolso.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-r-2p-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa una señal para pedir auxilio en una cita y luego úsala en una escena de diez segundos.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp25-r-2p-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz de juez y reparte la custodia de una planta tras una ruptura ficticia.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-r-2p-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Di una frase inocente de tres formas distintas hasta que parezca una indirecta clarísima.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "atrevimiento"
+    },
+    {
+      "id": "fp25-r-2p-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Improvisa el tráiler de tu vida amorosa sin nombres. Incluye una crítica de una estrella.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-r-2p-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Alguien elige un oficio. Propón una cita como si estuvieras haciendo ese trabajo.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "fp25-r-2f-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Entra a una fiesta imaginaria como estrella invitada y descubre que te contrataron para lavar platos.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "escena"
+    },
+    {
+      "id": "fp25-r-2f-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Levanta una queja formal contra la gravedad por arruinar tu mejor paso de baile.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-r-2f-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa un paso inspirado en bajar de la combi con dos bolsas. Ponle nombre y enséñalo.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "fp25-r-2f-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Declárale tu amor a un objeto. A mitad del discurso, descubre que tiene pareja.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-r-2f-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Narra una pelea entre el DJ y el vecino sin usar las palabras música, ruido ni fiesta.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "teatro"
+    },
+    {
+      "id": "fp25-r-2f-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Simula que te quedaste en blanco en pleno brindis. Rescátalo con la última palabra que diga el grupo.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-r-2f-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Anuncia la desaparición de la última papa frita y ofrece una recompensa sospechosamente baja.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-r-2f-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "El grupo elige dos emociones opuestas. Cambia de una a otra mientras intentas pedir un taxi.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "riesgo"
+    },
+    {
+      "id": "fp25-r-2f-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Consigue que alguien te aplauda en diez segundos sin pedir aplausos ni inclinarte.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "grupo"
     }
   ]
 }

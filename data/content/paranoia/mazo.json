@@ -414,6 +414,678 @@
       "intensity": 2,
       "text": "¿A quién le pedirías una coartada para escapar de una cita aburrida?",
       "active": true
+    },
+    {
+      "id": "fp25-p-1g-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le darías el primer asiento si solo dos personas pudieran ver tu debut?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-p-1g-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién podrías armar un negocio rentable en la cola de un concierto?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp25-p-1g-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién te ha enseñado algo que ahora haces sin darte cuenta?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-p-1g-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién lograría que pidieras disculpas entre carcajadas?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-p-1g-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién confiarías el doblaje de tu voz en un documental?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "talento"
+    },
+    {
+      "id": "fp25-p-1g-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién partirías un menú sin discutir quién se queda con el huevo?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp25-p-1g-07",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién dejarías escoger el sobre si uno contiene un premio y otro una multa?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "suerte"
+    },
+    {
+      "id": "fp25-p-1g-08",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién podría convencerte de bajar en un pueblo que no estaba en la ruta?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "fp25-p-1g-09",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le confiarías la elección de una nueva tradición para esta mesa?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "fp25-p-1g-10",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién podría vestirte con ropa de feria y hacer que parezca de estreno?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "estilo"
+    },
+    {
+      "id": "fp25-p-1g-11",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿De quién sospecharías si llegara una caja de postres sin remitente?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "misterio"
+    },
+    {
+      "id": "fp25-p-1g-12",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién buscarías entre el público si te quedaras en blanco en un escenario?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "apoyo"
+    },
+    {
+      "id": "fp25-p-1a-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién tienes una historia que ya pueden contar a dos voces?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-p-1a-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién sabe cómo pedirías tu desayuno después de una amanecida?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp25-p-1a-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le prestarías tu cuarto por un mes sin hacer inventario?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "fp25-p-1a-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién terminarías en otra ciudad por salir a comprar pan?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "aventura"
+    },
+    {
+      "id": "fp25-p-1a-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién sabe exactamente en qué momento ya no puedes contener la risa?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "complicidad"
+    },
+    {
+      "id": "fp25-p-1a-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién te gustaría volver a conocer para comparar primeras impresiones?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-p-1p-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién te gustaría compartir la primera hora de un domingo sin hacer planes?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "rutina"
+    },
+    {
+      "id": "fp25-p-1p-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le mostrarías cómo era tu barrio cuando eras peque?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "nostalgia"
+    },
+    {
+      "id": "fp25-p-1p-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién sabría cuál de tus cosas rescatar primero de una mudanza caótica?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "detalles"
+    },
+    {
+      "id": "fp25-p-1p-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién te sentirías a gusto compartiendo un silencio largo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "afecto"
+    },
+    {
+      "id": "fp25-p-1p-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién convertiría un trámite aburrido en una buena cita?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp25-p-1p-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le confiarías una meta que te da roche contar en voz alta?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "sueños"
+    },
+    {
+      "id": "fp25-p-1f-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién abrirías una mesa de juegos si nadie más se anima?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "fp25-p-1f-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿De quién te intriga más saber qué hace cuando llega a casa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "misterio"
+    },
+    {
+      "id": "fp25-p-1f-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién escogerías para fingir que son hermanos ante un presentador?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "actuacion"
+    },
+    {
+      "id": "fp25-p-1f-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién se ganaría al público con una canción que todos dicen odiar?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp25-p-1f-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le pedirías que cuente su encuentro más raro con un desconocido?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "historias"
+    },
+    {
+      "id": "fp25-p-1f-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién armarías una fiesta para diez personas con veinte soles?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp25-p-2g-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién se haría pasar por víctima en una travesura que organizó?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "sospecha"
+    },
+    {
+      "id": "fp25-p-2g-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le bastaría una mirada para hacerte perder el hilo?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-p-2g-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién aceptarías un plan del que solo te dicen «ven con zapatillas»?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "riesgo"
+    },
+    {
+      "id": "fp25-p-2g-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién podría contar tu historia sin nombres y aun así delatarte?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "fp25-p-2g-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién te costaría admitirle que tenía razón desde el principio?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-p-2g-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién podría imitarte tan bien que te daría un poco de rabia?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-p-2g-07",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le pedirías que haga de abogado si esta mesa te lleva a juicio?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "drama"
+    },
+    {
+      "id": "fp25-p-2g-08",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién parece saber algo de ti que todavía no te ha preguntado?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp25-p-2g-09",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Contra quién te dolería más perder un concurso de popularidad?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "rivalidad"
+    },
+    {
+      "id": "fp25-p-2g-10",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién discutirías hasta que el resto se vaya y luego pedirías postre?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "tension"
+    },
+    {
+      "id": "fp25-p-2g-11",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién vigilarías si de pronto te pregunta si tienes seguro de vida?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-p-2g-12",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién se iría de un plan tuyo por otro mejor y encima te invitaría?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp25-p-2a-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién guarda la versión sin editar de tu época más intensa?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-p-2a-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién perdonarías que venda al grupo por entradas en primera fila?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "lealtad"
+    },
+    {
+      "id": "fp25-p-2a-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le creíste una historia que con el tiempo te suena cada vez más falsa?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "mentiras"
+    },
+    {
+      "id": "fp25-p-2a-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién harías un pódcast que el resto del grupo intentaría cancelar?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "fama"
+    },
+    {
+      "id": "fp25-p-2a-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién dejarías poner una cláusula en tu próxima apuesta?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "apuestas"
+    },
+    {
+      "id": "fp25-p-2a-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién notó el final de una amistad tuya antes que tú?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp25-p-2p-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién te daría más nervios repetir una escena romántica hasta que salga bien?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "fp25-p-2p-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le preguntarías qué parte de tu encanto es puro cuento?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "verdad"
+    },
+    {
+      "id": "fp25-p-2p-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién te haría cambiar de opinión sobre salir con alguien que conoces hace años?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp25-p-2p-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿De quién esperarías una disculpa aunque ya se te pasó el enojo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-p-2p-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién te haría olvidar que habías decidido ir despacio?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-p-2p-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién entendería una dedicatoria tuya que al resto le parece inocente?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "detalles"
+    },
+    {
+      "id": "fp25-p-2f-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién sacarías a bailar para que otra persona se dé cuenta?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "fp25-p-2f-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién te daría vergüenza contarle qué pensaste cuando entró?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-p-2f-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién se enteraría de un romance antes que las dos personas involucradas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "fp25-p-2f-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le cambiarías tu próxima pregunta sin leerla?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "juego"
+    },
+    {
+      "id": "fp25-p-2f-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién te quedarías ordenando el local solo por seguir conversando?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "misterio"
+    },
+    {
+      "id": "fp25-p-2f-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién elegirías si ahora hubiera que actuar una ruptura en plena pista?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "escena"
     }
   ]
 }

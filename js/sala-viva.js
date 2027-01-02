@@ -1,10 +1,10 @@
-import { el, conSvg } from "./dom.js?v=20.4.0";
-import { fichaEstilo } from "./estilos.js?v=20.4.0";
-import { decode } from "./portrait.js?v=20.4.0";
-import { desdeSala } from "./characters.js?v=20.4.0";
-import { sello } from "./insignias.js?v=20.4.0";
-import { actitud, gestoPropio, figure, modes, icon, banderas } from "./figuras.js?v=20.4.0";
-import { gestosSala, expulsar } from "./rooms.js?v=20.4.0";
+import { el, conSvg } from "./dom.js?v=20.5.0";
+import { fichaEstilo } from "./estilos.js?v=20.5.0";
+import { decode } from "./portrait.js?v=20.5.0";
+import { desdeSala } from "./characters.js?v=20.5.0";
+import { sello } from "./insignias.js?v=20.5.0";
+import { actitud, gestoPropio, figure, modes, icon, banderas } from "./figuras.js?v=20.5.0";
+import { gestosSala, expulsar } from "./rooms.js?v=20.5.0";
 
 export function salaViva(codigo,uid,contexto,invitar,anunciar) {
   const gente=new Map(), lista=el("div",{class:"reparto"});

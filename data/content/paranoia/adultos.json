@@ -207,6 +207,342 @@
       "intensity": 3,
       "text": "¿A quién le pedirías que te presente a alguien para una aventura de verano?",
       "active": true
+    },
+    {
+      "id": "fp25-p-3g-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién te atreverías a preguntar de frente si la tensión es mutua?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "atraccion"
+    },
+    {
+      "id": "fp25-p-3g-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién te inspiraría confianza para decir «me gusta, pero más despacio»?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-p-3g-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién te reirías si una cena sensual acaba con la alarma de humo sonando?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-p-3g-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién dejarías elegir la primera pregunta de una noche sin tabúes?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-p-3g-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién sabría preguntarte qué te apetece sin cortar el momento?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp25-p-3g-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le pedirías que te diga si estás confundiendo deseo con costumbre?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp25-p-3g-07",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién tendrías que pensarlo dos veces antes de aceptar una última copa?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "tentacion"
+    },
+    {
+      "id": "fp25-p-3g-08",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién adivinaría tu gusto más inesperado sin una sola pista?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp25-p-3g-09",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién consultarías antes de aceptar una relación sin exclusividad?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "fp25-p-3g-10",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién preferirías averiguar si un buen beso puede arruinar una amistad?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "fp25-p-3g-11",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién te convencería de contar la verdad sobre tu última aventura?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp25-p-3g-12",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién nombrarías responsable de borrar tus búsquedas de madrugada si mañana estiras la pata?",
+      "category": "todas",
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-p-3a-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién hablarías si te propusieran pasar de amigos a algo casual?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "consejo"
+    },
+    {
+      "id": "fp25-p-3a-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién llamarías si te cruzas con una cita de anoche desayunando con tu familia?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-p-3a-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién te ha visto cambiar de personalidad por alguien que te atraía?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-p-3a-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le confiarías que sientes algo por la misma persona que tu mejor amigo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "lealtad"
+    },
+    {
+      "id": "fp25-p-3a-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién sabría distinguir tu cara de enamoramiento de tu cara de ganas?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intuicion"
+    },
+    {
+      "id": "fp25-p-3a-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién inventarías nombres de juguetes íntimos que suenen a electrodomésticos?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-p-3p-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién harías una lista de sí, no y quizá para probar cosas en pareja?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "juego"
+    },
+    {
+      "id": "fp25-p-3p-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le dirías qué necesitas escuchar después de una noche íntima?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-p-3p-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién pactarías una cita al mes en la que finjan no conocerse?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "rutina"
+    },
+    {
+      "id": "fp25-p-3p-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién podría conquistarte solo describiendo cómo te besaría?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-p-3p-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le hablarías de un límite tuyo que ha cambiado con los años?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp25-p-3p-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién sería más difícil distinguir una clase de baile de una cita?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "fp25-p-3f-01",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién ofrecerías tu número en una servilleta aunque tengas el celular en la mano?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "encuentros"
+    },
+    {
+      "id": "fp25-p-3f-02",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Con quién venderías en televisión un perfume llamado «Mala decisión»?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "improvisacion"
+    },
+    {
+      "id": "fp25-p-3f-03",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién te pondría en aprietos si preguntara por qué llevas rato mirando hacia su lado?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "tension"
+    },
+    {
+      "id": "fp25-p-3f-04",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿De quién te gustaría saber qué considera una aventura inolvidable?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "misterio"
+    },
+    {
+      "id": "fp25-p-3f-05",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿Quién conseguiría subir la temperatura de la mesa leyendo el menú del chifa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-p-3f-06",
+      "game": "paranoia",
+      "type": "question",
+      "text": "¿A quién le preguntarías si de verdad suele irse tan temprano o solo hoy?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sinceridad"
     }
   ]
 }

@@ -318,6 +318,642 @@
       "intensity": 2,
       "text": "¿Qué hace cuando se entera de que llegó alguien que quería evitar?",
       "active": true
+    },
+    {
+      "id": "fp25-s-1g-01",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué propone hacer cuando faltan dos horas para que empiece el plan?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp25-s-1g-02",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué parte de un chiste suele arruinar al contarlo?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-s-1g-03",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué hace con la última papa de una fuente compartida?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp25-s-1g-04",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "Describe su manera de ubicarse en una calle que no conoce.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "fp25-s-1g-05",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿En qué juego de mesa cambia por completo de personalidad?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "fp25-s-1g-06",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué es lo primero que hace al sentarse en una mesa?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "rutina"
+    },
+    {
+      "id": "fp25-s-1g-07",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo sigue el ritmo de una canción que no conoce?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp25-s-1g-08",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué suele arreglar con lo que encuentra a la mano?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp25-s-1g-09",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué detalle de su forma de escribir reconocerías sin ver su foto?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "mensajes"
+    },
+    {
+      "id": "fp25-s-1g-10",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "Describe algo que aprendiste a hacer por su culpa.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-s-1g-11",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué compra incluso si salió de casa sin ganas de gastar?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp25-s-1g-12",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué papel se asigna cuando toca armar algo entre varios?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "fp25-s-1g-13",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué tema le basta para dar una charla sin prepararse?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "opiniones"
+    },
+    {
+      "id": "fp25-s-1g-14",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo se comporta viendo una película que ya vio?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "cine"
+    },
+    {
+      "id": "fp25-s-1g-15",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué rincón ocupa cuando va de visita?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp25-s-1g-16",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo celebra una buena noticia ajena?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-s-1g-17",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué se ve o se escucha al fondo de sus videollamadas?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "tecnologia"
+    },
+    {
+      "id": "fp25-s-1g-18",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo mata el tiempo mientras hace cola?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "tiempo"
+    },
+    {
+      "id": "fp25-s-1g-19",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "Describe una habilidad suya que solo sirve una vez al año.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "talento"
+    },
+    {
+      "id": "fp25-s-1g-20",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo saluda a una mascota que recién conoce?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "mascotas"
+    },
+    {
+      "id": "fp25-s-1g-21",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué accesorio le falta cuando dices «hoy se ve diferente»?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "estilo"
+    },
+    {
+      "id": "fp25-s-1a-01",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué parte de un paseo sigue recordando cuando el resto ya la olvidó?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-s-1a-02",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué suele traer para compartir sin que se lo pidan?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp25-s-1a-03",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué gesto suyo significa que ya es hora de irse?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "complicidad"
+    },
+    {
+      "id": "fp25-s-1p-01",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "Describe cómo te hace compañía sin interrumpir lo que haces.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "cuidado"
+    },
+    {
+      "id": "fp25-s-1p-02",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo elige un sitio para celebrar algo pequeño?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp25-s-1p-03",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué detalle le hace guardar una entrada o un papelito por años?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "gustos"
+    },
+    {
+      "id": "fp25-s-1f-01",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué hace cuando le toca presentar a dos personas que no se conocen?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "fp25-s-1f-02",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "Describe su primer movimiento cuando por fin se anima a bailar.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "fp25-s-1f-03",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo se nota que le gustó lo que prepararon?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp25-s-2g-01",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo empieza una frase cuando sabe que se equivocó?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-s-2g-02",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué hace si saluda con entusiasmo y no era a esa persona?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-s-2g-03",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "Describe su reacción cuando va perdiendo contra alguien que recién aprende.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "competencia"
+    },
+    {
+      "id": "fp25-s-2g-04",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué le hace romper la promesa de ahorrar?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "tentacion"
+    },
+    {
+      "id": "fp25-s-2g-05",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Con qué ejemplo absurdo intentaría ganar una discusión?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "argumentos"
+    },
+    {
+      "id": "fp25-s-2g-06",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué cambia en su manera de hablar cuando le gusta alguien?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "romance"
+    },
+    {
+      "id": "fp25-s-2g-07",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué tipo de broma le cuesta aguantar sin devolverla?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-s-2g-08",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué haría para parecer parte de un evento al que entró por error?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "improvisacion"
+    },
+    {
+      "id": "fp25-s-2g-09",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo reaparece después de ignorar todos los mensajes del grupo?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "chat"
+    },
+    {
+      "id": "fp25-s-2g-10",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué te dejaría hacer en su casa solo después de conocerte bien?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "fp25-s-2g-11",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo se nota que quiere irse de un lugar sin ser la primera persona en salir?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "escena"
+    },
+    {
+      "id": "fp25-s-2g-12",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "Describe cómo reaccionaría si le cortan justo la mejor parte de una historia.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "drama"
+    },
+    {
+      "id": "fp25-s-2g-13",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué ingrediente aparta sin hacer mucho escándalo?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp25-s-2g-14",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué motivo ridículo podría llevarlo a las noticias locales?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fama"
+    },
+    {
+      "id": "fp25-s-2g-15",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué hace cuando se dan cuenta de que falta plata para la cuenta?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "fp25-s-2g-16",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué movimiento repite cuando está esperando una respuesta importante?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "presion"
+    },
+    {
+      "id": "fp25-s-2g-17",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué parte de una historia te pediría repetir con lujo de detalles?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "fp25-s-2g-18",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿En qué situación depende de la suerte mucho más de lo que admite?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "suerte"
+    },
+    {
+      "id": "fp25-s-2g-19",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo convencería al grupo de quedarse solo diez minutos más?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp25-s-2g-20",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué le pondría a competir aunque nadie haya ofrecido premio?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "rivalidad"
+    },
+    {
+      "id": "fp25-s-2g-21",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo recibe un regalo que no sabe para qué sirve?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "sorpresa"
+    },
+    {
+      "id": "fp25-s-2a-01",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿En qué salida insistiría en dar su propia versión de los hechos?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "memoria"
+    },
+    {
+      "id": "fp25-s-2a-02",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué sería capaz de defender del grupo aunque seamos indefendibles?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "lealtad"
+    },
+    {
+      "id": "fp25-s-2a-03",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué apuesta acepta sin preguntar qué pasa si pierde?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "retos"
+    },
+    {
+      "id": "fp25-s-2p-01",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Cómo pide una tregua después de discutir por una tontería?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "tension"
+    },
+    {
+      "id": "fp25-s-2p-02",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué talento sacaría a relucir para impresionar a alguien?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp25-s-2p-03",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿De qué se queja pero siempre termina pidiendo prestado?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-s-2f-01",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué historia contaría para superar la que acaba de escuchar?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "anecdotas"
+    },
+    {
+      "id": "fp25-s-2f-02",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué haría si dos personas le dedican la misma canción?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-s-2f-03",
+      "game": "el-sospechoso",
+      "type": "consigna",
+      "text": "¿Qué movimiento intenta cuando cree que nadie está mirando?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile"
     }
   ]
 }

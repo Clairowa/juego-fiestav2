@@ -1,13 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {continuarPrivado,pasosMesa,paraPublico} from "../js/guia-mesa.js?v=20.4.0";
-import {crear, mover, pantalla, cartasMostradas, suplir} from "../js/mesa.js?v=20.4.0";
-import {paquete, lectorMesa} from "../js/mesa-sync.js?v=20.4.0";
-import {filtrar, validar} from "../js/content-manager.js?v=20.4.0";
-import sospechoso from "../games/el-sospechoso.js?v=20.4.0";
-import paranoia from "../games/paranoia.js?v=20.4.0";
-import casino,{valor, pago21, premio, color} from "../games/fiesta-casino.js?v=20.4.0";
+import {continuarPrivado,pasosMesa,paraPublico} from "../js/guia-mesa.js?v=20.5.0";
+import {crear, mover, pantalla, cartasMostradas, suplir} from "../js/mesa.js?v=20.5.0";
+import {paquete, lectorMesa} from "../js/mesa-sync.js?v=20.5.0";
+import {elegirOrden, filtrar, registrarOrden, validar} from "../js/content-manager.js?v=20.5.0";
+import sospechoso from "../games/el-sospechoso.js?v=20.5.0";
+import paranoia from "../games/paranoia.js?v=20.5.0";
+import casino,{valor, pago21, premio, color} from "../games/fiesta-casino.js?v=20.5.0";
 
 const leer=r=>JSON.parse(readFileSync("data/"+r,"utf8"));
 const modos=leer("games.json").modos;
@@ -46,7 +46,7 @@ test("Los niveles de Paranoia se aíslan y el archivo para adultos es explícito
   assert.ok(validar(mazo,"paranoia","/adultos.json").length);
   for (const intensidad of [1,2,3]) for (const categoria of ["pareja","amigos","fiesta"]) {
     const items=filtrar([...mazo.items,...adultos.items],{intensidad,categoria});
-    assert.equal(new Set(items.map(i=>i.text)).size,15);
+    assert.equal(new Set(items.map(i=>i.text)).size,33);
     assert.ok(items.every(i=>i.intensity===intensidad));
   }
 });
@@ -249,4 +249,23 @@ test("La ruleta anticipa el retorno total y solo muestra el número al resolver"
   const v=pantalla(casino,s);
   assert.equal(v.title,v.escena.numero+" · "+["Rojo","Negro","Cero"][color(v.escena.numero)]);
   assert.equal(v.escena.balances[0].cambio,color(v.escena.numero)===0?50:-50);
+});
+
+test("Expediente y Paranoia ofrecen dos vueltas de quince sin repetir una pregunta", () => {
+  for (const juego of ["paranoia","el-sospechoso"]) {
+    const modo = modos.find(m => m.id === juego);
+    const banco = modo.contenido.flatMap(f => leer("content/"+juego+"/"+f).items);
+    for (const categoria of ["pareja","amigos","fiesta"]) {
+      for (const intensidad of juego === "paranoia" ? [1,2,3] : [1,2]) {
+        const items = filtrar(banco,{categoria,intensidad,jugadores:15})
+          .map(c => ({...c,game:[juego,categoria,intensidad].join("-")}));
+        assert.equal(new Set(items.map(c => c.text)).size, juego === "paranoia" ? 33 : 39);
+        const primera = elegirOrden(items,15);
+        registrarOrden(primera);
+        const segunda = elegirOrden(items,15);
+        assert.equal(new Set([...primera,...segunda].map(c => c.id)).size,30);
+      }
+    }
+  }
+  for (const n of [4,15]) assert.equal(partida(paranoia,n).deck.length,n);
 });

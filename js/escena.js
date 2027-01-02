@@ -1,8 +1,8 @@
-import { gatito } from "./gatitos.js?v=20.4.0";
+import { gatito } from "./gatitos.js?v=20.5.0";
 // Elementos públicos o de la vista privada ya filtrada. Los nombres y las
 // declaraciones se insertan como texto, nunca dentro de un SVG.
-import { el, conSvg } from "./dom.js?v=20.4.0";
-import { retrato } from "./marcador.js?v=20.4.0";
+import { el, conSvg } from "./dom.js?v=20.5.0";
+import { retrato } from "./marcador.js?v=20.5.0";
 
 // La silueta es siempre la misma, incluso cuando el sospechoso usa un avatar animal.
 function persecucion() {

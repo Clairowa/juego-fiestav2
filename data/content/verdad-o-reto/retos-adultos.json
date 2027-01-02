@@ -1296,6 +1296,330 @@
       "intensity": 3,
       "active": true,
       "tema": "confesiones"
+    },
+    {
+      "id": "fp25-r-3a-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Improvisa el anuncio de un motel cuya única ventaja es la calidad del wifi.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-r-3a-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Da una charla de educación sexual de diez segundos con la voz de un piloto antes de despegar.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "fp25-r-3a-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Un amigo imaginario quiere escribirle a su casi algo a las tres. Sé su conciencia y su mala influencia.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-r-3a-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz de guía en una tienda para adultos donde todos los productos tienen nombre de plato criollo.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-r-3a-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Lee una última voluntad ficticia que empiece por «si encuentran una caja debajo de mi cama…».",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-r-3a-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Actúa una llamada de recepción para explicar por qué pediste hielo, cinta adhesiva y doce almohadas.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-r-3a-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Ponle tres títulos de película a una misma aventura ficticia. Uno romántico, otro policial y otro de terror.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "ingenio"
+    },
+    {
+      "id": "fp25-r-3a-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa una frase para rescatar discretamente a un amigo de una cita. El grupo elige la palabra clave.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "fp25-r-3a-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Explica cómo preguntar si un beso está bien usando la voz de dos personajes que acabas de inventar.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp25-r-3p-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Improvisa una invitación a una noche íntima que termine con una pregunta y deje espacio para un no.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-r-3p-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Diseña tres cartas para un juego de pareja. Una para hablar, una para seducir y una para pedir pausa.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "juego"
+    },
+    {
+      "id": "fp25-r-3p-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz de terapeuta de una pareja ficticia que discute por quién le puso contraseña al juguete íntimo.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "fp25-r-3p-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Interpreta una escena de seducción que se interrumpe cada vez que suena una alarma imaginaria.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "actuacion"
+    },
+    {
+      "id": "fp25-r-3p-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Dale instrucciones de lavado a una prenda de lencería como si estuvieras entrenando a un boxeador.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-r-3p-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Describe una habitación de hotel ideal sin decir cama, espejo ni noche. El grupo pone el precio.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "fantasia"
+    },
+    {
+      "id": "fp25-r-3p-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Convierte la frase «toca hacer las compras» en una propuesta para una cita entre adultos.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "quimica"
+    },
+    {
+      "id": "fp25-r-3p-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Narra cómo se prepara una noche de pasión en cámara lenta y cómo acaban los dos roncando a toda velocidad.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "ritmo"
+    },
+    {
+      "id": "fp25-r-3p-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Arma un menú de tres momentos para una cita privada. El postre tiene que ser una sorpresa sin contacto.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-r-3f-01",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Eres el último soltero en un reality. Explica por qué te quedas con el premio en efectivo.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-r-3f-02",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Interpreta las dos voces de tu cabeza cuando alguien te propone seguir la cita en su casa.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp25-r-3f-03",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Vende un seguro contra decisiones de madrugada. Incluye una exclusión que arruine todo el contrato.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-r-3f-04",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Haz de vendedor de cortinas para hoteles. Demuestra con mímica por qué son imprescindibles.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-r-3f-05",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Interpreta a un cupido adulto que presenta su renuncia después de trabajar en esta fiesta.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "escena"
+    },
+    {
+      "id": "fp25-r-3f-06",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Explica qué es la tensión sexual como si fuera una falta en un partido de fútbol.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "juego"
+    },
+    {
+      "id": "fp25-r-3f-07",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Actúa el momento de descubrir que olvidaste el nombre de tu cita al presentarla. Sal del apuro sin usar apodos.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-r-3f-08",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Inventa un código de tres palabras para decir «me gustas, pero mañana madrugo». Deja que lo descifren.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "tentacion"
+    },
+    {
+      "id": "fp25-r-3f-09",
+      "game": "verdad-o-reto",
+      "type": "dare",
+      "text": "Un objeto de la mesa acaba de abrir un perfil de citas para adultos. Graba de mentira su presentación de diez segundos.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
     }
   ]
 }

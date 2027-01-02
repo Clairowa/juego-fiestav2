@@ -1,5 +1,5 @@
-import { estilos, baseEstilo } from "./estilos.js?v=20.4.0";
-import { disfraces, ink, path, oval, pair, pelo, animales, ojos, bocas, rasgos, lentes, extras, estampas } from "./cosmeticos.js?v=20.4.0";
+import { estilos, baseEstilo } from "./estilos.js?v=20.5.0";
+import { disfraces, ink, path, oval, pair, pelo, animales, ojos, bocas, rasgos, lentes, extras, estampas } from "./cosmeticos.js?v=20.5.0";
 
 export const colors = [
   "#ff604c",

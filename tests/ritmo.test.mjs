@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { elegirOrden, iniciarConMazo, recordarVistas, registrarOrden } from "../js/content-manager.js?v=20.4.0";
-import { perfilCarta } from "../js/ritmo.js?v=20.4.0";
-import { pausaParaLogro } from "../js/misiones.js?v=20.4.0";
+import { elegirOrden, iniciarConMazo, recordarVistas, registrarOrden } from "../js/content-manager.js?v=20.5.0";
+import { perfilCarta } from "../js/ritmo.js?v=20.5.0";
+import { pausaParaLogro } from "../js/misiones.js?v=20.5.0";
 
 const carta = (id, tema, text, game="ritmo") => ({id, game, type:"question", tema, text});
 test("La situación se reconoce también en las opciones aunque cambien tema y palabras", () => {
@@ -68,4 +68,24 @@ test("Las predicciones y las consignas separan fotos, mascotas y excusas con dis
   for (const [a,b] of parejas) assert.ok(perfilCarta(a).contexto & perfilCarta(b).contexto);
   assert.equal(perfilCarta(parejas[0][1]).contexto & perfilCarta(parejas[2][0]).contexto, 0);
   assert.equal(perfilCarta({...parejas[0][1],game:"el-sospechoso"}), null);
+});
+
+test("También alternan las pistas sin tema, incluida la segunda palabra de El impostor", () => {
+  for (const type of ["dibujo", "mimica", "identidad", "categoria", "clave", "consigna", "tabu"]) {
+    const banco = ["Un contrato", "La oficina", "Un regalo"].map((text, i) =>
+      ({ type, game:"pistas-"+type, id:String(i), text }));
+    if (type === "clave") Object.assign(banco[0], { text:"Documento", par:"Contrato" });
+    // No usar las cinco prohibidas como si fueran el tema de la carta.
+    if (type === "tabu") banco[2].evitar = ["trabajo","empresa","jefe","entrevista","sueldo"];
+    registrarOrden([banco[0]]);
+    assert.deepEqual(elegirOrden(banco, 3, () => .99), [banco[2],banco[1],banco[0]], type);
+  }
+});
+
+test("Al reciclar un mazo pequeño se elige entre las cartas más antiguas", () => {
+  const banco = ["foto","selfi","video","comida"].map((text,i) => carta(String(i),"humor",text,"reciclado"));
+  registrarOrden(banco);
+  const orden = elegirOrden(banco, 4, () => .99);
+  assert.ok(banco.slice(0,2).includes(orden[0]));
+  assert.equal(new Set(orden).size, 4);
 });

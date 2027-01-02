@@ -1,8 +1,8 @@
-import { arte, filtrarGuia, normalizarBusqueda } from "./portada.js?v=20.4.0";
-import { icon, libro, opcionesJuego } from "./menu.js?v=20.4.0";
-import { el } from "./dom.js?v=20.4.0";
-import { regresar } from "./navigation.js?v=20.4.0";
-import { cargarModos } from "./catalog.js?v=20.4.0";
+import { arte, filtrarGuia, normalizarBusqueda } from "./portada.js?v=20.5.0";
+import { icon, libro, opcionesJuego } from "./menu.js?v=20.5.0";
+import { el } from "./dom.js?v=20.5.0";
+import { regresar } from "./navigation.js?v=20.5.0";
+import { cargarModos } from "./catalog.js?v=20.5.0";
 
 const modalidad = { online: "En línea", local: "Un celular" };
 function reglas(m, alJugar) {
@@ -103,7 +103,7 @@ export async function pintarGuiaModos(app, datos = {}, contexto) {
       return;
     }
     lista.textContent = "Cargando…";
-    import("./guia-eventos.js?v=20.4.0")
+    import("./guia-eventos.js?v=20.5.0")
       .then(async (g) => {
         if (!lista.isConnected) return;
         await g.mostrarEventos(lista, modos, tab);

@@ -1,5 +1,11 @@
 # Cambios de Fiesta Party
 
+## 20.5.0 — Otra ronda, otras historias
+- Llegan **924 cartas para 13 juegos** con recuerdos del grupo, situaciones peruanas, humor negro y dilemas. Las 156 nuevas de +18 siguen en su nivel opcional.
+- **Paranoia** pasa de 15 a 33 preguntas por categoría y nivel. **Expediente** de El sospechoso pasa de 15 a 39 pistas por combinación.
+- **Verdad o reto** ofrece 45 verdades y 45 retos por categoría y nivel. En **¿De quién es?** hay 35 consignas por nivel, suficientes para que 15 personas cambien una vez.
+- El reparto separa situaciones parecidas también en juegos de pistas, dibujo y actuación. Paranoia y ¿Cuánto me conoces? reservan cartas según el tamaño del grupo.
+
 ## 20.4.0 — Personajes con actitud
 - En **Mi personaje → Estilos** elige personalidad y entrada. Combina cinco mascotas, cuatro efectos, cuatro disfraces y 14 conjuntos de siete colecciones.
 - El vestidor estrena tres polos animados y cinco detalles de cara. En la sala, toca un personaje para ver su ficha, sus insignias y su entrada.

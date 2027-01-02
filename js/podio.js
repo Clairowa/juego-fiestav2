@@ -1,6 +1,6 @@
-import { figure } from "./figuras.js?v=20.4.0";
-import { el, conSvg } from "./dom.js?v=20.4.0";
-import { insignia } from "./insignias.js?v=20.4.0";
+import { figure } from "./figuras.js?v=20.5.0";
+import { el, conSvg } from "./dom.js?v=20.5.0";
+import { insignia } from "./insignias.js?v=20.5.0";
 
 // No inventamos un último puesto si hay empate, equipos, vidas o faltan puntos.
 export function ultimoPuesto(panel) {

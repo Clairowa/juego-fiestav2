@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { actitudes, baseEstilo, colecciones, estilos, fichaEstilo } from "../js/estilos.js?v=20.4.0";
-import { cast, decode, encode, limits, alAzar } from "../js/portrait.js?v=20.4.0";
-import { paraSala, desdeSala, svg } from "../js/characters.js?v=20.4.0";
-import { figure, expresion, modes, gestoPropio } from "../js/figuras.js?v=20.4.0";
-import { ultimoPuesto } from "../js/podio.js?v=20.4.0";
-import { encuadre } from "../js/tarjeta-final.js?v=20.4.0";
+import { actitudes, baseEstilo, colecciones, estilos, fichaEstilo } from "../js/estilos.js?v=20.5.0";
+import { cast, decode, encode, limits, alAzar } from "../js/portrait.js?v=20.5.0";
+import { paraSala, desdeSala, svg } from "../js/characters.js?v=20.5.0";
+import { figure, expresion, modes, gestoPropio } from "../js/figuras.js?v=20.5.0";
+import { ultimoPuesto } from "../js/podio.js?v=20.5.0";
+import { encuadre } from "../js/tarjeta-final.js?v=20.5.0";
 
 test("Los 14 conjuntos conservan identidad, personalidad y entrada para persona y animal",()=>{
   const nombres=new Set();

@@ -1,5 +1,5 @@
-import { estado, cargarListaLocal } from "./state.js?v=20.4.0";
-import { el } from "./dom.js?v=20.4.0";
+import { estado, cargarListaLocal } from "./state.js?v=20.5.0";
+import { el } from "./dom.js?v=20.5.0";
 
 // La imagen solo recibe los rótulos finales elegidos para compartir.
 export function podio(panel) {
@@ -16,7 +16,7 @@ export function recuerdos(juego,titulo,filas,grupo) {
   foto.onclick=async()=>{
     foto.disabled=true;
     try {
-      const { fotoGrupal }=await import("./tarjeta-final.js?v=20.4.0");
+      const { fotoGrupal }=await import("./tarjeta-final.js?v=20.5.0");
       if(foto.isConnected) await fotoGrupal(juego,grupo,foto);
     } catch { foto.textContent="Reintentar foto"; }
     finally {foto.disabled=false;}
@@ -28,7 +28,7 @@ export function compartir(juego,titulo,filas=[]) {
   b.onclick=async()=>{
     b.disabled=true;
     try {
-      const { tarjeta }=await import("./tarjeta-final.js?v=20.4.0");
+      const { tarjeta }=await import("./tarjeta-final.js?v=20.5.0");
       if(b.isConnected) tarjeta(juego,titulo,filas.slice(0,3),b);
     } catch { b.textContent="Reintentar resumen"; }
     finally { b.disabled=false; }

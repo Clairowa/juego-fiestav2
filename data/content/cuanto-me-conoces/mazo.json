@@ -1624,6 +1624,582 @@
         "Con mi canción",
         "Con compañía para el regreso"
       ]
+    },
+    {
+      "id": "fp25-c-1g-01",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Llega un pan calentito y solo queda uno. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "Lo parto sin preguntar",
+        "Lo reclamo con la mirada",
+        "Lo dejo y me arrepiento"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-02",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me regalan una hora antes de salir de casa. ¿Dónde se va?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "tiempo",
+      "opciones": [
+        "En la ducha",
+        "En la cama",
+        "Eligiendo qué ponerme"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-03",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me toca cuidar un puesto en una feria. ¿A quién recluto para atraer gente?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo",
+      "personas": true
+    },
+    {
+      "id": "fp25-c-1g-04",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Abro una caja de recuerdos. ¿Qué me detiene más rato?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "rutina",
+      "opciones": [
+        "Un dibujo mío",
+        "Un cuaderno con dedicatorias",
+        "Una entrada doblada"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-05",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Un gato se duerme encima de mí. ¿Qué pasa con mis planes?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "animales",
+      "opciones": [
+        "Los cancelo",
+        "Lo muevo con culpa",
+        "Pido ayuda para levantarme"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-06",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "En carretera anuncian una parada de diez minutos. ¿Qué busco primero?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "Un baño",
+        "Pan de la zona",
+        "Un lugar para estirar las piernas"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-07",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Mi celular tiene 1 % de batería. ¿Qué alcanzo a hacer?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "tecnologia",
+      "opciones": [
+        "Avisar dónde estoy",
+        "Anotar una dirección",
+        "Buscar un cargador prestado"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-08",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Necesito ensayar una conversación difícil. ¿Quién haría mejor el otro papel?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad",
+      "personas": true
+    },
+    {
+      "id": "fp25-c-1g-09",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿En qué me fijo primero al entrar a una bodega nueva?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres",
+      "opciones": [
+        "El heladero",
+        "Los precios",
+        "Si tiene gato"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-10",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Nos encierran en una sala de acertijos. ¿Qué hago yo?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "juego",
+      "opciones": [
+        "Busco llaves",
+        "Leo todas las pistas",
+        "Intento abrir todo a la fuerza"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-11",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Tengo que marcar el ritmo sin instrumentos. ¿Con qué empiezo?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "musica",
+      "opciones": [
+        "Con los pies",
+        "Con los dedos en la mesa",
+        "Con un sonido raro"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-12",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Hay una silla libre y todos están parados. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "casa",
+      "opciones": [
+        "Me siento",
+        "La ofrezco",
+        "La lleno de casacas"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-13",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Vuelvo a mi colegio por una tarde. ¿Qué sitio busco?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "infancia",
+      "opciones": [
+        "Mi antigua carpeta",
+        "El quiosco",
+        "La cancha"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-14",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Nos dan cinco soles para mejorar la reunión. ¿Qué traigo?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio",
+      "opciones": [
+        "Una bolsa de hielo",
+        "Algo para picar",
+        "Un mazo de cartas"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-15",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién dejaría elegir el final de una historia que estoy escribiendo?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "confianza",
+      "personas": true
+    },
+    {
+      "id": "fp25-c-1g-16",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "En un chifa traen el plato equivocado pero se ve buenazo. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "Pido cambiarlo",
+        "Pregunto qué es",
+        "Lo adopto"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-17",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me nombran alcalde por un día. ¿Qué sería feriado?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Mi cumpleaños",
+        "El día después del clásico",
+        "Todos los lunes"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-18",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Amaneció con garúa el día del paseo. ¿Qué propongo?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Salir igual",
+        "Cambiarlo por cine",
+        "Hacer desayuno en casa"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-19",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué recuerdo elegiría de una feria artesanal?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "gustos",
+      "opciones": [
+        "Un imán",
+        "Una taza",
+        "Algo que pueda ponerme"
+      ]
+    },
+    {
+      "id": "fp25-c-1g-20",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Dejan tres sobres a mi nombre. ¿Cuál abro primero?",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "curiosidad",
+      "opciones": [
+        "Uno que suena",
+        "Uno con letra conocida",
+        "Uno sin remitente"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-01",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Pierdo por un punto ante un principiante. ¿Qué digo primero?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo",
+      "opciones": [
+        "Otra ya",
+        "Fue suerte",
+        "Enséñame cómo hiciste"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-02",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Estoy hablando de alguien y aparece. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Le cuento la historia",
+        "Cambio una palabra clave",
+        "Me voy por agua"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-03",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién elegiría para sacarme de una discusión que empecé yo?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "grupo",
+      "personas": true
+    },
+    {
+      "id": "fp25-c-2g-04",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me ofrecen enseñarme a bailar y me gusta quien pregunta. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Finjo que sé menos",
+        "Doy el primer paso",
+        "Me río de nervios"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-05",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me dejan un regalo sin firma. ¿Cómo investigo?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "secretos",
+      "opciones": [
+        "Comparo las letras",
+        "Lanzo una pista falsa",
+        "Espero a que pregunten"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-06",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Descubro que no me invitaron por un malentendido. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "drama",
+      "opciones": [
+        "Aparezco igual",
+        "Organizo otra cosa",
+        "Pido explicaciones"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-07",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Al repartir la cuenta aparece un postre misterioso. ¿Qué haría?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "Interrogar a la mesa",
+        "Pagarlo por paz",
+        "Revisar las fotos"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-08",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Quién puede hacerme hablar con solo sostenerme la mirada?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "tension",
+      "personas": true
+    },
+    {
+      "id": "fp25-c-2g-09",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Si mi fantasma volviera por un pendiente, ¿cuál sería?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Cobrar una deuda",
+        "Oír el final del chisme",
+        "Corregir mi propia esquela"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-10",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me toca hacer trampa en una obra de teatro. ¿Qué me delata?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "competencia",
+      "opciones": [
+        "Mi risa",
+        "Mis manos",
+        "Que explico demasiado"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-11",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me saludan como si ya nos conociéramos de una cita. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Pregunto cuándo",
+        "Sigo la corriente",
+        "Espero escuchar mi nombre"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-12",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "La fiesta termina en mi casa sin avisarme. ¿Qué salvo primero?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "La alfombra",
+        "Mi cuarto",
+        "La comida de mañana"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-13",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me entero de un secreto justo cuando me voy. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme",
+      "opciones": [
+        "Me vuelvo a sentar",
+        "Pido audio",
+        "Me llevo la duda"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-14",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿A quién dejaría responder una pregunta incómoda en mi primera entrevista?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fama",
+      "personas": true
+    },
+    {
+      "id": "fp25-c-2g-15",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me dan un megáfono por diez segundos en el malecón. ¿Qué anuncio?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "atrevimiento",
+      "opciones": [
+        "Mi soltería ficticia",
+        "Una oferta absurda",
+        "El fin de una era"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-16",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "¿Qué ofrecería antes que aceptar una derrota pública?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "apuestas",
+      "opciones": [
+        "Lavar los platos",
+        "Pagar el taxi",
+        "Una revancha con ventaja"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-17",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Mi idea que todos rechazaron funciona. ¿Cómo lo celebro?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo",
+      "opciones": [
+        "En silencio",
+        "Con un «les dije»",
+        "Exijo aplausos"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-18",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me doy cuenta de que tengo el polo al revés en una cita. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Lo declaro moda",
+        "Busco un baño",
+        "Recién ahí me quito la casaca"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-19",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me eligen para un brindis sin avisar. ¿Qué se me escapa?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "Una anécdota prohibida",
+        "Una lágrima",
+        "Un chiste malísimo"
+      ]
+    },
+    {
+      "id": "fp25-c-2g-20",
+      "game": "cuanto-me-conoces",
+      "type": "personal",
+      "text": "Me piden mi canción favorita para una broma. ¿Qué hago?",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "limites",
+      "opciones": [
+        "Doy otra",
+        "Pido saber el plan",
+        "Acepto el riesgo"
+      ]
     }
   ]
 }

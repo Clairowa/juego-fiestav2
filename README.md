@@ -42,7 +42,7 @@ En **Cómo se juega** puedes buscar un juego o un evento y consultar los benefic
 
 ## Elijan el tono de la partida
 
-Los cuatro juegos de preguntas originales reúnen **2250 cartas** repartidas entre **Amigos**, **Pareja** y **Fiesta**. Cada nivel tiene cartas propias, incluidas las verdades y los retos. **Normal** es el nivel inicial. **Picante** y **+18** se eligen por separado. El nivel **+18** requiere que todos sean adultos y estén de acuerdo. Beber siempre es opcional.
+Los mazos de 13 juegos reúnen **4355 cartas**. Los cuatro juegos de preguntas originales aportan **2628** repartidas entre **Amigos**, **Pareja** y **Fiesta**. Cada nivel tiene cartas propias, incluidas las verdades y los retos. **Normal** es el nivel inicial. **Picante** y **+18** se eligen por separado. El nivel **+18** requiere que todos sean adultos y estén de acuerdo. Beber siempre es opcional.
 
 ## Qué puede pasar entre rondas
 
@@ -67,9 +67,9 @@ Las reglas de cada juego viven en [games/](games/). El [catálogo y la guía](da
 Jueguen en salas de confianza. Los miembros pueden consultar votos antes de la revelación y el anfitrión coordina los datos privados de los juegos de mesa.
 
 <!-- novedades -->
-## Novedades de la versión 20.4.0
+## Novedades de la versión 20.5.0
 
-- En **Mi personaje → Estilos** elige personalidad y entrada. Combina cinco mascotas, cuatro efectos, cuatro disfraces y 14 conjuntos de siete colecciones.
-- El vestidor estrena tres polos animados y cinco detalles de cara. En la sala, toca un personaje para ver su ficha, sus insignias y su entrada.
-- Los personajes reaccionan a los resultados y bailan en el podio. Guarda la **Foto del grupo** con los avatares y nombres, sin roles ni respuestas.
-- En salas de siete o más se detienen las animaciones de reposo. Se conservan el movimiento reducido y los perfiles anteriores.
+- Llegan **924 cartas para 13 juegos** con recuerdos del grupo, situaciones peruanas, humor negro y dilemas. Las 156 nuevas de +18 siguen en su nivel opcional.
+- **Paranoia** pasa de 15 a 33 preguntas por categoría y nivel. **Expediente** de El sospechoso pasa de 15 a 39 pistas por combinación.
+- **Verdad o reto** ofrece 45 verdades y 45 retos por categoría y nivel. En **¿De quién es?** hay 35 consignas por nivel, suficientes para que 15 personas cambien una vez.
+- El reparto separa situaciones parecidas también en juegos de pistas, dibujo y actuación. Paranoia y ¿Cuánto me conoces? reservan cartas según el tamaño del grupo.

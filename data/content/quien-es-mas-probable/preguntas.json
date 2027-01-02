@@ -5064,6 +5064,592 @@
       "active": true,
       "tema": "ingenio",
       "votos": 3
+    },
+    {
+      "id": "fp25-q-1a-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién podría dibujar de memoria la distribución de la primera casa donde se juntaron?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-q-1a-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién cuenta los escalones incluso cuando sube conversando?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp25-q-1a-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes podrían devolverle a un amigo la plata en monedas y envolver cada una como regalo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-1a-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se aprendería los horarios de todos para encontrar media hora libre en común?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-q-1a-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién reconoce en tres notas una canción que juraba odiar en el colegio?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp25-q-1a-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes harían de entrenador, mascota y barra para un amigo que corre su primera carrera?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo",
+      "votos": 3
+    },
+    {
+      "id": "fp25-q-1a-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién seguiría cuidando una planta de plástico porque nadie se atrevió a decirle?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-q-1a-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pediría el dato de la salsa y terminaría apuntando la receta en una servilleta?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp25-q-1p-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién dejaría una luz prendida hasta escuchar que la otra persona llegó?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp25-q-1p-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién convertiría la búsqueda de un mueble usado en una excursión de domingo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp25-q-1p-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se aprendería el nombre de todas las mascotas de la familia antes que el de los tíos?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "gestos"
+    },
+    {
+      "id": "fp25-q-1p-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién sabría cuándo toca un abrazo y cuándo toca traer comida?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "rutina"
+    },
+    {
+      "id": "fp25-q-1p-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes volverían cada año al mismo banco de un parque para ver cuánto han cambiado?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-1p-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién regalaría un mapa de los sitios donde les pasó algo gracioso?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad"
+    },
+    {
+      "id": "fp25-q-1p-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién fingiría que no tiene frío para prestar su única casaca?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "diferencias"
+    },
+    {
+      "id": "fp25-q-1p-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pediría cinco minutos más de paseo aunque ya estén en la puerta de casa?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "tiempo"
+    },
+    {
+      "id": "fp25-q-1f-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién llegaría sin conocer a nadie y saldría con un puesto en el equipo de vóley?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "fp25-q-1f-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién resolvería la falta de parlante con el celular y una olla?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "improvisacion"
+    },
+    {
+      "id": "fp25-q-1f-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes montarían una premiación solemne para el mejor pan con pollo de la mesa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor",
+      "votos": 3
+    },
+    {
+      "id": "fp25-q-1f-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién aparecería con hielo justo cuando ya todos consiguieron?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp25-q-1f-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién propondría jugar por diversión y sacaría una libreta para anotar estadísticas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "fp25-q-1f-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién enseñaría un atajo al taxista y acabaría guiando a otros tres carros?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "barrio"
+    },
+    {
+      "id": "fp25-q-1f-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes se harían amigos por no saber la misma parte de una coreografía?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-1f-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién le daría voz a las mascotas de la casa hasta volverlas protagonistas del tono?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "talento"
+    },
+    {
+      "id": "fp25-q-2a-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién habría sido un excelente cómplice si no hubiera pedido boleta con su nombre?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "caos"
+    },
+    {
+      "id": "fp25-q-2a-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién averiguaría el reglamento de un juego de niños para impugnar una derrota?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "competencia"
+    },
+    {
+      "id": "fp25-q-2a-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes cambiarían de bando en una discusión apenas se enteren de dónde van a cenar?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "grupo",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-2a-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pediría ser enterrado con el cargador por si allá tampoco prestan?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-q-2a-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién empezaría una historia con «ya pasó suficiente tiempo para contar esto»?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "fp25-q-2a-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién le compraría algo a un amigo solo para demostrar que se lo vendieron caro?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "fp25-q-2a-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes discutirían una hora por un recuerdo que al final era de una película?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "recuerdos",
+      "votos": 3
+    },
+    {
+      "id": "fp25-q-2a-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se volvería viral de fondo en el video de alguien que sí quería ser famoso?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "fama"
+    },
+    {
+      "id": "fp25-q-2p-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién empezaría a ordenar la cocina con mucha energía para que se note que sigue molesto?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-q-2p-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se ofrecería a enseñar algo que acaba de aprender porque le gustó quien preguntó?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-q-2p-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién diría «te quiero» por reflejo al colgar una llamada que no era con su pareja?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-q-2p-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes harían creer a todo el mundo que están peleando cuando en realidad están ligando?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "quimica",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-2p-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién identificaría una visita inesperada por cómo quedó doblada la manta del sillón?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "detalles"
+    },
+    {
+      "id": "fp25-q-2p-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién preguntaría por el perro de una foto cuando en realidad quiere saber de quién es la mano?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "celos"
+    },
+    {
+      "id": "fp25-q-2p-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién intentaría ganar una discusión de pareja con una encuesta anónima?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-q-2p-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién inventaría una segunda parada para una cita porque la despedida le salió pésima?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp25-q-2f-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién le pediría al DJ que le preste el micrófono para recuperar un táper?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "atrevimiento"
+    },
+    {
+      "id": "fp25-q-2f-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién llegaría al chisme por la tercera temporada y entendería todo antes que tú?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "fp25-q-2f-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes se irían a buscar una gaseosa y volverían con un invitado y un negocio en común?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "planes",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-2f-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién gritaría «¡que se besen!» sin saber que están ensayando una obra?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-q-2f-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién haría amistad con el fotógrafo para tener derecho a veto sobre las fotos?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "estrategia"
+    },
+    {
+      "id": "fp25-q-2f-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién cuestionaría el precio de la entrada cuando la fiesta es en su propia casa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "tension"
+    },
+    {
+      "id": "fp25-q-2f-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes armarían una alianza secreta en un juego que ni siquiera tiene equipos?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "juegos",
+      "votos": 3
+    },
+    {
+      "id": "fp25-q-2f-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se metería al centro del círculo y saldría caminando porque se le olvidó el paso?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile"
     }
   ]
 }

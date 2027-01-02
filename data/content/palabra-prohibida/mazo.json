@@ -4044,6 +4044,870 @@
         "cama",
         "alojamiento"
       ]
+    },
+    {
+      "id": "fp25-t-1g-01",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Papa rellena",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "papa",
+        "carne",
+        "aceituna",
+        "frita",
+        "huevo"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-02",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Arroz chaufa",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "chifa",
+        "sillao",
+        "sartén",
+        "huevo",
+        "chino"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-03",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Bolsa de mercado",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "compras",
+        "cuadros",
+        "casera",
+        "asas",
+        "mandado"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-04",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Pan con torreja",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "desayuno",
+        "huevo",
+        "fritura",
+        "sándwich",
+        "verduras"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-05",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Al mango",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "máximo",
+        "volumen",
+        "fuerte",
+        "fruta",
+        "subir"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-06",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Qué bacán",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "genial",
+        "chévere",
+        "bueno",
+        "gustar",
+        "cool"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-07",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Danza de tijeras",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "bailar",
+        "metal",
+        "Andes",
+        "acrobacia",
+        "música"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-08",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Banda de músicos",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "trompeta",
+        "desfile",
+        "instrumentos",
+        "fiesta",
+        "tocar"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-09",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cuaderno de control",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "firma",
+        "colegio",
+        "tarea",
+        "padres",
+        "nota"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-10",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Escolta escolar",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "bandera",
+        "uniforme",
+        "desfile",
+        "marcha",
+        "colegio"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-11",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Plaza de Armas de Lima",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "centro",
+        "palacio",
+        "catedral",
+        "fuente",
+        "capital"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-12",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cañón del Colca",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Arequipa",
+        "cóndor",
+        "valle",
+        "río",
+        "profundo"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-13",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Algodón de azúcar",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "dulce",
+        "rosa",
+        "feria",
+        "palo",
+        "nube"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-14",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Sopa de letras",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "caldo",
+        "pasta",
+        "alfabeto",
+        "palabras",
+        "buscar"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-15",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Control remoto",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "televisor",
+        "botón",
+        "canal",
+        "pilas",
+        "volumen"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-16",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cinta adhesiva",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "pegar",
+        "rollo",
+        "transparente",
+        "papel",
+        "cortar"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-17",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Tirar la toalla",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "rendirse",
+        "baño",
+        "boxeo",
+        "abandonar",
+        "secar"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-18",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Costar un ojo de la cara",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "caro",
+        "dinero",
+        "precio",
+        "ver",
+        "pagar"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-19",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Mesa de dulces",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "postres",
+        "torta",
+        "cumpleaños",
+        "chocolate",
+        "bocaditos"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-20",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Concurso de talentos",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "jurado",
+        "premio",
+        "cantar",
+        "habilidad",
+        "escenario"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-21",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Mapa del mundo",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "países",
+        "continentes",
+        "geografía",
+        "océano",
+        "planeta"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-22",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Microscopio",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "lente",
+        "célula",
+        "laboratorio",
+        "pequeño",
+        "aumentar"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-23",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Parque de diversiones",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "lugares",
+      "region": "general",
+      "evitar": [
+        "montaña rusa",
+        "juegos",
+        "feria",
+        "rueda",
+        "atracciones"
+      ]
+    },
+    {
+      "id": "fp25-t-1g-24",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Estación de tren",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "lugares",
+      "region": "general",
+      "evitar": [
+        "vía",
+        "viaje",
+        "andén",
+        "vagón",
+        "horario"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-01",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Carapulcra",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "papa",
+        "seca",
+        "maní",
+        "cerdo",
+        "sopa"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-02",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Choritos a la chalaca",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "comida",
+      "region": "pe",
+      "evitar": [
+        "mariscos",
+        "cebolla",
+        "choclo",
+        "limón",
+        "Callao"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-03",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Jalada de orejas",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "cumpleaños",
+        "años",
+        "tirón",
+        "regaño",
+        "escuchar"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-04",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Chapa tu micro",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "diario",
+      "region": "pe",
+      "evitar": [
+        "subir",
+        "paradero",
+        "correr",
+        "bus",
+        "pasaje"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-05",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hacer roche",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "vergüenza",
+        "palta",
+        "incómodo",
+        "público",
+        "escándalo"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-06",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Estar aguja",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "jerga",
+      "region": "pe",
+      "evitar": [
+        "dinero",
+        "pobre",
+        "plata",
+        "misio",
+        "bolsillo"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-07",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Torito de fuego",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "pirotecnia",
+        "fiesta",
+        "chispas",
+        "correr",
+        "cuernos"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-08",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Cajita rítmica",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta",
+      "region": "pe",
+      "evitar": [
+        "madera",
+        "tapa",
+        "percusión",
+        "golpear",
+        "música"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-09",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Exposición con papelote",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "grupo",
+        "plumón",
+        "pizarra",
+        "hablar",
+        "clase"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-10",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Media entrada",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "estudio",
+      "region": "pe",
+      "evitar": [
+        "estudiante",
+        "mitad",
+        "pasaje",
+        "descuento",
+        "carné"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-11",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Circuito Mágico del Agua",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Lima",
+        "fuentes",
+        "luces",
+        "parque",
+        "Reserva"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-12",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Fiesta de la Candelaria",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "lugares",
+      "region": "pe",
+      "evitar": [
+        "Puno",
+        "Virgen",
+        "diablada",
+        "danza",
+        "febrero"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-13",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Ajo en la primera cita",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "aliento",
+        "beso",
+        "olor",
+        "comida",
+        "romance"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-14",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Desayuno de hotel",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "comida",
+      "region": "general",
+      "evitar": [
+        "bufé",
+        "huevo",
+        "café",
+        "viaje",
+        "mañana"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-15",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Vecino ruidoso",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "pared",
+        "queja",
+        "dormir",
+        "música",
+        "departamento"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-16",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Modo incógnito",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "diario",
+      "region": "general",
+      "evitar": [
+        "navegador",
+        "historial",
+        "privado",
+        "internet",
+        "pestaña"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-17",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Poner los cuernos",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "infidelidad",
+        "pareja",
+        "engaño",
+        "traición",
+        "amante"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-18",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Hacerse de rogar",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "jerga",
+      "region": "general",
+      "evitar": [
+        "insistir",
+        "difícil",
+        "aceptar",
+        "pedir",
+        "interés"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-19",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Karaoke a dúo",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "micrófono",
+        "cantar",
+        "pareja",
+        "letra",
+        "canción"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-20",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Despedida de soltero",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta",
+      "region": "general",
+      "evitar": [
+        "boda",
+        "amigos",
+        "casar",
+        "fiesta",
+        "novio"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-21",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Reunión que pudo ser un correo",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "oficina",
+        "mensaje",
+        "tiempo",
+        "llamada",
+        "jefe"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-22",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Copia en el examen",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "estudio",
+      "region": "general",
+      "evitar": [
+        "chuleta",
+        "respuesta",
+        "profesor",
+        "trampa",
+        "nota"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-23",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Fila del baño",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "lugares",
+      "region": "general",
+      "evitar": [
+        "esperar",
+        "puerta",
+        "urgencia",
+        "cola",
+        "ocupado"
+      ]
+    },
+    {
+      "id": "fp25-t-2g-24",
+      "game": "palabra-prohibida",
+      "type": "tabu",
+      "text": "Ascensor atascado",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "lugares",
+      "region": "general",
+      "evitar": [
+        "piso",
+        "botón",
+        "atrapado",
+        "emergencia",
+        "subir"
+      ]
     }
   ]
 }

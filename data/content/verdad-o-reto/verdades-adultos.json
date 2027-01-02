@@ -1296,6 +1296,330 @@
       "intensity": 3,
       "active": true,
       "tema": "limites"
+    },
+    {
+      "id": "fp25-v-3a-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué mito sobre la primera vez te hubiera gustado que alguien desmontara sin burlas?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-v-3a-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué harías si una amistad te dijera que quiere algo físico sin cambiar nada más?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-v-3a-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué pregunta sobre sexo te costaría hacer en una farmacia aunque sepas que la oyen a diario?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "fp25-v-3a-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Cuál ha sido el regreso a casa más difícil de explicar sin dar detalles de la noche anterior?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "historia"
+    },
+    {
+      "id": "fp25-v-3a-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿En qué punto una broma sobre tu vida íntima deja de darte risa?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp25-v-3a-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué cosa hiciste para parecer más experimentado de lo que eras?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp25-v-3a-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Alguna vez te gustó más la idea de contar una aventura que vivirla? ¿Qué te hizo notarlo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-v-3a-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "Si hubiera un museo de tus malas decisiones adultas, ¿qué exhibición necesitaría una advertencia?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-v-3a-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué te gustaría que respondiera un amigo si un día le cuentas que aún no has tenido relaciones?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "fp25-v-3p-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué aspecto de la intimidad te gustaría poder aprender en pareja sin dar por hecho que ya lo sabes?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "fp25-v-3p-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué plan te parece sensual incluso si los dos saben que no va a terminar en sexo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-v-3p-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué acuerdo te gustaría dejar claro antes de pasar la primera noche con alguien?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "acuerdos"
+    },
+    {
+      "id": "fp25-v-3p-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué pequeño gesto después de un beso te dice mucho de la otra persona?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-v-3p-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué escena de tu imaginación funciona mejor como fantasía que como plan real?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "fantasia"
+    },
+    {
+      "id": "fp25-v-3p-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué objeto de una habitación es capaz de matar el ambiente con un solo ruido?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-v-3p-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué te hace sentir deseado cuando no tienes ganas de hacer nada físico?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "pareja"
+    },
+    {
+      "id": "fp25-v-3p-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué diferencia hay para ti entre perder las ganas y perder el interés?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "honestidad"
+    },
+    {
+      "id": "fp25-v-3p-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué te da más confianza para decir que prefieres parar y seguir otro día?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp25-v-3f-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué frase de ligue te pareció malísima hasta que escuchaste quién la decía?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-v-3f-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué conversación de madrugada te dejó pensando más que la salida entera?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "encuentros"
+    },
+    {
+      "id": "fp25-v-3f-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué tendría que pasar para que cambies un plan de irte temprano por una cita al amanecer?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "tentacion"
+    },
+    {
+      "id": "fp25-v-3f-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Cuánto cambia tu atracción cuando ves cómo alguien trata a la persona que limpia el local?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-v-3f-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué impresión equivocada suele llevarse la gente sobre tu vida sexual?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp25-v-3f-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué harías si una aventura de una noche te presenta hoy a su pareja y ya se conocen?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-v-3f-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué pregunta te gustaría que se normalizara antes de irse juntos de una fiesta?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "curiosidad"
+    },
+    {
+      "id": "fp25-v-3f-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Cuál sería el peor detalle de una despedida de soltero para descubrir en el video de la boda?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-v-3f-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué señal te indica que hay ganas de seguir hablando en privado y cómo lo confirmarías?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
     }
   ]
 }

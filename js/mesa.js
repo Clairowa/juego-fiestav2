@@ -1,5 +1,5 @@
-import { eventoMesa } from "./eventos-mesa.js?v=20.4.0";
-import { barajar, elegirOrden } from "./content-manager.js?v=20.4.0";
+import { eventoMesa } from "./eventos-mesa.js?v=20.5.0";
+import { barajar, elegirOrden } from "./content-manager.js?v=20.5.0";
 export const azar = (n) => Math.floor(Math.random() * n);
 export const limpia = (t) =>
   t
@@ -9,6 +9,19 @@ export const limpia = (t) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
+// Reservar solo lo que puede salir en una vuelta. Así el ritmo se ajusta a
+// la duración real y la sala no transporta decenas de cartas que no usará.
+function prepararMazo(juego, items, n) {
+  if (juego === "paranoia") return elegirOrden(items, n);
+  if (juego === "cuanto-me-conoces") {
+    // Las variantes se eligen después. Cada una alterna sus propios temas
+    // y ¿De quién es? admite un cambio de consigna por persona.
+    const preguntas = elegirOrden(items.filter(c => c.type === "personal"), n);
+    if (n < 3) return preguntas;
+    return preguntas.concat(elegirOrden(items.filter(c => c.type === "consigna"), 2 * n));
+  }
+  return elegirOrden(items, items.length);
+}
 export function crear(modo, names, items, online, opciones = {}) {
   if (names.length < modo.min || names.length > modo.max)
     throw Error("Se necesitan " + modo.guia.jugadores + " jugadores.");
@@ -24,7 +37,7 @@ export function crear(modo, names, items, online, opciones = {}) {
     ...(modo.id === "cuanto-me-conoces" && names.length >= 3 && items.some(i => i.type === "consigna")
       ? { orden: barajar(names.map((_, i) => i)) } : {}),
     rev: 0,
-    deck: elegirOrden(items, items.length),
+    deck: prepararMazo(modo.id, items, names.length),
     pos: 0,
   };
 }

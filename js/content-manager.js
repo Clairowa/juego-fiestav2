@@ -2,9 +2,9 @@
 const cache = new Map();
 export const OPCIONES_POR_DEFECTO = { categoria: "amigos", intensidad: 1 };
 
-import { perfilCarta, ritmo } from "./ritmo.js?v=20.4.0";
-import { validar } from "./content-schema.js?v=20.4.0";
-export { validar } from "./content-schema.js?v=20.4.0";
+import { ritmo } from "./ritmo.js?v=20.5.0";
+import { validar } from "./content-schema.js?v=20.5.0";
+export { validar } from "./content-schema.js?v=20.5.0";
 
 // modo = entrada de data/games.json. Devuelve todos los ítems de sus archivos de contenido, ya validados.
 export async function cargarContenido(modo) {
@@ -92,7 +92,7 @@ function ordenarMazo(items, n, historial, azar, inicio = 0) {
     .sort((a, b) => antiguedad.get(a.id) - antiguedad.get(b.id));
   const salida = [], temas = new Map(), pendientes = new Map();
   const secuencia = ritmo(unicos, usados, inicio + n);
-  const tema = i => (secuencia && perfilCarta(i)?.tema) || i.tema || i.id;
+  const tema = i => secuencia?.tema(i) || i.tema || i.id;
   const contar = cartas => {
     for (const i of cartas) {
       if (i.tema) pendientes.set(tema(i), (pendientes.get(tema(i)) || 0) + 1);
@@ -110,7 +110,7 @@ function ordenarMazo(items, n, historial, azar, inicio = 0) {
     const fuente = nuevos.length ? nuevos : usados;
     if (fuente === usados && secuencia && !pendientes.size) contar(usados);
     // Ventana limitada de las más antiguas, para no repetir las recientes.
-    const limite = nuevos.length || Math.min(4, fuente.length);
+    const limite = nuevos.length || Math.min(4, Math.ceil(fuente.length / 2));
     let mejorIndice = 0, minimo = Infinity;
     for (let k=0; k<limite; k++) {
       const i = fuente[k], t = tema(i);

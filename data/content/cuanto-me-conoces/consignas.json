@@ -450,6 +450,206 @@
       "category": "todas",
       "intensity": 2,
       "active": true
+    },
+    {
+      "id": "fp25-z-1g-01",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una cosa que mi familia sigue llamando como la pronunciaba de peque.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-z-1g-02",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El rincón donde guardo algo que debería botar hace años.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp25-z-1g-03",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La mezcla que inventé con lo único que quedaba en la refri.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp25-z-1g-04",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El lugar más raro donde esperé a que parara la lluvia.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "aventura"
+    },
+    {
+      "id": "fp25-z-1g-05",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una frase que se me pegó por juntarme con cierta persona.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-z-1g-06",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "El sonido que me avisaba que tocaba volver a casa.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "barrio"
+    },
+    {
+      "id": "fp25-z-1g-07",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una regla que mi familia se inventó y yo creía oficial.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "juego"
+    },
+    {
+      "id": "fp25-z-1g-08",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Algo que compré con mi primer ahorro y todavía recuerdo.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "rutina"
+    },
+    {
+      "id": "fp25-z-1g-09",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un favor diminuto que me cambió un día entero.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-z-1g-10",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una cosa que me gusta oler aunque no sea un perfume.",
+      "category": "todas",
+      "intensity": 1,
+      "active": true,
+      "tema": "gustos"
+    },
+    {
+      "id": "fp25-z-2g-01",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Lo que estaba tratando de hacer la última vez que me aplaudieron por accidente.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-z-2g-02",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una verdad sobre mí que sonó más falsa que la mentira.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "fp25-z-2g-03",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Algo que critiqué con ganas y ahora hago cada semana.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-z-2g-04",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una frase que ensayé tantas veces que terminó sonando rarísima.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "tension"
+    },
+    {
+      "id": "fp25-z-2g-05",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La peor manera en que intenté llamar la atención de alguien.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "vergüenza"
+    },
+    {
+      "id": "fp25-z-2g-06",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una compra que tuve que esconder de mi propio sentido común.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "fp25-z-2g-07",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Un lugar rarísimo en el que me han intentado sacar conversación.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp25-z-2g-08",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Lo más absurdo que hice para no perder mi sitio en una cola.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "caos"
+    },
+    {
+      "id": "fp25-z-2g-09",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "Una cláusula ridícula que pondría en mi testamento.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-z-2g-10",
+      "game": "cuanto-me-conoces",
+      "type": "consigna",
+      "text": "La parte de una anécdota que agrando cada vez que la cuento.",
+      "category": "todas",
+      "intensity": 2,
+      "active": true,
+      "tema": "mentiras"
     }
   ]
 }

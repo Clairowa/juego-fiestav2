@@ -1660,6 +1660,297 @@
       "intensity": 3,
       "active": true,
       "tema": "intimidad"
+    },
+    {
+      "id": "fp25-q-3a-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pediría una reunión extraordinaria del grupo para decidir si un beso cuenta como cita?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-q-3a-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se acordaría de comprar preservativos para un viaje y se olvidaría de su propio pasaje?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-q-3a-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién incluiría en el testamento una deuda de ocho soles con intereses?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-q-3a-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién daría una charla sobre relaciones abiertas y luego sufriría por no tener calendario compartido?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "relaciones"
+    },
+    {
+      "id": "fp25-q-3a-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes descubrirían que sus dos anécdotas más subidas de tono ocurrieron en el mismo sitio?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-3a-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién pondría una clave en la puerta para avisar que necesita privacidad y se quedaría afuera?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "convivencia"
+    },
+    {
+      "id": "fp25-q-3a-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién cerraría una aplicación de citas porque le empezó a gustar la voz del soporte técnico?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-q-3a-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién rescataría a un amigo de una noche incómoda sin pedirle explicaciones hasta el desayuno?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "complicidad"
+    },
+    {
+      "id": "fp25-q-3p-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién ensayaría frente al espejo cómo proponer algo atrevido y terminaría leyendo sus apuntes?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp25-q-3p-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se arreglaría más para reencontrarse en casa que para salir a cenar?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-q-3p-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién interrumpiría un masaje sensual para corregir la postura de quien lo está dando?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-q-3p-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién preferiría hablar de sexo caminando dos horas antes que diez minutos frente a frente?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-q-3p-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes empezarían jugando a ser desconocidos en un bar y olvidarían sus nombres inventados?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "quimica",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-3p-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién guardaría ropa de cama especial para un sábado sin planes?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "pareja"
+    },
+    {
+      "id": "fp25-q-3p-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién cambiaría de idea sobre dormir en habitaciones separadas después de un solo beso?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "tentacion"
+    },
+    {
+      "id": "fp25-q-3p-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién tendría lista una botella de agua y algo dulce para después de la intimidad?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "cuidado"
+    },
+    {
+      "id": "fp25-q-3f-01",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién se quedaría hasta el final de una despedida de soltero por recuperar la garantía del local?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp25-q-3f-02",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién escribiría su número en una servilleta y la usaría para limpiar la mesa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-q-3f-03",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién confundiría una invitación a desayunar con una propuesta para pasar la noche?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-q-3f-04",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién le preguntaría a una médium si su amor de otra vida sigue disponible?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-q-3f-05",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién convertiría una charla sobre juguetes íntimos en una comparación de baterías recargables?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-q-3f-06",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quiénes acabarían esperando el mismo taxi después de contarse que se iban por separado?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche",
+      "votos": 2
+    },
+    {
+      "id": "fp25-q-3f-07",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién reservaría una habitación con espejo en el techo y se pasaría la noche buscando cómo taparlo?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "caos"
+    },
+    {
+      "id": "fp25-q-3f-08",
+      "game": "quien-es-mas-probable",
+      "type": "question",
+      "text": "¿Quién aclararía que no busca nada serio y a los diez minutos estaría eligiendo cortinas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sinceridad"
     }
   ]
 }

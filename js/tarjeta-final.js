@@ -1,7 +1,7 @@
-import { figure } from "./figuras.js?v=20.4.0";
-import { decode, colors } from "./portrait.js?v=20.4.0";
-import { desdeSala } from "./characters.js?v=20.4.0";
-import { el } from "./dom.js?v=20.4.0";
+import { figure } from "./figuras.js?v=20.5.0";
+import { decode, colors } from "./portrait.js?v=20.5.0";
+import { desdeSala } from "./characters.js?v=20.5.0";
+import { el } from "./dom.js?v=20.5.0";
 
 export function tarjeta(juego,titulo,filas,origen) {
   const c=el("canvas",{width:900,height:1000});

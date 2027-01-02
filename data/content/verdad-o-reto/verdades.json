@@ -2592,6 +2592,654 @@
       "intensity": 2,
       "active": true,
       "tema": "confesiones"
+    },
+    {
+      "id": "fp25-v-1a-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué sitio ya no existe pero sigue siendo un punto de referencia para tu grupo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-v-1a-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿En qué momento dejó de darte vergüenza abrir la refri de un amigo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad"
+    },
+    {
+      "id": "fp25-v-1a-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué negociación hacías en casa para conseguir permiso para salir?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "infancia"
+    },
+    {
+      "id": "fp25-v-1a-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué anécdota del grupo merece una placa en la calle donde ocurrió?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo"
+    },
+    {
+      "id": "fp25-v-1a-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué costumbre de un amigo terminaste copiando sin pedirle permiso?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres"
+    },
+    {
+      "id": "fp25-v-1a-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Cuál fue el peor nombre que le pusieron a un equipo del que formaste parte?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-v-1a-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué cosa sabes hacer hoy gracias a un tutorial que viste por una emergencia?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "aprendizaje"
+    },
+    {
+      "id": "fp25-v-1a-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué gesto de un amigo te hizo sentir parte de un grupo nuevo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "lealtad"
+    },
+    {
+      "id": "fp25-v-1a-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué gustito te das ahora que antes te parecía un lujo imposible?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "fp25-v-1p-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué cosa te gusta que te pregunten incluso si la respuesta casi siempre es la misma?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "detalles"
+    },
+    {
+      "id": "fp25-v-1p-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué momento de tu día te gustaría compartir con alguien aunque no pase nada especial?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "rutina"
+    },
+    {
+      "id": "fp25-v-1p-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué recuerdo de tu casa te gustaría poder recrear en otro lugar?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "historia"
+    },
+    {
+      "id": "fp25-v-1p-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿En qué parte de un paseo te relajas y dejas de mirar el celular?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes"
+    },
+    {
+      "id": "fp25-v-1p-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué frase de cariño te sale con más facilidad por escrito que en voz alta?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "afecto"
+    },
+    {
+      "id": "fp25-v-1p-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué parte de tu rutina te da risa que alguien vea por primera vez?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "fp25-v-1p-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué afición ajena te ha hecho pensar «me gustaría que me enseñara»?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "gustos"
+    },
+    {
+      "id": "fp25-v-1p-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué objeto conservarías aunque en una mudanza te ofrecieran uno nuevo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa"
+    },
+    {
+      "id": "fp25-v-1p-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué pequeño logro te gustaría celebrar con una cena para dos?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "sueños"
+    },
+    {
+      "id": "fp25-v-1f-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué detalle recuerdas de la primera vez que entraste a un sitio donde no conocías a nadie?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "encuentros"
+    },
+    {
+      "id": "fp25-v-1f-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Por qué plato harías un viaje de ida y vuelta el mismo día?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida"
+    },
+    {
+      "id": "fp25-v-1f-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué sonido de tu barrio debería entrar en una canción?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica"
+    },
+    {
+      "id": "fp25-v-1f-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Cuál ha sido tu mejor plan nacido de una cancelación?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "aventura"
+    },
+    {
+      "id": "fp25-v-1f-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué te sale tan bien que en tu casa ya ni preguntan quién lo va a hacer?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "talento"
+    },
+    {
+      "id": "fp25-v-1f-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿En qué momento descubriste que el adulto que debía resolver el problema eras tú?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-v-1f-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué lugar conoces lo suficiente para hacer de guía sin mirar un mapa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes"
+    },
+    {
+      "id": "fp25-v-1f-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué fue lo mejor que ocurrió en un cumpleaños que no era el tuyo?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "celebracion"
+    },
+    {
+      "id": "fp25-v-1f-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿En qué competencia inventada tendrías posibilidades reales de ganar hoy?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "juegos"
+    },
+    {
+      "id": "fp25-v-2a-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué historia tuya tuvo tantas versiones que ya no recuerdas la original?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme"
+    },
+    {
+      "id": "fp25-v-2a-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Cuándo fue la última vez que dijiste «ya sabía» y acababas de enterarte?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-v-2a-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué error de un amigo te hizo soltar la risa antes de ayudar?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "complicidad"
+    },
+    {
+      "id": "fp25-v-2a-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿A qué plan te apuntarías aunque acabes de decir que estás ahorrando?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "tentacion"
+    },
+    {
+      "id": "fp25-v-2a-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué parte de tu adolescencia merecía un adulto que te dijera «mejor no publiques eso»?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-v-2a-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué sabe tu mejor amigo que le permite ganar cualquier discusión contigo sin levantar la voz?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "fp25-v-2a-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué objeto tuyo acabaría en una pelea absurda por la herencia?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-v-2a-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué desastre empezó la última vez que alguien dijo «yo sé cómo funciona»?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "caos"
+    },
+    {
+      "id": "fp25-v-2a-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué favor aceptaste por amistad que ahora cobrarías por adelantado?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp25-v-2p-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué señal de interés confundiste con simple educación durante demasiado tiempo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "sinceridad"
+    },
+    {
+      "id": "fp25-v-2p-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿En qué discusión te diste cuenta a mitad de camino de que estabas defendiendo una tontería?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo"
+    },
+    {
+      "id": "fp25-v-2p-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué pregunta te parece buenísima en una segunda cita y fatal en la primera?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp25-v-2p-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Cuál fue el cumplido más extraño que sí logró conquistarte un poco?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-v-2p-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué manía tuya admitirías que es difícil de aguantar en un viaje de dos?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "discusion"
+    },
+    {
+      "id": "fp25-v-2p-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué recuerdo con un ex ahora te da risa y antes te daba rabia?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "recuerdos"
+    },
+    {
+      "id": "fp25-v-2p-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué momento estuvo a una sola frase de convertirse en una declaración?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "tension"
+    },
+    {
+      "id": "fp25-v-2p-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué hiciste para que alguien se diera cuenta de que estabas disponible?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp25-v-2p-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Cuándo te has sentido más querido por una cosa que otra persona dejó de hacer?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "afecto"
+    },
+    {
+      "id": "fp25-v-2f-01",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué parte de tu llegada de hoy calculaste más de lo que se notó?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp25-v-2f-02",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué detalle al presentarse alguien puede hacerte olvidar su nombre por completo?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-v-2f-03",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué te delata cuando te quedas en una conversación sin entender una palabra?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-v-2f-04",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué mirada de un amigo te ha salvado de seguir metiendo la pata?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "complicidad"
+    },
+    {
+      "id": "fp25-v-2f-05",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué dijiste que sabías hacer hasta que te ofrecieron una oportunidad de demostrarlo?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "mentiras"
+    },
+    {
+      "id": "fp25-v-2f-06",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "Si esta reunión fuera tu última aparición en público, ¿qué frase pedirías que quiten del homenaje?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-v-2f-07",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué cobro pequeñito te dolió más por el principio que por el monto?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "dinero"
+    },
+    {
+      "id": "fp25-v-2f-08",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué cosa se te ha perdido bailando y cómo terminó la búsqueda?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "baile"
+    },
+    {
+      "id": "fp25-v-2f-09",
+      "game": "verdad-o-reto",
+      "type": "truth",
+      "text": "¿Qué pensaste de la primera persona que te habló hoy aquí y qué piensas ahora?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "curiosidad"
     }
   ]
 }

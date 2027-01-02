@@ -6336,6 +6336,774 @@
         "Improvisar una contraseña rimada",
         "Imitar al organizador ante el organizador"
       ]
+    },
+    {
+      "id": "fp25-a-1a-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Aparece una caja con el año en que se conocieron. ¿Qué abres primero?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "Una grabación de cinco minutos",
+        "Las predicciones que hicieron sobre su futuro"
+      ]
+    },
+    {
+      "id": "fp25-a-1a-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "El grupo recibe un local vacío. ¿En qué lo convierten?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "costumbres",
+      "opciones": [
+        "Una cocina que abre de madrugada",
+        "Un club de juegos sin hora de cierre"
+      ]
+    },
+    {
+      "id": "fp25-a-1a-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "El bus sale mañana. ¿Qué parte del paseo dejas al azar?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "El destino pero eliges compañía",
+        "La compañía pero eliges destino"
+      ]
+    },
+    {
+      "id": "fp25-a-1a-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tu equipo va a la final. ¿Qué puesto aceptas?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "competencia",
+      "opciones": [
+        "Jugar el último punto",
+        "Elegir a quien lo juega"
+      ]
+    },
+    {
+      "id": "fp25-a-1a-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Te deben veinte soles y ofrecen pagarte con un favor. ¿Qué pides?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "Que hagan cola por ti",
+        "Que armen un mueble sin manual"
+      ]
+    },
+    {
+      "id": "fp25-a-1a-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tu amigo estrena negocio. ¿Qué tarea aceptas el primer día?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "amistad",
+      "opciones": [
+        "Ser su primer cliente exigente",
+        "Salir en su primer anuncio"
+      ]
+    },
+    {
+      "id": "fp25-a-1a-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Alguien encuentra un video de su banda de colegio. ¿Qué hacemos?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "musica",
+      "opciones": [
+        "Lo recreamos con presupuesto",
+        "Lo vemos con los comentarios de los protagonistas"
+      ]
+    },
+    {
+      "id": "fp25-a-1a-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Se malogra el ascensor con toda la compra abajo. ¿Cómo lo resuelven?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "ingenio",
+      "opciones": [
+        "Una cadena de vecinos",
+        "Una sola subida cargando demasiado"
+      ]
+    },
+    {
+      "id": "fp25-a-1p-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Un día a la semana les toca intercambiar algo. ¿Qué eliges?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "rutina",
+      "opciones": [
+        "La lista de tareas",
+        "La ruta de regreso a casa"
+      ]
+    },
+    {
+      "id": "fp25-a-1p-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Hay dos formas de darte una sorpresa. ¿Cuál funciona mejor?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "detalles",
+      "opciones": [
+        "Un plan pensado desde hace meses",
+        "Un antojo que mencioné ayer y ya olvidé"
+      ]
+    },
+    {
+      "id": "fp25-a-1p-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué lugar te gustaría conocer a través de los ojos de la otra persona?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "viajes",
+      "opciones": [
+        "Donde pasó sus mejores vacaciones",
+        "La cuadra donde creció"
+      ]
+    },
+    {
+      "id": "fp25-a-1p-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tienen un cuarto libre durante un año. ¿Qué ponen?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "casa",
+      "opciones": [
+        "Un taller para aprender algo juntos",
+        "Dos rincones para sus propios proyectos"
+      ]
+    },
+    {
+      "id": "fp25-a-1p-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Les regalan un cuadro de un instante cualquiera. ¿Cuál cuelgan?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "recuerdos",
+      "opciones": [
+        "La primera vez que se rieron sin parar",
+        "Un martes normal en la cocina"
+      ]
+    },
+    {
+      "id": "fp25-a-1p-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Empieza a llover justo al salir. ¿Qué suena mejor?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Seguir caminando y terminar empapados",
+        "Refugiarse en el primer café que aparezca"
+      ]
+    },
+    {
+      "id": "fp25-a-1p-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "La última porción alcanza para uno. ¿Qué trato haces?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "comida",
+      "opciones": [
+        "La cedo y elijo el postre",
+        "La compartimos y pedimos otra cosa"
+      ]
+    },
+    {
+      "id": "fp25-a-1p-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Quieren dejarse una pista para dentro de cinco años. ¿Qué esconden?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "creatividad",
+      "opciones": [
+        "Una carta en un libro",
+        "Un objeto en un lugar especial"
+      ]
+    },
+    {
+      "id": "fp25-a-1f-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Llegas justo cuando buscan un voluntario. ¿Qué puesto prefieres?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "talento",
+      "opciones": [
+        "Hacer efectos de sonido con la boca",
+        "Traducir un discurso inventado"
+      ]
+    },
+    {
+      "id": "fp25-a-1f-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Solo te dejan hacer una pregunta al entrar. ¿Qué averiguas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "grupo",
+      "opciones": [
+        "Quién organizó todo esto",
+        "Cómo se conocieron los que están aquí"
+      ]
+    },
+    {
+      "id": "fp25-a-1f-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "El salón tiene un solo enchufe libre. ¿Qué conectas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "La máquina de canchita",
+        "El ventilador de la pista"
+      ]
+    },
+    {
+      "id": "fp25-a-1f-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Hay que romper un empate sin votar. ¿Cómo lo decides?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "juegos",
+      "opciones": [
+        "Un duelo de miradas",
+        "Un concurso de excusas"
+      ]
+    },
+    {
+      "id": "fp25-a-1f-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Se equivocaron con tu pedido de cumpleaños. ¿Qué conservas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Un pastel precioso con otro nombre",
+        "Un pastel deforme con el mensaje perfecto"
+      ]
+    },
+    {
+      "id": "fp25-a-1f-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿En qué parte de una coreografía quieres estar?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "baile",
+      "opciones": [
+        "Al frente inventando el paso",
+        "Al fondo improvisando el final"
+      ]
+    },
+    {
+      "id": "fp25-a-1f-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Queda una hora para que lleguen todos. ¿Qué consigue tu equipo?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "barrio",
+      "opciones": [
+        "Sillas prestadas de tres casas",
+        "Una alfombra y veinte cojines"
+      ]
+    },
+    {
+      "id": "fp25-a-1f-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Cada invitado trae algo relacionado con su infancia. ¿Qué mesa visitas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 1,
+      "active": true,
+      "tema": "gustos",
+      "opciones": [
+        "La de dulces que ya no se ven",
+        "La de juguetes que todavía funcionan"
+      ]
+    },
+    {
+      "id": "fp25-a-2a-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Un amigo se apunta a un concurso y sabes que le irá pésimo. ¿Qué haces?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "lealtad",
+      "opciones": [
+        "Decírselo antes de que pague",
+        "Pagar mi entrada y alentar hasta el final"
+      ]
+    },
+    {
+      "id": "fp25-a-2a-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Hay dos versiones de un papelón tuyo. ¿Cuál eliges que cuenten?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme",
+      "opciones": [
+        "La corta que me deja muy mal",
+        "La larga que salpica a media mesa"
+      ]
+    },
+    {
+      "id": "fp25-a-2a-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "El grupo va a puntuar una sola cualidad tuya. ¿Cuál arriesgas?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo",
+      "opciones": [
+        "Mi sentido del humor",
+        "Mi capacidad de escuchar"
+      ]
+    },
+    {
+      "id": "fp25-a-2a-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tu fantasma puede hacer una sola cosa. ¿Cuál eliges?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "Cambiar el canal en cada penal",
+        "Mover las llaves cinco minutos antes de salir"
+      ]
+    },
+    {
+      "id": "fp25-a-2a-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Te piden resolver una pelea entre amigos. ¿Qué poder prefieres?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "presion",
+      "opciones": [
+        "Escuchar cómo empezó todo",
+        "Saber quién va a ceder primero"
+      ]
+    },
+    {
+      "id": "fp25-a-2a-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Todo el grupo va a usar un polo con una frase tuya. ¿De dónde sale?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "caos",
+      "opciones": [
+        "De mis audios de madrugada",
+        "De mis tareas del colegio"
+      ]
+    },
+    {
+      "id": "fp25-a-2a-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Falta plata en la caja del paseo. ¿Qué prefieres descubrir?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "dinero",
+      "opciones": [
+        "Que sumé todo mal",
+        "Que alguien compró una piscina inflable"
+      ]
+    },
+    {
+      "id": "fp25-a-2a-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Un amigo promete mejorarte la vida en una tarde. ¿Qué le dejas tocar?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "amistad",
+      "opciones": [
+        "Mi clóset entero",
+        "Mi lista de pendientes"
+      ]
+    },
+    {
+      "id": "fp25-a-2p-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Se cruzan después de una discusión tonta. ¿Qué te desarma primero?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "tension",
+      "opciones": [
+        "Una broma privada",
+        "Que me hayan guardado comida"
+      ]
+    },
+    {
+      "id": "fp25-a-2p-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Te gusta alguien y el plan termina antes de tiempo. ¿Qué arriesgas?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Decir que no quiero irme",
+        "Dejarle elegir cuándo nos volvemos a ver"
+      ]
+    },
+    {
+      "id": "fp25-a-2p-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Puedes escuchar una sola conversación ajena sobre ti. ¿Cuál?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Lo que pensó al verme llegar",
+        "Lo que contó al llegar a casa"
+      ]
+    },
+    {
+      "id": "fp25-a-2p-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tu familia cuenta anécdotas en la primera cena. ¿Qué tema bloqueas?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Mi época de poeta",
+        "Mis rabietas por perder"
+      ]
+    },
+    {
+      "id": "fp25-a-2p-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Cuál de estas promesas sería más difícil de cumplir durante un desacuerdo?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "orgullo",
+      "opciones": [
+        "No buscar pruebas en el celular",
+        "No mencionar nada de la semana pasada"
+      ]
+    },
+    {
+      "id": "fp25-a-2p-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Les toca elegir ropa para el otro. ¿En qué ocasión te arriesgas?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "confianza",
+      "opciones": [
+        "Una fiesta con todos mis amigos",
+        "La foto que quedará en la sala"
+      ]
+    },
+    {
+      "id": "fp25-a-2p-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "La mirada dura un segundo de más. ¿Qué haces?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "quimica",
+      "opciones": [
+        "Preguntar en qué está pensando",
+        "Acercarme y esperar a ver qué hace"
+      ]
+    },
+    {
+      "id": "fp25-a-2p-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Llega una invitación para dos el día de la final. ¿Qué sacrificas?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "planes",
+      "opciones": [
+        "Ver el partido en vivo",
+        "Llegar a tiempo a la alfombra roja"
+      ]
+    },
+    {
+      "id": "fp25-a-2f-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "El animador sabe tu nombre y viene hacia ti. ¿Qué eliges?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Responder una pregunta con mi familia mirando",
+        "Hacer una imitación frente a la persona imitada"
+      ]
+    },
+    {
+      "id": "fp25-a-2f-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "El fotógrafo te ofrece borrar una sola cosa. ¿Qué quitas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "chisme",
+      "opciones": [
+        "Mi peor paso de baile",
+        "La cara que puse al ver quién entró"
+      ]
+    },
+    {
+      "id": "fp25-a-2f-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tienes la llave del local y ya amaneció. ¿Qué prefieres?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "Despertar a quienes se quedaron",
+        "Explicarle al dueño de dónde salió un sofá"
+      ]
+    },
+    {
+      "id": "fp25-a-2f-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Te hacen una dedicatoria delante de todos. ¿Qué da más nervios?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "Que sepan quién fue menos yo",
+        "Que solo yo sepa quién fue"
+      ]
+    },
+    {
+      "id": "fp25-a-2f-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Te piden reemplazar a alguien diez minutos. ¿Qué trabajo tomas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "DJ sin saber la clave de la laptop",
+        "Mago con la paloma suelta"
+      ]
+    },
+    {
+      "id": "fp25-a-2f-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Aceptas una apuesta sin leer la letra pequeña. ¿Qué pierdes?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "apuestas",
+      "opciones": [
+        "El derecho a decir «yo avisé»",
+        "El derecho a contar mi versión mañana"
+      ]
+    },
+    {
+      "id": "fp25-a-2f-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Al final de la fiesta alguien te da un sobre. ¿Qué prefieres que contenga?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "misterio",
+      "opciones": [
+        "El motivo por el que te invitaron",
+        "Una invitación con una condición extraña"
+      ]
+    },
+    {
+      "id": "fp25-a-2f-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tu grupo quiere impresionar a la otra mesa. ¿Qué plan apoyas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 2,
+      "active": true,
+      "tema": "grupo",
+      "opciones": [
+        "Una entrada dramática por segunda vez",
+        "Un brindis en un idioma inventado"
+      ]
     }
   ]
 }

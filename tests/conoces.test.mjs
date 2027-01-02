@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import juego, { reservaPrivada } from "../games/cuanto-me-conoces.js?v=20.4.0";
-import { crear, mover, pantalla } from "../js/mesa.js?v=20.4.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=20.4.0";
-import { filtrar, validar } from "../js/content-manager.js?v=20.4.0";
+import juego, { reservaPrivada } from "../games/cuanto-me-conoces.js?v=20.5.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=20.5.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=20.5.0";
+import { filtrar, validar } from "../js/content-manager.js?v=20.5.0";
 
 const leer = path => JSON.parse(readFileSync(new URL("../data/" + path, import.meta.url)));
 const modo = leer("games.json").modos.find(m => m.id === "cuanto-me-conoces");
@@ -18,14 +18,14 @@ const iniciar = (n = 3, online = false) => {
 const paso = (s, a = 0, t = "") => mover(juego, s, s.i, s.rev, a, t);
 const vista = (s, i) => pantalla(juego, s, i);
 
-test("Conoces: 120 preguntas, 50 consignas y ambos niveles sin mezclar", () => {
+test("Conoces: 160 preguntas, 70 consignas y ambos niveles sin mezclar", () => {
   assert.deepEqual(validar({ version: 1, items: banco }, modo.id), []);
-  assert.equal(new Set(banco.map(c => c.text)).size, 170);
+  assert.equal(new Set(banco.map(c => c.text)).size, 230);
   for (const nivel of [1, 2]) {
     const cartas = banco.filter(c => c.intensity === nivel);
-    assert.equal(cartas.filter(c => c.type === "personal").length, 60);
+    assert.equal(cartas.filter(c => c.type === "personal").length, 80);
     const consignas = cartas.filter(c => c.type === "consigna");
-    assert.equal(consignas.length, 25);
+    assert.equal(consignas.length, 35);
     assert.ok(validar({ version: 1, items: [{ ...consignas[0], personas: true }] }, modo.id).length);
   }
   assert.deepEqual(vista(iniciar(2)).buttons, ["Preguntas"]);
@@ -37,6 +37,7 @@ test("Una consigna de recambio por persona y ninguna aceptada se repite con quin
   const vistas = new Set();
   for (let i = 0; i < 15; i++) {
     const primera = vista(s).title;
+    vistas.add(primera);
     s = paso(s, 2);
     assert.notEqual(vista(s).title, primera);
     assert.equal(paso(s, 2), undefined);
@@ -44,7 +45,7 @@ test("Una consigna de recambio por persona y ninguna aceptada se repite con quin
     vistas.add(vista(s).title);
     s = paso(s, 0, "privado-" + i);
   }
-  assert.equal(vistas.size, 15);
+  assert.equal(vistas.size, 30);
   assert.deepEqual(new Set([s.autor, ...s.cola]), new Set(s.names.keys()));
 });
 
@@ -122,4 +123,14 @@ test("Preguntas en línea: la elección solo se envía después de cerrar las pr
   assert.deepEqual(s.points, [0, 1, 1]);
   assert.equal(s.predicciones, undefined);
   assert.equal(paso(s).answer, undefined);
+});
+
+test("Conoces reserva una pregunta y hasta dos consignas por persona, sin cambiar el nivel", () => {
+  for (const n of [2,3,15]) for (const online of [false,true]) {
+    const {deck} = iniciar(n,online);
+    assert.equal(deck.filter(c => c.type === "personal").length, n);
+    assert.equal(deck.filter(c => c.type === "consigna").length, n < 3 ? 0 : 2*n);
+    assert.ok(deck.every(c => c.intensity === 1));
+    assert.equal(new Set(deck.map(c => c.id)).size, deck.length);
+  }
 });

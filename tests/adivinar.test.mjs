@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { crear, mover, pantalla } from "../js/mesa.js?v=20.4.0";
-import { paquete, lectorMesa } from "../js/mesa-sync.js?v=20.4.0";
-import juego from "../games/dibuja-y-adivina.js?v=20.4.0";
-import { normalizarIntento } from "../games/adivinar.js?v=20.4.0";
+import { crear, mover, pantalla } from "../js/mesa.js?v=20.5.0";
+import { paquete, lectorMesa } from "../js/mesa-sync.js?v=20.5.0";
+import juego from "../games/dibuja-y-adivina.js?v=20.5.0";
+import { normalizarIntento } from "../games/adivinar.js?v=20.5.0";
 
 const inicio = 1000;
 function dibujo(n=4, opciones={}) {

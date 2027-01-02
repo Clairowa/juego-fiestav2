@@ -1656,6 +1656,294 @@
       "intensity": 3,
       "active": true,
       "tema": "deseo"
+    },
+    {
+      "id": "fp25-y-3a-01",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he comprado preservativos junto con diez cosas que no necesitaba para disimular.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-y-3a-02",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pensado qué amigo sería el peor encargado de despedirme en un funeral.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro"
+    },
+    {
+      "id": "fp25-y-3a-03",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he dado a dos amistades versiones diferentes de cómo terminó una cita.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "secretos"
+    },
+    {
+      "id": "fp25-y-3a-04",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido que me acompañen a una tienda para adultos por puro roche.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confianza"
+    },
+    {
+      "id": "fp25-y-3a-05",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he acordado una señal con un compañero de casa para que nos dé privacidad.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "convivencia"
+    },
+    {
+      "id": "fp25-y-3a-06",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he encontrado a un amigo en una aplicación de citas y le he pedido que me revise el perfil.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "citas"
+    },
+    {
+      "id": "fp25-y-3a-07",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido consejo sentimental esperando que todos me digan lo que yo ya había decidido.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sinceridad"
+    },
+    {
+      "id": "fp25-y-3a-08",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he sentido atracción por alguien justo después de decir que no era mi tipo delante de todos.",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "tentacion"
+    },
+    {
+      "id": "fp25-y-3p-01",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que pausar un momento íntimo para buscar mis lentes.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sexo"
+    },
+    {
+      "id": "fp25-y-3p-02",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he acordado una señal discreta para decir «hoy sí» y luego me he olvidado de cuál era.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites"
+    },
+    {
+      "id": "fp25-y-3p-03",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he encontrado más provocadora una voz de sueño que una foto preparada.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
+    },
+    {
+      "id": "fp25-y-3p-04",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he preparado una noche romántica y he terminado dando indicaciones para armar un mueble.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "pareja"
+    },
+    {
+      "id": "fp25-y-3p-05",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he preguntado qué necesita la otra persona después del sexo sin haber pensado en lo que necesito yo.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "cuidado"
+    },
+    {
+      "id": "fp25-y-3p-06",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he tardado más en escoger las palabras para pedir algo en la cama que en animarme a probarlo.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones"
+    },
+    {
+      "id": "fp25-y-3p-07",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he confundido un aceite para masajes con otro producto y me he dado cuenta por el olor.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-y-3p-08",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido una palabra cotidiana que me hace reír por lo que significa en privado.",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "complicidad"
+    },
+    {
+      "id": "fp25-y-3f-01",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he dejado que dos personas intenten presentarme a alguien con quien ya pasé la noche.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "encuentros"
+    },
+    {
+      "id": "fp25-y-3f-02",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he dicho que me iba por una noche de pasión y he terminado en el puesto de hamburguesas.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor"
+    },
+    {
+      "id": "fp25-y-3f-03",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pasado más tiempo tratando de saber si alguien estaba disponible que hablando con esa persona.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo"
+    },
+    {
+      "id": "fp25-y-3f-04",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he coincidido en un evento con dos personas que creían haber sido mi primera cita de una aplicación.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "tension"
+    },
+    {
+      "id": "fp25-y-3f-05",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he cambiado de asiento para no escuchar demasiados detalles de la vida sexual de alguien.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad"
+    },
+    {
+      "id": "fp25-y-3f-06",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he pedido que repitan una indirecta subida de tono porque el parlante estaba al lado.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche"
+    },
+    {
+      "id": "fp25-y-3f-07",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he tenido que dejar una copa intacta para poder llevar a mi grupo a casa.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "fiesta"
+    },
+    {
+      "id": "fp25-y-3f-08",
+      "game": "yo-nunca-nunca",
+      "type": "statement",
+      "text": "Yo nunca nunca he propuesto seguir la conversación en otro lugar y he descubierto que nadie entendió la indirecta.",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo"
     }
   ]
 }

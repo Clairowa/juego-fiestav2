@@ -2208,6 +2208,390 @@
         "Quién quería mi número desde el inicio",
         "Quién intentó juntarme con la persona equivocada"
       ]
+    },
+    {
+      "id": "fp25-a-3a-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "En una cena de adultos hay que contar una historia. ¿Cuál salvas del archivo?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "confesiones",
+      "opciones": [
+        "El día que confundí cariño con deseo",
+        "La vez que una aventura me salió demasiado cara"
+      ]
+    },
+    {
+      "id": "fp25-a-3a-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Un amigo necesita privacidad en el viaje. ¿Qué trato te convence?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "complicidad",
+      "opciones": [
+        "Me paga una cena fuera",
+        "Me toca la habitación grande el resto del viaje"
+      ]
+    },
+    {
+      "id": "fp25-a-3a-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué consejo sobre sexo te habría servido más escuchar antes?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Cómo quitarle presión a la primera vez",
+        "Cómo decir que algo ya no te gusta"
+      ]
+    },
+    {
+      "id": "fp25-a-3a-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Te ofrecen leer una sola línea de tu obituario. ¿Cuál?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor negro",
+      "opciones": [
+        "La causa de mi final absurdo",
+        "La frase que eligió mi peor amigo"
+      ]
+    },
+    {
+      "id": "fp25-a-3a-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Una amistad te confiesa que hay atracción. ¿Qué quieres aclarar primero?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "amistad",
+      "opciones": [
+        "Desde cuándo lo siente",
+        "Qué espera que pase mañana"
+      ]
+    },
+    {
+      "id": "fp25-a-3a-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tu grupo te invita a un juego de parejas. ¿Con qué ventaja te quedas?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "citas",
+      "opciones": [
+        "Poder vetar una pregunta",
+        "Poder pedir que alguien más responda primero"
+      ]
+    },
+    {
+      "id": "fp25-a-3a-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Estás conociendo a alguien y tu mejor amigo nota algo que tú no. ¿Qué prefieres?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Que me lo diga aunque me corte las ganas",
+        "Que espere a que le pida su opinión"
+      ]
+    },
+    {
+      "id": "fp25-a-3a-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Una tienda para adultos te entrega el paquete con un error. ¿Cuál prefieres resolver?",
+      "category": [
+        "amigos"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Un manual en otro idioma",
+        "Una factura que dice «kit profesional»"
+      ]
+    },
+    {
+      "id": "fp25-a-3p-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Tienen la casa libre y dos ideas muy distintas. ¿Cuál gana?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "Preparar el ambiente juntos",
+        "Sorprenderse por turnos con los límites acordados"
+      ]
+    },
+    {
+      "id": "fp25-a-3p-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué conversación te daría más curiosidad tener en pareja?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sexo",
+      "opciones": [
+        "Lo que nos gustaría empezar a hacer",
+        "Lo que hacemos por costumbre y podríamos soltar"
+      ]
+    },
+    {
+      "id": "fp25-a-3p-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "En una noche a solas, ¿qué te ayuda más a relajarte?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "intimidad",
+      "opciones": [
+        "Poner música y perder la noción del tiempo",
+        "Decir en voz alta lo que me da nervios"
+      ]
+    },
+    {
+      "id": "fp25-a-3p-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Van a probar un juego íntimo. ¿Qué carta les gustaría sacar primero?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "juego",
+      "opciones": [
+        "Una fantasía que se queda en palabras",
+        "Una propuesta sencilla que ambos quieran probar"
+      ]
+    },
+    {
+      "id": "fp25-a-3p-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué acuerdo prefieres para una escapada sin interrupciones?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "limites",
+      "opciones": [
+        "Nada de celulares después de cenar",
+        "Nada de hablar de trabajo desde que salimos"
+      ]
+    },
+    {
+      "id": "fp25-a-3p-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Se rompe la cama en el peor momento. ¿Qué te toca hacer?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Hablar con recepción",
+        "Buscar en internet cómo se arma"
+      ]
+    },
+    {
+      "id": "fp25-a-3p-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué detalle te haría adelantar el regreso a casa?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "quimica",
+      "opciones": [
+        "Un susurro al despedirse",
+        "Una nota escondida en mi bolsillo"
+      ]
+    },
+    {
+      "id": "fp25-a-3p-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué te gustaría repetir después de muchos años juntos?",
+      "category": [
+        "pareja"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "pareja",
+      "opciones": [
+        "La curiosidad de la primera noche",
+        "La confianza de la primera conversación incómoda"
+      ]
+    },
+    {
+      "id": "fp25-a-3f-01",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Te proponen un duelo de seducción sin contacto. ¿Con qué compites?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "coqueteo",
+      "opciones": [
+        "La voz leyendo cualquier cosa",
+        "Una mirada sin reírme"
+      ]
+    },
+    {
+      "id": "fp25-a-3f-02",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "¿Qué respuesta te gustaría recibir después de bailar toda la noche?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "deseo",
+      "opciones": [
+        "«Me gustas desde hace meses»",
+        "«Nunca me había pasado esto con alguien»"
+      ]
+    },
+    {
+      "id": "fp25-a-3f-03",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Estás a cargo de la música en una despedida de soltero. ¿Cuál es tu peor error?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "humor",
+      "opciones": [
+        "Una canción que también usan en funerales",
+        "El audio de prueba donde critico al novio"
+      ]
+    },
+    {
+      "id": "fp25-a-3f-04",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Una noche termina con dos versiones. ¿Qué prefieres?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "privacidad",
+      "opciones": [
+        "Que nadie sepa con quién me fui",
+        "Que sepan con quién pero no adónde"
+      ]
+    },
+    {
+      "id": "fp25-a-3f-05",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "La última mesa del bar te ofrece un intercambio. ¿Qué aceptas?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "fiesta",
+      "opciones": [
+        "Una ronda de preguntas íntimas con pase libre",
+        "Una ronda de historias donde una es inventada"
+      ]
+    },
+    {
+      "id": "fp25-a-3f-06",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Alguien con quien hubo química te invita a quedarte. ¿Qué te interesa saber?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "tension",
+      "opciones": [
+        "Si quiere que esto se repita",
+        "Si mañana hablará del tema con el grupo"
+      ]
+    },
+    {
+      "id": "fp25-a-3f-07",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "En una cita de madrugada falla el plan. ¿Qué te da más risa?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "roche",
+      "opciones": [
+        "Que el hotel tenga una reunión familiar",
+        "Que el taxi tenga de chofer a mi vecino"
+      ]
+    },
+    {
+      "id": "fp25-a-3f-08",
+      "game": "a-o-b",
+      "type": "choice",
+      "text": "Un concurso te deja elegir el premio a ciegas. ¿Qué pista sigues?",
+      "category": [
+        "fiesta"
+      ],
+      "intensity": 3,
+      "active": true,
+      "tema": "sorpresa",
+      "opciones": [
+        "«Se usa mejor a solas»",
+        "«Necesita dos personas y una contraseña»"
+      ]
     }
   ]
 }

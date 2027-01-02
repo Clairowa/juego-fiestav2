@@ -1,11 +1,11 @@
-import { frame, button, face } from "./studio.js?v=20.4.0";
-import { figure, modes, gestoPropio, actitud } from "./figuras.js?v=20.4.0";
-import { invitados, encode } from "./portrait.js?v=20.4.0";
+import { frame, button, face } from "./studio.js?v=20.5.0";
+import { figure, modes, gestoPropio, actitud } from "./figuras.js?v=20.5.0";
+import { invitados, encode } from "./portrait.js?v=20.5.0";
 // Menú y accesos compartidos. El catálogo se descarga solo al abrirlo.
-import { el, conSvg } from "./dom.js?v=20.4.0";
-import { ir, regresar } from "./navigation.js?v=20.4.0";
-import { entradaSala } from "./unirse.js?v=20.4.0";
-import { estado, salaGuardada } from "./state.js?v=20.4.0";
+import { el, conSvg } from "./dom.js?v=20.5.0";
+import { ir, regresar } from "./navigation.js?v=20.5.0";
+import { entradaSala } from "./unirse.js?v=20.5.0";
+import { estado, salaGuardada } from "./state.js?v=20.5.0";
 
 const ICONS = {
   pen: '<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/>',
@@ -346,7 +346,7 @@ export function pintarAjustes(app) {
   reflejar();
   const probar = el("button", { type: "button", class: "btn sec" }, "Probar conexión con Firebase");
   probar.addEventListener("click", () =>
-    import("./connection-status.js?v=20.4.0").then((m) => m.probarConexion(zona)),
+    import("./connection-status.js?v=20.5.0").then((m) => m.probarConexion(zona)),
   );
   app.append(
     el(
